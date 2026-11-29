@@ -294,7 +294,8 @@ const firebaseConfig = {
  appId: "1:541104046570:web:461d8c421cc8234af8b293"
 };
 const FIREBASE_READY = true;
-let auth=null, db=null, cloudFns=null, currentUser=null, offlineAdmin=false;
+const ADMIN_EMAIL="surajdhakad408@gmail.com";
+let auth=null, db=null, cloudFns=null, currentUser=null, offlineAdmin=false, onlineAdmin=false, adminLoginPending=false;
 try{
  const [appMod,authMod,storeMod]=await Promise.all([
   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
@@ -307,10 +308,15 @@ try{
   currentUser=user;
   if(user){
    document.getElementById("authMessage").textContent="";
-   if(typeof show==="function") show("home");
+   if(adminLoginPending) return;
+   if(onlineAdmin){
+    if(typeof show==="function") show("admin");
+    if(typeof renderAdminQuestions==="function") renderAdminQuestions();
+   }else if(typeof show==="function") show("home");
    await loadStudentCloudProfile();
-  }else if(typeof show==="function"){
-   show("authGate");
+  }else{
+   onlineAdmin=false;
+   if(typeof show==="function") show("authGate");
   }
  });
 }catch(e){console.error("Firebase initialization failed",e);}
@@ -416,28 +422,41 @@ window.studentSignOut=async()=>{if(auth&&currentUser){await cloudFns.signOut(aut
 async function loadStudentCloudProfile(){if(!currentUser||!db)return;try{const snap=await cloudFns.getDoc(cloudFns.doc(db,'users',currentUser.uid));if(snap.exists()){const d=snap.data();if($('studentName'))$('studentName').value=d.name||currentUser.displayName||'';if($('studentInstitute'))$('studentInstitute').value=d.institute||'';}else if(currentUser.displayName){$('studentName').value=currentUser.displayName;}}catch(e){console.warn('Profile read failed',e);}}
 window.adminSignIn=async()=>{
  const pin=$("offlinePin").value.trim();
- if(auth){
-  try{await cloudFns.signInWithEmailAndPassword(auth,$("adminEmail").value,$("adminPassword").value);$("loginMsg").textContent="Online Admin login successful";return}
-  catch(e){$("loginMsg").textContent="Firebase login failed: "+e.message;return}
+ if(auth&&cloudFns){
+  const email=$("adminEmail").value.trim().toLowerCase();
+  if(email!==ADMIN_EMAIL){$("loginMsg").textContent="इस Email को Admin access की अनुमति नहीं है।";return;}
+  adminLoginPending=true;
+  try{
+   const cred=await cloudFns.signInWithEmailAndPassword(auth,email,$("adminPassword").value);
+   currentUser=cred.user;
+   if((cred.user.email||"").toLowerCase()!==ADMIN_EMAIL){
+    await cloudFns.signOut(auth);
+    $("loginMsg").textContent="इस अकाउंट को Admin access की अनुमति नहीं है।";
+    return;
+   }
+   onlineAdmin=true; offlineAdmin=false;
+   $("adminWho").textContent=cred.user.email||ADMIN_EMAIL;
+   show("admin");
+   renderAdminQuestions();
+   await pullCloud();
+   $("loginMsg").textContent="Online Admin login successful. Dashboard खुल गया है।";
+  }catch(e){
+   onlineAdmin=false;
+   $("loginMsg").textContent="Firebase login failed: "+e.message;
+  }finally{adminLoginPending=false;}
+  return;
  }
  if(pin.length<4){$("loginMsg").textContent="कम-से-कम 4 अंकों का PIN डालें।";return}
  const saved=localStorage.getItem("iticopamaster_admin_pin");
- if(!saved){
-  localStorage.setItem("iticopamaster_admin_pin",pin);
-  offlineAdmin=true;
-  $("loginMsg").textContent="Offline Admin PIN बनाया गया और Login हो गया। इसे सुरक्षित रखें।";
- }else if(pin===saved){
-  offlineAdmin=true;
-  $("loginMsg").textContent="Offline Admin login successful.";
- }else{
-  $("loginMsg").textContent="गलत PIN। दोबारा कोशिश करें।";
-  return;
- }
+ if(!saved){localStorage.setItem("iticopamaster_admin_pin",pin);offlineAdmin=true;$("loginMsg").textContent="Offline Admin PIN बनाया गया और Login हो गया। इसे सुरक्षित रखें।";}
+ else if(pin===saved){offlineAdmin=true;$("loginMsg").textContent="Offline Admin login successful.";}
+ else{$("loginMsg").textContent="गलत PIN। दोबारा कोशिश करें।";return;}
+ onlineAdmin=false;
  $("adminWho").textContent="Offline Admin";
  show("admin");renderAdminQuestions();
 };
-window.adminSignOut=async()=>{if(auth&&currentUser)await cloudFns.signOut(auth);offlineAdmin=false;show("home")};
-function requireAdmin(){if(!offlineAdmin){alert("सामान्य Student Account को Admin अधिकार नहीं हैं। Admin access अलग से सुरक्षित रूप से configure करना होगा।");return false}return true}
+window.adminSignOut=async()=>{offlineAdmin=false;onlineAdmin=false;if(auth&&currentUser)await cloudFns.signOut(auth);else show("home")};
+function requireAdmin(){if(!(offlineAdmin||onlineAdmin)){alert("केवल Admin प्रश्नों में बदलाव कर सकता है। पहले Admin Login करें।");return false}return true}
 window.saveQuestion=async()=>{if(!requireAdmin())return;let q={id:$("editId").value||crypto.randomUUID(),subject:$("fSubject").value,topic:$("fTopic").value.trim(),question:$("fQuestion").value.trim(),options:[$("fA").value.trim(),$("fB").value.trim(),$("fC").value.trim(),$("fD").value.trim()],correct:Number($("fCorrect").value),explanation:$("fExplanation").value.trim()};if(!q.topic||!q.question||q.options.some(x=>!x)){alert("सभी जरूरी fields भरें");return}let i=questions.findIndex(x=>x.id===q.id);if(i>=0)questions[i]=q;else questions.push(q);saveLocal();if(db&&online()){try{await cloudFns.setDoc(cloudFns.doc(db,"questions",q.id),q)}catch(e){alert("Local में सेव हुआ, Cloud sync नहीं हुआ: "+e.message)}}clearQuestionForm();renderAdminQuestions();$("adminMsg").textContent="Question saved."};
 window.clearQuestionForm=()=>{["editId","fTopic","fQuestion","fA","fB","fC","fD","fExplanation"].forEach(id=>$(id).value="");$("fCorrect").value="0"};
 window.refreshBulkTopicOptions=()=>{
