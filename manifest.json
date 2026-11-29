@@ -1,0 +1,14 @@
+{
+  "background_color": "#0d48a1",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "ITI COPA MASTER",
+  "orientation": "any",
+  "scope": "/ITI-COPA-MASTER/",
+  "short_name": "COPA MASTER",
+  "start_url": "/ITI-COPA-MASTER/",
+  "theme_color": "#ffffff",
+  "id": "iti-copa-master",
+  "description": "ITI COPA MASTER - Online MCQ Test App for COPA Trade Theory and Employability Skills.",
+  "lang": "en"
+}
