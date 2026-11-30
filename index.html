@@ -250,6 +250,13 @@ body.dark-theme .topic-list-item .topic-count{background:#1b2739;color:#c4cee0}
 <section id="admin" class="screen hidden">
  <div class="card"><div class="topline"><h2>⚙️ Admin Dashboard</h2><button class="danger" onclick="adminSignOut()">Logout</button></div>
  <div class="grid"><div class="pill">Total Questions: <b id="totalQ">0</b></div><div class="pill">Admin: <b id="adminWho">-</b></div></div>
+ <div class="card" id="bulkDeletePanel" style="border:2px solid #c0392b;margin-top:14px">
+  <h3>🗑️ Select & Delete Questions / प्रश्न चुनकर हटाएँ</h3>
+  <label style="display:flex;align-items:center;gap:10px;margin:8px 0"><input type="checkbox" id="selectAllQuestions" onchange="selectAllVisibleQuestions(this.checked)" style="width:22px;height:22px;margin:0"> <b>Select All Questions / सभी प्रश्न चुनें</b></label>
+  <p id="selectedQuestionCount" class="muted small">0 प्रश्न चुने गए</p>
+  <button class="danger" id="deleteSelectedQuestionsBtn" onclick="deleteSelectedQuestions()" disabled>🗑️ Delete Selected / चुने हुए प्रश्न हटाएँ</button>
+  <p class="muted small">पहले प्रश्न चुनें, फिर Delete Selected दबाएँ। हटाने से पहले पुष्टि पूछी जाएगी।</p>
+ </div>
  <hr><h3>Add / Edit Question</h3><input id="editId" type="hidden">
  <label>Subject</label><select id="fSubject"><option>COPA Trade Theory</option><option>Employability Skills</option></select>
  <label>Topic</label><input id="fTopic" placeholder="जैसे Computer Fundamentals">
@@ -282,11 +289,6 @@ body.dark-theme .topic-list-item .topic-count{background:#1b2739;color:#c4cee0}
  <p id="bulkTopicMsg" class="muted small"></p>
  <hr><h3>Question Bank</h3>
  <input id="adminSearch" placeholder="प्रश्न या Topic खोजें" oninput="renderAdminQuestions()">
- <div class="row" style="align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap">
-  <label style="display:flex;align-items:center;gap:8px;margin:0"><input type="checkbox" id="selectAllQuestions" onchange="selectAllVisibleQuestions(this.checked)" style="width:20px;height:20px"> <b>Select All (दिख रहे प्रश्न)</b></label>
-  <span id="selectedQuestionCount" class="muted small">0 प्रश्न चुने गए</span>
-  <button class="danger" id="deleteSelectedQuestionsBtn" onclick="deleteSelectedQuestions()" disabled>Delete Selected</button>
- </div>
  <div id="adminQuestionList"></div>
  <hr><h3>Backup & Restore</h3><div class="row"><button class="secondary" onclick="exportBackup()">Export JSON</button><label class="btn" style="text-align:center">Import JSON<input type="file" id="jsonFile" accept=".json" hidden onchange="importJSON(event)"></label></div>
  <button class="secondary" onclick="syncNow()">Sync Cloud Now</button><p id="adminMsg" class="muted"></p>
