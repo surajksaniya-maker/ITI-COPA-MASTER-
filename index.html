@@ -172,6 +172,23 @@ body.dark-theme .topic-list-item .topic-count{background:#1b2739;color:#c4cee0}
 .auth-tabs button.active{background:#192f70;color:#fff}
 .auth-note{font-size:12px;color:#68758d;line-height:1.5}
 .auth-error{color:#bd3441;font-size:13px;min-height:20px}
+
+/* Professional admin dashboard */
+.admin-hero{background:linear-gradient(130deg,#102b4c,#1769aa);color:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 8px 24px #102b4c20}
+.admin-hero h2{margin:0 0 5px;font-size:21px}.admin-hero p{margin:0;color:#dceafa;font-size:13px}
+.admin-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.admin-stat{background:var(--card);border:1px solid #dbe4ef;border-radius:13px;padding:12px;min-width:0}
+.admin-stat b{display:block;font-size:21px;color:var(--blue)}.admin-stat span{font-size:11px;color:var(--muted)}
+.admin-section-title{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.admin-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.admin-tools button{flex:1 1 140px}.admin-search{width:100%;margin:8px 0 12px}
+.admin-question-card{border:1px solid #e1e8f0;border-radius:12px;padding:12px;margin:9px 0;background:var(--card)}
+.admin-question-card .q-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.admin-question-card .q-actions button{font-size:12px;padding:8px 10px}
+.admin-subcard{border:1px solid #dbe4ef;border-radius:15px;padding:14px;margin:12px 0;background:var(--card)}
+.admin-hint{font-size:12px;color:var(--muted);line-height:1.5}
+@media(max-width:420px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-hero h2{font-size:19px}}
+
 </style>
 </head>
 <body>
@@ -224,7 +241,7 @@ body.dark-theme .topic-list-item .topic-count{background:#1b2739;color:#c4cee0}
  <div class="card"><h2 data-i18n="chooseTopic">Choose Topic</h2>
   <div class="topic-search-wrap"><span class="topic-search-icon" aria-hidden="true">⌕</span><input id="topicSearch" type="search" placeholder="Search topics..." aria-label="Search topics" oninput="renderTopicList()"></div>
   <div id="topicList"></div></div>
- <div class="card"><h3 data-i18n="testSettings">Test Settings</h3><label data-i18n="questions">Questions</label><select id="testCount"><option>10</option><option>25</option><option>50</option><option>100</option><option value="all">All available</option></select>
+ <div class="card"><h3 data-i18n="testSettings">Test Settings</h3>
  <label data-i18n="testMode">Test Mode</label><select id="testMode"><option value="exam" data-i18n="examMode">Exam Mode</option><option value="practice" data-i18n="practiceMode">Practice Mode</option></select>
  <label>Time (minutes, 0 = no timer)</label><input id="testTime" type="number" value="20" min="0">
  <button onclick="startTopic()" data-i18n="startTest">Start Selected Test</button></div>
@@ -248,50 +265,37 @@ body.dark-theme .topic-list-item .topic-count{background:#1b2739;color:#c4cee0}
 <section id="adminLogin" class="screen hidden"><div class="card"><h2 data-i18n="adminLoginTitle">Admin Login</h2><p class="muted">Firebase Email/Password Authentication इस्तेमाल होगा।</p><label>Admin Email</label><input id="adminEmail" type="email" placeholder="admin@example.com"><label>Firebase Password (Online mode)</label><input id="adminPassword" type="password" placeholder="Firebase password"><label>Offline Admin PIN</label><input id="offlinePin" type="password" inputmode="numeric" placeholder="पहली बार नया PIN बनाएँ; बाद में वही PIN डालें"><p class="muted small">Offline mode में पहली बार कम-से-कम 4 अंकों का PIN सेट करें। यह PIN केवल इस डिवाइस पर रहेगा।</p><button onclick="adminSignIn()">Login / Open Admin</button><p id="loginMsg" class="muted"></p><p class="muted small">ध्यान दें: Offline PIN केवल इस मोबाइल पर सामान्य पहुँच रोकता है; मजबूत सुरक्षा के लिए Firebase Authentication और Firestore Rules सेट करें।</p></div></section>
 
 <section id="admin" class="screen hidden">
- <div class="card"><div class="topline"><h2>⚙️ Admin Dashboard</h2><button class="danger" onclick="adminSignOut()">Logout</button></div>
- <div class="grid"><div class="pill">Total Questions: <b id="totalQ">0</b></div><div class="pill">Admin: <b id="adminWho">-</b></div></div>
- <div class="card" id="bulkDeletePanel" style="border:2px solid #c0392b;margin-top:14px">
-  <h3>🗑️ Select & Delete Questions / प्रश्न चुनकर हटाएँ</h3>
-  <label style="display:flex;align-items:center;gap:10px;margin:8px 0"><input type="checkbox" id="selectAllQuestions" onchange="selectAllVisibleQuestions(this.checked)" style="width:22px;height:22px;margin:0"> <b>Select All Questions / सभी प्रश्न चुनें</b></label>
-  <p id="selectedQuestionCount" class="muted small">0 प्रश्न चुने गए</p>
-  <button class="danger" id="deleteSelectedQuestionsBtn" onclick="deleteSelectedQuestions()" disabled>🗑️ Delete Selected / चुने हुए प्रश्न हटाएँ</button>
-  <p class="muted small">पहले प्रश्न चुनें, फिर Delete Selected दबाएँ। हटाने से पहले पुष्टि पूछी जाएगी।</p>
- </div>
- <hr><h3>Add / Edit Question</h3><input id="editId" type="hidden">
- <label>Subject</label><select id="fSubject"><option>COPA Trade Theory</option><option>Employability Skills</option></select>
- <label>Topic</label><input id="fTopic" placeholder="जैसे Computer Fundamentals">
- <label>Question</label><textarea id="fQuestion" placeholder="प्रश्न लिखें"></textarea>
- <label>Option A</label><input id="fA"><label>Option B</label><input id="fB"><label>Option C</label><input id="fC"><label>Option D</label><input id="fD">
- <label>Correct Option</label><select id="fCorrect"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
- <label>Explanation (optional)</label><textarea id="fExplanation" placeholder="उत्तर का कारण"></textarea>
- <div class="row"><button onclick="saveQuestion()">Save Question</button><button class="secondary" onclick="clearQuestionForm()">Clear</button></div>
- <hr><h3>Bulk Import Questions (CSV)</h3><p class="muted">CSV के columns: subject,topic,question,A,B,C,D,correct,explanation. correct में A/B/C/D लिखें।</p>
- <label>नए प्रश्न किस Subject में सेव करने हैं?</label>
- <select id="csvSubjectTarget">
-  <option value="CSV">CSV फाइल में दिया गया Subject</option>
-  <option value="COPA Trade Theory">COPA Trade Theory</option>
-  <option value="Employability Skills">Employability Skills</option>
- </select>
- <input type="file" id="csvFile" accept="*/*" onchange="csvFileChanged()" style="font-size:14px">
- <p id="csvFileStatus" class="muted small">अभी कोई CSV फाइल नहीं चुनी गई है।</p>
- <label>Topic Name बदलना हो तो यहाँ नया नाम लिखें (वैकल्पिक)</label>
- <input id="csvTopicOverride" type="text" placeholder="जैसे Computer Fundamentals">
- <button onclick="importCSV()">Load / Preview CSV</button>
- <p id="csvImportPreview" class="muted small">अभी CSV लोड नहीं हुई है।</p>
- <button class="success" id="saveImportedBtn" onclick="saveImportedCSV()" disabled>Save Imported Questions to App</button>
- <hr><h3>🔁 Bulk Change Topic Name</h3>
- <p class="muted small">एक Topic के सभी प्रश्नों का नाम एक साथ बदलें। उदाहरण: 25 प्रश्नों का Topic एक बार में अपडेट होगा।</p>
- <label>Subject चुनें</label><select id="bulkTopicSubject" onchange="refreshBulkTopicOptions()"><option value="ALL">All Subjects</option><option value="COPA Trade Theory">COPA Trade Theory</option><option value="Employability Skills">Employability Skills</option></select>
- <label>पुराना Topic चुनें</label><select id="bulkOldTopic" onchange="updateBulkTopicCount()"><option value="">पहले Topic चुनें</option></select>
- <p id="bulkTopicCount" class="muted small">इस Topic के प्रश्नों की संख्या यहाँ दिखेगी।</p>
- <label>नया Topic Name</label><input id="bulkNewTopic" placeholder="नया Topic नाम लिखें">
- <button class="success" onclick="changeTopicForAll()">Update All Matching Questions</button>
- <p id="bulkTopicMsg" class="muted small"></p>
- <hr><h3>Question Bank</h3>
- <input id="adminSearch" placeholder="प्रश्न या Topic खोजें" oninput="renderAdminQuestions()">
- <div id="adminQuestionList"></div>
- <hr><h3>Backup & Restore</h3><div class="row"><button class="secondary" onclick="exportBackup()">Export JSON</button><label class="btn" style="text-align:center">Import JSON<input type="file" id="jsonFile" accept=".json" hidden onchange="importJSON(event)"></label></div>
- <button class="secondary" onclick="syncNow()">Sync Cloud Now</button><p id="adminMsg" class="muted"></p>
+ <div class="card">
+  <div class="admin-hero"><div class="topline"><div><h2>⚙️ ITI COPA MASTER</h2><p>Professional Admin Control Panel</p></div><button class="danger" onclick="adminSignOut()">Logout</button></div></div>
+  <div class="admin-stats"><div class="admin-stat"><b id="totalQ">0</b><span>Total Questions</span></div><div class="admin-stat"><b id="adminSubjectCount">0</b><span>Subjects</span></div><div class="admin-stat"><b id="adminTopicCount">0</b><span>Topics / Chapters</span></div></div>
+  <p class="muted small">Logged in as: <b id="adminWho">-</b></p>
+  <div class="admin-subcard" id="chapterQuestionPanel">
+   <h3 class="admin-section-title">📚 Chapter-wise Question Upload</h3><p class="admin-hint">पहले Subject और Chapter चुनें। CSV के सभी प्रश्न इसी Chapter में सेव होंगे।</p>
+   <label>Subject / विषय</label><select id="chapterSubject"><option value="COPA Trade Theory">COPA Trade Theory</option><option value="Employability Skills">Employability Skills</option></select>
+   <label>Chapter Name / अध्याय</label><input id="chapterName" placeholder="जैसे Chapter 1 - Computer Fundamentals">
+   <p id="chapterSelectedCount" class="muted small">Chapter के 0 प्रश्न चुने गए।</p>
+   <hr><h3>📥 Chapter CSV Upload</h3><p class="admin-hint">CSV columns: subject,topic,question,A,B,C,D,correct,explanation. correct में A/B/C/D लिखें।</p>
+   <label>CSV File चुनें</label><input type="file" id="csvFile" accept=".csv,text/csv" onchange="csvFileChanged()" style="font-size:14px">
+   <p id="csvFileStatus" class="muted small">अभी कोई CSV फाइल नहीं चुनी गई है।</p><button onclick="importCSV()">Load / Preview CSV</button><p id="csvImportPreview" class="muted small">अभी CSV लोड नहीं हुई है।</p>
+   <button class="success" id="saveImportedBtn" onclick="saveImportedCSV()" disabled>इस Chapter में प्रश्न Save करें</button>
+  </div>
+  <div class="admin-subcard" id="topicCSVPanel"><h3 class="admin-section-title">🗂️ Topic-wise Question Upload</h3><p class="admin-hint">इस विकल्प से प्रश्न चुने हुए Subject और Topic में सेव होंगे।</p>
+   <label>Subject / विषय</label><select id="topicCSVSubject"><option value="COPA Trade Theory">COPA Trade Theory</option><option value="Employability Skills">Employability Skills</option></select>
+   <label>Topic Name / टॉपिक</label><input id="topicCSVName" placeholder="जैसे Computer Fundamentals"><label>Topic CSV File</label><input type="file" id="topicCSVFile" accept=".csv,text/csv" onchange="topicCSVFileChanged()" style="font-size:14px">
+   <p id="topicCSVFileStatus" class="muted small">अभी कोई CSV फाइल नहीं चुनी गई है।</p><button onclick="importTopicCSV()">Load / Preview Topic CSV</button><p id="topicCSVPreview" class="muted small">अभी CSV लोड नहीं हुई है।</p>
+   <button class="success" id="saveTopicCSVBtn" onclick="saveTopicCSV()" disabled>इस Topic में प्रश्न Save करें</button>
+  </div>
+  <div class="admin-subcard" id="questionBankPanel"><h3 class="admin-section-title">📚 Question Bank</h3><p class="admin-hint">प्रश्न खोजें, चुनें, Duplicate करें या Delete करें। Select All केवल उपलब्ध प्रश्नों पर सक्रिय होगा।</p>
+   <input id="adminQuestionSearch" class="admin-search" type="search" placeholder="प्रश्न / Subject / Topic खोजें..." oninput="renderAdminQuestions()">
+   <div class="row" style="align-items:center;gap:10px;flex-wrap:wrap"><label style="display:flex;align-items:center;gap:8px;margin:0"><input type="checkbox" id="selectAllQuestions" onchange="selectAllVisibleQuestions(this.checked)" style="width:18px;height:18px"> Select All</label><span id="selectedQuestionCount" class="muted small"></span><button class="danger" id="deleteSelectedQuestionsBtn" onclick="deleteSelectedQuestions()" style="display:none">Delete Selected / चुने हुए हटाएँ</button></div>
+   <div id="adminQuestionList" style="margin-top:12px"></div>
+  </div>
+  <div class="admin-subcard"><h3 class="admin-section-title">🛡️ Backup, Restore & History</h3><p class="admin-hint">महत्वपूर्ण बदलाव से पहले अपने प्रश्नों का Backup रखें। हटाने और Restore से पहले History Snapshot बनाया जाता है।</p>
+   <div class="admin-tools"><button class="secondary" onclick="exportBackup()">⬇ Export Backup</button><button class="secondary" onclick="document.getElementById('restoreBackupFile').click()">⬆ Restore Backup</button><button class="secondary" onclick="showAdminHistory()">🕘 History / Restore</button><button class="secondary" onclick="syncNow()">☁ Sync Cloud</button></div>
+   <input type="file" id="restoreBackupFile" accept=".json,application/json" style="display:none" onchange="importBackupFile(event)">
+   <div id="adminHistoryPanel" class="hidden"><h3>Recent History</h3><div id="adminHistoryList"></div></div>
+  </div>
+  <p id="adminMsg" class="muted" role="status"></p>
  </div>
 </section>
 <section id="profilePanel" class="screen hidden"><div class="card"><h2 data-i18n="studentProfileTitle">👤 Student Profile</h2><label>Student Name</label><input id="studentName" placeholder="अपना नाम लिखें"><label>Institute Name</label><input id="studentInstitute" placeholder="जैसे Govt ITI Sitamau Mandsaur MP"><button onclick="saveStudentProfile()">Save Profile</button><p id="profileMsg" class="muted"></p></div></section>
@@ -374,7 +378,7 @@ window.globalGoBack=()=>{
  }
  paintScreen(previous||"home");
 };
-window.startDailyQuiz=()=>{subject="Daily Quiz";topic="Daily Quiz";let pool=questions;if(!pool.length){alert("अभी प्रश्न उपलब्ध नहीं हैं।");return}let old=$("testCount").value;let oldMode=$("testMode").value;let oldTime=$("testTime").value;$("testCount").value="10";$("testMode").value="exam";$("testTime").value="10";begin(pool);$("testCount").value=old;$("testMode").value=oldMode;$("testTime").value=oldTime};
+window.startDailyQuiz=()=>{subject="Daily Quiz";topic="Daily Quiz";let pool=questions;if(!pool.length){alert("अभी प्रश्न उपलब्ध नहीं हैं।");return}let oldMode=$("testMode").value;let oldTime=$("testTime").value;$("testMode").value="exam";$("testTime").value="10";begin(pool,10);$("testMode").value=oldMode;$("testTime").value=oldTime};
 window.startMockTest=()=>{subject="Mock Test";topic="Mock Test";let pool=questions;if(!pool.length){alert("अभी प्रश्न उपलब्ध नहीं हैं।");return}begin(pool)};
 window.showNotes=()=>{alert("Notes section जल्द उपलब्ध होगा। अभी आप Chapter-wise Topics से पढ़ाई और टेस्ट कर सकते हैं।")};
 window.showProfile=()=>show("profilePanel");
@@ -395,7 +399,7 @@ window.renderTopicList=()=>{
 window.openSubject=s=>{subject=s;$("subjectName").textContent=s==="ALL"?"All Subjects (Theory + Employability Skills)":s;activeTopicNames=[...new Set(questions.filter(q=>s==="ALL"||q.subject===s).map(q=>q.topic).filter(Boolean))].sort((a,b)=>a.localeCompare(b));$("topicSearch").value="";renderTopicList();show("topics")};
 window.startTopic=()=>{let r=document.querySelector('input[name="topic"]:checked');if(!r){alert("कृपया Topic चुनें");return}topic=r.value;let pool=questions.filter(q=>(subject==="ALL"||q.subject===subject)&&q.topic===topic);begin(pool)};
 window.startQuick=()=>{subject="All Subjects";topic="Quick Test";begin(questions)};
-function begin(pool){if(!pool.length){alert("इस Topic में प्रश्न उपलब्ध नहीं हैं।");return}testOriginScreen=currentScreen;let n=$("testCount").value; if(n==="all")n=pool.length;else n=Number(n);quiz=shuffle([...pool]).slice(0,n);answers={};index=0;finished=false;finalResult=null;mode=$("testMode")?.value||"exam";seconds=Number($("testTime")?.value||0)*60;renderQuestion();show("quiz");clearInterval(timerId);if(mode==="exam"&&seconds>0){timerId=setInterval(()=>{seconds--; $("timer").textContent=formatTime(seconds);if(seconds<=0)finishTest()},1000)}else $("timer").textContent="No timer"}
+function begin(pool,limit=null){if(!pool.length){alert("इस Topic में प्रश्न उपलब्ध नहीं हैं।");return}testOriginScreen=currentScreen;quiz=shuffle([...pool]).slice(0,limit===null?pool.length:Math.min(limit,pool.length));answers={};index=0;finished=false;finalResult=null;mode=$("testMode")?.value||"exam";seconds=Number($("testTime")?.value||0)*60;renderQuestion();show("quiz");clearInterval(timerId);if(mode==="exam"&&seconds>0){timerId=setInterval(()=>{seconds--; $("timer").textContent=formatTime(seconds);if(seconds<=0)finishTest()},1000)}else $("timer").textContent="No timer"}
 function renderQuestion(){let q=quiz[index];if($("prevQuestionBtn"))$("prevQuestionBtn").disabled=index===0;$("quizTopSubject").textContent=subject==="COPA Trade Theory"?"COPA Theory":subject;$("qNo").textContent=`Question ${index+1} of ${quiz.length}`;$("percentDone").textContent=Math.round((index+1)/quiz.length*100)+"%";$("qText").textContent=q.question;$("progress").style.width=((index+1)/quiz.length*100)+"%";$("options").innerHTML=q.options.map((o,i)=>`<button data-letter="${"ABCD"[i]}" class="option ${answers[index]===i?"selected":""}" onclick="choose(${i})" ${finished?"disabled":""}>${esc(o)}</button>`).join("");$("feedback").textContent="";$("timer").textContent=mode==="exam"&&seconds>0?formatTime(seconds):"Practice"}
 // परीक्षा या अभ्यास—किसी भी मोड में सही/गलत उत्तर Submit Test के बाद ही दिखेंगे।
 window.choose=i=>{if(finished)return;answers[index]=i;renderQuestion()};
@@ -436,114 +440,87 @@ window.submitStudentAuth=async()=>{
 window.resetStudentPassword=async()=>{const email=$('authEmail').value.trim().toLowerCase();if(!email){$('authMessage').textContent='पहले Email लिखें।';return;}if(!auth||!cloudFns){$('authMessage').textContent='Firebase कनेक्ट नहीं है।';return;}try{await cloudFns.sendPasswordResetEmail(auth,email);$('authMessage').textContent='Password reset link आपके Email पर भेज दिया गया है।';}catch(e){$('authMessage').textContent='Reset Email नहीं भेजा गया: '+e.message;}};
 window.studentSignOut=async()=>{if(auth&&currentUser){await cloudFns.signOut(auth);}else show('authGate');};
 async function loadStudentCloudProfile(){if(!currentUser||!db)return;try{const snap=await cloudFns.getDoc(cloudFns.doc(db,'users',currentUser.uid));if(snap.exists()){const d=snap.data();if($('studentName'))$('studentName').value=d.name||currentUser.displayName||'';if($('studentInstitute'))$('studentInstitute').value=d.institute||'';}else if(currentUser.displayName){$('studentName').value=currentUser.displayName;}}catch(e){console.warn('Profile read failed',e);}}
+function openOfflineAdmin(pin,allowCreate=false){
+ const msg=$('loginMsg');
+ if(!/^\d{4,}$/.test(pin||'')){msg.textContent='Offline Mode के लिए कम-से-कम 4 अंकों का PIN डालें।';return false;}
+ const key='iticopamaster_admin_pin';
+ let saved='';try{saved=localStorage.getItem(key)||'';}catch(e){msg.textContent='इस ब्राउज़र में Local Storage उपलब्ध नहीं है।';return false;}
+ if(!saved){
+  if(!allowCreate){msg.textContent='अभी Offline PIN सेट नहीं है। Firebase Login करें; Login फेल होने पर नया PIN सेट कर सकते हैं।';return false;}
+  try{localStorage.setItem(key,pin);}catch(e){msg.textContent='PIN सेव नहीं हो पाया। Browser Storage जाँचें।';return false;}
+  msg.textContent='Offline Admin PIN बनाया गया और Login हो गया। इसे सुरक्षित रखें।';
+ }else if(pin!==saved){msg.textContent='गलत Offline PIN। दोबारा कोशिश करें।';return false;}
+ offlineAdmin=true;onlineAdmin=false;adminLoginPending=false;
+ $('adminWho').textContent='Offline Admin';show('admin');renderAdminQuestions();
+ if($('adminMsg'))$('adminMsg').textContent='Offline Mode: बदलाव इस डिवाइस पर सेव होंगे। Internet मिलने पर Sync Cloud Now दबाएँ।';
+ return true;
+}
+function adminLoginErrorMessage(e){
+ const map={
+  'auth/too-many-requests':'Firebase ने बहुत अधिक Login प्रयासों के कारण अस्थायी रोक लगाई है। कुछ समय बाद फिर कोशिश करें या Offline PIN इस्तेमाल करें।',
+  'auth/invalid-credential':'Firebase Email या Password गलत है।',
+  'auth/wrong-password':'Firebase Password गलत है।',
+  'auth/user-not-found':'इस Email से Firebase Account नहीं मिला।',
+  'auth/network-request-failed':'Internet कनेक्शन उपलब्ध नहीं है। Offline PIN इस्तेमाल करें।',
+  'auth/invalid-email':'Admin Email सही नहीं है।',
+  'auth/user-disabled':'यह Firebase Account बंद है।',
+  'auth/operation-not-allowed':'Firebase Console में Email/Password sign-in चालू करें।'
+ };
+ return map[e?.code]||('Firebase Login नहीं हुआ: '+(e?.message||'Unknown error'));
+}
 window.adminSignIn=async()=>{
- const pin=$("offlinePin").value.trim();
- if(auth&&cloudFns){
-  const email=$("adminEmail").value.trim().toLowerCase();
-  if(email!==ADMIN_EMAIL){$("loginMsg").textContent="इस Email को Admin access की अनुमति नहीं है।";return;}
-  adminLoginPending=true;
-  try{
-   const cred=await cloudFns.signInWithEmailAndPassword(auth,email,$("adminPassword").value);
-   currentUser=cred.user;
-   if((cred.user.email||"").toLowerCase()!==ADMIN_EMAIL){
-    await cloudFns.signOut(auth);
-    $("loginMsg").textContent="इस अकाउंट को Admin access की अनुमति नहीं है।";
-    return;
-   }
-   onlineAdmin=true; offlineAdmin=false;
-   $("adminWho").textContent=cred.user.email||ADMIN_EMAIL;
-   show("admin");
-   renderAdminQuestions();
-   await pullCloud();
-   $("loginMsg").textContent="Online Admin login successful. Dashboard खुल गया है।";
-  }catch(e){
-   onlineAdmin=false;
-   $("loginMsg").textContent="Firebase login failed: "+e.message;
-  }finally{adminLoginPending=false;}
+ const pin=$('offlinePin').value.trim();
+ const email=$('adminEmail').value.trim().toLowerCase();
+ const savedPin=(()=>{try{return localStorage.getItem('iticopamaster_admin_pin')||''}catch(e){return ''}})();
+ // A previously configured device PIN can open the local admin dashboard without contacting Firebase.
+ if(savedPin&&pin===savedPin){openOfflineAdmin(pin,false);return;}
+ if(email!==ADMIN_EMAIL){$('loginMsg').textContent='इस Email को Admin access की अनुमति नहीं है।';return;}
+ if(!auth||!cloudFns||!online()){
+  if(openOfflineAdmin(pin,true))return;
+  if(!pin)$('loginMsg').textContent='Firebase उपलब्ध नहीं है। Internet चालू करें या Offline Admin PIN डालें।';
   return;
  }
- if(pin.length<4){$("loginMsg").textContent="कम-से-कम 4 अंकों का PIN डालें।";return}
- const saved=localStorage.getItem("iticopamaster_admin_pin");
- if(!saved){localStorage.setItem("iticopamaster_admin_pin",pin);offlineAdmin=true;$("loginMsg").textContent="Offline Admin PIN बनाया गया और Login हो गया। इसे सुरक्षित रखें।";}
- else if(pin===saved){offlineAdmin=true;$("loginMsg").textContent="Offline Admin login successful.";}
- else{$("loginMsg").textContent="गलत PIN। दोबारा कोशिश करें।";return;}
- onlineAdmin=false;
- $("adminWho").textContent="Offline Admin";
- show("admin");renderAdminQuestions();
+ if(!$('adminPassword').value){
+  if(savedPin&&pin){openOfflineAdmin(pin,false);return;}
+  $('loginMsg').textContent='Firebase Password भरें या Offline Admin PIN डालें।';return;
+ }
+ adminLoginPending=true;$('loginMsg').textContent='Firebase Login हो रहा है…';
+ try{
+  const cred=await cloudFns.signInWithEmailAndPassword(auth,email,$('adminPassword').value);
+  currentUser=cred.user;
+  if((cred.user.email||'').toLowerCase()!==ADMIN_EMAIL){
+   await cloudFns.signOut(auth);$('loginMsg').textContent='इस अकाउंट को Admin access की अनुमति नहीं है।';return;
+  }
+  onlineAdmin=true;offlineAdmin=false;$('adminWho').textContent=cred.user.email||ADMIN_EMAIL;
+  show('admin');renderAdminQuestions();await pullCloud();
+  $('loginMsg').textContent='Online Admin Login सफल। Dashboard खुल गया है।';
+ }catch(e){
+  onlineAdmin=false;
+  const firebaseMsg=adminLoginErrorMessage(e);
+  // If Firebase is unavailable/rate-limited, allow an existing PIN or create the first device PIN.
+  if(pin&&openOfflineAdmin(pin,!savedPin)){
+   $('loginMsg').textContent='Firebase Login उपलब्ध नहीं हुआ। '+firebaseMsg+' Offline Admin Mode खुल गया है।';
+  }else{
+   $('loginMsg').textContent=firebaseMsg+(savedPin?' यदि PIN याद है तो Offline Admin PIN डालें।':' Offline Mode शुरू करने के लिए कम-से-कम 4 अंकों का PIN डालें।');
+  }
+ }finally{adminLoginPending=false;}
 };
 window.adminSignOut=async()=>{offlineAdmin=false;onlineAdmin=false;if(auth&&currentUser)await cloudFns.signOut(auth);else show("home")};
 function requireAdmin(){if(!(offlineAdmin||onlineAdmin)){alert("केवल Admin प्रश्नों में बदलाव कर सकता है। पहले Admin Login करें।");return false}return true}
-window.saveQuestion=async()=>{if(!requireAdmin())return;let q={id:$("editId").value||crypto.randomUUID(),subject:$("fSubject").value,topic:$("fTopic").value.trim(),question:$("fQuestion").value.trim(),options:[$("fA").value.trim(),$("fB").value.trim(),$("fC").value.trim(),$("fD").value.trim()],correct:Number($("fCorrect").value),explanation:$("fExplanation").value.trim()};if(!q.topic||!q.question||q.options.some(x=>!x)){alert("सभी जरूरी fields भरें");return}let i=questions.findIndex(x=>x.id===q.id);if(i>=0)questions[i]=q;else questions.push(q);saveLocal();if(db&&online()){try{await cloudFns.setDoc(cloudFns.doc(db,"questions",q.id),q)}catch(e){alert("Local में सेव हुआ, Cloud sync नहीं हुआ: "+e.message)}}clearQuestionForm();renderAdminQuestions();$("adminMsg").textContent="Question saved."};
-window.clearQuestionForm=()=>{["editId","fTopic","fQuestion","fA","fB","fC","fD","fExplanation"].forEach(id=>$(id).value="");$("fCorrect").value="0"};
-window.refreshBulkTopicOptions=()=>{
- const sel=$("bulkOldTopic"); if(!sel)return;
- const subject=$("bulkTopicSubject")?.value||"ALL";
- const old=sel.value;
- const topics=[...new Set(questions.filter(q=>subject==="ALL"||q.subject===subject).map(q=>q.topic).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
- sel.innerHTML='<option value="">पहले Topic चुनें</option>'+topics.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join("");
- if(topics.includes(old))sel.value=old;
- updateBulkTopicCount();
-};
-window.updateBulkTopicCount=()=>{
- const old=$("bulkOldTopic")?.value, subject=$("bulkTopicSubject")?.value||"ALL";
- const count=old?questions.filter(q=>q.topic===old&&(subject==="ALL"||q.subject===subject)).length:0;
- if($("bulkTopicCount"))$("bulkTopicCount").textContent=old?`चुने गए Topic में ${count} प्रश्न मिले।` : "इस Topic के प्रश्नों की संख्या यहाँ दिखेगी।";
-};
-window.changeTopicForAll=async()=>{
- if(!requireAdmin())return;
- const old=$("bulkOldTopic").value, next=$("bulkNewTopic").value.trim(), subject=$("bulkTopicSubject").value||"ALL";
- if(!old){alert("कृपया पुराना Topic चुनें।");return}
- if(!next){alert("कृपया नया Topic Name लिखें।");return}
- const matches=questions.filter(q=>q.topic===old&&(subject==="ALL"||q.subject===subject));
- if(!matches.length){alert("इस Topic में कोई प्रश्न नहीं मिला।");return}
- if(old===next){alert("पुराना और नया Topic Name एक जैसे हैं।");return}
- if(!confirm(`क्या ${matches.length} प्रश्नों का Topic नाम\n“${old}” से “${next}” करना है?`))return;
- questions=questions.map(q=>q.topic===old&&(subject==="ALL"||q.subject===subject)?{...q,topic:next}:q);
- saveLocal();
- await syncNow(false);
- renderAdminQuestions();
- $("bulkNewTopic").value="";
- $("bulkTopicMsg").textContent=`सफलता: ${matches.length} प्रश्नों का Topic “${next}” कर दिया गया।`;
- alert(`${matches.length} प्रश्नों का Topic Name अपडेट हो गया।`);
-};
 const selectedQuestionIds=new Set();
-window.updateQuestionSelectionUI=()=>{
- const count=selectedQuestionIds.size;
- if($("selectedQuestionCount"))$("selectedQuestionCount").textContent=count+" प्रश्न चुने गए";
- if($("deleteSelectedQuestionsBtn"))$("deleteSelectedQuestionsBtn").disabled=count===0;
- const search=($("adminSearch")?.value||"").toLowerCase();
- const visible=questions.filter(q=>(q.question+" "+q.topic+" "+q.subject).toLowerCase().includes(search));
- const allChecked=visible.length>0&&visible.every(q=>selectedQuestionIds.has(q.id));
- const master=$("selectAllQuestions");
- if(master){master.checked=allChecked;master.indeterminate=!allChecked&&visible.some(q=>selectedQuestionIds.has(q.id));}
-};
+const ADMIN_HISTORY_KEY="iticopa_admin_history_v1";
+function readAdminHistory(){try{return JSON.parse(localStorage.getItem(ADMIN_HISTORY_KEY)||"[]")}catch(e){return []}}
+function saveAdminSnapshot(label){try{const h=readAdminHistory();h.unshift({id:Date.now(),label,createdAt:new Date().toLocaleString(),questions:JSON.parse(JSON.stringify(questions))});localStorage.setItem(ADMIN_HISTORY_KEY,JSON.stringify(h.slice(0,20)));}catch(e){console.warn("History snapshot failed",e)}}
+window.showAdminHistory=()=>{const panel=$("adminHistoryPanel");panel.classList.toggle("hidden");const h=readAdminHistory();$("adminHistoryList").innerHTML=h.length?h.map(x=>`<div class="admin-question-card"><b>${esc(x.label)}</b><p class="muted small">${esc(x.createdAt)} · ${x.questions.length} प्रश्न</p><button class="secondary" onclick="restoreAdminSnapshot(${x.id})">Restore this version</button></div>`).join(""):"<p class='muted'>अभी कोई History उपलब्ध नहीं है।</p>"};
+window.restoreAdminSnapshot=async id=>{if(!requireAdmin())return;const snap=readAdminHistory().find(x=>x.id===id);if(!snap)return;if(!confirm(`${snap.createdAt} वाले Backup से ${snap.questions.length} प्रश्न Restore करें? वर्तमान प्रश्नों का Snapshot पहले सुरक्षित होगा।`))return;saveAdminSnapshot("Before restore");questions=JSON.parse(JSON.stringify(snap.questions));selectedQuestionIds.clear();saveLocal();await syncNow(false);renderAdminQuestions();$("adminMsg").textContent="Backup Restore हो गया।";showAdminHistory()};
+window.updateQuestionSelectionUI=()=>{const term=($("adminQuestionSearch")?.value||"").trim().toLowerCase();const visible=questions.filter(q=>(q.question+" "+q.topic+" "+q.subject).toLowerCase().includes(term));const count=selectedQuestionIds.size;const master=$("selectAllQuestions"),del=$("deleteSelectedQuestionsBtn");if($("selectedQuestionCount"))$("selectedQuestionCount").textContent=count?`${count} प्रश्न चुने गए`:"";if(master){master.disabled=visible.length===0;master.checked=visible.length>0&&visible.every(q=>selectedQuestionIds.has(q.id));master.indeterminate=!master.checked&&visible.some(q=>selectedQuestionIds.has(q.id));}if(del){del.style.display=count>0?"inline-flex":"none";del.disabled=count===0;del.textContent=master&&master.checked?"Delete All / सभी हटाएँ":"Delete Selected / चुने हुए हटाएँ"}};
 window.setQuestionSelected=(id,checked)=>{if(checked)selectedQuestionIds.add(id);else selectedQuestionIds.delete(id);updateQuestionSelectionUI()};
-window.selectAllVisibleQuestions=checked=>{
- const search=($("adminSearch")?.value||"").toLowerCase();
- questions.filter(q=>(q.question+" "+q.topic+" "+q.subject).toLowerCase().includes(search)).forEach(q=>{if(checked)selectedQuestionIds.add(q.id);else selectedQuestionIds.delete(q.id)});
- renderAdminQuestions();
-};
-window.deleteSelectedQuestions=async()=>{
- if(!requireAdmin())return;
- const ids=[...selectedQuestionIds].filter(id=>questions.some(q=>q.id===id));
- if(!ids.length){alert("पहले प्रश्न चुनें।");return}
- if(!confirm(`क्या आप चुने गए ${ids.length} प्रश्नों को हमेशा के लिए हटाना चाहते हैं?`))return;
- questions=questions.filter(q=>!ids.includes(q.id));
- ids.forEach(id=>selectedQuestionIds.delete(id));
- saveLocal();
- let cloudFailed=0;
- if(db&&online()){
-  const results=await Promise.allSettled(ids.map(id=>cloudFns.deleteDoc(cloudFns.doc(db,"questions",id))));
-  cloudFailed=results.filter(x=>x.status==="rejected").length;
- }
- renderAdminQuestions();
- const msg=ids.length+" प्रश्न हटाए गए।"+(cloudFailed?" Cloud से "+cloudFailed+" प्रश्न नहीं हट पाए; बाद में Cloud Sync जाँचें।":"");
- if($("adminMsg"))$("adminMsg").textContent=msg;
- alert(msg);
-};
-window.renderAdminQuestions=()=>{if(!$("adminQuestionList"))return;refreshBulkTopicOptions();$("totalQ").textContent=questions.length;let s=($("adminSearch").value||"").toLowerCase();let list=questions.filter(q=>(q.question+" "+q.topic+" "+q.subject).toLowerCase().includes(s));$("adminQuestionList").innerHTML=list.map(q=>`<div class="card"><div class="row" style="align-items:flex-start;gap:10px"><input type="checkbox" aria-label="प्रश्न चुनें" ${selectedQuestionIds.has(q.id)?"checked":""} onchange="setQuestionSelected('${q.id}',this.checked)" style="width:20px;height:20px;flex:0 0 auto;margin-top:3px"><div style="flex:1;min-width:0"><b>${esc(q.question)}</b><p class="muted">${esc(q.subject)} • ${esc(q.topic)}</p><div class="row"><button class="secondary" onclick="editQuestion('${q.id}')">Edit</button><button class="danger" onclick="deleteQuestion('${q.id}')">Delete</button></div></div></div></div>`).join("")||"<p class='muted'>No questions found.</p>";updateQuestionSelectionUI()};
+window.selectAllVisibleQuestions=checked=>{const term=($("adminQuestionSearch")?.value||"").trim().toLowerCase();questions.filter(q=>(q.question+" "+q.topic+" "+q.subject).toLowerCase().includes(term)).forEach(q=>{if(checked)selectedQuestionIds.add(q.id);else selectedQuestionIds.delete(q.id)});renderAdminQuestions()};
+window.deleteSelectedQuestions=async()=>{if(!requireAdmin())return;const ids=[...selectedQuestionIds].filter(id=>questions.some(q=>q.id===id));if(!ids.length){alert("पहले प्रश्न चुनें।");return}if(!confirm(`क्या आप चुने गए ${ids.length} प्रश्नों को हटाना चाहते हैं? Restore के लिए History Snapshot बनाया जाएगा।`))return;saveAdminSnapshot("Before deleting "+ids.length+" questions");questions=questions.filter(q=>!ids.includes(q.id));ids.forEach(id=>selectedQuestionIds.delete(id));saveLocal();let cloudFailed=0;if(db&&online()){const results=await Promise.allSettled(ids.map(id=>cloudFns.deleteDoc(cloudFns.doc(db,"questions",id))));cloudFailed=results.filter(x=>x.status==="rejected").length}renderAdminQuestions();const msg=ids.length+" प्रश्न हटाए गए।"+(cloudFailed?" Cloud से "+cloudFailed+" प्रश्न नहीं हट पाए; बाद में Cloud Sync जाँचें।":"");$("adminMsg").textContent=msg;alert(msg)};
+window.duplicateQuestion=async id=>{if(!requireAdmin())return;const q=questions.find(x=>x.id===id);if(!q)return;saveAdminSnapshot("Before duplicate question");const copy={...JSON.parse(JSON.stringify(q)),id:(crypto.randomUUID?crypto.randomUUID():"q_"+Date.now()+"_"+Math.random().toString(36).slice(2)),question:q.question+" (Copy)"};questions.push(copy);saveLocal();await syncNow(false);renderAdminQuestions();$("adminMsg").textContent="प्रश्न की Copy बना दी गई है।"};
+window.renderAdminQuestions=()=>{if(!$("adminQuestionList"))return;$("totalQ").textContent=questions.length;$("adminSubjectCount").textContent=new Set(questions.map(q=>q.subject).filter(Boolean)).size;$("adminTopicCount").textContent=new Set(questions.map(q=>(q.subject||"")+"::"+(q.topic||""))).size;const ch=$("chapterName")?.value.trim().toLowerCase(),sub=$("chapterSubject")?.value;const chapterMatches=ch?questions.filter(q=>String(q.subject||"")===sub&&String(q.topic||"").trim().toLowerCase()===ch):[];if($("chapterSelectedCount"))$("chapterSelectedCount").textContent=`Chapter के ${chapterMatches.filter(q=>selectedQuestionIds.has(q.id)).length} / ${chapterMatches.length} प्रश्न चुने गए।`;const term=($("adminQuestionSearch")?.value||"").trim().toLowerCase();const list=questions.filter(q=>(q.question+" "+q.topic+" "+q.subject).toLowerCase().includes(term));$("adminQuestionList").innerHTML=list.map(q=>`<div class="admin-question-card"><div class="row" style="align-items:flex-start;gap:10px"><input type="checkbox" aria-label="प्रश्न चुनें" ${selectedQuestionIds.has(q.id)?"checked":""} onchange="setQuestionSelected('${q.id}',this.checked)" style="width:20px;height:20px;flex:0 0 auto;margin-top:3px"><div style="flex:1;min-width:0"><b>${esc(q.question)}</b><p class="muted small">${esc(q.subject)} • ${esc(q.topic)}</p><div class="q-actions"><button class="secondary" onclick="duplicateQuestion('${q.id}')">⧉ Duplicate</button><button class="danger" onclick="deleteQuestion('${q.id}')">Delete</button></div></div></div></div>`).join("")||"<p class='muted'>कोई प्रश्न नहीं मिला।</p>";updateQuestionSelectionUI()};
 window.editQuestion=id=>{let q=questions.find(x=>x.id===id);if(!q)return;$("editId").value=q.id;$("fSubject").value=q.subject;$("fTopic").value=q.topic;$("fQuestion").value=q.question;q.options.forEach((x,i)=>$("f"+ "ABCD"[i]).value=x);$("fCorrect").value=q.correct;$("fExplanation").value=q.explanation||"";window.scrollTo(0,0)};
-window.deleteQuestion=async id=>{if(!requireAdmin()||!confirm("इस प्रश्न को हटाएँ?"))return;questions=questions.filter(q=>q.id!==id);selectedQuestionIds.delete(id);saveLocal();if(db&&online())try{await cloudFns.deleteDoc(cloudFns.doc(db,"questions",id))}catch(e){alert("Cloud delete failed: "+e.message)}renderAdminQuestions()};
+window.deleteQuestion=async id=>{if(!requireAdmin()||!confirm("इस प्रश्न को हटाएँ?"))return;saveAdminSnapshot("Before deleting one question");questions=questions.filter(q=>q.id!==id);selectedQuestionIds.delete(id);saveLocal();if(db&&online())try{await cloudFns.deleteDoc(cloudFns.doc(db,"questions",id))}catch(e){alert("Cloud delete failed: "+e.message)}renderAdminQuestions()};
 let pendingCSVQuestions=[];
 window.csvFileChanged=()=>{
  const f=$("csvFile").files && $("csvFile").files[0];
@@ -554,6 +531,7 @@ window.csvFileChanged=()=>{
 };
 window.importCSV=async()=>{
  if(!requireAdmin())return;
+ if(!$("chapterName").value.trim()){alert("पहले Chapter Name लिखें।");return}
  const input=$("csvFile"), f=input.files && input.files[0];
  if(!f){alert("पहले Choose File से CSV फाइल चुनें।");return}
  try{
@@ -584,28 +562,63 @@ window.importCSV=async()=>{
    pendingCSVQuestions.push(q);
   }
   if(!pendingCSVQuestions.length){alert("कोई वैध प्रश्न नहीं मिला। CSV के 9 कॉलम और correct में A/B/C/D जाँचें।");return}
-  $("csvImportPreview").textContent=pendingCSVQuestions.length+" प्रश्न तैयार हैं। मौजूदा Topic: "+[...new Set(pendingCSVQuestions.map(q=>q.topic))].join(", ")+(skipped?" | छोड़ी गई पंक्तियाँ: "+skipped:"")+". Topic बदलें (यदि चाहिए), फिर Save दबाएँ।";
+  $("csvImportPreview").textContent=pendingCSVQuestions.length+" प्रश्न तैयार हैं। Save करने पर ये ऊपर चुने गए Subject और Chapter में जुड़ेंगे।"+(skipped?" छोड़ी गई पंक्तियाँ: "+skipped:"");
   $("saveImportedBtn").disabled=false;
  }catch(err){console.error(err);alert("CSV पढ़ने में समस्या: "+(err.message||err))}
 };
 window.saveImportedCSV=async()=>{
  if(!requireAdmin())return;
  if(!pendingCSVQuestions.length){alert("पहले CSV Load / Preview करें।");return}
- const override=$("csvTopicOverride").value.trim();
- const subjectTarget=$("csvSubjectTarget").value;
- pendingCSVQuestions=pendingCSVQuestions.map(q=>({...q,topic:override||q.topic,subject:subjectTarget==="CSV"?q.subject:subjectTarget}));
- const count=pendingCSVQuestions.length, existingIds=new Set(questions.map(q=>q.id));
+ const chapterSubject=$("chapterSubject").value;
+ const chapterName=$("chapterName").value.trim();
+ if(!chapterName){alert("पहले Chapter Name लिखें, फिर CSV सेव करें।");return}
+ pendingCSVQuestions=pendingCSVQuestions.map(q=>({...q,subject:chapterSubject,topic:chapterName}));
+ const count=pendingCSVQuestions.length, existingIds=new Set(questions.map(q=>q.id)); saveAdminSnapshot("Before Chapter CSV import");
  pendingCSVQuestions.forEach(q=>{if(existingIds.has(q.id))q.id="q_"+Date.now()+"_"+Math.random().toString(36).slice(2)});
  questions=questions.concat(pendingCSVQuestions); saveLocal();
  await syncNow(false); renderAdminQuestions();
  $("adminMsg").textContent=count+" प्रश्न ऐप में सेव हुए। Topic: "+[...new Set(pendingCSVQuestions.map(q=>q.topic))].join(", ");
- $("csvImportPreview").textContent=count+" प्रश्न ऐप में सेव हो गए। Subject: "+[...new Set(pendingCSVQuestions.map(q=>q.subject))].join(", ")+" | Topic List और Question Bank में देखें।";
- pendingCSVQuestions=[]; $("saveImportedBtn").disabled=true; $("csvFile").value=""; $("csvTopicOverride").value=""; $("csvSubjectTarget").value="CSV";
+ $("csvImportPreview").textContent=count+" प्रश्न "+chapterSubject+" → "+chapterName+" में सेव हो गए।";
+ pendingCSVQuestions=[]; $("saveImportedBtn").disabled=true; $("csvFile").value="";
  csvFileChanged(); alert(count+" प्रश्न ITI COPA MASTER में सेव हो गए।");
 };
 function parseCSV(t){let out=[],row=[],v="",q=false;for(let i=0;i<t.length;i++){let c=t[i];if(c==='"'&&q&&t[i+1]==='"'){v+='"';i++}else if(c==='"')q=!q;else if(c===','&&!q){row.push(v);v=""}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&t[i+1]==='\n')i++;row.push(v);if(row.some(x=>x.trim()))out.push(row);row=[];v=""}else v+=c}row.push(v);if(row.some(x=>x.trim()))out.push(row);return out}
-window.exportBackup=()=>{let blob=new Blob([JSON.stringify({app:"ITI COPA MASTER",version:1,questions},null,2)],{type:"application/json"});downloadBlob(blob,"iti-copa-master-backup.json")};
-window.importJSON=async e=>{if(!requireAdmin())return;let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());let arr=Array.isArray(d)?d:d.questions;if(!Array.isArray(arr))throw Error("Invalid JSON format");questions=arr;saveLocal();await syncNow(false);renderAdminQuestions();alert("Backup restored: "+questions.length+" questions")}catch(err){alert("Import error: "+err.message)}e.target.value=""};
+let pendingTopicCSVQuestions=[];
+window.topicCSVFileChanged=()=>{
+ const f=$("topicCSVFile").files&&$("topicCSVFile").files[0];
+ $("topicCSVFileStatus").textContent=f?"चुनी गई फाइल: "+f.name+" ("+Math.round(f.size/1024)+" KB)":"अभी कोई CSV फाइल नहीं चुनी गई है।";
+ pendingTopicCSVQuestions=[];$("topicCSVPreview").textContent="नई फाइल चुनने के बाद Load / Preview Topic CSV दबाएँ।";$("saveTopicCSVBtn").disabled=true;
+};
+window.importTopicCSV=async()=>{
+ if(!requireAdmin())return;
+ if(!$("topicCSVName").value.trim()){alert("पहले Topic Name लिखें।");return}
+ const f=$("topicCSVFile").files&&$("topicCSVFile").files[0];if(!f){alert("पहले Topic CSV File चुनें।");return}
+ try{
+  let data=typeof f.text==="function"?await f.text():await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result||""));r.onerror=()=>reject(new Error("फाइल पढ़ी नहीं जा सकी।"));r.readAsText(f,"UTF-8")});
+  const rows=parseCSV(data.replace(/^\uFEFF/,""));if(!rows.length){alert("CSV खाली है।");return}
+  const header=rows[0].map(x=>String(x||"").trim().toLowerCase()),expected=["subject","topic","question","a","b","c","d","correct","explanation"];
+  if(!expected.every((x,i)=>header[i]===x)){alert("CSV का Header सही नहीं है। पहली लाइन यह होनी चाहिए:\nsubject,topic,question,A,B,C,D,correct,explanation");return}
+  let skipped=0;pendingTopicCSVQuestions=[];
+  for(const r of rows.slice(1)){
+   if(!r.some(x=>String(x||"").trim()))continue;if(r.length<9){skipped++;continue}
+   const c="ABCD".indexOf(String(r[7]||"").trim().toUpperCase());
+   const q={id:(crypto.randomUUID?crypto.randomUUID():"q_"+Date.now()+"_"+Math.random().toString(36).slice(2)),subject:$("topicCSVSubject").value,topic:$("topicCSVName").value.trim(),question:String(r[2]||"").trim(),options:r.slice(3,7).map(x=>String(x||"").trim()),correct:c,explanation:String(r[8]||"").trim()};
+   if(!q.question||q.options.some(x=>!x)||c<0){skipped++;continue}pendingTopicCSVQuestions.push(q);
+  }
+  if(!pendingTopicCSVQuestions.length){alert("कोई वैध प्रश्न नहीं मिला। CSV के 9 कॉलम और correct में A/B/C/D जाँचें।");return}
+  $("topicCSVPreview").textContent=pendingTopicCSVQuestions.length+" प्रश्न तैयार हैं। Save करने पर ये "+$("topicCSVSubject").value+" → "+$("topicCSVName").value.trim()+" में जुड़ेंगे।"+(skipped?" छोड़ी गई पंक्तियाँ: "+skipped:"");$("saveTopicCSVBtn").disabled=false;
+ }catch(err){console.error(err);alert("Topic CSV पढ़ने में समस्या: "+(err.message||err))}
+};
+window.saveTopicCSV=async()=>{
+ if(!requireAdmin())return;if(!pendingTopicCSVQuestions.length){alert("पहले Topic CSV Load / Preview करें।");return}
+ const sub=$("topicCSVSubject").value, name=$("topicCSVName").value.trim();if(!name){alert("पहले Topic Name लिखें।");return}
+ const ids=new Set(questions.map(q=>q.id));pendingTopicCSVQuestions.forEach(q=>{q.subject=sub;q.topic=name;if(ids.has(q.id))q.id="q_"+Date.now()+"_"+Math.random().toString(36).slice(2)});
+ const count=pendingTopicCSVQuestions.length;saveAdminSnapshot("Before Topic CSV import");questions=questions.concat(pendingTopicCSVQuestions);saveLocal();await syncNow(false);renderAdminQuestions();
+ $("adminMsg").textContent=count+" प्रश्न Topic "+name+" में सेव हुए।";$("topicCSVPreview").textContent=count+" प्रश्न "+sub+" → "+name+" में सेव हो गए।";
+ pendingTopicCSVQuestions=[];$("saveTopicCSVBtn").disabled=true;$("topicCSVFile").value="";topicCSVFileChanged();alert(count+" प्रश्न चुने हुए Topic में सेव हो गए।");
+};
+window.exportBackup=()=>{const payload={app:"ITI COPA MASTER",version:2,exportedAt:new Date().toISOString(),questions};let blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});downloadBlob(blob,"iti-copa-master-backup.json")};
+window.importBackupFile=async event=>{if(!requireAdmin())return;const f=event.target.files&&event.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!data||data.app!=="ITI COPA MASTER"||!Array.isArray(data.questions))throw new Error("यह ITI COPA MASTER की वैध Backup JSON फाइल नहीं है।");const valid=data.questions.every(q=>q&&typeof q.question==="string"&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(Number(q.correct))&&Number(q.correct)>=0&&Number(q.correct)<=3);if(!valid)throw new Error("Backup में कुछ प्रश्नों का Format सही नहीं है।");if(!confirm(`${data.questions.length} प्रश्न Restore करने से वर्तमान Question Bank बदल जाएगा। पहले वर्तमान डेटा का Snapshot सुरक्षित होगा। जारी रखें?`))return;saveAdminSnapshot("Before importing backup");questions=data.questions.map(q=>({...q,id:q.id||("q_"+Date.now()+"_"+Math.random().toString(36).slice(2))}));selectedQuestionIds.clear();saveLocal();await syncNow(false);renderAdminQuestions();$("adminMsg").textContent=data.questions.length+" प्रश्न Backup से Restore हुए।";alert("Backup Restore सफल रहा।")}catch(e){alert("Backup Restore नहीं हुआ: "+e.message)}finally{event.target.value=""}};
 function downloadBlob(blob,name){let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
 window.syncNow=async(showMsg=true)=>{if(!db||!online()){if(showMsg)alert("Cloud sync के लिए Firebase configure और internet जरूरी है।");return}if(!currentUser){if(showMsg)alert("Admin login जरूरी है।");return}try{let batch=cloudFns.writeBatch(db);questions.forEach(q=>batch.set(cloudFns.doc(db,"questions",q.id),q));await batch.commit();if(showMsg)alert("Cloud sync complete")}catch(e){alert("Sync error: "+e.message)}};
 async function pullCloud(){if(!db||!online()||!currentUser)return;try{let snap=await cloudFns.getDocs(cloudFns.collection(db,"questions"));let cloud=snap.docs.map(d=>d.data());if(cloud.length){questions=cloud;saveLocal()}renderAdminQuestions();if($("syncStatus"))$("syncStatus").textContent="Cloud questions synced: "+questions.length}catch(e){console.warn(e)}}
@@ -633,7 +646,7 @@ window.menuAction=async action=>{const m=$("moreMenu");m.classList.add('hidden')
  else if(action==='backup')exportBackup();
  else if(action==='share'){const data={title:'ITI COPA MASTER',text:'ITI COPA MASTER - Online + Offline Learning & MCQ Test App',url:location.href};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText(data.text+' '+data.url);alert('App share text copied.')}else alert(data.text)}catch(err){if(err.name!=='AbortError')alert('Share सुविधा उपलब्ध नहीं है।')}}
  else if(action==='about')alert('ITI COPA MASTER\nVersion 1.0\nOnline + Offline Learning & MCQ Test App\nITI COPA Trade Theory और Employability Skills की तैयारी के लिए।');
- else if(action==='help')alert('Help & Support\n1. विषय चुनकर Topic खोलें।\n2. प्रश्नों की संख्या और Test Mode चुनें।\n3. Admin Login से प्रश्न जोड़ें या CSV Import करें।\n4. Backup Questions से JSON बैकअप डाउनलोड करें।');
+ else if(action==='help')alert('Help & Support\n1. विषय चुनकर Topic खोलें।\n2. प्रश्नों की संख्या और Test Mode चुनें।\n3. Admin Login में केवल CSV Import से प्रश्न जोड़ें।\n4. Backup Questions से JSON बैकअप डाउनलोड करें।');
 };
 window.saveStudentProfile=async()=>{const name=$('studentName').value.trim(),institute=$('studentInstitute').value.trim();localStorage.setItem('iticopa_student_name',name);localStorage.setItem('iticopa_student_institute',institute);if(currentUser&&db){try{await cloudFns.setDoc(cloudFns.doc(db,'users',currentUser.uid),{name,institute,email:currentUser.email,updatedAt:cloudFns.serverTimestamp()},{merge:true});$('profileMsg').textContent='Profile सुरक्षित रूप से Online सेव हो गई।';}catch(e){$('profileMsg').textContent='Local में सेव हुई, Cloud सेव नहीं हुई: '+e.message;}}else $('profileMsg').textContent='Profile इस मोबाइल में सेव हुई। Login करें ताकि Online सेव हो सके।'};
 window.changeFont=delta=>{let size=parseFloat(localStorage.getItem('iticopa_font_size')||'15');size=Math.max(13,Math.min(20,size+delta));document.documentElement.style.fontSize=size+'px';localStorage.setItem('iticopa_font_size',size);updateFontStatus()};
