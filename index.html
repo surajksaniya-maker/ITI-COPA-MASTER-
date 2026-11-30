@@ -280,7 +280,14 @@ body.dark-theme .topic-list-item .topic-count{background:#1b2739;color:#c4cee0}
  <label>नया Topic Name</label><input id="bulkNewTopic" placeholder="नया Topic नाम लिखें">
  <button class="success" onclick="changeTopicForAll()">Update All Matching Questions</button>
  <p id="bulkTopicMsg" class="muted small"></p>
- <hr><h3>Question Bank</h3><input id="adminSearch" placeholder="प्रश्न या Topic खोजें" oninput="renderAdminQuestions()"><div id="adminQuestionList"></div>
+ <hr><h3>Question Bank</h3>
+ <input id="adminSearch" placeholder="प्रश्न या Topic खोजें" oninput="renderAdminQuestions()">
+ <div class="row" style="align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap">
+  <label style="display:flex;align-items:center;gap:8px;margin:0"><input type="checkbox" id="selectAllQuestions" onchange="selectAllVisibleQuestions(this.checked)" style="width:20px;height:20px"> <b>Select All (दिख रहे प्रश्न)</b></label>
+  <span id="selectedQuestionCount" class="muted small">0 प्रश्न चुने गए</span>
+  <button class="danger" id="deleteSelectedQuestionsBtn" onclick="deleteSelectedQuestions()" disabled>Delete Selected</button>
+ </div>
+ <div id="adminQuestionList"></div>
  <hr><h3>Backup & Restore</h3><div class="row"><button class="secondary" onclick="exportBackup()">Export JSON</button><label class="btn" style="text-align:center">Import JSON<input type="file" id="jsonFile" accept=".json" hidden onchange="importJSON(event)"></label></div>
  <button class="secondary" onclick="syncNow()">Sync Cloud Now</button><p id="adminMsg" class="muted"></p>
  </div>
@@ -497,9 +504,44 @@ window.changeTopicForAll=async()=>{
  $("bulkTopicMsg").textContent=`सफलता: ${matches.length} प्रश्नों का Topic “${next}” कर दिया गया।`;
  alert(`${matches.length} प्रश्नों का Topic Name अपडेट हो गया।`);
 };
-window.renderAdminQuestions=()=>{if(!$("adminQuestionList"))return;refreshBulkTopicOptions();$("totalQ").textContent=questions.length;let s=($("adminSearch").value||"").toLowerCase();let list=questions.filter(q=>(q.question+" "+q.topic+" "+q.subject).toLowerCase().includes(s));$("adminQuestionList").innerHTML=list.map(q=>`<div class="card"><b>${esc(q.question)}</b><p class="muted">${esc(q.subject)} • ${esc(q.topic)}</p><div class="row"><button class="secondary" onclick="editQuestion('${q.id}')">Edit</button><button class="danger" onclick="deleteQuestion('${q.id}')">Delete</button></div></div>`).join("")||"<p class='muted'>No questions found.</p>"};
+const selectedQuestionIds=new Set();
+window.updateQuestionSelectionUI=()=>{
+ const count=selectedQuestionIds.size;
+ if($("selectedQuestionCount"))$("selectedQuestionCount").textContent=count+" प्रश्न चुने गए";
+ if($("deleteSelectedQuestionsBtn"))$("deleteSelectedQuestionsBtn").disabled=count===0;
+ const search=($("adminSearch")?.value||"").toLowerCase();
+ const visible=questions.filter(q=>(q.question+" "+q.topic+" "+q.subject).toLowerCase().includes(search));
+ const allChecked=visible.length>0&&visible.every(q=>selectedQuestionIds.has(q.id));
+ const master=$("selectAllQuestions");
+ if(master){master.checked=allChecked;master.indeterminate=!allChecked&&visible.some(q=>selectedQuestionIds.has(q.id));}
+};
+window.setQuestionSelected=(id,checked)=>{if(checked)selectedQuestionIds.add(id);else selectedQuestionIds.delete(id);updateQuestionSelectionUI()};
+window.selectAllVisibleQuestions=checked=>{
+ const search=($("adminSearch")?.value||"").toLowerCase();
+ questions.filter(q=>(q.question+" "+q.topic+" "+q.subject).toLowerCase().includes(search)).forEach(q=>{if(checked)selectedQuestionIds.add(q.id);else selectedQuestionIds.delete(q.id)});
+ renderAdminQuestions();
+};
+window.deleteSelectedQuestions=async()=>{
+ if(!requireAdmin())return;
+ const ids=[...selectedQuestionIds].filter(id=>questions.some(q=>q.id===id));
+ if(!ids.length){alert("पहले प्रश्न चुनें।");return}
+ if(!confirm(`क्या आप चुने गए ${ids.length} प्रश्नों को हमेशा के लिए हटाना चाहते हैं?`))return;
+ questions=questions.filter(q=>!ids.includes(q.id));
+ ids.forEach(id=>selectedQuestionIds.delete(id));
+ saveLocal();
+ let cloudFailed=0;
+ if(db&&online()){
+  const results=await Promise.allSettled(ids.map(id=>cloudFns.deleteDoc(cloudFns.doc(db,"questions",id))));
+  cloudFailed=results.filter(x=>x.status==="rejected").length;
+ }
+ renderAdminQuestions();
+ const msg=ids.length+" प्रश्न हटाए गए।"+(cloudFailed?" Cloud से "+cloudFailed+" प्रश्न नहीं हट पाए; बाद में Cloud Sync जाँचें।":"");
+ if($("adminMsg"))$("adminMsg").textContent=msg;
+ alert(msg);
+};
+window.renderAdminQuestions=()=>{if(!$("adminQuestionList"))return;refreshBulkTopicOptions();$("totalQ").textContent=questions.length;let s=($("adminSearch").value||"").toLowerCase();let list=questions.filter(q=>(q.question+" "+q.topic+" "+q.subject).toLowerCase().includes(s));$("adminQuestionList").innerHTML=list.map(q=>`<div class="card"><div class="row" style="align-items:flex-start;gap:10px"><input type="checkbox" aria-label="प्रश्न चुनें" ${selectedQuestionIds.has(q.id)?"checked":""} onchange="setQuestionSelected('${q.id}',this.checked)" style="width:20px;height:20px;flex:0 0 auto;margin-top:3px"><div style="flex:1;min-width:0"><b>${esc(q.question)}</b><p class="muted">${esc(q.subject)} • ${esc(q.topic)}</p><div class="row"><button class="secondary" onclick="editQuestion('${q.id}')">Edit</button><button class="danger" onclick="deleteQuestion('${q.id}')">Delete</button></div></div></div></div>`).join("")||"<p class='muted'>No questions found.</p>";updateQuestionSelectionUI()};
 window.editQuestion=id=>{let q=questions.find(x=>x.id===id);if(!q)return;$("editId").value=q.id;$("fSubject").value=q.subject;$("fTopic").value=q.topic;$("fQuestion").value=q.question;q.options.forEach((x,i)=>$("f"+ "ABCD"[i]).value=x);$("fCorrect").value=q.correct;$("fExplanation").value=q.explanation||"";window.scrollTo(0,0)};
-window.deleteQuestion=async id=>{if(!requireAdmin()||!confirm("इस प्रश्न को हटाएँ?"))return;questions=questions.filter(q=>q.id!==id);saveLocal();if(db&&online())try{await cloudFns.deleteDoc(cloudFns.doc(db,"questions",id))}catch(e){alert("Cloud delete failed: "+e.message)}renderAdminQuestions()};
+window.deleteQuestion=async id=>{if(!requireAdmin()||!confirm("इस प्रश्न को हटाएँ?"))return;questions=questions.filter(q=>q.id!==id);selectedQuestionIds.delete(id);saveLocal();if(db&&online())try{await cloudFns.deleteDoc(cloudFns.doc(db,"questions",id))}catch(e){alert("Cloud delete failed: "+e.message)}renderAdminQuestions()};
 let pendingCSVQuestions=[];
 window.csvFileChanged=()=>{
  const f=$("csvFile").files && $("csvFile").files[0];
