@@ -210,6 +210,7 @@ body.dark-theme .topic-list-item .topic-count{background:#1b2739;color:#c4cee0}
  <div class="subject-grid">
   <button class="subject-card" onclick="openSubject('COPA Trade Theory')"><span class="subject-icon">▣</span><b>COPA THEORY</b><small>Computer basics, MS Office, networking</small></button>
   <button class="subject-card" onclick="openSubject('Employability Skills')"><span class="subject-icon">▱</span><b>EMPLOYABILITY<br>SKILLS</b><small>Communication, safety, entrepreneurship</small></button>
+  <button class="subject-card" onclick="openSubject('ALL')"><span class="subject-icon">▤</span><b>ALL SUBJECTS</b><small>Theory + Employability Skills के सभी प्रश्न</small></button>
  </div>
  <h2 class="section-heading practice-heading" data-i18n="practice">Practice</h2>
  <div class="practice-grid">
@@ -258,6 +259,12 @@ body.dark-theme .topic-list-item .topic-count{background:#1b2739;color:#c4cee0}
  <label>Explanation (optional)</label><textarea id="fExplanation" placeholder="उत्तर का कारण"></textarea>
  <div class="row"><button onclick="saveQuestion()">Save Question</button><button class="secondary" onclick="clearQuestionForm()">Clear</button></div>
  <hr><h3>Bulk Import Questions (CSV)</h3><p class="muted">CSV के columns: subject,topic,question,A,B,C,D,correct,explanation. correct में A/B/C/D लिखें।</p>
+ <label>नए प्रश्न किस Subject में सेव करने हैं?</label>
+ <select id="csvSubjectTarget">
+  <option value="CSV">CSV फाइल में दिया गया Subject</option>
+  <option value="COPA Trade Theory">COPA Trade Theory</option>
+  <option value="Employability Skills">Employability Skills</option>
+ </select>
  <input type="file" id="csvFile" accept="*/*" onchange="csvFileChanged()" style="font-size:14px">
  <p id="csvFileStatus" class="muted small">अभी कोई CSV फाइल नहीं चुनी गई है।</p>
  <label>Topic Name बदलना हो तो यहाँ नया नाम लिखें (वैकल्पिक)</label>
@@ -374,10 +381,10 @@ window.renderTopicList=()=>{
  const visible=activeTopicNames.filter(t=>t.toLocaleLowerCase().includes(search));
  if(!activeTopicNames.length){list.innerHTML="<p class='topic-empty'>अभी इस विषय में प्रश्न नहीं हैं। Admin Panel से प्रश्न जोड़ें।</p>";return}
  if(!visible.length){list.innerHTML="<p class='topic-empty'>कोई Topic नहीं मिला। दूसरा नाम लिखकर खोजें।</p>";return}
- list.innerHTML=visible.map((t,i)=>{const count=questions.filter(q=>q.subject===subject&&q.topic===t).length;return `<label class="topic-list-item"><input type="radio" name="topic" value="${esc(t)}" ${selected===t?"checked":""}><span class="topic-number">${i+1}</span><span class="topic-title">${esc(t)}</span><span class="topic-count">${count} प्रश्न</span></label>`}).join("");
+ list.innerHTML=visible.map((t,i)=>{const count=questions.filter(q=>(subject==="ALL"||q.subject===subject)&&q.topic===t).length;return `<label class="topic-list-item"><input type="radio" name="topic" value="${esc(t)}" ${selected===t?"checked":""}><span class="topic-number">${i+1}</span><span class="topic-title">${esc(t)}</span><span class="topic-count">${count} प्रश्न</span></label>`}).join("");
 };
-window.openSubject=s=>{subject=s;$("subjectName").textContent=s;activeTopicNames=[...new Set(questions.filter(q=>q.subject===s).map(q=>q.topic).filter(Boolean))].sort((a,b)=>a.localeCompare(b));$("topicSearch").value="";renderTopicList();show("topics")};
-window.startTopic=()=>{let r=document.querySelector('input[name="topic"]:checked');if(!r){alert("कृपया Topic चुनें");return}topic=r.value;let pool=questions.filter(q=>q.subject===subject&&q.topic===topic);begin(pool)};
+window.openSubject=s=>{subject=s;$("subjectName").textContent=s==="ALL"?"All Subjects (Theory + Employability Skills)":s;activeTopicNames=[...new Set(questions.filter(q=>s==="ALL"||q.subject===s).map(q=>q.topic).filter(Boolean))].sort((a,b)=>a.localeCompare(b));$("topicSearch").value="";renderTopicList();show("topics")};
+window.startTopic=()=>{let r=document.querySelector('input[name="topic"]:checked');if(!r){alert("कृपया Topic चुनें");return}topic=r.value;let pool=questions.filter(q=>(subject==="ALL"||q.subject===subject)&&q.topic===topic);begin(pool)};
 window.startQuick=()=>{subject="All Subjects";topic="Quick Test";begin(questions)};
 function begin(pool){if(!pool.length){alert("इस Topic में प्रश्न उपलब्ध नहीं हैं।");return}testOriginScreen=currentScreen;let n=$("testCount").value; if(n==="all")n=pool.length;else n=Number(n);quiz=shuffle([...pool]).slice(0,n);answers={};index=0;finished=false;finalResult=null;mode=$("testMode")?.value||"exam";seconds=Number($("testTime")?.value||0)*60;renderQuestion();show("quiz");clearInterval(timerId);if(mode==="exam"&&seconds>0){timerId=setInterval(()=>{seconds--; $("timer").textContent=formatTime(seconds);if(seconds<=0)finishTest()},1000)}else $("timer").textContent="No timer"}
 function renderQuestion(){let q=quiz[index];if($("prevQuestionBtn"))$("prevQuestionBtn").disabled=index===0;$("quizTopSubject").textContent=subject==="COPA Trade Theory"?"COPA Theory":subject;$("qNo").textContent=`Question ${index+1} of ${quiz.length}`;$("percentDone").textContent=Math.round((index+1)/quiz.length*100)+"%";$("qText").textContent=q.question;$("progress").style.width=((index+1)/quiz.length*100)+"%";$("options").innerHTML=q.options.map((o,i)=>`<button data-letter="${"ABCD"[i]}" class="option ${answers[index]===i?"selected":""}" onclick="choose(${i})" ${finished?"disabled":""}>${esc(o)}</button>`).join("");$("feedback").textContent="";$("timer").textContent=mode==="exam"&&seconds>0?formatTime(seconds):"Practice"}
@@ -541,14 +548,15 @@ window.saveImportedCSV=async()=>{
  if(!requireAdmin())return;
  if(!pendingCSVQuestions.length){alert("पहले CSV Load / Preview करें।");return}
  const override=$("csvTopicOverride").value.trim();
- if(override)pendingCSVQuestions=pendingCSVQuestions.map(q=>({...q,topic:override}));
+ const subjectTarget=$("csvSubjectTarget").value;
+ pendingCSVQuestions=pendingCSVQuestions.map(q=>({...q,topic:override||q.topic,subject:subjectTarget==="CSV"?q.subject:subjectTarget}));
  const count=pendingCSVQuestions.length, existingIds=new Set(questions.map(q=>q.id));
  pendingCSVQuestions.forEach(q=>{if(existingIds.has(q.id))q.id="q_"+Date.now()+"_"+Math.random().toString(36).slice(2)});
  questions=questions.concat(pendingCSVQuestions); saveLocal();
  await syncNow(false); renderAdminQuestions();
  $("adminMsg").textContent=count+" प्रश्न ऐप में सेव हुए। Topic: "+[...new Set(pendingCSVQuestions.map(q=>q.topic))].join(", ");
- $("csvImportPreview").textContent=count+" प्रश्न ऐप में सेव हो गए। Topic List और Question Bank में देखें।";
- pendingCSVQuestions=[]; $("saveImportedBtn").disabled=true; $("csvFile").value=""; $("csvTopicOverride").value="";
+ $("csvImportPreview").textContent=count+" प्रश्न ऐप में सेव हो गए। Subject: "+[...new Set(pendingCSVQuestions.map(q=>q.subject))].join(", ")+" | Topic List और Question Bank में देखें।";
+ pendingCSVQuestions=[]; $("saveImportedBtn").disabled=true; $("csvFile").value=""; $("csvTopicOverride").value=""; $("csvSubjectTarget").value="CSV";
  csvFileChanged(); alert(count+" प्रश्न ITI COPA MASTER में सेव हो गए।");
 };
 function parseCSV(t){let out=[],row=[],v="",q=false;for(let i=0;i<t.length;i++){let c=t[i];if(c==='"'&&q&&t[i+1]==='"'){v+='"';i++}else if(c==='"')q=!q;else if(c===','&&!q){row.push(v);v=""}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&t[i+1]==='\n')i++;row.push(v);if(row.some(x=>x.trim()))out.push(row);row=[];v=""}else v+=c}row.push(v);if(row.some(x=>x.trim()))out.push(row);return out}
