@@ -856,7 +856,31 @@ window.renderChapterManager=()=>{
 };
 window.openManagedChapter=k=>{const [sub,top]=managedKey(k);const panel=$("chapterDetailPanel");if(!panel)return;const list=questions.filter(q=>(q.subject||"")===sub&&(q.topic||"")===top);panel.classList.remove("hidden");panel.innerHTML=`<div class="row" style="align-items:center;justify-content:space-between"><h3>📚 ${esc(top)}</h3><button class="secondary" onclick="closeManagedChapter()">Close</button></div><p class="muted small">${esc(sub)} · ${list.length} Questions</p>`+(list.length?list.map((q,i)=>`<div class="topic-detail-q"><b>${i+1}. ${esc(q.question)}</b><p>A. ${esc(q.options?.[0]||"")} · B. ${esc(q.options?.[1]||"")}<br>C. ${esc(q.options?.[2]||"")} · D. ${esc(q.options?.[3]||"")}</p><div class="q-actions"><button class="secondary" onclick="editQuestion('${q.id}')">Edit</button><button class="danger" onclick="deleteQuestion('${q.id}');openManagedChapter('${encodeURIComponent(sub+'|||'+top)}')">Delete</button></div></div>`).join(""):`<p class='muted'>इस Chapter में अभी कोई प्रश्न नहीं है।</p>`);panel.scrollIntoView({behavior:"smooth",block:"start"});};
 window.closeManagedChapter=()=>$("chapterDetailPanel")?.classList.add("hidden");
-window.renameManagedChapter=k=>renameManagedTopic(k);window.duplicateManagedChapter=k=>duplicateManagedTopic(k);window.startAppendChapterCSV=k=>startAppendTopicCSV(k);window.editManagedChapterQuestions=k=>{openManagedChapter(k);$("chapterDetailPanel")?.scrollIntoView({behavior:"smooth",block:"start"});};window.deleteManagedChapterQuestions=k=>deleteManagedTopicQuestions(k);window.deleteManagedChapter=k=>deleteManagedTopic(k);window.exportManagedChapterCSV=k=>exportManagedTopicCSV(k);
+window.renameManagedChapter=async k=>{
+ if(!requireAdmin())return;
+ const [sub,oldName]=managedKey(k);
+ const name=prompt("नया Chapter Name लिखें:",oldName);
+ if(name===null)return;
+ const next=name.trim();
+ if(!next){alert("Chapter का नया नाम खाली नहीं हो सकता।");return}
+ if(next===oldName)return;
+ if(questions.some(q=>String(q.subject||"")===sub&&String(q.topic||"").trim()===next)){
+  alert("इस Subject में यह Chapter नाम पहले से मौजूद है।");return;
+ }
+ const matched=questions.filter(q=>String(q.subject||"")===sub&&String(q.topic||"")===oldName);
+ if(!matched.length){alert("यह Chapter नहीं मिला। कृपया Chapter Management को Refresh करके फिर कोशिश करें।");renderChapterManager();return}
+ saveAdminSnapshot("Before chapter rename: "+oldName);
+ matched.forEach(q=>{q.topic=next});
+ saveLocal();
+ renderAdminQuestions();
+ renderTopicManager();
+ renderChapterManager();
+ const detail=$("chapterDetailPanel");
+ if(detail&&!detail.classList.contains("hidden"))openManagedChapter(encodeURIComponent(sub+"|||"+next));
+ try{await syncNow(false);$("adminMsg").textContent=`Chapter ${oldName} का नाम ${next} कर दिया गया।`;}
+ catch(e){console.error(e);alert("नाम स्थानीय रूप से बदल गया, लेकिन Cloud Sync में समस्या आई। Internet जाँचकर Sync करें।");}
+};
+window.duplicateManagedChapter=k=>duplicateManagedTopic(k);window.startAppendChapterCSV=k=>startAppendTopicCSV(k);window.editManagedChapterQuestions=k=>{openManagedChapter(k);$("chapterDetailPanel")?.scrollIntoView({behavior:"smooth",block:"start"});};window.deleteManagedChapterQuestions=k=>deleteManagedTopicQuestions(k);window.deleteManagedChapter=k=>deleteManagedTopic(k);window.exportManagedChapterCSV=k=>exportManagedTopicCSV(k);
 
 window.exportBackup=()=>{const payload={app:"ITI COPA MASTER",version:2,exportedAt:new Date().toISOString(),questions};let blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});downloadBlob(blob,"iti-copa-master-backup.json")};
 window.importBackupFile=async event=>{if(!requireAdmin())return;const f=event.target.files&&event.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!data||data.app!=="ITI COPA MASTER"||!Array.isArray(data.questions))throw new Error("यह ITI COPA MASTER की वैध Backup JSON फाइल नहीं है।");const valid=data.questions.every(q=>q&&typeof q.question==="string"&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(Number(q.correct))&&Number(q.correct)>=0&&Number(q.correct)<=3);if(!valid)throw new Error("Backup में कुछ प्रश्नों का Format सही नहीं है।");if(!confirm(`${data.questions.length} प्रश्न Restore करने से वर्तमान Question Bank बदल जाएगा। पहले वर्तमान डेटा का Snapshot सुरक्षित होगा। जारी रखें?`))return;saveAdminSnapshot("Before importing backup");questions=data.questions.map(q=>({...q,id:q.id||("q_"+Date.now()+"_"+Math.random().toString(36).slice(2))}));selectedQuestionIds.clear();saveLocal();await syncNow(false);renderAdminQuestions();$("adminMsg").textContent=data.questions.length+" प्रश्न Backup से Restore हुए।";alert("Backup Restore सफल रहा।")}catch(e){alert("Backup Restore नहीं हुआ: "+e.message)}finally{event.target.value=""}};
