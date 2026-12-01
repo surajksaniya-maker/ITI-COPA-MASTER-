@@ -309,13 +309,14 @@ input:focus,select:focus,textarea:focus{outline:3px solid #246bce20;border-color
 #home .subject-card b,#home .subject-card small{position:relative;z-index:1}
 
 
+.auth-locked .app-header,.auth-locked .bottom-nav{display:none!important}
 </style>
 </head>
 <body>
 <header class="app-header"><button id="globalBackBtn" class="global-back-btn hidden" type="button" onclick="globalGoBack()" aria-label="Back" title="Back">←</button><div class="brand"><h1>🎓 ITI COPA MASTER</h1><p>MCQ TEST</p></div><div class="menu-wrap"><button class="menu-trigger" aria-label="More options" aria-expanded="false" onclick="toggleMoreMenu(event)">⋮</button><div id="moreMenu" class="more-menu hidden">
  <div class="menu-language"><label for="languageSelect">🌐 Language / भाषा</label><select id="languageSelect" onchange="setAppLanguage(this.value)"><option value="hi">हिंदी</option><option value="en">English</option></select></div>
- <button onclick="menuAction('account')">👤 Account / Login</button>
- <button onclick="studentSignOut()">↪ Logout</button>
+ <button id="accountLoginMenuItem" onclick="menuAction('account')">👤 Account / Login</button>
+ <button id="studentLogoutMenuItem" class="hidden" onclick="studentSignOut();toggleMoreMenu(event)">↪ Logout</button>
  <button id="adminLoginMenuItem" onclick="menuAction('admin')" data-i18n="adminLogin">🔐 Admin Login</button>
  <button id="adminDashboardMenuItem" class="hidden" onclick="menuAction('adminDashboard')">🛠️ Admin Dashboard</button>
  <button id="adminLogoutMenuItem" class="hidden" onclick="adminSignOut();toggleMoreMenu(event)">↪ Admin Logout</button>
@@ -475,6 +476,13 @@ const firebaseConfig = {
 const FIREBASE_READY = true;
 const ADMIN_EMAIL="surajksaniya@gmail.com";
 let auth=null, db=null, cloudFns=null, currentUser=null, offlineAdmin=false, onlineAdmin=false, adminLoginPending=false;
+function updateStudentMenu(){
+ const loggedIn=!!currentUser;
+ const accountItem=document.getElementById("accountLoginMenuItem");
+ const logoutItem=document.getElementById("studentLogoutMenuItem");
+ if(accountItem)accountItem.classList.toggle("hidden",loggedIn);
+ if(logoutItem)logoutItem.classList.toggle("hidden",!loggedIn);
+}
 try{
  const [appMod,authMod,storeMod]=await Promise.all([
   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
@@ -487,6 +495,7 @@ try{
  cloudFns={...authMod,...storeMod};
  authMod.onAuthStateChanged(auth,async user=>{
   currentUser=user;
+  updateStudentMenu();
   // Restore Admin status from the verified Firebase session after refresh/reopen.
   onlineAdmin=!!(user && (user.email||'').toLowerCase()===ADMIN_EMAIL);
   if(onlineAdmin) offlineAdmin=false;
@@ -519,10 +528,10 @@ function shiftDayKey(key,days){const d=new Date(key+"T12:00:00");d.setDate(d.get
 function renderStreak(){const el=document.querySelector(".streak-pill");if(!el)return;let data={count:0,lastDay:""};try{data=JSON.parse(localStorage.getItem(STREAK_KEY)||"null")||data}catch(e){}const today=localDayKey();if(data.lastDay!==today&&data.lastDay!==shiftDayKey(today,-1))data.count=0;const lang=localStorage.getItem("iticopa_language")||"hi";el.textContent=lang==="en"?`Streak: ${data.count} ${data.count===1?"day":"days"}`:`लगातार ${data.count} दिन`;}
 function recordStreakDay(){let data={count:0,lastDay:""};try{data=JSON.parse(localStorage.getItem(STREAK_KEY)||"null")||data}catch(e){}const today=localDayKey();if(data.lastDay===today){}else if(data.lastDay===shiftDayKey(today,-1))data.count=(Number(data.count)||0)+1;else data.count=1;data.lastDay=today;localStorage.setItem(STREAK_KEY,JSON.stringify(data));renderStreak();}
 let currentScreen="home", screenHistory=[], testOriginScreen="topics";
-function paintScreen(id){currentScreen=id;document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));$(id).classList.remove("hidden");document.body.classList.toggle("quiz-mode",id==="quiz");document.body.classList.toggle("result-mode",id==="result");const back=$("globalBackBtn");if(back)back.classList.toggle("hidden",id==="home"||id==="quiz");const navKey=(id==="home")?"home":(["subjectPicker","topics","testSettings","quiz"].includes(id)?"tests":(["result","history","historyReview"].includes(id)?"results":(id==="profilePanel"?"profile":"")));document.querySelectorAll(".bottom-nav [data-nav]").forEach(btn=>{const active=!!navKey&&btn.dataset.nav===navKey;btn.classList.toggle("active",active);if(active)btn.setAttribute("aria-current","page");else btn.removeAttribute("aria-current");});window.scrollTo({top:0,behavior:"instant"});}
-function show(id){if(!$(id))return;if(id==="home"){screenHistory=[];}else if(id!==currentScreen){screenHistory.push(currentScreen);}paintScreen(id)}
+function paintScreen(id){if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){id="home";}currentScreen=id;document.body.classList.toggle("auth-locked",id==="authGate");document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));$(id).classList.remove("hidden");document.body.classList.toggle("quiz-mode",id==="quiz");document.body.classList.toggle("result-mode",id==="result");const back=$("globalBackBtn");if(back)back.classList.toggle("hidden",id==="home"||id==="quiz");const navKey=(id==="home")?"home":(["subjectPicker","topics","testSettings","quiz"].includes(id)?"tests":(["result","history","historyReview"].includes(id)?"results":(id==="profilePanel"?"profile":"")));document.querySelectorAll(".bottom-nav [data-nav]").forEach(btn=>{const active=!!navKey&&btn.dataset.nav===navKey;btn.classList.toggle("active",active);if(active)btn.setAttribute("aria-current","page");else btn.removeAttribute("aria-current");});window.scrollTo({top:0,behavior:"instant"});}
+function show(id){if(!$(id))return;if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){alert("Admin Dashboard केवल अधिकृत Admin Account से खुलेगा।");id="home";}if(id==="home"){screenHistory=[];}else if(id!==currentScreen){screenHistory.push(currentScreen);}paintScreen(id)}
 window.togglePasswordVisibility=(id,btn)=>{const el=$(id);if(!el)return;const visible=el.type==='password';el.type=visible?'text':'password';btn.textContent=visible?'Hide':'Show';btn.setAttribute('aria-pressed',String(visible));};
-window.updateAdminMenu=()=>{const active=!!(offlineAdmin||onlineAdmin);$('adminLoginMenuItem')?.classList.toggle('hidden',active);$('adminDashboardMenuItem')?.classList.toggle('hidden',!active);$('adminLogoutMenuItem')?.classList.toggle('hidden',!active);};window.updateAdminMenu();
+window.updateAdminMenu=()=>{const active=!!(currentUser&&onlineAdmin&&(currentUser.email||"").toLowerCase()===ADMIN_EMAIL);$('adminLoginMenuItem')?.classList.toggle('hidden',active);$('adminDashboardMenuItem')?.classList.toggle('hidden',!active);$('adminLogoutMenuItem')?.classList.toggle('hidden',!active);};window.updateAdminMenu();
 window.show=show;
 window.globalGoBack=()=>{
  if(currentScreen==="home")return;
@@ -625,23 +634,9 @@ window.submitStudentAuth=async()=>{
  }catch(e){console.error(e);const map={"auth/email-already-in-use":"यह Email पहले से Registered है।","auth/invalid-email":"Email सही नहीं है।","auth/weak-password":"Password मजबूत रखें (कम-से-कम 6 अक्षर)।","auth/invalid-credential":"Email या Password गलत है।","auth/network-request-failed":"Internet connection जाँचें।"};msg.textContent=map[e.code]||('Login/Signup नहीं हो पाया: '+e.message);}
 };
 window.resetStudentPassword=async()=>{const email=$('authEmail').value.trim().toLowerCase(),msg=$('authMessage');if(!email){msg.textContent='पहले Registered Email लिखें।';$('authEmail').focus();return;}if(!auth||!cloudFns){msg.textContent='Firebase कनेक्ट नहीं है। Internet और Firebase configuration जाँचें।';return;}try{await cloudFns.sendPasswordResetEmail(auth,email);msg.textContent='Password reset link भेज दिया गया है। Inbox और Spam/Junk folder जाँचें। Link खोलकर नया Password Save करें।';}catch(e){const map={'auth/invalid-email':'Email address सही नहीं है।','auth/user-not-found':'इस Email से कोई अकाउंट नहीं मिला।','auth/too-many-requests':'बहुत अधिक प्रयास हुए हैं। कुछ देर बाद दोबारा कोशिश करें।','auth/network-request-failed':'Internet connection जाँचें।','auth/unauthorized-continue-uri':'Firebase Console में Authorized domains / reset URL configuration जाँचें।'};msg.textContent=map[e.code]||('Reset Email नहीं भेजा गया: '+(e.message||'Unknown error'));}};
-window.studentSignOut=async()=>{if(auth&&currentUser){await cloudFns.signOut(auth);}else show('authGate');};
+window.studentSignOut=async()=>{if(auth&&currentUser){await cloudFns.signOut(auth);}else{currentUser=null;updateStudentMenu();show("authGate");}};
 async function loadStudentCloudProfile(){if(!currentUser||!db)return;try{const snap=await cloudFns.getDoc(cloudFns.doc(db,'users',currentUser.uid));if(snap.exists()){const d=snap.data();if($('studentName'))$('studentName').value=d.name||currentUser.displayName||'';if($('studentInstitute'))$('studentInstitute').value=d.institute||'';}else if(currentUser.displayName){$('studentName').value=currentUser.displayName;}}catch(e){console.warn('Profile read failed',e);}}
-function openOfflineAdmin(pin,allowCreate=false){
- const msg=$('loginMsg');
- if(!/^\d{4,}$/.test(pin||'')){msg.textContent='Offline Mode के लिए कम-से-कम 4 अंकों का PIN डालें।';return false;}
- const key='iticopamaster_admin_pin';
- let saved='';try{saved=localStorage.getItem(key)||'';}catch(e){msg.textContent='इस ब्राउज़र में Local Storage उपलब्ध नहीं है।';return false;}
- if(!saved){
-  if(!allowCreate){msg.textContent='अभी Offline PIN सेट नहीं है। Firebase Login करें; Login फेल होने पर नया PIN सेट कर सकते हैं।';return false;}
-  try{localStorage.setItem(key,pin);}catch(e){msg.textContent='PIN सेव नहीं हो पाया। Browser Storage जाँचें।';return false;}
-  msg.textContent='Offline Admin PIN बनाया गया और Login हो गया। इसे सुरक्षित रखें।';
- }else if(pin!==saved){msg.textContent='गलत Offline PIN। दोबारा कोशिश करें।';return false;}
- offlineAdmin=true;onlineAdmin=false;adminLoginPending=false;updateAdminMenu();
- $('adminWho').textContent='Offline Admin';show('admin');renderAdminQuestions();
- if($('adminMsg'))$('adminMsg').textContent='Offline Mode: बदलाव इस डिवाइस पर सेव होंगे। Internet मिलने पर Sync Cloud Now दबाएँ।';
- return true;
-}
+function openOfflineAdmin(){const msg=$("loginMsg");if(msg)msg.textContent="Offline Admin Login बंद है। सुरक्षा के लिए Admin को Firebase Email और Password से Login करना होगा।";return false;}
 function adminLoginErrorMessage(e){
  const map={
   'auth/too-many-requests':'Firebase ने बहुत अधिक Login प्रयासों के कारण अस्थायी रोक लगाई है। कुछ समय बाद फिर कोशिश करें या Offline PIN इस्तेमाल करें।',
@@ -656,44 +651,24 @@ function adminLoginErrorMessage(e){
  return map[e?.code]||('Firebase Login नहीं हुआ: '+(e?.message||'Unknown error'));
 }
 window.adminSignIn=async()=>{
- const pin=$('offlinePin').value.trim();
- const email=$('adminEmail').value.trim().toLowerCase();
- const savedPin=(()=>{try{return localStorage.getItem('iticopamaster_admin_pin')||''}catch(e){return ''}})();
- // A previously configured device PIN can open the local admin dashboard without contacting Firebase.
- if(savedPin&&pin===savedPin){openOfflineAdmin(pin,false);return;}
- if(email!==ADMIN_EMAIL){$('loginMsg').textContent='इस Email को Admin access की अनुमति नहीं है।';return;}
- if(!auth||!cloudFns||!online()){
-  if(openOfflineAdmin(pin,true))return;
-  if(!pin)$('loginMsg').textContent='Firebase उपलब्ध नहीं है। Internet चालू करें या Offline Admin PIN डालें।';
-  return;
- }
- if(!$('adminPassword').value){
-  if(savedPin&&pin){openOfflineAdmin(pin,false);return;}
-  $('loginMsg').textContent='Firebase Password भरें या Offline Admin PIN डालें।';return;
- }
- adminLoginPending=true;$('loginMsg').textContent='Firebase Login हो रहा है…';
+ const email=$("adminEmail").value.trim().toLowerCase();
+ const password=$("adminPassword").value;
+ const msg=$("loginMsg");
+ if(email!==ADMIN_EMAIL){msg.textContent="इस Email को Admin access की अनुमति नहीं है।";return;}
+ if(!password){msg.textContent="Admin Firebase Password भरें।";return;}
+ if(!auth||!cloudFns||!online()){msg.textContent="Admin Login के लिए Internet और Firebase connection जरूरी है।";return;}
+ adminLoginPending=true;msg.textContent="Firebase Login हो रहा है…";
  try{
-  const cred=await cloudFns.signInWithEmailAndPassword(auth,email,$('adminPassword').value);
+  const cred=await cloudFns.signInWithEmailAndPassword(auth,email,password);
   currentUser=cred.user;
-  if((cred.user.email||'').toLowerCase()!==ADMIN_EMAIL){
-   await cloudFns.signOut(auth);$('loginMsg').textContent='इस अकाउंट को Admin access की अनुमति नहीं है।';return;
-  }
-  onlineAdmin=true;offlineAdmin=false;updateAdminMenu();$('adminWho').textContent=cred.user.email||ADMIN_EMAIL;
-  show('admin');renderAdminQuestions();await pullCloud();
-  $('loginMsg').textContent='Online Admin Login सफल। Dashboard खुल गया है।';
- }catch(e){
-  onlineAdmin=false;
-  const firebaseMsg=adminLoginErrorMessage(e);
-  // If Firebase is unavailable/rate-limited, allow an existing PIN or create the first device PIN.
-  if(pin&&openOfflineAdmin(pin,!savedPin)){
-   $('loginMsg').textContent='Firebase Login उपलब्ध नहीं हुआ। '+firebaseMsg+' Offline Admin Mode खुल गया है।';
-  }else{
-   $('loginMsg').textContent=firebaseMsg+(savedPin?' यदि PIN याद है तो Offline Admin PIN डालें।':' Offline Mode शुरू करने के लिए कम-से-कम 4 अंकों का PIN डालें।');
-  }
- }finally{adminLoginPending=false;}
+  if((cred.user.email||"").toLowerCase()!==ADMIN_EMAIL){await cloudFns.signOut(auth);msg.textContent="इस अकाउंट को Admin access की अनुमति नहीं है।";return;}
+  onlineAdmin=true;offlineAdmin=false;updateAdminMenu();$("adminWho").textContent=cred.user.email||ADMIN_EMAIL;
+  show("admin");renderAdminQuestions();await pullCloud();msg.textContent="Online Admin Login सफल। Dashboard खुल गया है।";
+ }catch(e){onlineAdmin=false;msg.textContent=adminLoginErrorMessage(e);}
+ finally{adminLoginPending=false;}
 };
 window.adminSignOut=async()=>{offlineAdmin=false;onlineAdmin=false;updateAdminMenu();if(auth&&currentUser&&cloudFns){try{await cloudFns.signOut(auth)}catch(e){console.warn(e)}}show("home");};
-function requireAdmin(){if(!(offlineAdmin||onlineAdmin)){alert("केवल Admin प्रश्नों में बदलाव कर सकता है। पहले Admin Login करें।");return false}return true}
+function requireAdmin(){if(!(currentUser&&onlineAdmin&&(currentUser.email||"").toLowerCase()===ADMIN_EMAIL)){alert("केवल अधिकृत Admin Email से Login करने पर प्रश्नों में बदलाव किया जा सकता है।");return false}return true}
 const selectedQuestionIds=new Set();
 const ADMIN_HISTORY_KEY="iticopa_admin_history_v1";
 function readAdminHistory(){try{return JSON.parse(localStorage.getItem(ADMIN_HISTORY_KEY)||"[]")}catch(e){return []}}
@@ -948,6 +923,7 @@ function updateFontStatus(){let size=parseFloat(localStorage.getItem('iticopa_fo
 window.toggleTheme=()=>{document.body.classList.toggle('dark-theme');localStorage.setItem('iticopa_dark_theme',document.body.classList.contains('dark-theme')?'1':'0')};
 (function loadAppearance(){if(localStorage.getItem('iticopa_dark_theme')==='1')document.body.classList.add('dark-theme');let fs=localStorage.getItem('iticopa_font_size');if(fs)document.documentElement.style.fontSize=fs+'px';})();
 // Require a Firebase student session before opening the study screens.
+updateStudentMenu();
 paintScreen('authGate');
 </script>
  
