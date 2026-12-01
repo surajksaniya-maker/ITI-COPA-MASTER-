@@ -182,6 +182,8 @@ body.quiz-mode .app-header,body.result-mode .app-header{display:none}body.quiz-m
 .topic-list-item:has(input:checked){border-color:#192f70;background:#f0f3ff;box-shadow:0 4px 13px #192f7010}
 .topic-list-item input[type=radio]{width:19px;height:19px;flex:0 0 19px;margin:0;accent-color:#192f70}
 .topic-list-item .topic-number{display:grid;place-items:center;flex:0 0 31px;height:31px;border-radius:10px;background:#edf0ff;color:#192f70;font-size:14px;font-weight:850}
+/* Hide auto-generated topic numbering; keep manually numbered topic names unchanged. */
+.topic-list-item .topic-number{display:none!important}
 .topic-list-item .topic-title{display:block;flex:1;min-width:0;color:#192f70;font-size:17px;font-weight:850;line-height:1.35;overflow-wrap:anywhere}
 .topic-list-item .topic-count{flex:0 0 auto;color:#68718a;background:#f1f3f8;border-radius:20px;padding:5px 9px;font-size:12px;font-weight:750}
 #topicList .topic-empty{padding:17px 12px;text-align:center;color:#68718a;font-size:14px}
@@ -315,6 +317,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #246bce20;border-color
  <button onclick="menuAction('account')">👤 Account / Login</button>
  <button onclick="studentSignOut()">↪ Logout</button>
  <button id="adminLoginMenuItem" onclick="menuAction('admin')" data-i18n="adminLogin">🔐 Admin Login</button>
+ <button id="adminDashboardMenuItem" class="hidden" onclick="menuAction('adminDashboard')">🛠️ Admin Dashboard</button>
  <button id="adminLogoutMenuItem" class="hidden" onclick="adminSignOut();toggleMoreMenu(event)">↪ Admin Logout</button>
  <button onclick="menuAction('profile')" data-i18n="studentProfile">👤 Student Profile</button>
  <button onclick="menuAction('history')" data-i18n="history">📊 My Test History</button>
@@ -479,19 +482,23 @@ try{
   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")
  ]);
  const app=appMod.initializeApp(firebaseConfig); auth=authMod.getAuth(app); db=storeMod.getFirestore(app);
+ // Keep the Firebase session on this device until the user explicitly signs out.
+ await authMod.setPersistence(auth,authMod.browserLocalPersistence);
  cloudFns={...authMod,...storeMod};
  authMod.onAuthStateChanged(auth,async user=>{
   currentUser=user;
+  // Restore Admin status from the verified Firebase session after refresh/reopen.
+  onlineAdmin=!!(user && (user.email||'').toLowerCase()===ADMIN_EMAIL);
+  if(onlineAdmin) offlineAdmin=false;
+  if(typeof updateAdminMenu==="function") updateAdminMenu();
   if(user){
    document.getElementById("authMessage").textContent="";
    if(adminLoginPending) return;
-   if(onlineAdmin){
-    if(typeof show==="function") show("admin");
-    if(typeof renderAdminQuestions==="function") renderAdminQuestions();
-   }else if(typeof show==="function") show("home");
+   if(typeof show==="function") show("home");
    await loadStudentCloudProfile();
   }else{
    onlineAdmin=false;
+   if(typeof updateAdminMenu==="function") updateAdminMenu();
    if(typeof show==="function") show("authGate");
   }
  });
@@ -515,7 +522,7 @@ let currentScreen="home", screenHistory=[], testOriginScreen="topics";
 function paintScreen(id){currentScreen=id;document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));$(id).classList.remove("hidden");document.body.classList.toggle("quiz-mode",id==="quiz");document.body.classList.toggle("result-mode",id==="result");const back=$("globalBackBtn");if(back)back.classList.toggle("hidden",id==="home"||id==="quiz");const navKey=(id==="home")?"home":(["subjectPicker","topics","testSettings","quiz"].includes(id)?"tests":(["result","history","historyReview"].includes(id)?"results":(id==="profilePanel"?"profile":"")));document.querySelectorAll(".bottom-nav [data-nav]").forEach(btn=>{const active=!!navKey&&btn.dataset.nav===navKey;btn.classList.toggle("active",active);if(active)btn.setAttribute("aria-current","page");else btn.removeAttribute("aria-current");});window.scrollTo({top:0,behavior:"instant"});}
 function show(id){if(!$(id))return;if(id==="home"){screenHistory=[];}else if(id!==currentScreen){screenHistory.push(currentScreen);}paintScreen(id)}
 window.togglePasswordVisibility=(id,btn)=>{const el=$(id);if(!el)return;const visible=el.type==='password';el.type=visible?'text':'password';btn.textContent=visible?'Hide':'Show';btn.setAttribute('aria-pressed',String(visible));};
-window.updateAdminMenu=()=>{const active=!!(offlineAdmin||onlineAdmin);$('adminLoginMenuItem')?.classList.toggle('hidden',active);$('adminLogoutMenuItem')?.classList.toggle('hidden',!active);};window.updateAdminMenu();
+window.updateAdminMenu=()=>{const active=!!(offlineAdmin||onlineAdmin);$('adminLoginMenuItem')?.classList.toggle('hidden',active);$('adminDashboardMenuItem')?.classList.toggle('hidden',!active);$('adminLogoutMenuItem')?.classList.toggle('hidden',!active);};window.updateAdminMenu();
 window.show=show;
 window.globalGoBack=()=>{
  if(currentScreen==="home")return;
@@ -873,7 +880,14 @@ window.toggleMoreMenu=(e)=>{e.stopPropagation();const m=$("moreMenu"),b=document
 document.addEventListener('click',e=>{const m=$("moreMenu");if(m&&!m.classList.contains('hidden')&&!e.target.closest('.menu-wrap')){m.classList.add('hidden');document.querySelector('.menu-trigger')?.setAttribute('aria-expanded','false')}});
 window.menuAction=async action=>{const m=$("moreMenu");m.classList.add('hidden');document.querySelector('.menu-trigger')?.setAttribute('aria-expanded','false');
  if(action==='account')show('authGate');
- else if(action==='admin')show('adminLogin');
+ else if(action==='adminDashboard'){
+  if(offlineAdmin||onlineAdmin){show('admin');renderAdminQuestions();if(onlineAdmin)pullCloud();}
+  else show('adminLogin');
+ }
+ else if(action==='admin'){
+  if(onlineAdmin && currentUser && (currentUser.email||'').toLowerCase()===ADMIN_EMAIL){show('admin');renderAdminQuestions();pullCloud();}
+  else show('adminLogin');
+ }
  else if(action==='history')showHistory();
  else if(action==='profile'){showProfile();}
  else if(action==='settings'){show('settingsPanel');updateFontStatus();}
