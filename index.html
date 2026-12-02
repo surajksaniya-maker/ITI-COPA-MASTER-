@@ -363,7 +363,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #246bce20;border-color
  <div class="card"><h3 data-i18n="testSettings">Test Settings</h3>
  
  <label>Test Duration / समय (मिनट)</label><input id="testTime" type="number" value="20" min="1" max="300"><p class="muted small">टेस्ट शुरू करने से पहले समय मिनट में सेट करें।</p>
- <button onclick="startTopic()" data-i18n="startTest">Start Selected Test</button></div>
+ </div>
 </section>
 
 <section id="quiz" class="screen hidden quiz-screen">
@@ -461,6 +461,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid #246bce20;border-color
   <button type="button" data-nav="profile" aria-label="Profile" onclick="showProfile()"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="nav-label" data-i18n="profileNav">Profile</span></button>
  </nav>
 </main>
+<div id="topicStartBar" class="topic-start-bar" aria-label="Start selected test">
+ <button type="button" onclick="startTopic()" data-i18n="startTest">Start Selected Test</button>
+</div>
 <footer class="app-footer">ITI COPA MASTER • Version 1.0 • Learning made easier</footer>
 
 <script type="module">
@@ -528,7 +531,7 @@ function shiftDayKey(key,days){const d=new Date(key+"T12:00:00");d.setDate(d.get
 function renderStreak(){const el=document.querySelector(".streak-pill");if(!el)return;let data={count:0,lastDay:""};try{data=JSON.parse(localStorage.getItem(STREAK_KEY)||"null")||data}catch(e){}const today=localDayKey();if(data.lastDay!==today&&data.lastDay!==shiftDayKey(today,-1))data.count=0;const lang=localStorage.getItem("iticopa_language")||"hi";el.textContent=lang==="en"?`Streak: ${data.count} ${data.count===1?"day":"days"}`:`लगातार ${data.count} दिन`;}
 function recordStreakDay(){let data={count:0,lastDay:""};try{data=JSON.parse(localStorage.getItem(STREAK_KEY)||"null")||data}catch(e){}const today=localDayKey();if(data.lastDay===today){}else if(data.lastDay===shiftDayKey(today,-1))data.count=(Number(data.count)||0)+1;else data.count=1;data.lastDay=today;localStorage.setItem(STREAK_KEY,JSON.stringify(data));renderStreak();}
 let currentScreen="home", screenHistory=[], testOriginScreen="topics";
-function paintScreen(id){if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){id="home";}currentScreen=id;document.body.classList.toggle("auth-locked",id==="authGate");document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));$(id).classList.remove("hidden");document.body.classList.toggle("quiz-mode",id==="quiz");document.body.classList.toggle("result-mode",id==="result");const back=$("globalBackBtn");if(back)back.classList.toggle("hidden",id==="home"||id==="quiz");const navKey=(id==="home")?"home":(["subjectPicker","topics","testSettings","quiz"].includes(id)?"tests":(["result","history","historyReview"].includes(id)?"results":(id==="profilePanel"?"profile":"")));document.querySelectorAll(".bottom-nav [data-nav]").forEach(btn=>{const active=!!navKey&&btn.dataset.nav===navKey;btn.classList.toggle("active",active);if(active)btn.setAttribute("aria-current","page");else btn.removeAttribute("aria-current");});window.scrollTo({top:0,behavior:"instant"});}
+function paintScreen(id){if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){id="home";}currentScreen=id;document.body.classList.toggle("topics-active",id==="topics");document.body.classList.toggle("auth-locked",id==="authGate");document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));$(id).classList.remove("hidden");document.body.classList.toggle("quiz-mode",id==="quiz");document.body.classList.toggle("result-mode",id==="result");const back=$("globalBackBtn");if(back)back.classList.toggle("hidden",id==="home"||id==="quiz");const navKey=(id==="home")?"home":(["subjectPicker","topics","testSettings","quiz"].includes(id)?"tests":(["result","history","historyReview"].includes(id)?"results":(id==="profilePanel"?"profile":"")));document.querySelectorAll(".bottom-nav [data-nav]").forEach(btn=>{const active=!!navKey&&btn.dataset.nav===navKey;btn.classList.toggle("active",active);if(active)btn.setAttribute("aria-current","page");else btn.removeAttribute("aria-current");});window.scrollTo({top:0,behavior:"instant"});}
 function show(id){if(!$(id))return;if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){alert("Admin Dashboard केवल अधिकृत Admin Account से खुलेगा।");id="home";}if(id==="home"){screenHistory=[];}else if(id!==currentScreen){screenHistory.push(currentScreen);}paintScreen(id)}
 window.togglePasswordVisibility=(id,btn)=>{const el=$(id);if(!el)return;const visible=el.type==='password';el.type=visible?'text':'password';btn.textContent=visible?'Hide':'Show';btn.setAttribute('aria-pressed',String(visible));};
 window.updateAdminMenu=()=>{const active=!!(currentUser&&onlineAdmin&&(currentUser.email||"").toLowerCase()===ADMIN_EMAIL);$('adminLoginMenuItem')?.classList.toggle('hidden',active);$('adminDashboardMenuItem')?.classList.toggle('hidden',!active);$('adminLogoutMenuItem')?.classList.toggle('hidden',!active);};window.updateAdminMenu();
@@ -937,6 +940,15 @@ if ("serviceWorker" in navigator) {
 }
 </script>
  
+
+<style id="sticky-topic-start-button">
+.topic-start-bar{display:none;position:fixed;z-index:998;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(100%,520px);padding:12px 16px 14px;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid #e3e8f2;box-shadow:0 -7px 22px #192f7012}
+.topic-start-bar button{display:block;width:100%;max-width:488px;margin:0 auto;min-height:50px;border:0;border-radius:14px;background:linear-gradient(110deg,#192f70,#3157b8);color:#fff;font-size:16px;font-weight:850;box-shadow:0 7px 17px #192f7030}
+body.topics-active .topic-start-bar{display:block}
+body.topics-active main{padding-bottom:180px!important}
+body.dark-theme .topic-start-bar{background:rgba(17,29,46,.98);border-color:#35445d}
+@media(max-width:380px){.topic-start-bar{padding:10px 12px 12px}.topic-start-bar button{min-height:48px;font-size:15px}}
+</style>
 </body></html>
 
 <style id="step4-subject-card-upgrade">
