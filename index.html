@@ -817,7 +817,60 @@ window.renderTopicManager=()=>{
 function managedKey(k){try{return decodeURIComponent(k).split("|||")}catch(e){return ["",""]}}
 window.openManagedTopic=k=>{const [sub,top]=managedKey(k),panel=$("topicDetailPanel");const list=questions.filter(q=>(q.subject||"")===sub&&(q.topic||"")===top);panel.classList.remove("hidden");panel.innerHTML=`<div class="row" style="align-items:center;justify-content:space-between"><h3>${esc(top)}</h3><button class="secondary" onclick="closeManagedTopic()">Close</button></div><p class="muted small">${esc(sub)} · ${list.length} Questions</p>`+(list.length?list.map((q,i)=>`<div class="topic-detail-q"><b>${i+1}. ${esc(q.question)}</b><p>A. ${esc(q.options?.[0]||"")} · B. ${esc(q.options?.[1]||"")}<br>C. ${esc(q.options?.[2]||"")} · D. ${esc(q.options?.[3]||"")}</p><div class="q-actions"><button class="secondary" onclick="editQuestion('${q.id}')">Edit</button><button class="danger" onclick="deleteQuestion('${q.id}');openManagedTopic('${encodeURIComponent(sub+'|||'+top)}')">Delete</button></div></div>`).join(""):`<p class="muted">इस Topic में अभी कोई प्रश्न नहीं है।</p>`);};
 window.closeManagedTopic=()=>$("topicDetailPanel")?.classList.add("hidden");
-window.renameManagedTopic=async k=>{if(!requireAdmin())return;const [sub,old]=managedKey(k),name=prompt("नया Topic Name लिखें:",old);if(!name||!name.trim()||name.trim()===old)return;const next=name.trim();if(questions.some(q=>q.subject===sub&&q.topic===next)){alert("इस Subject में यह Topic पहले से मौजूद है।");return}saveAdminSnapshot("Before topic rename: "+old);const changed=questions.filter(q=>q.subject===sub&&q.topic===old);changed.forEach(q=>q.topic=next);saveLocal();await syncNow(false);renderAdminQuestions();renderTopicManager();$("adminMsg").textContent=`Topic ${old} का नाम ${next} कर दिया गया।`;};
+async function renameQuestionGroup(kind,k){
+ if(!requireAdmin())return;
+ const [sub,oldRaw]=managedKey(k);
+ const oldName=String(oldRaw||"").trim();
+ if(!sub||!oldName){alert("यह "+kind+" नहीं मिला। सूची Refresh करके फिर कोशिश करें।");return}
+ const entered=prompt("नया "+kind+" Name लिखें:",oldName);
+ if(entered===null)return;
+ const next=entered.trim();
+ if(!next){alert(kind+" का नया नाम खाली नहीं हो सकता।");return}
+ if(next===oldName)return;
+ const sameSubject=q=>String(q.subject||"").trim()===String(sub).trim();
+ const sameName=q=>String(q.topic||"").trim()===oldName;
+ const targetExists=questions.some(q=>sameSubject(q)&&String(q.topic||"").trim().toLocaleLowerCase()===next.toLocaleLowerCase()&&!sameName(q));
+ if(targetExists){alert("इस Subject में यह नाम पहले से मौजूद है। पहले से मौजूद Topic/Chapter को Rename करके मिलाया नहीं जाएगा, ताकि प्रश्न आपस में न मिलें।");return}
+ const originals=questions.filter(q=>sameSubject(q)&&sameName(q));
+ if(!originals.length){alert("यह "+kind+" अब उपलब्ध नहीं है। सूची Refresh करके फिर कोशिश करें।");renderTopicManager();renderChapterManager();return}
+ if(!db||!online()||!currentUser){alert("Rename सुरक्षित करने के लिए Internet और Firebase Admin Login जरूरी है। कोई बदलाव नहीं किया गया।");return}
+ const updated=originals.map(q=>({...q,topic:next}));
+ if(updated.some(q=>!q.id)){alert("कुछ प्रश्नों की ID उपलब्ध नहीं है। Rename रोक दिया गया है ताकि डेटा सुरक्षित रहे।");return}
+ if(!confirm(`"${oldName}" का नाम "${next}" करना है? इसके ${updated.length} प्रश्न उसी Subject में सुरक्षित रहेंगे।`))return;
+ saveAdminSnapshot(`Before ${kind.toLowerCase()} rename: ${oldName}`);
+ const committed=[];
+ try{
+  for(let i=0;i<updated.length;i+=450){
+   const batch=cloudFns.writeBatch(db);
+   const chunk=updated.slice(i,i+450);
+   chunk.forEach(q=>batch.set(cloudFns.doc(db,"questions",q.id),q));
+   await batch.commit();
+   committed.push(...chunk);
+  }
+  const byId=new Map(updated.map(q=>[q.id,q]));
+  questions=questions.map(q=>byId.has(q.id)?byId.get(q.id):q);
+  saveLocal();
+  renderAdminQuestions();renderTopicManager();renderChapterManager();
+  const detail=$("topicDetailPanel");
+  if(detail&&!detail.classList.contains("hidden"))openManagedTopic(encodeURIComponent(sub+"|||"+next));
+  const chapterDetail=$("chapterDetailPanel");
+  if(chapterDetail&&!chapterDetail.classList.contains("hidden"))openManagedChapter(encodeURIComponent(sub+"|||"+next));
+  $("adminMsg").textContent=`${kind} "${oldName}" का नाम "${next}" कर दिया गया। ${updated.length} प्रश्न Cloud और इस मोबाइल दोनों में सेव हैं।`;
+ }catch(e){
+  console.error(kind+" rename failed",e);
+  if(committed.length){
+   try{
+    for(let i=0;i<committed.length;i+=450){
+     const batch=cloudFns.writeBatch(db);
+     committed.slice(i,i+450).forEach(changed=>{const original=originals.find(q=>q.id===changed.id);if(original)batch.set(cloudFns.doc(db,"questions",original.id),original)});
+     await batch.commit();
+    }
+   }catch(rollbackError){console.error("Rename rollback failed",rollbackError)}
+  }
+  alert("Rename पूरा नहीं हो पाया। पुराने नाम और प्रश्न सुरक्षित रखे गए हैं। Internet/Firebase जाँचकर दोबारा कोशिश करें।");
+ }
+}
+window.renameManagedTopic=k=>renameQuestionGroup("Topic",k);
 window.duplicateManagedTopic=async k=>{if(!requireAdmin())return;const [sub,top]=managedKey(k),list=questions.filter(q=>q.subject===sub&&q.topic===top);if(!list.length)return;const name=prompt("नई Duplicate Topic का नाम:",top+" (Copy)");if(!name||!name.trim())return;if(questions.some(q=>q.subject===sub&&q.topic===name.trim())){alert("यह Topic पहले से मौजूद है।");return}saveAdminSnapshot("Before duplicate topic: "+top);list.forEach(q=>questions.push({...JSON.parse(JSON.stringify(q)),id:(crypto.randomUUID?crypto.randomUUID():"q_"+Date.now()+Math.random()),topic:name.trim()}));saveLocal();await syncNow(false);renderAdminQuestions();renderTopicManager();};
 window.deleteManagedTopic=async k=>{if(!requireAdmin())return;const [sub,top]=managedKey(k),ids=questions.filter(q=>q.subject===sub&&q.topic===top).map(q=>q.id);if(!confirm(`Topic “${top}” और उसके ${ids.length} Questions को Delete करना है? History Snapshot बनेगा।`))return;saveAdminSnapshot("Before deleting topic: "+top);questions=questions.filter(q=>!(q.subject===sub&&q.topic===top));ids.forEach(id=>selectedQuestionIds.delete(id));saveLocal();if(db&&online())await Promise.allSettled(ids.map(id=>cloudFns.deleteDoc(cloudFns.doc(db,"questions",id))));renderAdminQuestions();renderTopicManager();closeManagedTopic();};
 window.deleteManagedTopicQuestions=async k=>{if(!requireAdmin())return;const [sub,top]=managedKey(k),ids=questions.filter(q=>q.subject===sub&&q.topic===top).map(q=>q.id);if(!ids.length)return;if(!confirm(`Topic “${top}” के सभी ${ids.length} Questions हटाएँ? Topic बना रहेगा।`))return;saveAdminSnapshot("Before deleting all questions: "+top);questions=questions.filter(q=>!(q.subject===sub&&q.topic===top));ids.forEach(id=>selectedQuestionIds.delete(id));saveLocal();if(db&&online())await Promise.allSettled(ids.map(id=>cloudFns.deleteDoc(cloudFns.doc(db,"questions",id))));renderAdminQuestions();renderTopicManager();openManagedTopic(encodeURIComponent(sub+"|||"+top));};
@@ -834,30 +887,7 @@ window.renderChapterManager=()=>{
 };
 window.openManagedChapter=k=>{const [sub,top]=managedKey(k);const panel=$("chapterDetailPanel");if(!panel)return;const list=questions.filter(q=>(q.subject||"")===sub&&(q.topic||"")===top);panel.classList.remove("hidden");panel.innerHTML=`<div class="row" style="align-items:center;justify-content:space-between"><h3>📚 ${esc(top)}</h3><button class="secondary" onclick="closeManagedChapter()">Close</button></div><p class="muted small">${esc(sub)} · ${list.length} Questions</p>`+(list.length?list.map((q,i)=>`<div class="topic-detail-q"><b>${i+1}. ${esc(q.question)}</b><p>A. ${esc(q.options?.[0]||"")} · B. ${esc(q.options?.[1]||"")}<br>C. ${esc(q.options?.[2]||"")} · D. ${esc(q.options?.[3]||"")}</p><div class="q-actions"><button class="secondary" onclick="editQuestion('${q.id}')">Edit</button><button class="danger" onclick="deleteQuestion('${q.id}');openManagedChapter('${encodeURIComponent(sub+'|||'+top)}')">Delete</button></div></div>`).join(""):`<p class='muted'>इस Chapter में अभी कोई प्रश्न नहीं है।</p>`);panel.scrollIntoView({behavior:"smooth",block:"start"});};
 window.closeManagedChapter=()=>$("chapterDetailPanel")?.classList.add("hidden");
-window.renameManagedChapter=async k=>{
- if(!requireAdmin())return;
- const [sub,oldName]=managedKey(k);
- const name=prompt("नया Chapter Name लिखें:",oldName);
- if(name===null)return;
- const next=name.trim();
- if(!next){alert("Chapter का नया नाम खाली नहीं हो सकता।");return}
- if(next===oldName)return;
- if(questions.some(q=>String(q.subject||"")===sub&&String(q.topic||"").trim()===next)){
-  alert("इस Subject में यह Chapter नाम पहले से मौजूद है।");return;
- }
- const matched=questions.filter(q=>String(q.subject||"")===sub&&String(q.topic||"")===oldName);
- if(!matched.length){alert("यह Chapter नहीं मिला। कृपया Chapter Management को Refresh करके फिर कोशिश करें।");renderChapterManager();return}
- saveAdminSnapshot("Before chapter rename: "+oldName);
- matched.forEach(q=>{q.topic=next});
- saveLocal();
- renderAdminQuestions();
- renderTopicManager();
- renderChapterManager();
- const detail=$("chapterDetailPanel");
- if(detail&&!detail.classList.contains("hidden"))openManagedChapter(encodeURIComponent(sub+"|||"+next));
- try{await syncNow(false);$("adminMsg").textContent=`Chapter ${oldName} का नाम ${next} कर दिया गया।`;}
- catch(e){console.error(e);alert("नाम स्थानीय रूप से बदल गया, लेकिन Cloud Sync में समस्या आई। Internet जाँचकर Sync करें।");}
-};
+window.renameManagedChapter=k=>renameQuestionGroup("Chapter",k);
 window.duplicateManagedChapter=k=>duplicateManagedTopic(k);window.startAppendChapterCSV=k=>startAppendTopicCSV(k);window.editManagedChapterQuestions=k=>{openManagedChapter(k);$("chapterDetailPanel")?.scrollIntoView({behavior:"smooth",block:"start"});};window.deleteManagedChapterQuestions=k=>deleteManagedTopicQuestions(k);window.deleteManagedChapter=k=>deleteManagedTopic(k);window.exportManagedChapterCSV=k=>exportManagedTopicCSV(k);
 
 window.exportBackup=()=>{const payload={app:"ITI COPA MASTER",version:2,exportedAt:new Date().toISOString(),questions};let blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});downloadBlob(blob,"iti-copa-master-backup.json")};
