@@ -417,6 +417,31 @@ body.dark-theme .quiz-options .option{border-color:#40516c!important}
  <div style="width:30px;height:30px;border:3px solid #d8e3f5;border-top-color:#2865bd;border-radius:50%;animation:authBootSpin .8s linear infinite"></div>
 </div>
 <style>@keyframes authBootSpin{to{transform:rotate(360deg)}}</style>
+<section id="customPasswordResetPage" aria-labelledby="resetPageTitle" style="display:none;position:fixed;inset:0;z-index:6000;align-items:center;justify-content:center;padding:20px;background:linear-gradient(145deg,#101f3d,#3157d5);font-family:Arial,'Noto Sans Devanagari',sans-serif;overflow:auto">
+ <div style="width:100%;max-width:430px;background:#fff;border-radius:20px;padding:26px 22px;box-shadow:0 18px 55px #07152c55;color:#17233b">
+  <div style="text-align:center;font-size:34px;margin-bottom:8px">🔐</div>
+  <h1 id="resetPageTitle" style="font-size:23px;text-align:center;margin:0 0 7px">ITI COPA MASTER</h1>
+  <h2 id="resetPageHeading" style="font-size:19px;text-align:center;margin:0 0 8px">Reset Your Password</h2>
+  <p id="resetPageSubtitle" style="text-align:center;color:#64748b;font-size:13px;margin:0 0 18px">अपना नया पासवर्ड सेट करें</p>
+  <p id="resetPageLoading" role="status" style="text-align:center;color:#3157d5;font-size:14px">Reset link verify हो रहा है…</p>
+  <div id="resetPageForm" hidden>
+   <p style="font-size:13px;color:#64748b;margin:0 0 14px">Account: <b id="resetAccountEmail" style="color:#17233b;overflow-wrap:anywhere"></b></p>
+   <label for="resetNewPassword" style="font-size:13px;font-weight:700">New Password</label>
+   <input id="resetNewPassword" type="password" autocomplete="new-password" minlength="6" placeholder="कम-से-कम 6 अक्षर" style="width:100%;padding:13px;border:1px solid #ccd6e2;border-radius:10px;margin:7px 0 13px;font-size:16px">
+   <label for="resetConfirmPassword" style="font-size:13px;font-weight:700">Confirm New Password</label>
+   <input id="resetConfirmPassword" type="password" autocomplete="new-password" minlength="6" placeholder="नया Password दोबारा लिखें" style="width:100%;padding:13px;border:1px solid #ccd6e2;border-radius:10px;margin:7px 0 15px;font-size:16px">
+   <button id="resetPasswordSubmit" type="button" onclick="submitCustomPasswordReset()" style="width:100%;padding:14px;border:0;border-radius:10px;background:#13845b;color:white;font-weight:700;font-size:15px">Reset Password</button>
+  </div>
+  <button id="resetEmailActionButton" type="button" onclick="completeCustomEmailAction()" hidden style="width:100%;padding:14px;border:0;border-radius:10px;background:#3157d5;color:white;font-weight:700;font-size:15px">Confirm</button>
+  <p id="resetPageMessage" role="alert" style="display:none;padding:11px;border-radius:9px;background:#fff1f0;color:#b42318;font-size:13px;line-height:1.5"></p>
+  <div id="resetPageSuccess" hidden style="text-align:center;padding:10px 0">
+   <div style="font-size:34px">✅</div><h3 style="color:#13845b;margin:8px 0">Password सफलतापूर्वक बदल गया!</h3>
+   <p style="font-size:13px;color:#64748b">अब नए Password से ITI COPA MASTER में Login करें।</p>
+   <a href="./" style="display:block;text-decoration:none;text-align:center;padding:13px;border-radius:10px;background:#3157d5;color:white;font-weight:700">Back to Login</a>
+  </div>
+  <p style="font-size:11px;color:#94a3b8;text-align:center;margin:18px 0 0">आपका Password Firebase Authentication द्वारा सुरक्षित रखा जाता है।</p>
+ </div>
+</section>
 <header class="app-header"><button id="globalBackBtn" class="global-back-btn hidden" type="button" onclick="globalGoBack()" aria-label="Back" title="Back">←</button><div class="brand"><h1>🎓 ITI COPA MASTER</h1><p>MCQ TEST</p></div><div class="menu-wrap"><button class="menu-trigger" aria-label="More options" aria-expanded="false" onclick="toggleMoreMenu(event)">⋮</button><div id="moreMenu" class="more-menu hidden">
  <div class="menu-language"><label for="languageSelect">🌐 Language / भाषा</label><select id="languageSelect" onchange="setAppLanguage(this.value)"><option value="hi">हिंदी</option><option value="en">English</option></select></div>
  <button id="accountLoginMenuItem" onclick="menuAction('account')">👤 Account / Login</button>
@@ -475,7 +500,7 @@ body.dark-theme .quiz-options .option{border-color:#40516c!important}
  <div class="quiz-topbar"><div class="quiz-title-wrap"><button class="quiz-back-btn" type="button" onclick="exitTest()" aria-label="Back to topics" title="Back to topics">‹</button><b id="quizTopSubject">COPA Theory</b></div><span id="timer">08:45</span></div>
  <div class="quiz-content"><div class="question-meta"><span id="qNo">Question 1 of 20</span><span id="percentDone">5%</span></div><div class="progress"><span id="progress"></span></div>
  <div id="qText" class="question question-panel"></div><div id="options" class="quiz-options"></div><div id="feedback" class="muted"></div></div>
- <div class="quiz-actions"><button class="review-btn secondary" id="prevQuestionBtn" onclick="prevQuestion()" data-i18n="previous">Previous</button><button class="next-btn" onclick="nextQuestion()" data-i18n="next">Next</button><button class="submit-quiz" onclick="confirmFinishTest()" data-i18n="submitTest">Submit Test</button></div>
+ <div class="quiz-actions"><button class="review-btn secondary" id="prevQuestionBtn" onclick="prevQuestion()" data-i18n="previous">Previous</button><button class="next-btn" onclick="nextQuestion()" data-i18n="next">Next</button><button class="submit-quiz" onclick="finishTest()" data-i18n="submitTest">Submit Test</button></div>
 </section>
 <section id="result" class="screen hidden result-screen">
  <div class="result-topbar"><span data-i18n="testResult">Test Result</span></div>
@@ -618,7 +643,7 @@ const firebaseConfig = {
 };
 const FIREBASE_READY = true;
 const ADMIN_EMAIL="surajksaniya@gmail.com";
-let auth=null, db=null, cloudFns=null, currentUser=null, offlineAdmin=false, onlineAdmin=false, adminLoginPending=false;
+let auth=null, db=null, cloudFns=null, currentUser=null, offlineAdmin=false, onlineAdmin=false, adminLoginPending=false, activePasswordResetCode=null, activeEmailActionCode=null, activeEmailActionMode=null;
 function updateStudentMenu(){
  const loggedIn=!!currentUser;
  const accountItem=document.getElementById("accountLoginMenuItem");
@@ -642,6 +667,52 @@ try{
   await authMod.setPersistence(auth,authMod.browserLocalPersistence);
  }
  cloudFns={...authMod,...storeMod};
+ // Custom password-reset action handler. Firebase appends mode and oobCode to this page URL.
+ const resetParams=new URLSearchParams(window.location.search);
+ const actionMode=resetParams.get("mode");
+ if(["resetPassword","verifyEmail","recoverEmail"].includes(actionMode)){
+  const resetPage=document.getElementById("customPasswordResetPage");
+  const bootScreen=document.getElementById("authBootScreen");
+  if(resetPage)resetPage.style.display="flex";
+  if(bootScreen)bootScreen.style.display="none";
+  document.body.style.overflow="hidden";
+  const actionCode=resetParams.get("oobCode");
+  const loading=document.getElementById("resetPageLoading");
+  const message=document.getElementById("resetPageMessage");
+  if(!actionCode){
+   if(loading)loading.style.display="none";
+   if(message){message.style.display="block";message.textContent="लिंक अधूरा है। कृपया नया ईमेल मँगवाएँ।";}
+  }else{
+   try{
+    if(actionMode==="resetPassword"){
+     const resetEmail=await authMod.verifyPasswordResetCode(auth,actionCode);
+     activePasswordResetCode=actionCode;
+     document.getElementById("resetPageHeading").textContent="Reset Your Password";
+     document.getElementById("resetPageSubtitle").textContent="अपना नया पासवर्ड सेट करें";
+     document.getElementById("resetAccountEmail").textContent=resetEmail;
+     document.getElementById("resetPageForm").hidden=false;
+    }else{
+     const actionInfo=await authMod.checkActionCode(auth,actionCode);
+     activeEmailActionCode=actionCode;
+     activeEmailActionMode=actionMode;
+     document.getElementById("resetPageHeading").textContent=actionMode==="verifyEmail"?"Verify Email Address":"Confirm Email Change";
+     document.getElementById("resetPageSubtitle").textContent=actionInfo.data?.email||"अपनी ईमेल कार्रवाई की पुष्टि करें";
+     const actionButton=document.getElementById("resetEmailActionButton");
+     actionButton.textContent=actionMode==="verifyEmail"?"Verify Email":"Confirm Email Change";
+     actionButton.hidden=false;
+    }
+    if(loading)loading.style.display="none";
+   }catch(resetError){
+    console.error("Firebase email action code verification failed",resetError);
+    if(loading)loading.style.display="none";
+    if(message){
+     const resetErrors={"auth/expired-action-code":"यह लिंक expire हो चुका है। कृपया नया ईमेल मँगवाएँ।","auth/invalid-action-code":"यह लिंक अमान्य है या पहले इस्तेमाल हो चुका है। नया ईमेल मँगवाएँ।","auth/user-disabled":"यह अकाउंट बंद है। Admin से संपर्क करें।","auth/user-not-found":"इस लिंक से जुड़ा अकाउंट नहीं मिला।"};
+     message.style.display="block";
+     message.textContent=resetErrors[resetError.code]||("लिंक verify नहीं हुआ: "+(resetError.message||"कृपया नया ईमेल मँगवाएँ।"));
+    }
+   }
+  }
+ }
  authMod.onAuthStateChanged(auth,async user=>{
   currentUser=user;
   const boot=document.getElementById("authBootScreen");
@@ -856,7 +927,6 @@ window.choose=i=>{if(finished)return;answers[index]=i;renderQuestion()};
 window.nextQuestion=()=>{if(index<quiz.length-1){index++;renderQuestion()}else alert("यह अंतिम प्रश्न है। Submit Test दबाएँ।")};
 window.prevQuestion=()=>{if(index>0){index--;renderQuestion()}};
 window.exitTest=()=>{if(finished){globalGoBack();return}if(!confirm("क्या आप टेस्ट से बाहर जाना चाहते हैं? अभी तक के उत्तर और टेस्ट प्रगति सेव नहीं होंगे।"))return;clearInterval(timerId);timerId=null;answers={};quiz=[];index=0;finished=false;finalResult=null;const origin=testOriginScreen&&$(testOriginScreen)?testOriginScreen:"topics";if(screenHistory[screenHistory.length-1]===origin)screenHistory.pop();paintScreen(origin)};
-window.confirmFinishTest=()=>{if(finished||!quiz.length)return;if(!confirm("क्या आप वाकई टेस्ट सबमिट करना चाहते हैं?\nSubmit करने के बाद आप अपने उत्तर नहीं बदल पाएँगे।"))return;finishTest()};
 window.finishTest=async()=>{if(finished||!quiz.length)return;finished=true;clearInterval(timerId);let correct=0,wrong=0,unanswered=0,topicStats={};quiz.forEach((q,i)=>{topicStats[q.topic]=topicStats[q.topic]||{correct:0,total:0};topicStats[q.topic].total++;if(answers[i]===undefined)unanswered++;else if(answers[i]===q.correct){correct++;topicStats[q.topic].correct++}else wrong++});let score=correct*2;let total=quiz.length;let maxScore=total*2;let pct=maxScore?score/maxScore*100:0;let accuracy=total?Math.round(correct/total*100):0;let weakest=Object.entries(topicStats).sort((a,b)=>(a[1].correct/a[1].total)-(b[1].correct/b[1].total))[0];
 // अंतिम परिणाम एक बार तैयार होता है; इसके बाद इसी टेस्ट के उत्तर/स्कोर नहीं बदले जा सकते।
 finalResult=Object.freeze({correct,wrong,unanswered,score,total,maxScore,pct,accuracy,subject,topic,weakTopic:weakest?weakest[0]:"No weak topic found",date:new Date().toLocaleString(),reviewItems:quiz.map((q,i)=>({question:q.question,options:[...(q.options||[])],correct:q.correct,selected:answers[i]===undefined?null:answers[i],explanation:q.explanation||""}))});
@@ -911,6 +981,47 @@ window.submitStudentAuth=async()=>{
  }catch(e){console.error(e);const map={"auth/email-already-in-use":"यह Email पहले से Registered है।","auth/invalid-email":"Email सही नहीं है।","auth/weak-password":"Password मजबूत रखें (कम-से-कम 6 अक्षर)।","auth/invalid-credential":"Email या Password गलत है।","auth/network-request-failed":"Internet connection जाँचें।"};msg.textContent=map[e.code]||('Login/Signup नहीं हो पाया: '+e.message);}
 };
 window.resetStudentPassword=async()=>{const email=$('authEmail').value.trim().toLowerCase(),msg=$('authMessage');if(!email){msg.textContent='पहले Registered Email लिखें।';$('authEmail').focus();return;}if(!auth||!cloudFns){msg.textContent='Firebase कनेक्ट नहीं है। Internet और Firebase configuration जाँचें।';return;}try{await cloudFns.sendPasswordResetEmail(auth,email);msg.textContent='Password reset link भेज दिया गया है। Inbox और Spam/Junk folder जाँचें। Link खोलकर नया Password Save करें।';}catch(e){const map={'auth/invalid-email':'Email address सही नहीं है।','auth/user-not-found':'इस Email से कोई अकाउंट नहीं मिला।','auth/too-many-requests':'बहुत अधिक प्रयास हुए हैं। कुछ देर बाद दोबारा कोशिश करें।','auth/network-request-failed':'Internet connection जाँचें।','auth/unauthorized-continue-uri':'Firebase Console में Authorized domains / reset URL configuration जाँचें।'};msg.textContent=map[e.code]||('Reset Email नहीं भेजा गया: '+(e.message||'Unknown error'));}};
+window.submitCustomPasswordReset=async()=>{
+ const password=document.getElementById("resetNewPassword").value;
+ const confirmPassword=document.getElementById("resetConfirmPassword").value;
+ const message=document.getElementById("resetPageMessage");
+ const submit=document.getElementById("resetPasswordSubmit");
+ if(!activePasswordResetCode){message.style.display="block";message.textContent="Reset Link verify नहीं हुआ। नया Reset Link मँगवाएँ।";return;}
+ if(password.length<6){message.style.display="block";message.textContent="Password कम-से-कम 6 अक्षर का होना चाहिए।";return;}
+ if(password!==confirmPassword){message.style.display="block";message.textContent="दोनों Password एक जैसे नहीं हैं।";return;}
+ message.style.display="none";submit.disabled=true;submit.textContent="Password सेव हो रहा है…";
+ try{
+  await cloudFns.confirmPasswordReset(auth,activePasswordResetCode,password);
+  activePasswordResetCode=null;
+  document.getElementById("resetPageForm").hidden=true;
+  document.getElementById("resetPageSuccess").hidden=false;
+  document.getElementById("resetNewPassword").value="";
+  document.getElementById("resetConfirmPassword").value="";
+ }catch(e){
+  console.error("Password reset confirmation failed",e);
+  const resetErrors={"auth/expired-action-code":"यह Reset Link expire हो गया है। नया Reset Link मँगवाएँ।","auth/invalid-action-code":"यह Reset Link अमान्य या पहले इस्तेमाल हो चुका है। नया Reset Link मँगवाएँ।","auth/weak-password":"Password बहुत कमजोर है। थोड़ा मजबूत Password डालें।","auth/user-disabled":"यह अकाउंट बंद है। Admin से संपर्क करें।","auth/network-request-failed":"Internet कनेक्शन जाँचें और फिर कोशिश करें।"};
+  message.style.display="block";message.textContent=resetErrors[e.code]||("Password बदल नहीं पाया: "+(e.message||"फिर कोशिश करें।"));
+  submit.disabled=false;submit.textContent="Reset Password";
+ }
+};
+window.completeCustomEmailAction=async()=>{
+ const button=document.getElementById("resetEmailActionButton");
+ const message=document.getElementById("resetPageMessage");
+ if(!activeEmailActionCode||!activeEmailActionMode){message.style.display="block";message.textContent="यह ईमेल लिंक उपलब्ध नहीं है। नया ईमेल मँगवाएँ।";return;}
+ button.disabled=true;button.textContent="Processing…";
+ try{
+  await cloudFns.applyActionCode(auth,activeEmailActionCode);
+  activeEmailActionCode=null;activeEmailActionMode=null;
+  button.hidden=true;
+  document.getElementById("resetPageSuccess").hidden=false;
+  document.getElementById("resetPageSuccess").querySelector("h3").textContent="ईमेल कार्रवाई सफलतापूर्वक पूरी हुई!";
+  document.getElementById("resetPageSuccess").querySelector("p").textContent="आपकी ईमेल जानकारी अपडेट हो गई है।";
+ }catch(e){
+  console.error("Firebase email action failed",e);
+  message.style.display="block";message.textContent=e.code==="auth/expired-action-code"||e.code==="auth/invalid-action-code"?"यह लिंक expire हो गया है या पहले इस्तेमाल हो चुका है। नया ईमेल मँगवाएँ।":"ईमेल कार्रवाई पूरी नहीं हुई: "+(e.message||"फिर कोशिश करें।");
+  button.disabled=false;button.textContent="फिर कोशिश करें";
+ }
+};
 window.studentSignOut=async()=>{if(auth&&currentUser){await cloudFns.signOut(auth);}else{currentUser=null;updateStudentMenu();show("authGate");}};
 async function loadStudentCloudProfile(){if(!currentUser||!db)return;try{const snap=await cloudFns.getDoc(cloudFns.doc(db,'users',currentUser.uid));if(snap.exists()){const d=snap.data();if($('studentName'))$('studentName').value=d.name||currentUser.displayName||'';if($('studentInstitute'))$('studentInstitute').value=d.institute||'';}else if(currentUser.displayName){$('studentName').value=currentUser.displayName;}}catch(e){console.warn('Profile read failed',e);}}
 function openOfflineAdmin(){const msg=$("loginMsg");if(msg)msg.textContent="Offline Admin Login बंद है। सुरक्षा के लिए Admin को Firebase Email और Password से Login करना होगा।";return false;}
