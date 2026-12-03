@@ -656,6 +656,10 @@ try{
    if(adminLoginPending) return;
    if(typeof show==="function") show("home");
    await loadStudentCloudProfile();
+   // Download the shared question bank after every successful student/admin
+   // session so a newly installed device does not depend on localStorage.
+   // pullCloud keeps the local/demo bank intact if the cloud collection is empty.
+   if(typeof pullCloud === "function") await pullCloud({quiet:true});
   }else{
    onlineAdmin=false;
    if(typeof updateAdminMenu==="function") updateAdminMenu();
@@ -1148,7 +1152,34 @@ window.exportBackup=()=>{const payload={app:"ITI COPA MASTER",version:2,exported
 window.importBackupFile=async event=>{if(!requireAdmin())return;const f=event.target.files&&event.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!data||data.app!=="ITI COPA MASTER"||!Array.isArray(data.questions))throw new Error("यह ITI COPA MASTER की वैध Backup JSON फाइल नहीं है।");const valid=data.questions.every(q=>q&&typeof q.question==="string"&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(Number(q.correct))&&Number(q.correct)>=0&&Number(q.correct)<=3);if(!valid)throw new Error("Backup में कुछ प्रश्नों का Format सही नहीं है।");if(!confirm(`${data.questions.length} प्रश्न Restore करने से वर्तमान Question Bank बदल जाएगा। पहले वर्तमान डेटा का Snapshot सुरक्षित होगा। जारी रखें?`))return;saveAdminSnapshot("Before importing backup");questions=data.questions.map(q=>({...q,id:q.id||("q_"+Date.now()+"_"+Math.random().toString(36).slice(2))}));selectedQuestionIds.clear();saveLocal();await syncNow(false);renderAdminQuestions();$("adminMsg").textContent=data.questions.length+" प्रश्न Backup से Restore हुए।";alert("Backup Restore सफल रहा।")}catch(e){alert("Backup Restore नहीं हुआ: "+e.message)}finally{event.target.value=""}};
 function downloadBlob(blob,name){let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
 window.syncNow=async(showMsg=true)=>{if(!db||!online()){if(showMsg)alert("Cloud sync के लिए Firebase configure और internet जरूरी है।");return}if(!currentUser){if(showMsg)alert("Admin login जरूरी है।");return}try{const chunks=[];for(let i=0;i<questions.length;i+=450)chunks.push(questions.slice(i,i+450));for(let i=0;i<chunks.length;i+=3){await Promise.all(chunks.slice(i,i+3).map(group=>{const batch=cloudFns.writeBatch(db);group.forEach(q=>batch.set(cloudFns.doc(db,"questions",q.id),q));return batch.commit()}))}if(showMsg)alert("Cloud sync complete · "+questions.length+" questions")}catch(e){console.error("Cloud sync failed",e);alert("Sync error: "+e.message)}};
-async function pullCloud(){if(!db||!online()||!currentUser)return;try{let snap=await cloudFns.getDocs(cloudFns.collection(db,"questions"));let cloud=snap.docs.map(d=>d.data());if(cloud.length){questions=cloud;saveLocal()}renderAdminQuestions();if($("syncStatus"))$("syncStatus").textContent="Cloud questions synced: "+questions.length}catch(e){console.warn(e)}}
+async function pullCloud(options={}){
+ const quiet=!!options.quiet;
+ if(!db||!cloudFns||!online()||!currentUser){
+  if(!quiet&&$("syncStatus"))$("syncStatus").textContent="Cloud sync के लिए Login और Internet जरूरी है।";
+  return false;
+ }
+ try{
+  const snap=await cloudFns.getDocs(cloudFns.collection(db,"questions"));
+  const cloud=snap.docs.map(d=>d.data()).filter(q=>q&&typeof q.question==="string"&&Array.isArray(q.options));
+  if(cloud.length){
+   questions=cloud;
+   saveLocal();
+  }
+  if(typeof renderAdminQuestions==="function")renderAdminQuestions();
+  const status=$("syncStatus");
+  if(status)status.textContent=cloud.length
+    ? `Cloud से ${cloud.length} प्रश्न डाउनलोड हुए।`
+    : "Cloud Question Bank खाली है; इस डिवाइस के स्थानीय प्रश्न सुरक्षित रखे गए हैं।";
+  console.info("Cloud question download complete:",cloud.length);
+  return true;
+ }catch(e){
+  console.error("Cloud question download failed:",e);
+  const status=$("syncStatus");
+  if(status)status.textContent="Cloud Sync Error: "+(e.code||e.message||"Unknown error");
+  if(!quiet)alert("Firebase से Questions डाउनलोड नहीं हुए। कृपया Firestore Rules और Login जाँचें।\n"+(e.code||e.message||"Unknown error"));
+  return false;
+ }
+}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function formatTime(s){return Math.floor(s/60).toString().padStart(2,"0")+":"+Math.max(0,s%60).toString().padStart(2,"0")}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
