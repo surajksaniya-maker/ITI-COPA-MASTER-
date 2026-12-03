@@ -1,9 +1,16 @@
 <!DOCTYPE html>
 <html lang="hi">
+<head>
 <link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./iti-copa-icon.svg">
+<meta name="description" content="ITI COPA Master — COPA Trade Theory और Employability Skills की तैयारी, अभ्यास और MCQ टेस्ट।">
+<meta name="application-name" content="ITI COPA Master">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#12345a">
+<meta name="theme-color" content="#123b70">
 <title>ITI COPA MASTER</title>
 <style>
 :root{--navy:#12345a;--blue:#1769aa;--bg:#f3f6fb;--card:#fff;--text:#172334;--muted:#64748b;--green:#16834a;--red:#c0392b}
@@ -311,6 +318,97 @@ input:focus,select:focus,textarea:focus{outline:3px solid #246bce20;border-color
 
 .auth-locked .app-header,.auth-locked .bottom-nav{display:none!important}
 </style>
+
+<style id="ultra-premium-finish">
+:root{
+  color-scheme:light;
+  --copa-focus:#79aaff;
+}
+html{scroll-padding-top:18px}
+body{min-height:100vh}
+button,.btn,.subject-card,.topic-list-item,.history-test-card{
+  -webkit-user-select:none;user-select:none;
+}
+button:focus-visible,.btn:focus-visible,[role="button"]:focus-visible{
+  outline:3px solid var(--copa-focus)!important;outline-offset:3px!important;
+}
+.card,.auth-card,.profile-panel-card,.history-test-card,.admin-subcard{
+  transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease;
+}
+.daily-card,.profile-hero,.history-hero,.score-card,.admin-hero{
+  isolation:isolate;
+}
+.bottom-nav{
+  padding-bottom:calc(7px + env(safe-area-inset-bottom))!important;
+}
+.quiz-actions,.result-actions{
+  padding-bottom:calc(16px + env(safe-area-inset-bottom))!important;
+}
+.topic-start-bar{
+  padding-bottom:calc(14px + env(safe-area-inset-bottom))!important;
+}
+body.dark-theme{
+  color-scheme:dark;
+}
+body.dark-theme .daily-card,
+body.dark-theme .profile-panel-card,
+body.dark-theme .profile-metrics article,
+body.dark-theme .history-test-card,
+body.dark-theme .history-stat,
+body.dark-theme .history-empty,
+body.dark-theme .result-stats div,
+body.dark-theme .history-review-question{
+  background:#1b2a40!important;border-color:#344863!important;color:#e8efff!important;
+}
+body.dark-theme .daily-card h2,
+body.dark-theme .section-heading,
+body.dark-theme .subject-card b,
+body.dark-theme .profile-section-title h3,
+body.dark-theme .profile-card-heading h3,
+body.dark-theme .history-section-head h2,
+body.dark-theme .history-test-card h3,
+body.dark-theme .history-review-question h3{
+  color:#eaf1ff!important;
+}
+body.dark-theme .daily-card p,
+body.dark-theme .subject-card small,
+body.dark-theme .history-date,
+body.dark-theme .history-stat small{
+  color:#aebbd0!important;
+}
+body.dark-theme .subject-card{
+  background:#1b2a40!important;border-color:#344863!important;color:#eaf1ff!important;
+}
+body.dark-theme .practice-grid button{
+  background:#1b2a40!important;color:#eaf1ff!important;border-color:#344863!important;
+}
+body.dark-theme .quiz-screen,
+body.dark-theme .result-screen,
+body.dark-theme .result-content,
+body.dark-theme #history,
+body.dark-theme #profilePanel{
+  background:#101827!important;
+}
+body.dark-theme .question-panel,
+body.dark-theme .quiz-options .option,
+body.dark-theme .result-actions,
+body.dark-theme .quiz-actions{
+  background:#1b2a40!important;color:#eaf1ff!important;
+}
+body.dark-theme .quiz-options .option{border-color:#40516c!important}
+@media(hover:hover){
+  .card:hover,.profile-panel-card:hover,.history-test-card:hover{
+    box-shadow:0 14px 32px rgba(25,55,105,.12);
+  }
+}
+@media(max-width:520px){
+  input,select,textarea{font-size:16px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+
 </head>
 <body>
 <div id="authBootScreen" role="status" aria-live="polite" style="position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#f4f7fc;color:#203b70;font-family:inherit">
@@ -632,11 +730,54 @@ let activeTopicNames=[];
 const topicLockId=(sub,top)=>encodeURIComponent(String(sub||'')+'|||'+String(top||''));
 const topicLockCache=new Map();
 function topicLockKey(sub,top){return String(sub||'')+'|||'+String(top||'')}
-function topicLockButton(sub,top){const locked=topicLockCache.get(topicLockKey(sub,top))===true;return `<button class="${locked?'success':'secondary'}" onclick="setTopicLock('${topicLockId(sub,top)}',${!locked})">${locked?'🔓 Unlock':'🔒 Lock'}</button>`;}
-async function getTopicLock(sub,top){if(!db||!cloudFns)return {locked:false};try{const snap=await cloudFns.getDoc(cloudFns.doc(db,"topicLocks",topicLockId(sub,top)));const data=snap.exists()?snap.data():{locked:false};topicLockCache.set(topicLockKey(sub,top),!!data.locked);return data}catch(e){console.warn("Topic lock read failed",e);return {locked:false,readError:true}}}
-window.loadTestLockManager=async()=>{if(!requireAdmin()||!db||!cloudFns)return;const a=$("topicLockList"),b=$("liveLockList");a.innerHTML="<p class='muted'>लोड हो रहा है...</p>";b.innerHTML="<p class='muted'>लोड हो रहा है...</p>";try{const groups=[...new Map(questions.map(q=>{const sub=q.subject||"",top=q.chapter||q.topic||"";return [sub+"|||"+top,{sub,top}]})).values()];const topicRows=await Promise.all(groups.map(async g=>({...g,...await getTopicLock(g.sub,g.top)})));renderTopicManager();renderChapterManager();a.innerHTML=topicRows.length?topicRows.map(g=>`<div class="admin-question-card"><b>${esc(g.sub)} · ${esc(g.top)}</b><p class="muted small">${g.locked?"🔒 Locked":"🔓 Unlocked"}</p>${topicLockButton(g.sub,g.top)}</div>`).join(""):"<p class='muted'>कोई Topic उपलब्ध नहीं है।</p>";const live=await cloudFns.getDocs(cloudFns.collection(db,"liveTests"));const tests=live.docs.map(d=>({id:d.id,...d.data()}));b.innerHTML=tests.length?tests.map(t=>`<div class="admin-question-card"><b>${esc(t.title||"Live Test")}</b><p class="muted small">${t.locked?"🔒 Locked":"🔓 Unlocked"}</p><button class="${t.locked?"success":"danger"}" onclick="setLiveTestLock('${t.id}',${!t.locked})">${t.locked?"Unlock Test":"Lock Test"}</button></div>`).join(""):"<p class='muted'>कोई Live Test उपलब्ध नहीं है।</p>";}catch(e){a.innerHTML="<p class='muted'>Lock status लोड नहीं हुआ: "+esc(e.message)+"</p>"}}
-window.setTopicLock=async(encoded,locked)=>{if(!requireAdmin()||!db||!cloudFns)return;try{const key=decodeURIComponent(encoded),[sub,top]=key.split("|||"),data={subject:sub,topic:top,locked,updatedAt:Date.now(),updatedBy:currentUser.uid};await cloudFns.setDoc(cloudFns.doc(db,"topicLocks",topicLockId(sub,top)),data);topicLockCache.set(topicLockKey(sub,top),locked);$("testLockMsg").textContent=top+" "+(locked?"Lock":"Unlock")+" हो गया।";renderTopicManager();renderChapterManager();loadTestLockManager()}catch(e){$("testLockMsg").textContent="बदलाव सेव नहीं हुआ: "+e.message}};
-window.setLiveTestLock=async(id,locked)=>{if(!requireAdmin()||!db||!cloudFns)return;try{await cloudFns.updateDoc(cloudFns.doc(db,"liveTests",id),{locked,lockUpdatedAt:Date.now(),lockUpdatedBy:currentUser.uid});$("testLockMsg").textContent="Live Test "+(locked?"Lock":"Unlock")+" हो गया।";loadTestLockManager();loadAdminLiveTests()}catch(e){$("testLockMsg").textContent="बदलाव सेव नहीं हुआ: "+e.message}};
+function topicLockButton(sub,top){const locked=topicLockCache.get(topicLockKey(sub,top))===true;return `<button class="${locked?'success':'secondary'}" data-lock-key="${esc(topicLockKey(sub,top))}" onclick="setTopicLock('${topicLockId(sub,top)}',${!locked},this)">${locked?'🔓 Unlock':'🔒 Lock'}</button>`;}
+async function getTopicLock(sub,top){if(!db||!cloudFns)return {locked:false,readError:true};try{const snap=await cloudFns.getDoc(cloudFns.doc(db,"topicLocks",topicLockId(sub,top)));const data=snap.exists()?snap.data():{locked:false};topicLockCache.set(topicLockKey(sub,top),!!data.locked);return data}catch(e){console.warn("Topic lock read failed",e);return {locked:false,readError:true}}}
+window.loadTestLockManager=async()=>{
+ if(!requireAdmin()||!db||!cloudFns)return;
+ const a=$("topicLockList"),b=$("liveLockList");
+ if(a)a.innerHTML="<p class='muted'>लोड हो रहा है...</p>";
+ if(b)b.innerHTML="<p class='muted'>लोड हो रहा है...</p>";
+ try{
+  // One collection read replaces one Firestore read per Topic/Chapter.
+  const lockSnap=await cloudFns.getDocs(cloudFns.collection(db,"topicLocks"));
+  const lockByKey=new Map();
+  lockSnap.docs.forEach(d=>{const x=d.data()||{};const k=topicLockKey(x.subject||"",x.topic||"");lockByKey.set(k,!!x.locked);topicLockCache.set(k,!!x.locked)});
+  const topicGroups=new Map(),chapterGroups=new Map();
+  questions.forEach(q=>{
+   const sub=q.subject||"",topicName=q.topic||q.chapter||"",chapterName=q.chapter||q.topic||"";
+   if(topicName)topicGroups.set(topicLockKey(sub,topicName),{sub,top:topicName,kind:"Topic"});
+   if(chapterName)chapterGroups.set(topicLockKey(sub,chapterName),{sub,top:chapterName,kind:"Chapter"});
+  });
+  const groups=[...topicGroups.values(),...Array.from(chapterGroups.values()).filter(g=>!topicGroups.has(topicLockKey(g.sub,g.top)))];
+  if(a)a.innerHTML=groups.length?groups.map(g=>{const locked=lockByKey.get(topicLockKey(g.sub,g.top))===true;return `<div class="admin-question-card"><b>${esc(g.kind)} · ${esc(g.sub)} · ${esc(g.top)}</b><p class="muted small" data-lock-status="${esc(topicLockKey(g.sub,g.top))}">${locked?"🔒 Locked":"🔓 Unlocked"}</p>${topicLockButton(g.sub,g.top)}</div>`}).join(""):"<p class='muted'>कोई Topic/Chapter उपलब्ध नहीं है।</p>";
+  const live=await cloudFns.getDocs(cloudFns.collection(db,"liveTests"));
+  const tests=live.docs.map(d=>({id:d.id,...d.data()}));
+  if(b)b.innerHTML=tests.length?tests.map(t=>`<div class="admin-question-card"><b>${esc(t.title||"Live Test")}</b><p class="muted small" data-live-lock-status="${esc(t.id)}">${t.locked?"🔒 Locked":"🔓 Unlocked"}</p><button data-live-lock-id="${esc(t.id)}" class="${t.locked?"success":"danger"}" onclick="setLiveTestLock('${t.id}',${!t.locked},this)">${t.locked?"Unlock Test":"Lock Test"}</button></div>`).join(""):"<p class='muted'>कोई Live Test उपलब्ध नहीं है।</p>";
+  renderTopicManager();renderChapterManager();
+ }catch(e){console.error("Lock manager load failed",e);if(a)a.innerHTML="<p class='muted'>Lock status लोड नहीं हुआ: "+esc(e.message)+"</p>";if(b)b.innerHTML="<p class='muted'>Live Test Lock लोड नहीं हुआ।</p>"}
+};
+window.setTopicLock=async(encoded,locked,button)=>{
+ if(!requireAdmin()||!db||!cloudFns)return;
+ const key=decodeURIComponent(encoded),parts=key.split("|||"),sub=parts[0]||"",top=parts.slice(1).join("|||")||"";
+ if(button){button.disabled=true;button.textContent="Saving…"}
+ try{
+  await cloudFns.setDoc(cloudFns.doc(db,"topicLocks",topicLockId(sub,top)),{subject:sub,topic:top,locked,updatedAt:Date.now(),updatedBy:currentUser.uid},{merge:true});
+  topicLockCache.set(topicLockKey(sub,top),locked);
+  document.querySelectorAll('[data-lock-key]').forEach(el=>{if(el.dataset.lockKey===topicLockKey(sub,top)){el.disabled=false;el.textContent=locked?"🔓 Unlock":"🔒 Lock";el.className=locked?"success":"secondary";el.setAttribute("onclick",`setTopicLock('${topicLockId(sub,top)}',${!locked},this)`)}});
+  document.querySelectorAll('[data-lock-status]').forEach(el=>{if(el.dataset.lockStatus===topicLockKey(sub,top))el.textContent=locked?"🔒 Locked":"🔓 Unlocked"});
+  const msg=$("testLockMsg");if(msg)msg.textContent=top+" "+(locked?"Lock":"Unlock")+" हो गया।";
+ }catch(e){if(button){button.disabled=false;button.textContent=locked?"🔒 Lock":"🔓 Unlock"}const msg=$("testLockMsg");if(msg)msg.textContent="बदलाव सेव नहीं हुआ: "+e.message;console.error(e)}
+};
+window.setLiveTestLock=async(id,locked,button)=>{
+ if(!requireAdmin()||!db||!cloudFns)return;
+ if(button){button.disabled=true;button.textContent="Saving…"}
+ try{
+  await cloudFns.updateDoc(cloudFns.doc(db,"liveTests",id),{locked,lockUpdatedAt:Date.now(),lockUpdatedBy:currentUser.uid});
+  document.querySelectorAll('[data-live-lock-id]').forEach(el=>{if(el.dataset.liveLockId===id){el.disabled=false;el.textContent=locked?"Unlock Test":"Lock Test";el.className=locked?"success":"danger";el.setAttribute("onclick",`setLiveTestLock('${id}',${!locked},this)`)}});
+  document.querySelectorAll('[data-live-lock-status]').forEach(el=>{if(el.dataset.liveLockStatus===id)el.textContent=locked?"🔒 Locked":"🔓 Unlocked"});
+  const msg=$("testLockMsg");if(msg)msg.textContent="Live Test "+(locked?"Lock":"Unlock")+" हो गया।";
+ }catch(e){if(button){button.disabled=false;button.textContent=locked?"Lock Test":"Unlock Test"}const msg=$("testLockMsg");if(msg)msg.textContent="बदलाव सेव नहीं हुआ: "+e.message;console.error(e)}
+};
 window.renderTopicList=()=>{
  const list=$("topicList"); if(!list)return;
  const search=($("topicSearch")?.value||"").trim().toLocaleLowerCase();
@@ -644,12 +785,12 @@ window.renderTopicList=()=>{
  const visible=activeTopicNames.filter(t=>t.toLocaleLowerCase().includes(search));
  if(!activeTopicNames.length){list.innerHTML="<p class='topic-empty'>अभी इस विषय में प्रश्न नहीं हैं। Admin Panel से प्रश्न जोड़ें।</p>";return}
  if(!visible.length){list.innerHTML=`<p class='topic-empty'>कोई ${window.subjectChooserKind==="chapter"?"Chapter":"Topic"} नहीं मिला। दूसरा नाम लिखकर खोजें।</p>`;return}
- list.innerHTML=visible.map((t,i)=>{const count=questions.filter(q=>(subject==="Monthly Test"?/^Monthly Test\s*:/i.test(q.topic||""):q.subject===subject)&&(q.chapter||q.topic)===t).length;return `<label class="topic-list-item"><input type="radio" name="topic" value="${esc(t)}" ${selected===t?"checked":""}><span class="topic-number">${i+1}</span><span class="topic-title">${esc(t)}</span><span class="topic-count">${count} प्रश्न</span></label>`}).join("");
+ list.innerHTML=visible.map((t,i)=>{const chapterMode=window.subjectChooserKind==="chapter";const count=questions.filter(q=>(subject==="Monthly Test"?/^Monthly Test\s*:/i.test(q.topic||""):q.subject===subject)&&(chapterMode?(q.chapter||q.topic): (q.topic||q.chapter))===t).length;return `<label class="topic-list-item"><input type="radio" name="topic" value="${esc(t)}" ${selected===t?"checked":""}><span class="topic-number">${i+1}</span><span class="topic-title">${esc(t)}</span><span class="topic-count">${count} प्रश्न</span></label>`}).join("");
 };
-window.openSubject=s=>{subject=s;$("subjectName").textContent=s;const chapterMode=window.subjectChooserKind==="chapter";$("chapterTopicHeading").textContent=chapterMode?"Choose Chapter":"Choose Topic";$("topicSearch").placeholder=chapterMode?"Search chapters...":"Search topics...";$("topicSearch").setAttribute("aria-label",chapterMode?"Search chapters":"Search topics");activeTopicNames=[...new Set(questions.filter(q=>q.subject===s).map(q=>q.chapter||q.topic).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));$("topicSearch").value="";renderTopicList();show("topics")};
+window.openSubject=s=>{subject=s;$("subjectName").textContent=s;const chapterMode=window.subjectChooserKind==="chapter";$("chapterTopicHeading").textContent=chapterMode?"Choose Chapter":"Choose Topic";$("topicSearch").placeholder=chapterMode?"Search chapters...":"Search topics...";$("topicSearch").setAttribute("aria-label",chapterMode?"Search chapters":"Search topics");activeTopicNames=[...new Set(questions.filter(q=>q.subject===s).map(q=>chapterMode?(q.chapter||q.topic):(q.topic||q.chapter)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));$("topicSearch").value="";renderTopicList();show("topics")};
 window.openSubjectChooser=kind=>{window.subjectChooserKind=kind;$("subjectPickerTitle").textContent=kind==="all"?"All Subjects":"Chapter Wise Practice";show("subjectPicker")};
 window.openMonthlyTests=()=>{subject="Monthly Test";activeTopicNames=[...new Set(questions.filter(q=>/^Monthly Test\s*:/i.test(q.topic||"")).map(q=>q.topic))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));$("subjectName").textContent="Monthly Tests";$("topicSearch").value="";renderTopicList();show("topics")};
-window.startTopic=async()=>{let r=document.querySelector('input[name="topic"]:checked');if(!r){alert("कृपया Topic चुनें");return}topic=r.value;if(!db||!cloudFns||!online()){alert("Test Lock की स्थिति जाँचने के लिए Internet जरूरी है। कृपया Online होकर दोबारा कोशिश करें।");return}const lock=await getTopicLock(subject,topic);if(lock.readError){alert("Test की स्थिति जाँची नहीं जा सकी। कृपया बाद में कोशिश करें।");return}if(lock.locked){alert("यह Test Admin द्वारा Lock किया गया है। कृपया Admin की अनुमति की प्रतीक्षा करें।");return}let pool=questions.filter(q=>(subject==="Monthly Test"?/^Monthly Test\s*:/i.test(q.topic||""):q.subject===subject)&&(q.chapter||q.topic)===topic);begin(pool)};
+window.startTopic=async()=>{let r=document.querySelector('input[name="topic"]:checked');if(!r){alert("कृपया Topic/Chapter चुनें");return}topic=r.value;if(!db||!cloudFns||!online()){alert("Test Lock की स्थिति जाँचने के लिए Internet जरूरी है। कृपया Online होकर दोबारा कोशिश करें।");return}const chapterMode=window.subjectChooserKind==="chapter";const lock=await getTopicLock(subject,topic);if(lock.readError){alert("Test की स्थिति जाँची नहीं जा सकी। कृपया बाद में कोशिश करें।");return}if(lock.locked){alert("यह "+(chapterMode?"Chapter":"Topic")+" Admin द्वारा Lock किया गया है। कृपया Admin की अनुमति की प्रतीक्षा करें।");return}let pool=questions.filter(q=>(subject==="Monthly Test"?/^Monthly Test\s*:/i.test(q.topic||""):q.subject===subject)&&(chapterMode?(q.chapter||q.topic):(q.topic||q.chapter))===topic);begin(pool)};
 window.startQuick=()=>{subject="All Subjects";topic="Quick Test";begin(questions)};
 function begin(pool,limit=null){activeLiveTest=null;if(!pool.length){alert("इस Topic में प्रश्न उपलब्ध नहीं हैं।");return}testOriginScreen=currentScreen;quiz=shuffle([...pool]).slice(0,limit===null?pool.length:Math.min(limit,pool.length));answers={};index=0;finished=false;finalResult=null;mode="exam";seconds=Math.max(1,Number($("testTime")?.value||20))*60;renderQuestion();show("quiz");clearInterval(timerId);if(seconds>0){timerId=setInterval(()=>{seconds--; $("timer").textContent=formatTime(seconds);if(seconds<=0)finishTest()},1000)}else $("timer").textContent="No timer"}
 function renderQuestion(){let q=quiz[index];if($("prevQuestionBtn"))$("prevQuestionBtn").disabled=index===0;$("quizTopSubject").textContent=subject==="COPA Trade Theory"?"COPA Theory":subject;$("qNo").textContent=`Question ${index+1} of ${quiz.length}`;$("percentDone").textContent=Math.round((index+1)/quiz.length*100)+"%";$("qText").textContent=q.question;$("progress").style.width=((index+1)/quiz.length*100)+"%";$("options").innerHTML=q.options.map((o,i)=>`<button data-letter="${"ABCD"[i]}" class="option ${answers[index]===i?"selected":""}" onclick="choose(${i})" ${finished?"disabled":""}>${esc(o)}</button>`).join("");$("feedback").textContent="";$("timer").textContent=mode==="exam"&&seconds>0?formatTime(seconds):"Practice"}
@@ -753,13 +894,13 @@ window.createLiveTest=async()=>{
  const data={title,subject:sub,topic:top,duration:dur,mode:modeVal,startAt:start.getTime(),endAt:end.getTime(),questionCount:pool.length,instructions:$("liveAdminInstructions").value.trim(),attempts:1,marksPerQuestion:2,negativeMarking:0,resultMode:"after",leaderboard:true,lateEntry:true,published:true,locked:false,questionStorage:"subcollection",createdBy:currentUser.uid,createdAt:Date.now()};
  if(btn){btn.disabled=true;btn.textContent="Saving Test..."}msg.textContent=`${pool.length} प्रश्नों वाला Live Test बनाया जा रहा है...`;
  let createdRef=null;try{createdRef=await cloudFns.addDoc(cloudFns.collection(db,"liveTests"),data);
-  for(let i=0;i<pool.length;i+=400){const batch=cloudFns.writeBatch(db);pool.slice(i,i+400).forEach((q,j)=>{const qid=String(q.id||("q_"+(i+j)));batch.set(cloudFns.doc(db,"liveTests",createdRef.id,"questions",qid),{id:qid,question:q.question,options:q.options,correct:q.correct,explanation:q.explanation||"",topic:q.topic||q.chapter||top,subject:q.subject||sub})});await batch.commit()}
+  for(let i=0;i<pool.length;i+=400){const batch=cloudFns.writeBatch(db);pool.slice(i,i+400).forEach(q=>{const qref=cloudFns.doc(cloudFns.collection(db,"liveTests",createdRef.id,"questions"));batch.set(qref,{id:qref.id,question:q.question,options:q.options,correct:Number(q.correct),explanation:q.explanation||"",topic:q.topic||q.chapter||top,subject:q.subject||sub})});await batch.commit()}
   msg.textContent=`Live Test सफलतापूर्वक Publish हुआ। ${pool.length} प्रश्न सेव हुए। ID: ${createdRef.id}`;$("liveAdminTitle").value="";$("liveAdminInstructions").value="";await loadAdminLiveTests();loadTestLockManager();
  }catch(e){console.error("Create Live Test failed",e);msg.textContent="Live Test सेव नहीं हुआ: "+(e.code?e.code+" — ":"")+e.message+(createdRef?" (Test ID: "+createdRef.id+"; Questions save अधूरा हो सकता है।)":"")}finally{if(btn){btn.disabled=false;btn.textContent="＋ Create & Publish Live Test"}}
 };
-window.startLiveTest=async id=>{if(!currentUser||!db||!cloudFns){alert("पहले Login करें।");return}try{const sn=await cloudFns.getDoc(cloudFns.doc(db,"liveTests",id));if(!sn.exists()){alert("Test उपलब्ध नहीं है।");return}const t=sn.data(),n=Date.now();if(!t.published||t.locked||n<t.startAt||n>t.endAt){alert(t.locked?"यह Live Test Admin द्वारा Lock किया गया है।":"यह टेस्ट अभी उपलब्ध नहीं है।");return}const rr=cloudFns.doc(db,"liveTests",id,"results",currentUser.uid),old=await cloudFns.getDoc(rr);if(old.exists()){alert("आप यह टेस्ट पहले दे चुके हैं।");return}if(t.instructions&&!confirm(t.instructions+"\n\nटेस्ट शुरू करें?"))return;let testQuestions=Array.isArray(t.questions)?t.questions:[];if(!testQuestions.length&&t.questionStorage==="subcollection"){const qs=await cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"questions"));testQuestions=qs.docs.map(d=>d.data())}activeLiveTest={id,...t,startedAt:n};subject=t.subject;topic=t.topic;quiz=shuffle([...testQuestions]);answers={};index=0;finished=false;finalResult=null;seconds=Math.max(1,Math.floor(Math.min(Number(t.duration)*60000,Number(t.endAt)-n)/1000));if(!quiz.length){activeLiveTest=null;alert("प्रश्न उपलब्ध नहीं हैं।");return}testOriginScreen="liveTests";renderQuestion();show("quiz");clearInterval(timerId);timerId=setInterval(()=>{seconds--;if($("timer"))$("timer").textContent=formatTime(seconds);if(seconds<=0)finishTest()},1000)}catch(e){alert("Test start error: "+e.message)}};
+window.startLiveTest=async id=>{if(!currentUser||!db||!cloudFns){alert("पहले Login करें।");return}try{const sn=await cloudFns.getDoc(cloudFns.doc(db,"liveTests",id));if(!sn.exists()){alert("Test उपलब्ध नहीं है।");return}const t=sn.data(),n=Date.now();if(!t.published||t.locked||n<t.startAt||n>t.endAt){alert(t.locked?"यह Live Test Admin द्वारा Lock किया गया है।":"यह टेस्ट अभी उपलब्ध नहीं है।");return}const rr=cloudFns.doc(db,"liveTests",id,"results",currentUser.uid);let testQuestions=Array.isArray(t.questions)?t.questions:[];const [old,qs]=await Promise.all([cloudFns.getDoc(rr),(!testQuestions.length&&t.questionStorage==="subcollection")?cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"questions")):Promise.resolve(null)]);if(old.exists()){alert("आप यह टेस्ट पहले दे चुके हैं।");return}if(t.instructions&&!confirm(t.instructions+"\n\nटेस्ट शुरू करें?"))return;if(qs)testQuestions=qs.docs.map(d=>d.data());activeLiveTest={id,...t,startedAt:n};subject=t.subject;topic=t.topic;quiz=shuffle([...testQuestions]);answers={};index=0;finished=false;finalResult=null;seconds=Math.max(1,Math.floor(Math.min(Number(t.duration)*60000,Number(t.endAt)-n)/1000));if(!quiz.length){activeLiveTest=null;alert("प्रश्न उपलब्ध नहीं हैं।");return}testOriginScreen="liveTests";renderQuestion();show("quiz");clearInterval(timerId);timerId=setInterval(()=>{seconds--;if($("timer"))$("timer").textContent=formatTime(seconds);if(seconds<=0)finishTest()},1000)}catch(e){alert("Test start error: "+e.message)}};
 async function saveLiveTestResult(r){if(!activeLiveTest||!currentUser||!db||!cloudFns)return;const t=activeLiveTest,data={uid:currentUser.uid,email:currentUser.email||"",name:currentUser.displayName||currentUser.email||"Student",subject:t.subject,topic:t.topic,title:t.title,score:r.score,maxScore:r.maxScore,correct:r.correct,wrong:r.wrong,unanswered:r.unanswered,pct:r.pct,accuracy:r.accuracy,date:new Date().toISOString(),startedAt:t.startedAt,submittedAt:Date.now(),durationSeconds:Math.floor((Date.now()-t.startedAt)/1000),reviewItems:r.reviewItems};try{await cloudFns.setDoc(cloudFns.doc(db,"liveTests",t.id,"results",currentUser.uid),data);$("resultHeading").textContent="Live Test Submitted";$("resultText").textContent=t.title+" · Result Saved"}catch(e){console.error(e);if($("resultText"))$("resultText").textContent=t.title+" · Result local में दिखाया गया; Cloud save असफल"}}
-window.loadAdminLiveTests=async()=>{if(!requireAdmin()||!db||!cloudFns)return;const box=$("adminLiveTestList"),sel=$("adminResultTestSelect");try{const sn=await cloudFns.getDocs(cloudFns.collection(db,"liveTests")),ts=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));box.innerHTML=ts.length?ts.map(t=>`<div class="admin-question-card"><b>${esc(t.title)}</b><p class="muted small">${esc(t.subject)} · ${esc(t.topic)} · ${t.questionCount} प्रश्न · ${t.published?"Published":"Unpublished"}</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="secondary" onclick="toggleLivePublish('${t.id}',${!t.published})">${t.published?"Unpublish":"Publish"}</button><button class="secondary" onclick="setLiveTestLock('${t.id}',${!t.locked})">${t.locked?"Unlock":"Lock"}</button><button class="secondary" onclick="selectLiveResults('${t.id}')">View Results</button><button class="danger" onclick="deleteLiveTest('${t.id}')">Delete</button></div></div>`).join(""):"<p class='muted'>अभी कोई Live Test नहीं है।</p>";sel.innerHTML='<option value="">Select Live Test</option>'+ts.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join("")}catch(e){box.innerHTML="<p class='muted'>Load error: "+esc(e.message)+"</p>"}};
+window.loadAdminLiveTests=async()=>{if(!requireAdmin()||!db||!cloudFns)return;const box=$("adminLiveTestList"),sel=$("adminResultTestSelect");try{const sn=await cloudFns.getDocs(cloudFns.collection(db,"liveTests")),ts=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));box.innerHTML=ts.length?ts.map(t=>`<div class="admin-question-card"><b>${esc(t.title)}</b><p class="muted small">${esc(t.subject)} · ${esc(t.topic)} · ${t.questionCount} प्रश्न · ${t.published?"Published":"Unpublished"}</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="secondary" onclick="toggleLivePublish('${t.id}',${!t.published})">${t.published?"Unpublish":"Publish"}</button><button data-live-lock-id="${esc(t.id)}" class="secondary" onclick="setLiveTestLock('${t.id}',${!t.locked},this)">${t.locked?"Unlock":"Lock"}</button><button class="secondary" onclick="selectLiveResults('${t.id}')">View Results</button><button class="danger" onclick="deleteLiveTest('${t.id}')">Delete</button></div></div>`).join(""):"<p class='muted'>अभी कोई Live Test नहीं है।</p>";sel.innerHTML='<option value="">Select Live Test</option>'+ts.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join("")}catch(e){box.innerHTML="<p class='muted'>Load error: "+esc(e.message)+"</p>"}};
 window.toggleLivePublish=async(id,p)=>{if(!requireAdmin())return;try{await cloudFns.updateDoc(cloudFns.doc(db,"liveTests",id),{published:p});await loadAdminLiveTests()}catch(e){alert(e.message)}};
 window.deleteLiveTest=async id=>{if(!requireAdmin()||!confirm("इस Live Test को हटाएँ?"))return;try{await cloudFns.deleteDoc(cloudFns.doc(db,"liveTests",id));await loadAdminLiveTests()}catch(e){alert(e.message)}};
 window.selectLiveResults=id=>{$("adminResultTestSelect").value=id;loadLiveTestResults()};
@@ -779,7 +920,7 @@ window.adminSignIn=async()=>{
   currentUser=cred.user;
   if((cred.user.email||"").toLowerCase()!==ADMIN_EMAIL){await cloudFns.signOut(auth);msg.textContent="इस अकाउंट को Admin access की अनुमति नहीं है।";return;}
   onlineAdmin=true;offlineAdmin=false;updateAdminMenu();$("adminWho").textContent=cred.user.email||ADMIN_EMAIL;
-  show("admin");renderAdminQuestions();refreshLiveTopicOptions();await pullCloud();await loadAdminLiveTests();await loadTestLockManager();msg.textContent="Online Admin Login सफल। Dashboard खुल गया है।";
+  show("admin");renderAdminQuestions();refreshLiveTopicOptions();await pullCloud();await Promise.all([loadAdminLiveTests(),loadTestLockManager()]);msg.textContent="Online Admin Login सफल। Dashboard खुल गया है।";
  }catch(e){onlineAdmin=false;msg.textContent=adminLoginErrorMessage(e);}
  finally{adminLoginPending=false;}
 };
@@ -994,11 +1135,11 @@ window.exportManagedTopicCSV=k=>{const [sub,top]=managedKey(k),list=questions.fi
 window.renderChapterManager=()=>{
  const host=$("chapterManagerList");if(!host)return;
  const term=($("chapterManagerSearch")?.value||"").trim().toLowerCase();
- const groups=new Map();questions.forEach(q=>{const key=String(q.subject||"")+"|||"+String(q.topic||"");if(!groups.has(key))groups.set(key,{subject:q.subject||"",topic:q.topic||"General",count:0});groups.get(key).count++});
+ const groups=new Map();questions.forEach(q=>{const chapter=q.chapter||q.topic||"General";const key=String(q.subject||"")+"|||"+String(chapter);if(!groups.has(key))groups.set(key,{subject:q.subject||"",topic:chapter,count:0});groups.get(key).count++});
  const rows=[...groups.entries()].filter(([k,v])=>(v.subject+" "+v.topic).toLowerCase().includes(term)).sort((a,b)=>(a[1].subject+a[1].topic).localeCompare(b[1].subject+b[1].topic));
  host.innerHTML=rows.length?rows.map(([key,v])=>`<div class="chapter-manager-card"><div class="chapter-manager-head"><span class="chapter-manager-name" onclick="openManagedChapter('${encodeURIComponent(key)}')">📚 ${esc(v.topic)}</span><details class="topic-menu"><summary aria-label="Chapter options">⋮</summary><div class="topic-menu-items"><button onclick="openManagedChapter('${encodeURIComponent(key)}')">Open Chapter / Questions देखें</button>${topicLockButton(v.subject,v.topic)}<button onclick="renameManagedChapter('${encodeURIComponent(key)}')">✏️ Rename Chapter</button><button onclick="duplicateManagedChapter('${encodeURIComponent(key)}')">⧉ Duplicate Chapter</button><button onclick="startAppendChapterCSV('${encodeURIComponent(key)}')">📥 Add Questions via CSV</button><button onclick="editManagedChapterQuestions('${encodeURIComponent(key)}')">📝 Edit Questions</button><button onclick="deleteManagedChapterQuestions('${encodeURIComponent(key)}')">🗑 Delete All Questions</button><button onclick="exportManagedChapterCSV('${encodeURIComponent(key)}')">⬇ Export Chapter CSV</button><button class="danger" onclick="deleteManagedChapter('${encodeURIComponent(key)}')">Delete Chapter</button></div></details></div><div class="chapter-manager-meta">${esc(v.subject)} · ${v.count} Questions</div></div>`).join(""):`<p class='muted'>अभी कोई Chapter उपलब्ध नहीं है। Chapter CSV Upload करने के बाद यहाँ दिखाई देंगे।</p>`;
 };
-window.openManagedChapter=k=>{const [sub,top]=managedKey(k);const panel=$("chapterDetailPanel");if(!panel)return;const list=questions.filter(q=>(q.subject||"")===sub&&(q.topic||"")===top);panel.classList.remove("hidden");panel.innerHTML=`<div class="row" style="align-items:center;justify-content:space-between"><h3>📚 ${esc(top)}</h3><button class="secondary" onclick="closeManagedChapter()">Close</button></div><p class="muted small">${esc(sub)} · ${list.length} Questions</p>`+(list.length?list.map((q,i)=>`<div class="topic-detail-q"><b>${i+1}. ${esc(q.question)}</b><p>A. ${esc(q.options?.[0]||"")} · B. ${esc(q.options?.[1]||"")}<br>C. ${esc(q.options?.[2]||"")} · D. ${esc(q.options?.[3]||"")}</p><div class="q-actions"><button class="secondary" onclick="editQuestion('${q.id}')">Edit</button><button class="danger" onclick="deleteQuestion('${q.id}');openManagedChapter('${encodeURIComponent(sub+'|||'+top)}')">Delete</button></div></div>`).join(""):`<p class='muted'>इस Chapter में अभी कोई प्रश्न नहीं है।</p>`);panel.scrollIntoView({behavior:"smooth",block:"start"});};
+window.openManagedChapter=k=>{const [sub,top]=managedKey(k);const panel=$("chapterDetailPanel");if(!panel)return;const list=questions.filter(q=>(q.subject||"")===sub&&(q.chapter||q.topic||"")===top);panel.classList.remove("hidden");panel.innerHTML=`<div class="row" style="align-items:center;justify-content:space-between"><h3>📚 ${esc(top)}</h3><button class="secondary" onclick="closeManagedChapter()">Close</button></div><p class="muted small">${esc(sub)} · ${list.length} Questions</p>`+(list.length?list.map((q,i)=>`<div class="topic-detail-q"><b>${i+1}. ${esc(q.question)}</b><p>A. ${esc(q.options?.[0]||"")} · B. ${esc(q.options?.[1]||"")}<br>C. ${esc(q.options?.[2]||"")} · D. ${esc(q.options?.[3]||"")}</p><div class="q-actions"><button class="secondary" onclick="editQuestion('${q.id}')">Edit</button><button class="danger" onclick="deleteQuestion('${q.id}');openManagedChapter('${encodeURIComponent(sub+'|||'+top)}')">Delete</button></div></div>`).join(""):`<p class='muted'>इस Chapter में अभी कोई प्रश्न नहीं है।</p>`);panel.scrollIntoView({behavior:"smooth",block:"start"});};
 window.closeManagedChapter=()=>$("chapterDetailPanel")?.classList.add("hidden");
 window.renameManagedChapter=k=>renameQuestionGroup("Chapter",k);
 window.duplicateManagedChapter=k=>duplicateManagedTopic(k);window.startAppendChapterCSV=k=>startAppendTopicCSV(k);window.editManagedChapterQuestions=k=>{openManagedChapter(k);$("chapterDetailPanel")?.scrollIntoView({behavior:"smooth",block:"start"});};window.deleteManagedChapterQuestions=k=>deleteManagedTopicQuestions(k);window.deleteManagedChapter=k=>deleteManagedTopic(k);window.exportManagedChapterCSV=k=>exportManagedTopicCSV(k);
@@ -1006,7 +1147,7 @@ window.duplicateManagedChapter=k=>duplicateManagedTopic(k);window.startAppendCha
 window.exportBackup=()=>{const payload={app:"ITI COPA MASTER",version:2,exportedAt:new Date().toISOString(),questions};let blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});downloadBlob(blob,"iti-copa-master-backup.json")};
 window.importBackupFile=async event=>{if(!requireAdmin())return;const f=event.target.files&&event.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!data||data.app!=="ITI COPA MASTER"||!Array.isArray(data.questions))throw new Error("यह ITI COPA MASTER की वैध Backup JSON फाइल नहीं है।");const valid=data.questions.every(q=>q&&typeof q.question==="string"&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(Number(q.correct))&&Number(q.correct)>=0&&Number(q.correct)<=3);if(!valid)throw new Error("Backup में कुछ प्रश्नों का Format सही नहीं है।");if(!confirm(`${data.questions.length} प्रश्न Restore करने से वर्तमान Question Bank बदल जाएगा। पहले वर्तमान डेटा का Snapshot सुरक्षित होगा। जारी रखें?`))return;saveAdminSnapshot("Before importing backup");questions=data.questions.map(q=>({...q,id:q.id||("q_"+Date.now()+"_"+Math.random().toString(36).slice(2))}));selectedQuestionIds.clear();saveLocal();await syncNow(false);renderAdminQuestions();$("adminMsg").textContent=data.questions.length+" प्रश्न Backup से Restore हुए।";alert("Backup Restore सफल रहा।")}catch(e){alert("Backup Restore नहीं हुआ: "+e.message)}finally{event.target.value=""}};
 function downloadBlob(blob,name){let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
-window.syncNow=async(showMsg=true)=>{if(!db||!online()){if(showMsg)alert("Cloud sync के लिए Firebase configure और internet जरूरी है।");return}if(!currentUser){if(showMsg)alert("Admin login जरूरी है।");return}try{let batch=cloudFns.writeBatch(db);questions.forEach(q=>batch.set(cloudFns.doc(db,"questions",q.id),q));await batch.commit();if(showMsg)alert("Cloud sync complete")}catch(e){alert("Sync error: "+e.message)}};
+window.syncNow=async(showMsg=true)=>{if(!db||!online()){if(showMsg)alert("Cloud sync के लिए Firebase configure और internet जरूरी है।");return}if(!currentUser){if(showMsg)alert("Admin login जरूरी है।");return}try{const chunks=[];for(let i=0;i<questions.length;i+=450)chunks.push(questions.slice(i,i+450));for(let i=0;i<chunks.length;i+=3){await Promise.all(chunks.slice(i,i+3).map(group=>{const batch=cloudFns.writeBatch(db);group.forEach(q=>batch.set(cloudFns.doc(db,"questions",q.id),q));return batch.commit()}))}if(showMsg)alert("Cloud sync complete · "+questions.length+" questions")}catch(e){console.error("Cloud sync failed",e);alert("Sync error: "+e.message)}};
 async function pullCloud(){if(!db||!online()||!currentUser)return;try{let snap=await cloudFns.getDocs(cloudFns.collection(db,"questions"));let cloud=snap.docs.map(d=>d.data());if(cloud.length){questions=cloud;saveLocal()}renderAdminQuestions();if($("syncStatus"))$("syncStatus").textContent="Cloud questions synced: "+questions.length}catch(e){console.warn(e)}}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function formatTime(s){return Math.floor(s/60).toString().padStart(2,"0")+":"+Math.max(0,s%60).toString().padStart(2,"0")}
@@ -1082,7 +1223,6 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
- 
 
 <style id="sticky-topic-start-button">
 .topic-start-bar{display:none;position:fixed;z-index:998;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(100%,520px);padding:12px 16px 14px;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid #e3e8f2;box-shadow:0 -7px 22px #192f7012}
@@ -1092,9 +1232,7 @@ body.topics-active main{padding-bottom:180px!important}
 body.dark-theme .topic-start-bar{background:rgba(17,29,46,.98);border-color:#35445d}
 @media(max-width:380px){.topic-start-bar{padding:10px 12px 12px}.topic-start-bar button{min-height:48px;font-size:15px}}
 </style>
-</body></html>
-
-<style id="step4-subject-card-upgrade">
+\n\n<style id="step4-subject-card-upgrade">
 /* Step 4: larger, clearer subject cards and polished icons everywhere */
 #home .subject-grid,
 #subjectPicker .subject-grid{gap:14px}
@@ -1170,3 +1308,5 @@ body.dark-theme .bottom-nav button.active{background:#263b5d!important;color:#9f
  .bottom-nav button{font-size:10px!important}
 }
 </style>
+</body>
+</html>
