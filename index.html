@@ -417,6 +417,22 @@ body.dark-theme .quiz-options .option{border-color:#40516c!important}
  <div style="width:30px;height:30px;border:3px solid #d8e3f5;border-top-color:#2865bd;border-radius:50%;animation:authBootSpin .8s linear infinite"></div>
 </div>
 <style>@keyframes authBootSpin{to{transform:rotate(360deg)}}</style>
+<section id="inAppChangePasswordModal" role="dialog" aria-modal="true" aria-labelledby="cpTitle" style="display:none;position:fixed;inset:0;z-index:6500;align-items:center;justify-content:center;padding:18px;background:#0f172acc;overflow:auto;font-family:Arial,'Noto Sans Devanagari',sans-serif">
+ <div style="width:100%;max-width:400px;background:#fff;color:#1e293b;border-radius:18px;padding:22px;box-shadow:0 18px 50px #0006">
+  <h2 id="cpTitle" style="font-size:19px;margin:0 0 6px;text-align:center">🔒 Change Password</h2>
+  <p id="cpEmail" style="font-size:12px;color:#64748b;text-align:center;margin:0 0 14px"></p>
+  <label for="cpCurrent" style="font-size:13px;font-weight:700">Current (पुराना) Password</label>
+  <div class="password-field" style="margin:7px 0 12px"><input id="cpCurrent" type="password" autocomplete="current-password" placeholder="अभी वाला Password" style="padding:12px;margin:0;border:1px solid #ccd6e2;border-radius:10px;font-size:16px"><button class="secondary" type="button" onclick="togglePasswordVisibility('cpCurrent',this)">Show</button></div>
+  <label for="cpNew" style="font-size:13px;font-weight:700">New Password</label>
+  <div class="password-field" style="margin:7px 0 12px"><input id="cpNew" type="password" autocomplete="new-password" minlength="6" placeholder="कम-से-कम 6 अक्षर" style="padding:12px;margin:0;border:1px solid #ccd6e2;border-radius:10px;font-size:16px"><button class="secondary" type="button" onclick="togglePasswordVisibility('cpNew',this)">Show</button></div>
+  <label for="cpConfirm" style="font-size:13px;font-weight:700">Confirm New Password</label>
+  <div class="password-field" style="margin:7px 0 14px"><input id="cpConfirm" type="password" autocomplete="new-password" minlength="6" placeholder="नया Password दोबारा लिखें" style="padding:12px;margin:0;border:1px solid #ccd6e2;border-radius:10px;font-size:16px"><button class="secondary" type="button" onclick="togglePasswordVisibility('cpConfirm',this)">Show</button></div>
+  <p id="cpMessage" role="alert" style="display:none;font-size:13px;margin:0 0 12px;padding:10px;border-radius:10px"></p>
+  <button id="cpSubmit" type="button" onclick="submitInAppChangePassword()" style="width:100%;padding:13px;border:0;border-radius:10px;background:#13845b;color:#fff;font-weight:700;font-size:15px">Password बदलें</button>
+  <button type="button" onclick="closeInAppChangePassword()" style="width:100%;padding:12px;margin-top:8px;border:1px solid #ccd6e2;border-radius:10px;background:#fff;color:#334155;font-weight:700">Cancel</button>
+  <p style="font-size:12px;text-align:center;margin:14px 0 0"><a href="#" onclick="closeInAppChangePassword();profileChangePassword();return false" style="color:#3157d5">पुराना Password याद नहीं? Reset Link भेजें</a></p>
+ </div>
+</section>
 <section id="customPasswordResetPage" aria-labelledby="resetPageTitle" style="display:none;position:fixed;inset:0;z-index:6000;align-items:center;justify-content:center;padding:20px;background:linear-gradient(145deg,#101f3d,#3157d5);font-family:Arial,'Noto Sans Devanagari',sans-serif;overflow:auto">
  <div style="width:100%;max-width:430px;background:#fff;border-radius:20px;padding:26px 22px;box-shadow:0 18px 55px #07152c55;color:#17233b">
   <div style="text-align:center;font-size:34px;margin-bottom:8px">🔐</div>
@@ -607,7 +623,7 @@ body.dark-theme .quiz-options .option{border-color:#40516c!important}
  <div class="profile-panel-card"><div class="profile-card-heading"><div><h3>Achievements</h3><p>मेहनत से अनलॉक करें उपलब्धियाँ</p></div><span>🏅</span></div><div id="profileAchievements" class="profile-achievements"></div></div>
  <button class="profile-menu-card" onclick="showHistory()"><span class="profile-menu-icon">📋</span><span><b>Test History</b><small>पुराने टेस्ट और Read-only Review देखें</small></span><span class="profile-chevron">›</span></button>
  <div class="profile-panel-card" id="profileEditCard"><div class="profile-card-heading"><div><h3>Personal Information</h3><p>अपनी विद्यार्थी जानकारी अपडेट करें</p></div><span>✏️</span></div><label>Student Name</label><input id="studentName" placeholder="अपना नाम लिखें"><label>Institute Name</label><input id="studentInstitute" placeholder="जैसे Govt ITI Sitamau Mandsaur MP"><label>Email Address</label><input id="profileEmailField" readonly placeholder="Login email"><button onclick="saveStudentProfile()" class="profile-save-btn">Save Profile</button><p id="profileMsg" class="muted"></p></div>
- <div class="profile-panel-card"><div class="profile-card-heading"><div><h3>Account Security</h3><p>अपने अकाउंट को सुरक्षित रखें</p></div><span>🔐</span></div><button class="profile-action-row" onclick="profileChangePassword()"><span>🔑</span><span><b>Change / Reset Password</b><small>Registered email पर reset link भेजें</small></span><i>›</i></button><div class="profile-security-note">🛡️ आपका पासवर्ड ऐप में दिखाई नहीं देगा। Password reset Firebase के माध्यम से होगा।</div></div>
+ <div class="profile-panel-card"><div class="profile-card-heading"><div><h3>Account Security</h3><p>अपने अकाउंट को सुरक्षित रखें</p></div><span>🔐</span></div><button class="profile-action-row" onclick="openInAppChangePassword()"><span>🔒</span><span><b>Change Password (ऐप में ही)</b><small>पुराना Password डालकर नया Password सेट करें — ईमेल की ज़रूरत नहीं</small></span><i>›</i></button><button class="profile-action-row" onclick="profileChangePassword()"><span>🔑</span><span><b>Forgot Password? Reset Link</b><small>पुराना Password याद नहीं है तो Registered email पर link भेजें</small></span><i>›</i></button><div class="profile-security-note">🛡️ आपका पासवर्ड ऐप में दिखाई नहीं देगा। Password reset Firebase के माध्यम से होगा।</div></div>
  <div class="profile-panel-card"><div class="profile-card-heading"><div><h3>Help & Support</h3><p>सहायता और ऐप की जानकारी</p></div><span>💬</span></div><button class="profile-action-row" onclick="profileSupport('help')"><span>❔</span><span><b>Frequently Asked Questions</b><small>ऐप इस्तेमाल करने में सहायता</small></span><i>›</i></button><button class="profile-action-row" onclick="profileSupport('report')"><span>🐞</span><span><b>Report a Problem</b><small>किसी समस्या की जानकारी दें</small></span><i>›</i></button><button class="profile-action-row" onclick="profileSupport('about')"><span>ℹ️</span><span><b>About ITI COPA MASTER</b><small>App version और जानकारी</small></span><i>›</i></button></div>
  <button class="profile-logout-btn" onclick="profileLogout()">↪ &nbsp; Logout</button><p class="profile-version">ITI COPA MASTER · Version 1.0</p>
  </div></section>
@@ -1396,6 +1412,43 @@ window.renderProfileDashboard=()=>{
  $('profileQuestionsPracticed').textContent=practicedQuestions;$('profileTopicsPracticed').textContent=testedTopics.size;$('profileAvailableTopics').textContent=availableTopics.size;$('profileTopicProgressText').textContent=testedTopics.size+' / '+availableTopics.size;$('profileTopicProgressBar').style.width=progress+'%';
  const achievements=[['🎯','First Test','कम-से-कम 1 टेस्ट',h.length>=1],['🔥','7 Day Streak','7 दिन लगातार अभ्यास',streak>=7],['🏆','90% Score','किसी टेस्ट में 90%+',best>=90],['📚','10 Tests','10 टेस्ट पूरे करें',h.length>=10],['💡','100 Questions','100 प्रश्न हल करें',practicedQuestions>=100],['⭐','Perfect Score','किसी टेस्ट में 100%',best>=100]];
  $('profileAchievements').innerHTML=achievements.map(a=>`<div class="profile-achievement ${a[3]?'':'locked'}"><span class="badge-icon">${a[0]}</span><span><b>${a[1]}</b><small>${a[3]?'Unlocked':'Locked · '+a[2]}</small></span></div>`).join('');
+};
+window.openInAppChangePassword=()=>{
+ if(!currentUser?.email){alert('Password बदलने के लिए पहले Student Account में Login करें।');return;}
+ ['cpCurrent','cpNew','cpConfirm'].forEach(id=>{const el=document.getElementById(id);el.value='';el.type='password';});
+ document.querySelectorAll('#inAppChangePasswordModal .password-field button').forEach(b=>b.textContent='Show');
+ document.getElementById('cpEmail').textContent='Account: '+currentUser.email;
+ document.getElementById('cpMessage').style.display='none';
+ const submit=document.getElementById('cpSubmit');submit.disabled=false;submit.textContent='Password बदलें';
+ document.getElementById('inAppChangePasswordModal').style.display='flex';
+ setTimeout(()=>document.getElementById('cpCurrent').focus(),50);
+};
+window.closeInAppChangePassword=()=>{document.getElementById('inAppChangePasswordModal').style.display='none';['cpCurrent','cpNew','cpConfirm'].forEach(id=>document.getElementById(id).value='');};
+window.submitInAppChangePassword=async()=>{
+ const current=document.getElementById('cpCurrent').value,pw=document.getElementById('cpNew').value,confirmPw=document.getElementById('cpConfirm').value;
+ const msg=document.getElementById('cpMessage'),submit=document.getElementById('cpSubmit');
+ const showMsg=(text,ok)=>{msg.style.display='block';msg.textContent=text;msg.style.background=ok?'#dcfce7':'#fee2e2';msg.style.color=ok?'#166534':'#991b1b';};
+ const user=auth?.currentUser;
+ if(!user||!user.email||!cloudFns){showMsg('Firebase से कनेक्शन नहीं है या आप Login नहीं हैं। Internet जाँचकर दोबारा Login करें।');return;}
+ if(!current){showMsg('पहले अपना Current (पुराना) Password लिखें।');return;}
+ if(pw.length<6){showMsg('नया Password कम-से-कम 6 अक्षर का होना चाहिए।');return;}
+ if(pw!==confirmPw){showMsg('नया Password और Confirm Password एक जैसे नहीं हैं।');return;}
+ if(pw===current){showMsg('नया Password पुराने Password से अलग रखें।');return;}
+ submit.disabled=true;submit.textContent='Password बदल रहा है…';msg.style.display='none';
+ try{
+  const credential=cloudFns.EmailAuthProvider.credential(user.email,current);
+  await cloudFns.reauthenticateWithCredential(user,credential);
+  await cloudFns.updatePassword(user,pw);
+  showMsg('✅ Password सफलतापूर्वक बदल गया! अगली बार नए Password से Login करें।',true);
+  ['cpCurrent','cpNew','cpConfirm'].forEach(id=>document.getElementById(id).value='');
+  submit.textContent='Done ✓';
+  setTimeout(()=>{if(document.getElementById('inAppChangePasswordModal').style.display!=='none')closeInAppChangePassword();},2500);
+ }catch(e){
+  console.error('In-app password change failed',e);
+  const map={'auth/wrong-password':'Current (पुराना) Password गलत है।','auth/invalid-credential':'Current (पुराना) Password गलत है।','auth/invalid-login-credentials':'Current (पुराना) Password गलत है।','auth/weak-password':'नया Password बहुत कमजोर है। थोड़ा मजबूत Password रखें।','auth/too-many-requests':'बहुत अधिक गलत प्रयास हुए हैं। कुछ देर बाद दोबारा कोशिश करें।','auth/requires-recent-login':'सुरक्षा के लिए Logout करके दोबारा Login करें, फिर Password बदलें।','auth/user-mismatch':'यह Password इस Account का नहीं है।','auth/network-request-failed':'Internet कनेक्शन जाँचें और फिर कोशिश करें।'};
+  showMsg(map[e.code]||('Password नहीं बदल पाया: '+(e.message||'फिर कोशिश करें।')));
+  submit.disabled=false;submit.textContent='Password बदलें';
+ }
 };
 window.profileChangePassword=()=>{if(!currentUser?.email){alert('Password reset के लिए पहले Student Account में Login करें।');return;}if(!confirm(currentUser.email+' पर Password Reset Link भेजें?'))return;$('authEmail').value=currentUser.email;show('authGate');setAuthMode('login');resetStudentPassword();};
 window.profileSupport=kind=>{if(kind==='help')alert('Help & Support\n1. Home से Subject चुनें।\n2. Topic या Chapter चुनकर Test शुरू करें।\n3. Results में Test History खोलें।\n4. पुराने टेस्ट का Review केवल देखने के लिए है।');else if(kind==='report'){const issue=prompt('कृपया समस्या लिखें:');if(issue){const report='ITI COPA MASTER Problem Report\n'+issue;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(report).then(()=>alert('आपकी समस्या का विवरण कॉपी हो गया है। इसे अपने Admin/Support संपर्क को भेजें।')).catch(()=>alert(report));else alert(report);}}else alert('ITI COPA MASTER\nVersion 1.0\nUpgrade your level & learn from your mistakes.');};
