@@ -1,106 +1,70 @@
 
-const CACHE_PREFIX = "iti-copa-master-";
-const CACHE_NAME = `${CACHE_PREFIX}v1.2.0`;
+const CACHE_NAME = "iti-copa-master-v2";
 
-const APP_FILES = [
+const ASSETS = [
   "./",
   "./index.html",
-  "./manifest.json",
-  "./iti_copa_master_icon_192.png",
-  "./iti_copa_master_icon_512.png"
+  "./manifest.json"
 ];
 
-const STATIC_EXT = /\.(css|js|mjs|json|png|jpg|jpeg|webp|svg|ico|woff2?)$/i;
-
-self.addEventListener("install", event => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(CACHE_NAME);
-
-    await Promise.allSettled(APP_FILES.map(async file => {
-      const url = new URL(file, self.registration.scope);
-      const response = await fetch(url, { cache: "reload" });
-      if (response.ok) await cache.put(url.href, response);
-    }));
-
-    await self.skipWaiting();
-  })());
+// Install Service Worker
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => {
+      return cache.addAll(ASSETS);
+    })
+  );
+  self.skipWaiting();
 });
 
-self.addEventListener("activate", event => {
-  event.waitUntil((async () => {
-    const keys = await caches.keys();
-
-    await Promise.all(keys
-      .filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
-      .map(key => caches.delete(key)));
-
-    await self.clients.claim();
-  })());
+// Activate and Clear Old Cache
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys.map((key) => {
+          if (key !== CACHE_NAME) {
+            return caches.delete(key);
+          }
+        })
+      )
+    )
+  );
+  self.clients.claim();
 });
 
-self.addEventListener("fetch", event => {
-  const request = event.request;
+// Fetch Requests
+self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
 
-  if (request.method !== "GET") return;
-
-  const url = new URL(request.url);
+  const url = new URL(event.request.url);
 
   if (url.origin !== self.location.origin) return;
-  if (request.headers.has("authorization")) return;
 
-  if (/\/(api|auth|firebase|token)(\/|$)/i.test(url.pathname)) return;
-
-  if (request.mode === "navigate") {
-    event.respondWith((async () => {
-      try {
-        const response = await fetch(request);
-
-        if (response.ok) {
-          const cache = await caches.open(CACHE_NAME);
-          await cache.put(
-            new URL("./index.html", self.registration.scope).href,
-            response.clone()
-          );
+  event.respondWith(
+    fetch(event.request)
+      .then((response) => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, copy);
+          });
         }
-
         return response;
-      } catch {
-        return (await caches.match(request)) ||
-          (await caches.match(
-            new URL("./index.html", self.registration.scope).href
-          )) || Response.error();
-      }
-    })());
+      })
+      .catch(async () => {
+        const cached = await caches.match(event.request);
 
-    return;
-  }
+        if (cached) return cached;
 
-  if (!STATIC_EXT.test(url.pathname)) return;
-
-  event.respondWith((async () => {
-    const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(request);
-
-    const update = fetch(request).then(async response => {
-      if (response.ok && response.type === "basic") {
-        const control = response.headers.get("Cache-Control") || "";
-
-        if (!/no-store/i.test(control)) {
-          await cache.put(request, response.clone());
+        if (event.request.mode === "navigate") {
+          return caches.match("./index.html");
         }
-      }
-      return response;
-    });
 
-    if (cached) {
-      event.waitUntil(update.then(() => undefined).catch(() => undefined));
-      return cached;
-    }
-
-    try {
-      return await update;
-    } catch {
-      return Response.error();
-    }
-  })());
+        return new Response("Offline - Internet connection unavailable", {
+          status: 503,
+          headers: { "Content-Type": "text/plain" }
+        });
+      })
+  );
 });
