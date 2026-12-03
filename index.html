@@ -475,7 +475,7 @@ body.dark-theme .quiz-options .option{border-color:#40516c!important}
  <div class="quiz-topbar"><div class="quiz-title-wrap"><button class="quiz-back-btn" type="button" onclick="exitTest()" aria-label="Back to topics" title="Back to topics">‹</button><b id="quizTopSubject">COPA Theory</b></div><span id="timer">08:45</span></div>
  <div class="quiz-content"><div class="question-meta"><span id="qNo">Question 1 of 20</span><span id="percentDone">5%</span></div><div class="progress"><span id="progress"></span></div>
  <div id="qText" class="question question-panel"></div><div id="options" class="quiz-options"></div><div id="feedback" class="muted"></div></div>
- <div class="quiz-actions"><button class="review-btn secondary" id="prevQuestionBtn" onclick="prevQuestion()" data-i18n="previous">Previous</button><button class="next-btn" onclick="nextQuestion()" data-i18n="next">Next</button><button class="submit-quiz" onclick="finishTest()" data-i18n="submitTest">Submit Test</button></div>
+ <div class="quiz-actions"><button class="review-btn secondary" id="prevQuestionBtn" onclick="prevQuestion()" data-i18n="previous">Previous</button><button class="next-btn" onclick="nextQuestion()" data-i18n="next">Next</button><button class="submit-quiz" onclick="confirmFinishTest()" data-i18n="submitTest">Submit Test</button></div>
 </section>
 <section id="result" class="screen hidden result-screen">
  <div class="result-topbar"><span data-i18n="testResult">Test Result</span></div>
@@ -722,6 +722,59 @@ window.globalGoBack=()=>{
  }
  paintScreen(previous||"home");
 };
+
+// Android / Mobile browser Back Button handling
+(function installMobileBackButtonFix(){
+  if (window.__itiCopaBackFixInstalled) return;
+  window.__itiCopaBackFixInstalled = true;
+
+  let lastHomeBackAt = 0;
+  let exitOnNextBack = false;
+
+  // Keep one app-owned history entry so the first device Back press
+  // is handled by the app instead of immediately leaving the app.
+  try {
+    history.pushState({ itiCopaAppBackGuard: true }, "", location.href);
+  } catch (error) {
+    console.warn("Back button history guard could not be initialized", error);
+  }
+
+  window.addEventListener("popstate", function () {
+    if (exitOnNextBack) return;
+
+    const screen = (typeof currentScreen === "string") ? currentScreen : "home";
+
+    // On every inner screen, use the app's existing Back navigation.
+    if (screen !== "home") {
+      lastHomeBackAt = 0;
+      if (typeof window.globalGoBack === "function") {
+        window.globalGoBack();
+      }
+      try {
+        history.pushState({ itiCopaAppBackGuard: true }, "", location.href);
+      } catch (error) {
+        console.warn("Could not restore app history guard", error);
+      }
+      return;
+    }
+
+    // On Home, require a second Back press within 2 seconds to leave.
+    const now = Date.now();
+    if (lastHomeBackAt && now - lastHomeBackAt <= 2000) {
+      exitOnNextBack = true;
+      return;
+    }
+
+    lastHomeBackAt = now;
+    alert("ऐप से बाहर निकलने के लिए दोबारा Back दबाएं।");
+    try {
+      history.pushState({ itiCopaAppBackGuard: true }, "", location.href);
+    } catch (error) {
+      console.warn("Could not restore app history guard", error);
+    }
+  }, false);
+})();
+
 window.startDailyQuiz=()=>{subject="Daily Quiz";topic="Daily Quiz";let pool=questions;if(!pool.length){alert("अभी प्रश्न उपलब्ध नहीं हैं।");return}let oldTime=$("testTime").value;$("testTime").value="10";begin(pool,10);$("testTime").value=oldTime};
 window.startMockTest=()=>{subject="Mock Test";topic="Mock Test";let pool=questions;if(!pool.length){alert("अभी प्रश्न उपलब्ध नहीं हैं।");return}begin(pool)};
 window.showNotes=()=>{alert("Notes section जल्द उपलब्ध होगा। अभी आप Chapter-wise Topics से पढ़ाई और टेस्ट कर सकते हैं।")};
@@ -803,6 +856,7 @@ window.choose=i=>{if(finished)return;answers[index]=i;renderQuestion()};
 window.nextQuestion=()=>{if(index<quiz.length-1){index++;renderQuestion()}else alert("यह अंतिम प्रश्न है। Submit Test दबाएँ।")};
 window.prevQuestion=()=>{if(index>0){index--;renderQuestion()}};
 window.exitTest=()=>{if(finished){globalGoBack();return}if(!confirm("क्या आप टेस्ट से बाहर जाना चाहते हैं? अभी तक के उत्तर और टेस्ट प्रगति सेव नहीं होंगे।"))return;clearInterval(timerId);timerId=null;answers={};quiz=[];index=0;finished=false;finalResult=null;const origin=testOriginScreen&&$(testOriginScreen)?testOriginScreen:"topics";if(screenHistory[screenHistory.length-1]===origin)screenHistory.pop();paintScreen(origin)};
+window.confirmFinishTest=()=>{if(finished||!quiz.length)return;if(!confirm("क्या आप वाकई टेस्ट सबमिट करना चाहते हैं?\nSubmit करने के बाद आप अपने उत्तर नहीं बदल पाएँगे।"))return;finishTest()};
 window.finishTest=async()=>{if(finished||!quiz.length)return;finished=true;clearInterval(timerId);let correct=0,wrong=0,unanswered=0,topicStats={};quiz.forEach((q,i)=>{topicStats[q.topic]=topicStats[q.topic]||{correct:0,total:0};topicStats[q.topic].total++;if(answers[i]===undefined)unanswered++;else if(answers[i]===q.correct){correct++;topicStats[q.topic].correct++}else wrong++});let score=correct*2;let total=quiz.length;let maxScore=total*2;let pct=maxScore?score/maxScore*100:0;let accuracy=total?Math.round(correct/total*100):0;let weakest=Object.entries(topicStats).sort((a,b)=>(a[1].correct/a[1].total)-(b[1].correct/b[1].total))[0];
 // अंतिम परिणाम एक बार तैयार होता है; इसके बाद इसी टेस्ट के उत्तर/स्कोर नहीं बदले जा सकते।
 finalResult=Object.freeze({correct,wrong,unanswered,score,total,maxScore,pct,accuracy,subject,topic,weakTopic:weakest?weakest[0]:"No weak topic found",date:new Date().toLocaleString(),reviewItems:quiz.map((q,i)=>({question:q.question,options:[...(q.options||[])],correct:q.correct,selected:answers[i]===undefined?null:answers[i],explanation:q.explanation||""}))});
