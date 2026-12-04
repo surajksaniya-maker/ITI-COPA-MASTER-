@@ -15,15 +15,15 @@
   "icons": [
     {
       "src": "iti_copa_master_icon_192.png",
-"sizes": "192x192",
-"type": "image/png",
-"purpose": "any"
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "iti_copa_master_icon_512.png",
-"sizes": "512x512",
-"type": "image/png",
-"purpose": "any"
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
