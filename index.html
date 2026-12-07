@@ -1085,12 +1085,109 @@ window.createLiveTest=async()=>{
 };
 window.startLiveTest=async id=>{if(!currentUser||!db||!cloudFns){alert("पहले Login करें।");return}try{const sn=await cloudFns.getDoc(cloudFns.doc(db,"liveTests",id));if(!sn.exists()){alert("Test उपलब्ध नहीं है।");return}const t=sn.data(),n=Date.now();if(!t.published||t.locked||n<t.startAt||n>t.endAt){alert(t.locked?"यह Live Test Admin द्वारा Lock किया गया है।":"यह टेस्ट अभी उपलब्ध नहीं है।");return}const rr=cloudFns.doc(db,"liveTests",id,"results",currentUser.uid);let testQuestions=Array.isArray(t.questions)?t.questions:[];const [old,qs]=await Promise.all([cloudFns.getDoc(rr),(!testQuestions.length&&t.questionStorage==="subcollection")?cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"questions")):Promise.resolve(null)]);if(old.exists()){alert("आप यह टेस्ट पहले दे चुके हैं।");return}if(t.instructions&&!confirm(t.instructions+"\n\nटेस्ट शुरू करें?"))return;if(qs)testQuestions=qs.docs.map(d=>d.data());activeLiveTest={id,...t,startedAt:n};subject=t.subject;topic=t.topic;quiz=shuffle([...testQuestions]);answers={};index=0;finished=false;finalResult=null;seconds=Math.max(1,Math.floor(Math.min(Number(t.duration)*60000,Number(t.endAt)-n)/1000));if(!quiz.length){activeLiveTest=null;alert("प्रश्न उपलब्ध नहीं हैं।");return}testOriginScreen="liveTests";renderQuestion();show("quiz");clearInterval(timerId);timerId=setInterval(()=>{seconds--;if($("timer"))$("timer").textContent=formatTime(seconds);if(seconds<=0)finishTest()},1000)}catch(e){alert("Test start error: "+e.message)}};
 async function saveLiveTestResult(r){if(!activeLiveTest||!currentUser||!db||!cloudFns)return;const t=activeLiveTest,data={uid:currentUser.uid,email:currentUser.email||"",name:currentUser.displayName||currentUser.email||"Student",subject:t.subject,topic:t.topic,title:t.title,score:r.score,maxScore:r.maxScore,correct:r.correct,wrong:r.wrong,unanswered:r.unanswered,pct:r.pct,accuracy:r.accuracy,date:new Date().toISOString(),startedAt:t.startedAt,submittedAt:Date.now(),durationSeconds:Math.floor((Date.now()-t.startedAt)/1000),reviewItems:r.reviewItems};try{await cloudFns.setDoc(cloudFns.doc(db,"liveTests",t.id,"results",currentUser.uid),data);$("resultHeading").textContent="Live Test Submitted";$("resultText").textContent=t.title+" · Result Saved"}catch(e){console.error(e);if($("resultText"))$("resultText").textContent=t.title+" · Result local में दिखाया गया; Cloud save असफल"}}
-window.loadAdminLiveTests=async()=>{if(!requireAdmin()||!db||!cloudFns)return;const box=$("adminLiveTestList"),sel=$("adminResultTestSelect");try{const sn=await cloudFns.getDocs(cloudFns.collection(db,"liveTests")),ts=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));box.innerHTML=ts.length?ts.map(t=>`<div class="admin-question-card"><b>${esc(t.title)}</b><p class="muted small">${esc(t.subject)} · ${esc(t.topic)} · ${t.questionCount} प्रश्न · ${t.published?"Published":"Unpublished"}</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="secondary" onclick="toggleLivePublish('${t.id}',${!t.published})">${t.published?"Unpublish":"Publish"}</button><button data-live-lock-id="${esc(t.id)}" class="secondary" onclick="setLiveTestLock('${t.id}',${!t.locked},this)">${t.locked?"Unlock":"Lock"}</button><button class="secondary" onclick="selectLiveResults('${t.id}')">View Results</button><button class="danger" onclick="deleteLiveTest('${t.id}')">Delete</button></div></div>`).join(""):"<p class='muted'>अभी कोई Live Test नहीं है।</p>";sel.innerHTML='<option value="">Select Live Test</option>'+ts.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join("")}catch(e){box.innerHTML="<p class='muted'>Load error: "+esc(e.message)+"</p>"}};
+window.loadAdminLiveTests=async()=>{if(!requireAdmin()||!db||!cloudFns)return;const box=$("adminLiveTestList"),sel=$("adminResultTestSelect");try{const sn=await cloudFns.getDocs(cloudFns.collection(db,"liveTests")),ts=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));box.innerHTML=ts.length?ts.map(t=>`<div class="admin-question-card"><b>${esc(t.title)}</b><p class="muted small">${esc(t.subject)} · ${esc(t.topic)} · ${t.questionCount} प्रश्न · ${t.published?"Published":"Unpublished"}</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="secondary" onclick="toggleLivePublish('${t.id}',${!t.published})">${t.published?"Unpublish":"Publish"}</button><button data-live-lock-id="${esc(t.id)}" class="secondary" onclick="setLiveTestLock('${t.id}',${!t.locked},this)">${t.locked?"Unlock":"Lock"}</button><button class="secondary" onclick="openLiveEdit('${t.id}')">✏️ Edit</button><button class="secondary" onclick="duplicateLiveTest('${t.id}')">📄 Duplicate</button><button class="secondary" onclick="selectLiveResults('${t.id}')">View Results</button><button class="danger" onclick="deleteLiveTest('${t.id}')">Delete</button></div></div>`).join(""):"<p class='muted'>अभी कोई Live Test नहीं है।</p>";sel.innerHTML='<option value="">Select Live Test</option>'+ts.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join("")}catch(e){box.innerHTML="<p class='muted'>Load error: "+esc(e.message)+"</p>"}};
 window.toggleLivePublish=async(id,p)=>{if(!requireAdmin())return;try{await cloudFns.updateDoc(cloudFns.doc(db,"liveTests",id),{published:p});await loadAdminLiveTests()}catch(e){alert(e.message)}};
 window.deleteLiveTest=async id=>{if(!requireAdmin()||!confirm("इस Live Test को हटाएँ?"))return;try{await cloudFns.deleteDoc(cloudFns.doc(db,"liveTests",id));await loadAdminLiveTests()}catch(e){alert(e.message)}};
 window.selectLiveResults=id=>{$("adminResultTestSelect").value=id;loadLiveTestResults()};
 window.loadLiveTestResults=async()=>{if(!requireAdmin())return;const id=$("adminResultTestSelect").value,box=$("adminLiveResults");if(!id){box.innerHTML="<p class='muted'>पहले टेस्ट चुनें।</p>";return}try{const sn=await cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"results"));liveResultCache=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(Number(b.score)||0)-(Number(a.score)||0)||(Number(a.durationSeconds)||0)-(Number(b.durationSeconds)||0));box.innerHTML=liveResultCache.length?`<p><b>Participants: ${liveResultCache.length}</b></p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th>Rank</th><th>Student</th><th>Marks</th><th>Correct</th><th>Wrong</th><th>Skipped</th></tr></thead><tbody>${liveResultCache.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name||r.email||"Student")}<br><small>${esc(r.email||"")}</small></td><td><b>${Number(r.score)||0}/${Number(r.maxScore)||0}</b></td><td>${Number(r.correct)||0}</td><td>${Number(r.wrong)||0}</td><td>${Number(r.unanswered)||0}</td></tr>`).join("")}</tbody></table></div>`:"<p class='muted'>अभी किसी विद्यार्थी ने यह टेस्ट submit नहीं किया है।</p>"}catch(e){box.innerHTML="<p class='muted'>Results load error: "+esc(e.message)+"</p>"}};
 window.exportLiveResultsCSV=()=>{if(!requireAdmin())return;if(!liveResultCache.length){alert("पहले Results लोड करें।");return}const rows=[["Rank","Name","Email","Score","Max Score","Correct","Wrong","Unanswered","Accuracy","Submitted At"],...liveResultCache.map((r,i)=>[i+1,r.name,r.email,r.score,r.maxScore,r.correct,r.wrong,r.unanswered,r.accuracy,r.date])],csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n"),blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ITI_COPA_MASTER_Live_Test_Results.csv";a.click();URL.revokeObjectURL(url)};
+
+// ---------------- LIVE TEST EDIT / DUPLICATE (Admin) ----------------
+let liveEdit=null;
+function liveRecalc(r){const items=Array.isArray(r.reviewItems)?r.reviewItems:[];let c=0,w=0,u=0;items.forEach(x=>{if(x.selected===null||x.selected===undefined)u++;else if(Number(x.selected)===Number(x.correct))c++;else w++});const total=items.length,max=total*2;return{correct:c,wrong:w,unanswered:u,score:c*2,maxScore:max,pct:max?c*2/max*100:0,accuracy:total?Math.round(c/total*100):0,reviewItems:items}}
+async function liveSyncResults(fn){const sn=await cloudFns.getDocs(cloudFns.collection(db,"liveTests",liveEdit.id,"results"));for(let i=0;i<sn.docs.length;i+=400){const b=cloudFns.writeBatch(db);sn.docs.slice(i,i+400).forEach(d=>{const r=d.data();b.update(d.ref,liveRecalc({...r,reviewItems:fn(Array.isArray(r.reviewItems)?r.reviewItems:[])}))});await b.commit()}return sn.size}
+window.openLiveEdit=async id=>{
+ if(!requireAdmin())return;if(!db||!cloudFns){alert("Firebase connection उपलब्ध नहीं है।");return}
+ try{
+  const [sn,qs,rs]=await Promise.all([cloudFns.getDoc(cloudFns.doc(db,"liveTests",id)),cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"questions")),cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"results"))]);
+  if(!sn.exists()){alert("Test नहीं मिला।");return}
+  const t=sn.data();liveEdit={id,t,qs:qs.docs.map(d=>({...d.data(),id:d.id})),attempts:rs.size,legacy:Array.isArray(t.questions)&&t.questions.length>0&&!qs.size,editingId:null};
+  let m=$("liveEditModal");if(!m){m=document.createElement("div");m.id="liveEditModal";m.style.cssText="position:fixed;inset:0;z-index:3000;background:#0008;display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow:auto";document.body.appendChild(m)}
+  const n=x=>new Date(Number(x)||Date.now());
+  m.innerHTML=`<div style="background:var(--card,#fff);color:var(--text,inherit);width:min(100%,600px);margin:auto;border-radius:16px;padding:18px;box-shadow:0 16px 50px #0004">
+   <div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">✏️ Live Test Edit</h3><button class="secondary" style="flex:0 0 auto" onclick="closeLiveEdit()">✕</button></div>
+   ${liveEdit.attempts?`<p class="small" style="background:#fff4e5;color:#8a5200;border:1px solid #ffd9a0;border-radius:10px;padding:10px">⚠️ ${liveEdit.attempts} विद्यार्थी यह टेस्ट दे चुके हैं। Time बदलने का असर सिर्फ़ नए विद्यार्थियों पर होगा। जो विद्यार्थी अभी टेस्ट दे रहे हैं, उन्हें पुराने प्रश्न ही दिखेंगे।</p>`:""}
+   <label>Test Title</label><input id="leTitle" value="${esc(t.title||"")}">
+   <label>Instructions</label><textarea id="leInstr" rows="3">${esc(t.instructions||"")}</textarea>
+   <label>Duration (Minutes)</label><input id="leDur" type="number" min="1" max="240" value="${Number(t.duration)||30}">
+   <div class="row"><div><label>Start Date & Time</label><input id="leStart" type="datetime-local" value="${localDateTimeValue(n(t.startAt))}"></div><div><label>End Date & Time</label><input id="leEnd" type="datetime-local" value="${localDateTimeValue(n(t.endAt))}"></div></div>
+   <button class="success" onclick="saveLiveEditDetails()">💾 Save Details</button>
+   <p id="leMsg" class="muted small" role="status"></p><hr>
+   <div id="leQs"></div></div>`;
+  renderLiveEditQs();
+ }catch(e){alert("Edit load error: "+e.message)}
+};
+window.closeLiveEdit=()=>{const m=$("liveEditModal");if(m)m.remove();liveEdit=null;if(typeof loadAdminLiveTests==="function")loadAdminLiveTests()};
+function renderLiveEditQs(){
+ const box=$("leQs");if(!box||!liveEdit)return;
+ if(liveEdit.legacy){box.innerHTML='<p class="muted small">यह पुराने format का Test है, इसके प्रश्न यहाँ edit नहीं हो सकते। Duplicate करके नया Test बनाएँ।</p>';return}
+ box.innerHTML=`<h3>📝 Questions (${liveEdit.qs.length})</h3>
+  ${liveEdit.attempts?`<label style="display:flex;gap:8px;align-items:flex-start;font-weight:600"><input type="checkbox" id="leUpdRes" style="width:auto;min-height:0;margin:3px 0 0"> प्रश्न बदलने/हटाने पर पुराने Results भी update करें</label>`:""}
+  <button class="secondary" onclick="openLiveQForm(null)">＋ नया प्रश्न जोड़ें</button><div id="leQForm"></div>
+  ${liveEdit.qs.map((q,i)=>`<div class="admin-question-card" style="margin:8px 0"><b>${i+1}. ${esc(String(q.question||"").slice(0,120))}</b><p class="muted small">सही उत्तर: ${"ABCD"[Number(q.correct)]||"?"}</p><div class="row"><button class="secondary" onclick="openLiveQForm('${esc(q.id)}')">✏️ Edit</button><button class="danger" onclick="deleteLiveQuestion('${esc(q.id)}')">❌ Delete</button></div></div>`).join("")}`;
+}
+window.saveLiveEditDetails=async()=>{
+ if(!requireAdmin()||!liveEdit)return;const msg=$("leMsg");
+ const title=$("leTitle").value.trim(),dur=Math.max(1,Math.min(240,Number($("leDur").value)||30)),st=new Date($("leStart").value),en=new Date($("leEnd").value);
+ if(!title){msg.textContent="Title खाली नहीं हो सकता।";return}
+ if(!Number.isFinite(st.getTime())||!Number.isFinite(en.getTime())||en<=st){msg.textContent="Start और End Date/Time सही भरें। End, Start के बाद होना चाहिए।";return}
+ try{const upd={title,instructions:$("leInstr").value.trim(),duration:dur,startAt:st.getTime(),endAt:en.getTime(),editedAt:Date.now(),editedBy:currentUser.uid};
+  await cloudFns.updateDoc(cloudFns.doc(db,"liveTests",liveEdit.id),upd);Object.assign(liveEdit.t,upd);msg.textContent="✅ Details Save हो गईं।"}
+ catch(e){msg.textContent="Save नहीं हुआ: "+(e.code?e.code+" — ":"")+e.message}
+};
+window.openLiveQForm=qid=>{
+ if(!liveEdit)return;liveEdit.editingId=qid;const q=qid?liveEdit.qs.find(x=>x.id===qid):{question:"",options:["","","",""],correct:0,explanation:""},f=$("leQForm");if(!q||!f)return;
+ f.innerHTML=`<div class="admin-subcard" style="margin:10px 0"><h3>${qid?"प्रश्न Edit करें":"नया प्रश्न"}</h3>
+  <label>Question / प्रश्न</label><textarea id="lqText" rows="3">${esc(q.question||"")}</textarea>
+  ${[0,1,2,3].map(k=>`<label>Option ${"ABCD"[k]}</label><input id="lqO${k}" value="${esc((q.options||[])[k]||"")}">`).join("")}
+  <label>Correct Answer</label><select id="lqCorrect">${[0,1,2,3].map(k=>`<option value="${k}" ${Number(q.correct)===k?"selected":""}>${"ABCD"[k]}</option>`).join("")}</select>
+  <label>Explanation / व्याख्या</label><textarea id="lqExp" rows="2">${esc(q.explanation||"")}</textarea>
+  <div class="row"><button onclick="saveLiveQuestion()">Save Question</button><button class="secondary" onclick="$('leQForm').innerHTML=''">Cancel</button></div><p id="lqMsg" class="muted small" role="status"></p></div>`;
+ f.scrollIntoView({behavior:"smooth",block:"nearest"});
+};
+async function liveAfterQChange(){const ref=cloudFns.doc(db,"liveTests",liveEdit.id);liveEdit.t.questionCount=liveEdit.qs.length;await cloudFns.updateDoc(ref,{questionCount:liveEdit.qs.length,editedAt:Date.now(),editedBy:currentUser.uid});renderLiveEditQs()}
+window.saveLiveQuestion=async()=>{
+ if(!requireAdmin()||!liveEdit)return;const msg=$("lqMsg"),qid=liveEdit.editingId;
+ const question=$("lqText").value.trim(),options=[0,1,2,3].map(k=>$("lqO"+k).value.trim()),correct=Number($("lqCorrect").value),explanation=$("lqExp").value.trim();
+ if(!question||options.some(o=>!o)){msg.textContent="प्रश्न और चारों Options भरें।";return}
+ const upd=!!$("leUpdRes")?.checked;
+ if(qid&&liveEdit.attempts&&!confirm(`${liveEdit.attempts} विद्यार्थी यह टेस्ट दे चुके हैं।\n${upd?"उनके पुराने Results भी update होंगे।":"उनके पुराने Results नहीं बदलेंगे।"}\n\nजारी रखें?`))return;
+ try{
+  if(qid){const old=liveEdit.qs.find(x=>x.id===qid),oldText=old.question,data={question,options,correct,explanation};
+   await cloudFns.updateDoc(cloudFns.doc(db,"liveTests",liveEdit.id,"questions",qid),data);Object.assign(old,data);
+   if(upd&&liveEdit.attempts){await liveSyncResults(items=>items.map(x=>x.question===oldText?{...x,...data}:x))}
+   renderLiveEditQs();
+  }else{
+   const ref=cloudFns.doc(cloudFns.collection(db,"liveTests",liveEdit.id,"questions")),data={id:ref.id,question,options,correct,explanation,topic:liveEdit.t.topic||"",subject:liveEdit.t.subject||""};
+   await cloudFns.setDoc(ref,data);liveEdit.qs.push({...data});await liveAfterQChange();
+  }
+  const m=$("leMsg");if(m)m.textContent="✅ प्रश्न Save हो गया।";
+ }catch(e){msg.textContent="Save नहीं हुआ: "+(e.code?e.code+" — ":"")+e.message}
+};
+window.deleteLiveQuestion=async qid=>{
+ if(!requireAdmin()||!liveEdit)return;const q=liveEdit.qs.find(x=>x.id===qid);if(!q)return;
+ if(liveEdit.qs.length<=1){alert("कम से कम 1 प्रश्न रहना ज़रूरी है।");return}
+ const upd=!!$("leUpdRes")?.checked;
+ if(!confirm(`इस प्रश्न को हटाएँ?\n\n${String(q.question).slice(0,100)}${liveEdit.attempts?`\n\n${liveEdit.attempts} विद्यार्थी यह टेस्ट दे चुके हैं। ${upd?"उनके Results से भी यह प्रश्न हटेगा और Score दोबारा बनेगा।":"उनके पुराने Results नहीं बदलेंगे।"}`:""}`))return;
+ try{await cloudFns.deleteDoc(cloudFns.doc(db,"liveTests",liveEdit.id,"questions",qid));liveEdit.qs=liveEdit.qs.filter(x=>x.id!==qid);
+  if(upd&&liveEdit.attempts)await liveSyncResults(items=>items.filter(x=>x.question!==q.question));
+  await liveAfterQChange();const m=$("leMsg");if(m)m.textContent="✅ प्रश्न हट गया।"}
+ catch(e){alert("Delete नहीं हुआ: "+(e.code?e.code+" — ":"")+e.message)}
+};
+window.duplicateLiveTest=async id=>{
+ if(!requireAdmin())return;if(!db||!cloudFns){alert("Firebase connection उपलब्ध नहीं है।");return}
+ if(!confirm("इस Test की Copy बनाएँ?\nCopy Unpublished रहेगी, Edit करके Publish करें।"))return;
+ try{
+  const [sn,qs]=await Promise.all([cloudFns.getDoc(cloudFns.doc(db,"liveTests",id)),cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"questions"))]);
+  if(!sn.exists()){alert("Test नहीं मिला।");return}
+  const t=sn.data(),span=Math.max(3600000,(Number(t.endAt)-Number(t.startAt))||86400000),st=Date.now()+3600000,data={...t,title:(t.title||"Live Test")+" (Copy)",mode:"scheduled",published:false,locked:false,startAt:st,endAt:st+span,createdBy:currentUser.uid,createdAt:Date.now()};
+  delete data.editedAt;delete data.editedBy;delete data.lockUpdatedAt;delete data.lockUpdatedBy;
+  const ref=await cloudFns.addDoc(cloudFns.collection(db,"liveTests"),data);
+  for(let i=0;i<qs.docs.length;i+=400){const b=cloudFns.writeBatch(db);qs.docs.slice(i,i+400).forEach(d=>{const r=cloudFns.doc(cloudFns.collection(db,"liveTests",ref.id,"questions"));b.set(r,{...d.data(),id:r.id})});await b.commit()}
+  await loadAdminLiveTests();alert("Copy बन गई (Unpublished)। अब ✏️ Edit से Time/प्रश्न बदलकर Publish करें।");
+ }catch(e){alert("Duplicate नहीं हुआ: "+(e.code?e.code+" — ":"")+e.message)}
+};
+
 
 window.adminSignIn=async()=>{
  const email=$("adminEmail").value.trim().toLowerCase();
