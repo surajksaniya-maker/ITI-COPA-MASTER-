@@ -1,70 +1,62 @@
+/* ITI COPA MASTER - service worker (offline + faster repeat opens)
+   Change VERSION whenever you want every phone to drop its old cache. */
+const VERSION = "v1";
+const SHELL = "iti-copa-shell-" + VERSION;
+const LIB = "iti-copa-lib-" + VERSION;
+const SHELL_FILES = ["./", "./index.html", "./manifest.json", "./iti-copa-icon.svg"];
 
-const CACHE_NAME = "iti-copa-master-v2";
-
-const ASSETS = [
-  "./",
-  "./index.html",
-  "./manifest.json"
-];
-
-// Install Service Worker
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS);
-    })
+self.addEventListener("install", e => {
+  e.waitUntil(
+    caches.open(SHELL)
+      .then(c => Promise.allSettled(SHELL_FILES.map(f => c.add(f))))
+      .then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
-// Activate and Clear Old Cache
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys.map((key) => {
-          if (key !== CACHE_NAME) {
-            return caches.delete(key);
-          }
-        })
-      )
-    )
+self.addEventListener("activate", e => {
+  e.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== SHELL && k !== LIB).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
-// Fetch Requests
-self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
+self.addEventListener("fetch", e => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
 
-  const url = new URL(event.request.url);
+  // Never touch Firebase database / login calls: they must always be live.
+  if (/firestore\.googleapis\.com|identitytoolkit|securetoken/.test(url.hostname + url.pathname)) return;
 
-  if (url.origin !== self.location.origin) return;
-
-  event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, copy);
-          });
-        }
-        return response;
+  // Firebase SDK files: keep a copy so the app can open offline.
+  if (url.hostname === "www.gstatic.com") {
+    e.respondWith(
+      caches.open(LIB).then(async cache => {
+        const hit = await cache.match(req);
+        const net = fetch(req).then(r => { if (r.ok) cache.put(req, r.clone()); return r; }).catch(() => hit);
+        return hit || net;
       })
-      .catch(async () => {
-        const cached = await caches.match(event.request);
+    );
+    return;
+  }
 
-        if (cached) return cached;
+  if (url.origin !== location.origin) return;
 
-        if (event.request.mode === "navigate") {
-          return caches.match("./index.html");
-        }
+  // App page: network first (updates show immediately), cache only as offline fallback.
+  if (req.mode === "navigate") {
+    e.respondWith(
+      fetch(req)
+        .then(r => { const copy = r.clone(); caches.open(SHELL).then(c => c.put("./index.html", copy)); return r; })
+        .catch(() => caches.match("./index.html").then(r => r || caches.match("./")))
+    );
+    return;
+  }
 
-        return new Response("Offline - Internet connection unavailable", {
-          status: 503,
-          headers: { "Content-Type": "text/plain" }
-        });
-      })
+  // Other own files (icons, manifest): network first, cache fallback.
+  e.respondWith(
+    fetch(req)
+      .then(r => { if (r.ok) { const copy = r.clone(); caches.open(SHELL).then(c => c.put(req, copy)); } return r; })
+      .catch(() => caches.match(req))
   );
 });
