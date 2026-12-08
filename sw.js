@@ -1,4 +1,4 @@
-/* ITI COPA MASTER - service worker (offline + faster repeat opens)
+/* ITI MASTER - service worker (offline + faster repeat opens)
    Change VERSION whenever you want every phone to drop its old cache. */
 const VERSION = "v1";
 const SHELL = "iti-copa-shell-" + VERSION;
