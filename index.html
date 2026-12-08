@@ -543,7 +543,7 @@ body.dark-theme .quiz-options .option{border-color:#40516c!important}
 <section id="admin" class="screen hidden">
  <div class="card">
   <div class="admin-hero"><div class="topline"><div><h2>⚙️ ITI COPA MASTER</h2><p>ADMIN CONTROL PANEL</p></div></div></div>
-  <div class="adm-tabs" id="admTabs" role="tablist" aria-label="Admin sections"><button type="button" class="adm-tab" role="tab" id="admTab-dash" aria-selected="true" onclick="admTab('dash')">📊 Dashboard</button><button type="button" class="adm-tab" role="tab" id="admTab-live" aria-selected="false" onclick="admTab('live')">🔴 Live Tests</button><button type="button" class="adm-tab" role="tab" id="admTab-ques" aria-selected="false" onclick="admTab('ques')">📚 Questions</button><button type="button" class="adm-tab" role="tab" id="admTab-results" aria-selected="false" onclick="admTab('results')">🏆 Results</button><button type="button" class="adm-tab" role="tab" id="admTab-settings" aria-selected="false" onclick="admTab('settings')">🛡️ Settings</button></div>
+  <div class="adm-tabs" id="admTabs" role="tablist" aria-label="Admin sections"><button type="button" class="adm-tab" role="tab" id="admTab-dash" aria-selected="true" onclick="admTab('dash')">📊 Dashboard</button><button type="button" class="adm-tab" role="tab" id="admTab-live" aria-selected="false" onclick="admTab('live')">🔴 Live Tests</button><button type="button" class="adm-tab" role="tab" id="admTab-locks" aria-selected="false" onclick="admTab('locks')">🔒 Locks</button><button type="button" class="adm-tab" role="tab" id="admTab-ques" aria-selected="false" onclick="admTab('ques')">📚 Questions</button><button type="button" class="adm-tab" role="tab" id="admTab-results" aria-selected="false" onclick="admTab('results')">🏆 Results</button><button type="button" class="adm-tab" role="tab" id="admTab-settings" aria-selected="false" onclick="admTab('settings')">🛡️ Settings</button></div>
   <p id="adminMsg" class="muted adm-status" role="status"></p>
   <div class="adm-pane on" id="admPane-dash" role="tabpanel">
  <h3 class="adm-h">📊 Overview</h3><div class="admin-stats"><div class="admin-stat"><b id="totalQ">0</b><span>Total Questions</span></div><div class="admin-stat"><b id="adminSubjectCount">0</b><span>Subjects</span></div><div class="admin-stat"><b id="adminTopicCount">0</b><span>Topics / Chapters</span></div><div class="admin-stat"><b id="admStatLive">–</b><span>Live Tests</span></div><div class="admin-stat"><b id="admStatPub">–</b><span>Published</span></div><div class="admin-stat"><b id="admStatNow">–</b><span>Live Now</span></div></div>  <p class="muted small">Logged in as: <b id="adminWho">-</b></p>
@@ -569,8 +569,9 @@ body.dark-theme .quiz-options .option{border-color:#40516c!important}
     <label>Instructions (Optional)</label><textarea id="liveAdminInstructions" rows="3" placeholder="टेस्ट शुरू करने से पहले निर्देश..."></textarea>
     <p class="muted small">Fixed settings: 1 attempt · 2 marks per correct answer · No negative marking · Result after submission · Leaderboard ON · Late Entry ON.</p><p class="muted small" style="color:#a15b00">महत्वपूर्ण: इस HTML संस्करण में टेस्ट और रिजल्ट Firestore से sync होते हैं, लेकिन सुरक्षित परीक्षा के लिए Cloud Functions से server-side question delivery/grading और Firestore Security Rules लगाना जरूरी है। अभी answer key client तक पहुँच सकती है; इसे high-stakes exam में इस्तेमाल न करें।</p>
     <button class="success" onclick="createLiveTest()">＋ Create & Publish Live Test</button><p id="liveAdminMsg" class="muted small" role="status"></p></div></div></details>
- <details class="adm-acc" id="admLockAcc"><summary>🔒 Test Lock / Unlock</summary><div class="adm-acc-body">  <div class="admin-subcard" id="testLockPanel"><h3 class="admin-section-title">🔒 TEST LOCK / UNLOCK</h3><p class="admin-hint">किसी Topic Test या Live Test को विद्यार्थियों के लिए बंद/चालू करें। बदलाव Cloud में सेव होंगे।</p><h4>Topic Tests</h4><div id="topicLockList"><p class="muted">लोड हो रहा है...</p></div><hr><h4>Live Tests</h4><div id="liveLockList"><p class="muted">लोड हो रहा है...</p></div><button class="secondary" onclick="loadTestLockManager()">↻ Refresh Lock Status</button><p id="testLockMsg" class="muted small" role="status"></p></div></div></details>
+
 </div>
+  <div class="adm-pane" id="admPane-locks" role="tabpanel"><div class="admin-subcard" id="testLockPanel"><div id="lkRoot"><p class="muted">लोड हो रहा है...</p></div><p id="testLockMsg" class="muted small" role="status"></p></div></div>
   <div class="adm-pane" id="admPane-ques" role="tabpanel">
  <details class="adm-acc" id="admBankAcc" open><summary>📚 Question Bank</summary><div class="adm-acc-body">  <div class="admin-subcard" id="questionBankPanel"><h3 class="admin-section-title">📚 Question Bank</h3><p class="admin-hint">प्रश्न खोजें, चुनें, Duplicate करें या Delete करें। Select All केवल उपलब्ध प्रश्नों पर सक्रिय होगा।</p>
    <input id="adminQuestionSearch" class="admin-search" type="search" placeholder="प्रश्न / Subject / Topic खोजें..." oninput="renderAdminQuestions()">
@@ -887,29 +888,113 @@ const topicLockCache=new Map();
 function topicLockKey(sub,top){return String(sub||'')+'|||'+String(top||'')}
 function topicLockButton(sub,top){const locked=topicLockCache.get(topicLockKey(sub,top))===true;return `<button class="${locked?'success':'secondary'}" data-lock-key="${esc(topicLockKey(sub,top))}" onclick="setTopicLock('${topicLockId(sub,top)}',${!locked},this)">${locked?'🔓 Unlock':'🔒 Lock'}</button>`;}
 async function getTopicLock(sub,top){if(!db||!cloudFns)return {locked:false,readError:true};if(Date.now()-lockMapAt<30000)return lockMap.get(topicLockId(sub,top))||{locked:false};try{const snap=await cloudFns.getDoc(cloudFns.doc(db,"topicLocks",topicLockId(sub,top)));const data=snap.exists()?snap.data():{locked:false};topicLockCache.set(topicLockKey(sub,top),!!data.locked);return data}catch(e){console.warn("Topic lock read failed",e);return {locked:false,readError:true}}}
+// ---- Admin Locks tab: Subject -> Chapter/Topic ----
+const lk={sec:null,filter:"all",term:"",locks:new Map(),live:[],view:[],loaded:false,busy:false};
+const LK_SECS=[
+ {id:"copa",title:"COPA Theory",icon:"🖥️",tone:"#e6f0ff",unit:"chapters / topics"},
+ {id:"emp",title:"Employability Skills",icon:"💼",tone:"#e3f6ee",unit:"chapters / topics"},
+ {id:"monthly",title:"Monthly Tests",icon:"📅",tone:"#fff3da",unit:"tests"},
+ {id:"paper",title:"Previous Papers",icon:"📄",tone:"#f0e8ff",unit:"papers"},
+ {id:"live",title:"Live Tests",icon:"🔴",tone:"#ffe6ea",unit:"tests"}
+];
+const lkName=n=>String(n||"").replace(/^(Previous Paper|Monthly Test)\s*:\s*/i,"");
+function lkGroups(){
+ const secs={copa:new Map(),emp:new Map(),monthly:new Map(),paper:new Map()};
+ questions.forEach(q=>{
+  const sub=String(q.subject||""),t=String(q.topic||q.chapter||""),c=String(q.chapter||q.topic||"");
+  [...new Set([t,c].filter(Boolean))].forEach(name=>{
+   const id=/^Previous Paper\s*:/i.test(name)?"paper":/^Monthly Test\s*:/i.test(name)?"monthly":sub==="Employability Skills"?"emp":"copa";
+   const m=secs[id];if(!m.has(name))m.set(name,{name,count:0,keys:new Map()});
+   const g=m.get(name);g.count++;g.keys.set(topicLockKey(sub,name),[sub,name]);
+  });
+ });
+ const out={};
+ Object.keys(secs).forEach(id=>{
+  out[id]=[...secs[id].values()].map(g=>{const keys=[...g.keys.values()];return {name:g.name,count:g.count,keys,locked:keys.some(k=>lk.locks.get(topicLockKey(k[0],k[1]))===true)}}).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));
+ });
+ out.live=lk.live;
+ return out;
+}
+function lkShown(g){
+ const term=lk.term.trim().toLowerCase();
+ return (g[lk.sec]||[]).filter(x=>(lk.filter==="all"||(lk.filter==="locked"?x.locked:!x.locked))&&lkName(x.name).toLowerCase().includes(term));
+}
+function lkListHTML(shown){
+ if(!shown.length)return '<div class="lk-empty">📭<br>कोई Chapter / Topic नहीं मिला।</div>';
+ return shown.map((x,i)=>`<div class="lk-row ${x.locked?"is-locked":""}"><div class="lk-info"><b>${esc(lkName(x.name))}</b><small>${x.count?x.count+" प्रश्न · ":""}${x.locked?"🔒 Locked":"🔓 Open"}</small></div><button type="button" class="lk-btn ${x.locked?"unlock":"lock"}" onclick="lkToggle(${i})">${x.locked?"🔓 Unlock":"🔒 Lock"}</button></div>`).join("");
+}
+window.renderLockManager=()=>{
+ const root=$("lkRoot");if(!root)return;
+ const g=lkGroups();
+ if(!lk.sec){
+  root.innerHTML=`<h3 class="admin-section-title" style="margin-top:0">🔒 Test Lock / Unlock</h3><p class="admin-hint">पहले Subject चुनें, फिर उसके Chapter / Topic को Lock या Unlock करें।</p>`+LK_SECS.map(s=>{
+   const items=g[s.id]||[],n=items.length,l=items.filter(x=>x.locked).length,qn=items.reduce((a,x)=>a+(Number(x.count)||0),0);
+   return `<button type="button" class="lk-card" onclick="lkOpen('${s.id}')"><span class="lk-ic" style="background:${s.tone}">${s.icon}</span><span class="lk-txt"><b>${s.title}</b><small>${n} ${s.unit}${qn?" · "+qn+" प्रश्न":""}</small></span><span class="lk-badge ${!n?"none":l?"lock":"open"}">${n?(l?l+" locked":"All open"):"Empty"}</span><span class="lk-chev">›</span></button>`;
+  }).join("")+`<button type="button" class="secondary" style="width:100%;margin-top:6px" onclick="loadTestLockManager()">↻ Refresh Lock Status</button>`;
+  return;
+ }
+ const s=LK_SECS.find(x=>x.id===lk.sec),all=g[lk.sec]||[],nl=all.filter(x=>x.locked).length,shown=lkShown(g);
+ lk.view=shown;
+ const chip=(f,label)=>`<button type="button" class="lk-chip ${lk.filter===f?"on":""}" onclick="lkFilter('${f}')">${label}</button>`;
+ root.innerHTML=`<div class="lk-top"><button type="button" class="secondary lk-back" onclick="lkBack()" aria-label="Back">←</button><div><div class="lk-title">${s.icon} ${s.title}</div><div class="lk-sub">${all.length} ${s.unit} · ${nl} locked</div></div></div>
+ <input id="lkSearch" type="search" class="admin-search" placeholder="Chapter / Topic खोजें..." value="${esc(lk.term)}" oninput="lkSearch(this.value)">
+ <div class="lk-chips">${chip("all","All "+all.length)}${chip("locked","Locked "+nl)}${chip("open","Unlocked "+(all.length-nl))}</div>
+ <div class="lk-bulk"><button type="button" class="secondary" onclick="lkBulk(true)">🔒 Lock all</button><button type="button" class="secondary" onclick="lkBulk(false)">🔓 Unlock all</button></div>
+ <p class="muted small" style="margin:0 0 8px">Lock all / Unlock all केवल नीचे दिखाई दे रही सूची पर लागू होगा।</p>
+ <div id="lkList">${lkListHTML(shown)}</div>`;
+};
+window.lkOpen=id=>{lk.sec=id;lk.filter="all";lk.term="";renderLockManager();window.scrollTo({top:0})};
+window.lkBack=()=>{lk.sec=null;lk.filter="all";lk.term="";renderLockManager()};
+window.lkFilter=f=>{lk.filter=f;renderLockManager()};
+window.lkSearch=v=>{lk.term=v;const shown=lkShown(lkGroups());lk.view=shown;const el=$("lkList");if(el)el.innerHTML=lkListHTML(shown)};
+window.lkToggle=async i=>{const x=lk.view[i];if(x)await lkApply([x],!x.locked)};
+window.lkBulk=async lock=>{
+ const list=lk.view.filter(x=>x.locked!==lock),msg=$("testLockMsg");
+ if(!list.length){if(msg)msg.textContent=lock?"दिखाई दे रहे सभी आइटम पहले से Locked हैं।":"दिखाई दे रहे सभी आइटम पहले से Unlocked हैं।";return}
+ if(!confirm(`${list.length} आइटम ${lock?"Lock":"Unlock"} करने हैं। जारी रखें?`))return;
+ await lkApply(list,lock);
+};
+async function lkApply(list,lock){
+ if(lk.busy||!requireAdmin()||!db||!cloudFns)return;
+ lk.busy=true;
+ const msg=$("testLockMsg"),snapLocks=new Map(lk.locks),snapLive=lk.live.map(t=>({...t}));
+ list.forEach(x=>{if(x.live){const t=lk.live.find(t=>t.id===x.id);if(t)t.locked=lock}else x.keys.forEach(k=>lk.locks.set(topicLockKey(k[0],k[1]),lock))});
+ renderLockManager();if(msg)msg.textContent="Saving…";
+ try{
+  const ops=[];
+  list.forEach(x=>{if(x.live)ops.push(["live",x.id]);else x.keys.forEach(k=>ops.push(["topic",k[0],k[1]]))});
+  for(let i=0;i<ops.length;i+=400){
+   const b=cloudFns.writeBatch(db);
+   ops.slice(i,i+400).forEach(o=>{
+    if(o[0]==="live")b.update(cloudFns.doc(db,"liveTests",o[1]),{locked:lock,lockUpdatedAt:Date.now(),lockUpdatedBy:currentUser.uid});
+    else b.set(cloudFns.doc(db,"topicLocks",topicLockId(o[1],o[2])),{subject:o[1],topic:o[2],locked:lock,updatedAt:Date.now(),updatedBy:currentUser.uid},{merge:true});
+   });
+   await b.commit();
+  }
+  ops.forEach(o=>{if(o[0]==="topic")topicLockCache.set(topicLockKey(o[1],o[2]),lock)});
+  lockMapAt=0;
+  renderTopicManager();renderChapterManager();
+  if(msg)msg.textContent=`${list.length} आइटम ${lock?"Lock":"Unlock"} हो गए।`;
+ }catch(e){
+  console.error("Lock update failed",e);
+  lk.locks=snapLocks;lk.live=snapLive;renderLockManager();
+  if(msg)msg.textContent="बदलाव सेव नहीं हुआ: "+e.message;
+ }finally{lk.busy=false}
+}
 window.loadTestLockManager=async()=>{
  if(!requireAdmin()||!db||!cloudFns)return;
- const a=$("topicLockList"),b=$("liveLockList");
- if(a)a.innerHTML="<p class='muted'>लोड हो रहा है...</p>";
- if(b)b.innerHTML="<p class='muted'>लोड हो रहा है...</p>";
+ const root=$("lkRoot");
+ if(root&&!lk.loaded)root.innerHTML="<p class='muted'>लोड हो रहा है...</p>";
  try{
-  // One collection read replaces one Firestore read per Topic/Chapter.
-  const lockSnap=await cloudFns.getDocs(cloudFns.collection(db,"topicLocks"));
-  const lockByKey=new Map();
-  lockSnap.docs.forEach(d=>{const x=d.data()||{};const k=topicLockKey(x.subject||"",x.topic||"");lockByKey.set(k,!!x.locked);topicLockCache.set(k,!!x.locked)});
-  const topicGroups=new Map(),chapterGroups=new Map();
-  questions.forEach(q=>{
-   const sub=q.subject||"",topicName=q.topic||q.chapter||"",chapterName=q.chapter||q.topic||"";
-   if(topicName)topicGroups.set(topicLockKey(sub,topicName),{sub,top:topicName,kind:"Topic"});
-   if(chapterName)chapterGroups.set(topicLockKey(sub,chapterName),{sub,top:chapterName,kind:"Chapter"});
-  });
-  const groups=[...topicGroups.values(),...Array.from(chapterGroups.values()).filter(g=>!topicGroups.has(topicLockKey(g.sub,g.top)))];
-  if(a)a.innerHTML=groups.length?groups.map(g=>{const locked=lockByKey.get(topicLockKey(g.sub,g.top))===true;return `<div class="admin-question-card"><b>${esc(g.kind)} · ${esc(g.sub)} · ${esc(g.top)}</b><p class="muted small" data-lock-status="${esc(topicLockKey(g.sub,g.top))}">${locked?"🔒 Locked":"🔓 Unlocked"}</p>${topicLockButton(g.sub,g.top)}</div>`}).join(""):"<p class='muted'>कोई Topic/Chapter उपलब्ध नहीं है।</p>";
-  const live=await cloudFns.getDocs(cloudFns.collection(db,"liveTests"));
-  const tests=live.docs.map(d=>({id:d.id,...d.data()}));
-  if(b)b.innerHTML=tests.length?tests.map(t=>`<div class="admin-question-card"><b>${esc(t.title||"Live Test")}</b><p class="muted small" data-live-lock-status="${esc(t.id)}">${t.locked?"🔒 Locked":"🔓 Unlocked"}</p><button data-live-lock-id="${esc(t.id)}" class="${t.locked?"success":"danger"}" onclick="setLiveTestLock('${t.id}',${!t.locked},this)">${t.locked?"Unlock Test":"Lock Test"}</button></div>`).join(""):"<p class='muted'>कोई Live Test उपलब्ध नहीं है।</p>";
-  renderTopicManager();renderChapterManager();
- }catch(e){console.error("Lock manager load failed",e);if(a)a.innerHTML="<p class='muted'>Lock status लोड नहीं हुआ: "+esc(e.message)+"</p>";if(b)b.innerHTML="<p class='muted'>Live Test Lock लोड नहीं हुआ।</p>"}
+  const [ls,live]=await Promise.all([cloudFns.getDocs(cloudFns.collection(db,"topicLocks")),cloudFns.getDocs(cloudFns.collection(db,"liveTests"))]);
+  lk.locks=new Map();
+  ls.docs.forEach(d=>{const x=d.data()||{},k=topicLockKey(x.subject||"",x.topic||"");lk.locks.set(k,!!x.locked);topicLockCache.set(k,!!x.locked)});
+  lk.live=live.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).map(t=>({live:true,id:t.id,name:t.title||"Live Test",count:Number(t.questionCount)||0,locked:!!t.locked}));
+  lk.loaded=true;renderLockManager();renderTopicManager();renderChapterManager();
+ }catch(e){
+  console.error("Lock manager load failed",e);
+  if(root)root.innerHTML="<p class='muted'>Lock status लोड नहीं हुआ: "+esc(e.message)+"</p><button type='button' class='secondary' onclick='loadTestLockManager()'>↻ फिर कोशिश करें</button>";
+ }
 };
 window.setTopicLock=async(encoded,locked,button)=>{
  if(!requireAdmin()||!db||!cloudFns)return;
@@ -1218,10 +1303,10 @@ window.duplicateLiveTest=async id=>{
 function admStateBadge(t){const n=Date.now(),st=Number(t.startAt)||0,en=Number(t.endAt)||0;return n<st?'<span class="adm-badge up">🟡 UPCOMING</span>':n>en?'<span class="adm-badge done">⚫ COMPLETED</span>':'<span class="adm-badge live">🟢 LIVE NOW</span>'}
 window.__liveStats=ts=>{const n=Date.now(),set=(i,v)=>{const e=$(i);if(e)e.textContent=v};set("admStatLive",ts.length);set("admStatPub",ts.filter(t=>t.published).length);set("admStatNow",ts.filter(t=>t.published&&!t.locked&&n>=Number(t.startAt)&&n<=Number(t.endAt)).length)};
 window.admTab=(name,silent)=>{
- const ids=["dash","live","ques","results","settings"];if(!ids.includes(name))name="dash";
+ const ids=["dash","live","locks","ques","results","settings"];if(!ids.includes(name))name="dash";
  ids.forEach(k=>{const p=$("admPane-"+k),b=$("admTab-"+k);if(p)p.classList.toggle("on",k===name);if(b){b.setAttribute("aria-selected",k===name?"true":"false");b.tabIndex=k===name?0:-1;if(k===name)b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}});
  try{sessionStorage.setItem("adm_tab",name)}catch(e){}
- if(!silent&&db&&cloudFns&&onlineAdmin&&currentUser){if(name==="live"||name==="results"||name==="dash")loadAdminLiveTests();if(name==="live")loadTestLockManager()}
+ if(!silent&&db&&cloudFns&&onlineAdmin&&currentUser){if(name==="live"||name==="results"||name==="dash")loadAdminLiveTests();if(name==="locks")loadTestLockManager()}
  if(!silent)window.scrollTo({top:0,behavior:"smooth"});
 };
 window.admGo=(tab,accId)=>{admTab(tab);if(accId){const a=$(accId);if(a){a.open=true;setTimeout(()=>a.scrollIntoView({behavior:"smooth",block:"start"}),120)}}};
@@ -1701,6 +1786,22 @@ body.dark-theme .bottom-nav button.active{background:#263b5d!important;color:#9f
 /* Admin panel: tabs, accordions, badges */
 #admin .adm-tabs{position:sticky;top:0;z-index:40;display:flex;gap:7px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -6px 12px;padding:9px 6px;background:var(--card);border-bottom:1px solid var(--line)}
 #admin .adm-tabs::-webkit-scrollbar{display:none}
+.lk-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card,#fff);color:inherit;border:1px solid var(--line,#e3e8f3);border-radius:14px;padding:12px;margin:0 0 10px;box-shadow:none;font-weight:400}
+.lk-ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;flex:none}
+.lk-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.lk-txt b{font-size:14px}.lk-txt small,.lk-sub,.lk-info small{font-size:12px;color:var(--muted,#667085)}
+.lk-badge{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}.lk-badge.lock{background:#ffe9e9;color:#b42318}.lk-badge.open{background:#e3f6ee;color:#067647}.lk-badge.none{background:#eef0f4;color:#667085}
+.lk-chev{font-size:22px;color:#98a2b3}
+.lk-top{display:flex;align-items:center;gap:10px;margin:0 0 10px}.lk-back{width:40px;min-height:40px;padding:0;flex:none}.lk-title{font-size:16px;font-weight:700}
+.lk-chips{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}.lk-chip{min-height:34px;padding:6px 12px;border-radius:999px;background:transparent;color:inherit;border:1px solid var(--line,#e3e8f3);box-shadow:none;font-size:12px;font-weight:600}.lk-chip.on{background:#e8eeff;color:#304aab;border-color:#b9c8ff}
+.lk-bulk{display:flex;gap:8px;margin:0 0 6px}.lk-bulk button{flex:1;min-height:40px;font-size:13px}
+.lk-row{display:flex;align-items:center;gap:10px;border:1px solid var(--line,#e3e8f3);border-radius:12px;padding:10px 12px;margin:0 0 8px}.lk-row.is-locked{border-color:#f3b4b4;background:#fff7f7}
+.lk-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}.lk-info b{font-size:14px}
+.lk-btn{min-height:36px;padding:6px 12px;font-size:12px;white-space:nowrap;box-shadow:none}.lk-btn.lock{background:#eef2ff;color:#304aab}.lk-btn.unlock{background:#e3f6ee;color:#067647}
+.lk-empty{text-align:center;padding:24px 8px;color:#667085;font-size:14px}
+body.dark-theme .lk-card,body.dark-theme .lk-row{background:#1b2739;border-color:#34435a}body.dark-theme .lk-row.is-locked{background:#3a2226;border-color:#7a3a42}
+body.dark-theme .lk-chip.on{background:#263b5d;color:#9fc6ff;border-color:#35445d}body.dark-theme .lk-btn.lock{background:#263b5d;color:#9fc6ff}body.dark-theme .lk-btn.unlock{background:#173a2c;color:#7ee0b0}
+body.dark-theme .lk-badge.lock{background:#4a2226;color:#ffb4b4}body.dark-theme .lk-badge.open{background:#173a2c;color:#7ee0b0}body.dark-theme .lk-badge.none{background:#2a3547;color:#9aa8bd}
+
 #admin .adm-tab{flex:0 0 auto;scroll-snap-align:center;min-height:42px;padding:9px 15px;border-radius:999px;background:#eef2ff;color:#304aab;border:1px solid #dce4ff;box-shadow:none;font-size:13px;font-weight:750;white-space:nowrap}
 #admin .adm-tab[aria-selected="true"]{background:linear-gradient(135deg,#3157d5,#466be8);color:#fff;border-color:transparent;box-shadow:0 5px 12px #3157d52e}
 .adm-pane{display:none}.adm-pane.on{display:block;animation:screenIn .2s ease both}
