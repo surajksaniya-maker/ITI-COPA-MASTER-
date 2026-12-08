@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#123b70">
 <title>ITI COPA MASTER</title>
 <style>
@@ -458,21 +458,23 @@ body.dark-theme .quiz-options .option{border-color:#40516c!important}
   <p style="font-size:11px;color:#94a3b8;text-align:center;margin:18px 0 0">आपका Password Firebase Authentication द्वारा सुरक्षित रखा जाता है।</p>
  </div>
 </section>
-<header class="app-header"><button id="globalBackBtn" class="global-back-btn hidden" type="button" onclick="globalGoBack()" aria-label="Back" title="Back">←</button><div class="brand"><h1>🎓 ITI COPA MASTER</h1><p>MCQ TEST</p></div><div class="menu-wrap"><button class="menu-trigger" aria-label="More options" aria-expanded="false" onclick="toggleMoreMenu(event)">⋮</button><div id="moreMenu" class="more-menu hidden">
- <div class="menu-language"><label for="languageSelect">🌐 Language / भाषा</label><select id="languageSelect" onchange="setAppLanguage(this.value)"><option value="hi">हिंदी</option><option value="en">English</option></select></div>
- <button id="accountLoginMenuItem" onclick="menuAction('account')">👤 Account / Login</button>
- <button id="studentLogoutMenuItem" class="hidden" onclick="studentSignOut();toggleMoreMenu(event)">↪ Logout</button>
- <button id="adminLoginMenuItem" onclick="menuAction('admin')" data-i18n="adminLogin">🔐 Admin Login</button>
- <button id="adminDashboardMenuItem" class="hidden" onclick="menuAction('adminDashboard')">🛠️ Admin Dashboard</button>
- <button id="adminLogoutMenuItem" class="hidden" onclick="adminSignOut();toggleMoreMenu(event)">↪ Admin Logout</button>
+<header class="app-header"><button id="globalBackBtn" class="global-back-btn hidden" type="button" onclick="globalGoBack()" aria-label="Back" title="Back">←</button><div class="brand"><span class="brand-mark" aria-hidden="true">🎓</span><div class="brand-text"><h1>ITI COPA MASTER</h1><p>Smart MCQ Practice Platform</p></div></div><div class="menu-wrap"><button class="menu-trigger" aria-label="More options" aria-expanded="false" onclick="toggleMoreMenu(event)">⋮</button><div id="moreMenu" class="more-menu hidden"> <div id="menuUser"></div>
  <button onclick="menuAction('profile')" data-i18n="studentProfile">👤 Student Profile</button>
  <button onclick="menuAction('history')" data-i18n="history">📊 My Test History</button>
  <button onclick="menuAction('settings')" data-i18n="settings">⚙️ Settings & Appearance</button>
- </div></div></header>
+ <div class="menu-sep"></div>
+ <div class="menu-language"><label for="languageSelect">🌐 Language / भाषा</label><select id="languageSelect" onchange="setAppLanguage(this.value)"><option value="hi">हिंदी</option><option value="en">English</option></select></div>
+ <div class="menu-sep"></div>
+ <button id="accountLoginMenuItem" onclick="menuAction('account')">👤 Account / Login</button>
+ <button id="adminLoginMenuItem" onclick="menuAction('admin')" data-i18n="adminLogin">🔐 Admin Login</button>
+ <button id="adminDashboardMenuItem" class="hidden" onclick="menuAction('adminDashboard')">🛠️ Admin Dashboard</button>
+ <button id="adminLogoutMenuItem" class="hidden" onclick="adminSignOut();toggleMoreMenu(event)">↪ Admin Logout</button>
+ <button id="studentLogoutMenuItem" class="hidden" onclick="studentSignOut();toggleMoreMenu(event)">↪ Logout</button>
+</div></div></header>
 <main>
 <section id="authGate" class="screen">
  <div class="auth-wrap"><div class="auth-card">
-  <div style="text-align:center"><h2 style="margin-bottom:4px">ITI COPA MASTER</h2><p class="muted">अपना अकाउंट बनाएं या Login करें</p></div>
+  <div class="auth-brand"><span class="brand-mark big" aria-hidden="true">🎓</span><h2>ITI COPA MASTER</h2><p class="muted">अपना अकाउंट बनाएं या Login करें</p></div>
   <div class="auth-tabs"><button id="loginTab" class="active" type="button" onclick="setAuthMode('login')">Login</button><button id="signupTab" type="button" onclick="setAuthMode('signup')">Sign Up</button></div>
   <div id="signupNameWrap" class="hidden"><label>पूरा नाम</label><input id="signupName" autocomplete="name" placeholder="अपना नाम लिखें"></div>
   <label>Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="आपका Email" required>
@@ -496,8 +498,8 @@ body.dark-theme .quiz-options .option{border-color:#40516c!important}
  <h2 class="section-heading practice-heading" data-i18n="practice">Practice</h2>
  <div class="practice-grid">
   <button onclick="startMockTest()" data-i18n="mockTest">Mock Test</button><button onclick="openSubjectChooser('chapter')" data-i18n="chapterWise">Chapter Wise</button>
-  <button onclick="openMonthlyTests()">Monthly Test</button><button onclick="showHistory()" data-i18n="previousPapers">Previous Papers</button>
-  <button onclick="openLiveTests()">🔴 Live Test</button>
+  <button onclick="openMonthlyTests()">Monthly Test</button><button onclick="openPreviousPapers()" data-i18n="previousPapers">Previous Papers</button>
+  <button onclick="openLiveTests()">Live Test</button>
  </div>
 </section>
 <section id="subjectPicker" class="screen hidden"><div class="card"><h2 id="subjectPickerTitle">Select Subject</h2><p class="muted">अपना Subject चुनें। Chapter Wise में अध्यायों की सूची दिखाई देगी।</p><div class="subject-grid"><button class="subject-card" onclick="openSubject('COPA Trade Theory')"><span class="subject-icon copa-subject-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2.2"></rect><path d="M8 21h8M12 17v4M7.5 8.5h9M7.5 12h5"></path><path d="m16.5 11 1.5 1.5-1.5 1.5"></path></svg></span><b>COPA THEORY</b><small>Computer basics and technology</small></button><button class="subject-card" onclick="openSubject('Employability Skills')"><span class="subject-icon employ-subject-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.2"></rect><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12h18M10 12v2h4v-2"></path><circle cx="18" cy="5" r="2.2"></circle></svg></span><b>EMPLOYABILITY SKILLS</b><small>Workplace and life skills</small></button></div></div></section>
@@ -584,7 +586,7 @@ body.dark-theme .quiz-options .option{border-color:#40516c!important}
    <p id="csvFileStatus" class="muted small">अभी कोई CSV फाइल नहीं चुनी गई है।</p><button onclick="importCSV()">Load / Preview CSV</button><p id="csvImportPreview" class="muted small">अभी CSV लोड नहीं हुई है।</p>
    <button class="success" id="saveImportedBtn" onclick="saveImportedCSV()" disabled>इस Chapter में प्रश्न Save करें</button>
   </div></div></details>
- <details class="adm-acc" id="admTopicUp"><summary>🗂️ Topic-wise Question Upload</summary><div class="adm-acc-body">  <div class="admin-subcard" id="topicCSVPanel"><h3 class="admin-section-title">🗂️ Topic-wise Question Upload</h3><p class="admin-hint">इस विकल्प से प्रश्न चुने हुए Subject और Topic में सेव होंगे। Monthly Test के लिए Topic Name में इस format का उपयोग करें: Monthly Test: October 2026</p>
+ <details class="adm-acc" id="admTopicUp"><summary>🗂️ Topic-wise Question Upload</summary><div class="adm-acc-body">  <div class="admin-subcard" id="topicCSVPanel"><h3 class="admin-section-title">🗂️ Topic-wise Question Upload</h3><p class="admin-hint">इस विकल्प से प्रश्न चुने हुए Subject और Topic में सेव होंगे। Monthly Test के लिए Topic Name में इस format का उपयोग करें: Monthly Test: October 2026 · Previous Paper के लिए: Previous Paper: 2024 COPA Theory</p><div class="adm-chips"><button type="button" class="secondary" onclick="topicPrefix('Monthly Test: ')">＋ Monthly Test</button><button type="button" class="secondary" onclick="topicPrefix('Previous Paper: ')">＋ Previous Paper</button></div>
    <label>Subject / विषय</label><select id="topicCSVSubject"><option value="COPA Trade Theory">COPA Trade Theory</option><option value="Employability Skills">Employability Skills</option></select>
    <label>Topic Name / टॉपिक</label><input id="topicCSVName" placeholder="जैसे Computer Fundamentals"><label>Topic CSV File</label><input type="file" id="topicCSVFile" accept=".csv,text/csv" onchange="topicCSVFileChanged()" style="font-size:14px">
    <p id="topicCSVFileStatus" class="muted small">अभी कोई CSV फाइल नहीं चुनी गई है।</p><button onclick="importTopicCSV()">Load / Preview Topic CSV</button><p id="topicCSVPreview" class="muted small">अभी CSV लोड नहीं हुई है।</p>
@@ -785,7 +787,7 @@ function recordStreakDay(){let data={count:0,lastDay:""};try{data=JSON.parse(loc
 let currentScreen="home", screenHistory=[], testOriginScreen="topics";
 let activeLiveTest=null, liveResultCache=[];
 function paintScreen(id){if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){id="home";}currentScreen=id;document.body.classList.toggle("topics-active",id==="topics");document.body.classList.toggle("auth-locked",id==="authGate");document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));$(id).classList.remove("hidden");document.body.classList.toggle("quiz-mode",id==="quiz");document.body.classList.toggle("result-mode",id==="result");const back=$("globalBackBtn");if(back)back.classList.toggle("hidden",id==="home"||id==="quiz");const navKey=(id==="home")?"home":(["subjectPicker","topics","testSettings","quiz"].includes(id)?"tests":(["result","history","historyReview"].includes(id)?"results":(id==="profilePanel"?"profile":"")));document.querySelectorAll(".bottom-nav [data-nav]").forEach(btn=>{const active=!!navKey&&btn.dataset.nav===navKey;btn.classList.toggle("active",active);if(active)btn.setAttribute("aria-current","page");else btn.removeAttribute("aria-current");});window.scrollTo({top:0,behavior:"instant"});}
-function show(id){if(!$(id))return;if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){alert("Admin Dashboard केवल अधिकृत Admin Account से खुलेगा।");id="home";}if(id==="home"){screenHistory=[];}else if(id!==currentScreen){screenHistory.push(currentScreen);}paintScreen(id)}
+function show(id){if(!$(id))return;if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){alert("Admin Dashboard केवल अधिकृत Admin Account से खुलेगा।");id="home";}if(id==="home"){screenHistory=[];}else if(id!==currentScreen){screenHistory.push(currentScreen);}paintScreen(id);if(id==="topics")prefetchTopicLocks()}
 window.togglePasswordVisibility=(id,btn)=>{const el=$(id);if(!el)return;const visible=el.type==='password';el.type=visible?'text':'password';btn.textContent=visible?'Hide':'Show';btn.setAttribute('aria-pressed',String(visible));};
 window.updateAdminMenu=()=>{const active=!!(currentUser&&onlineAdmin&&(currentUser.email||"").toLowerCase()===ADMIN_EMAIL);$('adminLoginMenuItem')?.classList.toggle('hidden',active);$('adminDashboardMenuItem')?.classList.toggle('hidden',!active);$('adminLogoutMenuItem')?.classList.toggle('hidden',!active);};window.updateAdminMenu();
 window.show=show;
@@ -883,7 +885,7 @@ const topicLockId=(sub,top)=>encodeURIComponent(String(sub||'')+'|||'+String(top
 const topicLockCache=new Map();
 function topicLockKey(sub,top){return String(sub||'')+'|||'+String(top||'')}
 function topicLockButton(sub,top){const locked=topicLockCache.get(topicLockKey(sub,top))===true;return `<button class="${locked?'success':'secondary'}" data-lock-key="${esc(topicLockKey(sub,top))}" onclick="setTopicLock('${topicLockId(sub,top)}',${!locked},this)">${locked?'🔓 Unlock':'🔒 Lock'}</button>`;}
-async function getTopicLock(sub,top){if(!db||!cloudFns)return {locked:false,readError:true};try{const snap=await cloudFns.getDoc(cloudFns.doc(db,"topicLocks",topicLockId(sub,top)));const data=snap.exists()?snap.data():{locked:false};topicLockCache.set(topicLockKey(sub,top),!!data.locked);return data}catch(e){console.warn("Topic lock read failed",e);return {locked:false,readError:true}}}
+async function getTopicLock(sub,top){if(!db||!cloudFns)return {locked:false,readError:true};if(Date.now()-lockMapAt<30000)return lockMap.get(topicLockId(sub,top))||{locked:false};try{const snap=await cloudFns.getDoc(cloudFns.doc(db,"topicLocks",topicLockId(sub,top)));const data=snap.exists()?snap.data():{locked:false};topicLockCache.set(topicLockKey(sub,top),!!data.locked);return data}catch(e){console.warn("Topic lock read failed",e);return {locked:false,readError:true}}}
 window.loadTestLockManager=async()=>{
  if(!requireAdmin()||!db||!cloudFns)return;
  const a=$("topicLockList"),b=$("liveLockList");
@@ -935,14 +937,28 @@ window.renderTopicList=()=>{
  const search=($("topicSearch")?.value||"").trim().toLocaleLowerCase();
  const selected=document.querySelector('input[name="topic"]:checked')?.value||"";
  const visible=activeTopicNames.filter(t=>t.toLocaleLowerCase().includes(search));
- if(!activeTopicNames.length){list.innerHTML="<p class='topic-empty'>अभी इस विषय में प्रश्न नहीं हैं। Admin Panel से प्रश्न जोड़ें।</p>";return}
+ if(!activeTopicNames.length){list.innerHTML="<p class='topic-empty'>अभी इस विषय में प्रश्न उपलब्ध नहीं हैं।<br><small>जल्द ही नए प्रश्न जोड़े जाएँगे।</small></p>";return}
  if(!visible.length){list.innerHTML=`<p class='topic-empty'>कोई ${window.subjectChooserKind==="chapter"?"Chapter":"Topic"} नहीं मिला। दूसरा नाम लिखकर खोजें।</p>`;return}
- list.innerHTML=visible.map((t,i)=>{const chapterMode=window.subjectChooserKind==="chapter";const count=questions.filter(q=>(subject==="Monthly Test"?/^Monthly Test\s*:/i.test(q.topic||""):q.subject===subject)&&(chapterMode?(q.chapter||q.topic): (q.topic||q.chapter))===t).length;return `<label class="topic-list-item"><input type="radio" name="topic" value="${esc(t)}" ${selected===t?"checked":""}><span class="topic-number">${i+1}</span><span class="topic-title">${esc(t)}</span><span class="topic-count">${count} प्रश्न</span></label>`}).join("");
+ list.innerHTML=visible.map((t,i)=>{const chapterMode=window.subjectChooserKind==="chapter";const count=questions.filter(q=>admSubj(subject,q)&&(chapterMode?(q.chapter||q.topic): (q.topic||q.chapter))===t).length;return `<label class="topic-list-item"><input type="radio" name="topic" value="${esc(t)}" ${selected===t?"checked":""}><span class="topic-number">${i+1}</span><span class="topic-title">${esc(/^(Previous Paper|Monthly Test)$/.test(subject)?t.replace(/^(Previous Paper|Monthly Test)\s*:\s*/i,""):t)}</span><span class="topic-count">${count} प्रश्न</span></label>`}).join("");
 };
-window.openSubject=s=>{subject=s;$("subjectName").textContent=s;const chapterMode=window.subjectChooserKind==="chapter";$("chapterTopicHeading").textContent=chapterMode?"Choose Chapter":"Choose Topic";$("topicSearch").placeholder=chapterMode?"Search chapters...":"Search topics...";$("topicSearch").setAttribute("aria-label",chapterMode?"Search chapters":"Search topics");activeTopicNames=[...new Set(questions.filter(q=>q.subject===s).map(q=>chapterMode?(q.chapter||q.topic):(q.topic||q.chapter)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));$("topicSearch").value="";renderTopicList();show("topics")};
+window.openSubject=s=>{subject=s;$("subjectName").textContent=s;const chapterMode=window.subjectChooserKind==="chapter";$("chapterTopicHeading").textContent=chapterMode?"Choose Chapter":"Choose Topic";$("topicSearch").placeholder=chapterMode?"Search chapters...":"Search topics...";$("topicSearch").setAttribute("aria-label",chapterMode?"Search chapters":"Search topics");activeTopicNames=[...new Set(questions.filter(q=>q.subject===s&&!/^Previous Paper\s*:/i.test(q.topic||"")).map(q=>chapterMode?(q.chapter||q.topic):(q.topic||q.chapter)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));$("topicSearch").value="";renderTopicList();show("topics")};
 window.openSubjectChooser=kind=>{window.subjectChooserKind=kind;$("subjectPickerTitle").textContent=kind==="all"?"All Subjects":"Chapter Wise Practice";show("subjectPicker")};
+
+// ---------------- PREVIOUS PAPERS + FAST TOPIC LOCKS ----------------
+const lockMap=new Map();let lockMapAt=0;
+async function prefetchTopicLocks(){if(!db||!cloudFns||Date.now()-lockMapAt<30000)return;try{const sn=await cloudFns.getDocs(cloudFns.collection(db,"topicLocks"));lockMap.clear();sn.docs.forEach(d=>lockMap.set(d.id,d.data()||{}));lockMapAt=Date.now()}catch(e){console.warn("Lock prefetch failed",e)}}
+function admSubj(sub,q){if(sub==="Monthly Test")return /^Monthly Test\s*:/i.test(q.topic||"");if(sub==="Previous Paper")return /^Previous Paper\s*:/i.test(q.topic||"");return q.subject===sub}
+window.openPreviousPapers=()=>{
+ subject="Previous Paper";window.subjectChooserKind="topic";
+ activeTopicNames=[...new Set(questions.filter(q=>/^Previous Paper\s*:/i.test(q.topic||"")).map(q=>q.topic))].sort((a,b)=>b.localeCompare(a,undefined,{numeric:true,sensitivity:"base"}));
+ $("subjectName").textContent="Previous Papers";$("chapterTopicHeading").textContent="Choose Paper";$("topicSearch").placeholder="Search papers...";$("topicSearch").value="";
+ renderTopicList();
+ if(!activeTopicNames.length)$("topicList").innerHTML='<div class="topic-empty">📄<br><b>अभी कोई Previous Paper उपलब्ध नहीं है</b><br><small>Paper upload होते ही यहाँ दिखाई देंगे।</small></div>';
+ show("topics");
+};
+window.topicPrefix=p=>{const i=$("topicCSVName");if(i){i.value=p;i.focus()}};
 window.openMonthlyTests=()=>{subject="Monthly Test";activeTopicNames=[...new Set(questions.filter(q=>/^Monthly Test\s*:/i.test(q.topic||"")).map(q=>q.topic))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));$("subjectName").textContent="Monthly Tests";$("topicSearch").value="";renderTopicList();show("topics")};
-window.startTopic=async()=>{if(!currentUser){show("authGate");alert("टेस्ट शुरू करने से पहले Login करें।");return}let r=document.querySelector('input[name="topic"]:checked');if(!r){alert("कृपया Topic/Chapter चुनें");return}topic=r.value;if(!db||!cloudFns||!online()){alert("Test Lock की स्थिति जाँचने के लिए Internet जरूरी है। कृपया Online होकर दोबारा कोशिश करें।");return}const chapterMode=window.subjectChooserKind==="chapter";const lock=await getTopicLock(subject,topic);if(lock.readError){alert("Test की स्थिति जाँची नहीं जा सकी। कृपया बाद में कोशिश करें।");return}if(lock.locked){alert("यह "+(chapterMode?"Chapter":"Topic")+" Admin द्वारा Lock किया गया है। कृपया Admin की अनुमति की प्रतीक्षा करें।");return}let pool=questions.filter(q=>(subject==="Monthly Test"?/^Monthly Test\s*:/i.test(q.topic||""):q.subject===subject)&&(chapterMode?(q.chapter||q.topic):(q.topic||q.chapter))===topic);begin(pool)};
+window.startTopic=async()=>{if(!currentUser){show("authGate");alert("टेस्ट शुरू करने से पहले Login करें।");return}let r=document.querySelector('input[name="topic"]:checked');if(!r){alert("कृपया Topic/Chapter चुनें");return}topic=r.value;if(!db||!cloudFns||!online()){alert("Test Lock की स्थिति जाँचने के लिए Internet जरूरी है। कृपया Online होकर दोबारा कोशिश करें।");return}const chapterMode=window.subjectChooserKind==="chapter";const lock=await getTopicLock(subject,topic);if(lock.readError){alert("Test की स्थिति जाँची नहीं जा सकी। कृपया बाद में कोशिश करें।");return}if(lock.locked){alert("यह "+(chapterMode?"Chapter":"Topic")+" Admin द्वारा Lock किया गया है। कृपया Admin की अनुमति की प्रतीक्षा करें।");return}let pool=questions.filter(q=>admSubj(subject,q)&&(chapterMode?(q.chapter||q.topic):(q.topic||q.chapter))===topic);begin(pool)};
 window.startQuick=()=>{if(!currentUser){show("authGate");alert("टेस्ट शुरू करने से पहले Login करें।");return}subject="All Subjects";topic="Quick Test";begin(questions)};
 function begin(pool,limit=null){if(!currentUser){show("authGate");alert("टेस्ट शुरू करने से पहले Login करें।");return}activeLiveTest=null;if(!pool.length){alert("इस Topic में प्रश्न उपलब्ध नहीं हैं।");return}testOriginScreen=currentScreen;quiz=shuffle([...pool]).slice(0,limit===null?pool.length:Math.min(limit,pool.length));answers={};index=0;finished=false;finalResult=null;mode="exam";seconds=Math.max(1,Number($("testTime")?.value||20))*60;renderQuestion();show("quiz");clearInterval(timerId);if(seconds>0){timerId=setInterval(()=>{seconds--; $("timer").textContent=formatTime(seconds);if(seconds<=0)finishTest()},1000)}else $("timer").textContent="No timer"}
 function renderQuestion(){let q=quiz[index];if($("prevQuestionBtn"))$("prevQuestionBtn").disabled=index===0;$("quizTopSubject").textContent=subject==="COPA Trade Theory"?"COPA Theory":subject;$("qNo").textContent=`Question ${index+1} of ${quiz.length}`;$("percentDone").textContent=Math.round((index+1)/quiz.length*100)+"%";$("qText").textContent=q.question;$("progress").style.width=((index+1)/quiz.length*100)+"%";$("options").innerHTML=q.options.map((o,i)=>`<button data-letter="${"ABCD"[i]}" class="option ${answers[index]===i?"selected":""}" onclick="choose(${i})" ${finished?"disabled":""}>${esc(o)}</button>`).join("");$("feedback").textContent="";$("timer").textContent=mode==="exam"&&seconds>0?formatTime(seconds):"Practice"}
@@ -1494,7 +1510,7 @@ window.setAppLanguage=(lang)=>{lang=lang==='en'?'en':'hi';localStorage.setItem('
 (function loadAppLanguage(){const lang=localStorage.getItem('iticopa_language')||'hi';window.setAppLanguage(lang)})();
 
 // More menu actions and local preferences
-window.toggleMoreMenu=(e)=>{e.stopPropagation();const m=$("moreMenu"),b=document.querySelector('.menu-trigger');m.classList.toggle('hidden');b.setAttribute('aria-expanded',String(!m.classList.contains('hidden')))};
+window.toggleMoreMenu=(e)=>{e.stopPropagation();{const u=$("menuUser");if(u)u.innerHTML=currentUser?`<b>${esc(currentUser.displayName||"Student")}</b><span>${esc(currentUser.email||"")}</span>`:"<b>Guest</b><span>Login नहीं है</span>"}const m=$("moreMenu"),b=document.querySelector('.menu-trigger');m.classList.toggle('hidden');b.setAttribute('aria-expanded',String(!m.classList.contains('hidden')))};
 document.addEventListener('click',e=>{const m=$("moreMenu");if(m&&!m.classList.contains('hidden')&&!e.target.closest('.menu-wrap')){m.classList.add('hidden');document.querySelector('.menu-trigger')?.setAttribute('aria-expanded','false')}});
 window.menuAction=async action=>{const m=$("moreMenu");m.classList.add('hidden');document.querySelector('.menu-trigger')?.setAttribute('aria-expanded','false');
  if(action==='account')show('authGate');
@@ -1601,7 +1617,7 @@ body.topics-active main{padding-bottom:180px!important}
 body.dark-theme .topic-start-bar{background:rgba(17,29,46,.98);border-color:#35445d}
 @media(max-width:380px){.topic-start-bar{padding:10px 12px 12px}.topic-start-bar button{min-height:48px;font-size:15px}}
 </style>
-\n\n<style id="step4-subject-card-upgrade">
+<style id="step4-subject-card-upgrade">
 /* Step 4: larger, clearer subject cards and polished icons everywhere */
 #home .subject-grid,
 #subjectPicker .subject-grid{gap:14px}
@@ -1807,6 +1823,96 @@ const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),h=M
 setInterval(()=>document.querySelectorAll(".live-cd").forEach(e=>{const d=Number(e.dataset.start)-Date.now();e.textContent=d>0?"⏳ शुरू होने में: "+fmt(d):"✅ अब शुरू हो गया — Refresh करें"}),1000);
 renderXP();
 })();
+</script>
+
+<style id="ui-pro-v3">
+/* ===== Professional design system (v3) ===== */
+:root{--ink:#16213e;--mut:#66738c;--bd:#e4e9f4;--navy:#0f1f4d;--pri:#2f4fd0}
+html{scroll-behavior:auto!important;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:#f4f6fb!important;color:var(--ink);-webkit-touch-callout:none}
+*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+button,.btn,.tile,.subject-card{transition:transform .12s ease!important}
+@media(hover:hover){button:hover,.btn:hover,.tile:hover{filter:none!important;transform:none!important}}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{font-size:16px!important}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select{min-height:48px;border-radius:12px;border:1px solid #d5dcea;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--pri)!important;box-shadow:0 0 0 3px #2f4fd01f!important;outline:0!important}
+.card,.admin-subcard,.daily-card,.subject-card,.profile-panel-card,.history-test-card,.auth-card{box-shadow:0 1px 2px #1018280a,0 4px 12px #1018280a!important;border:1px solid var(--bd)!important}
+/* header */
+header.app-header{position:sticky;top:0;z-index:60;align-items:center!important;padding:11px 14px!important;min-height:64px;background:linear-gradient(120deg,#0f1f4d,#2a47b8)!important;box-shadow:0 2px 10px #0f1f4d33!important}
+header.app-header:after{display:none!important}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:#ffffff24;border:1px solid #ffffff3a;display:grid;place-items:center;font-size:20px}
+.brand-mark.big{width:62px;height:62px;border-radius:18px;font-size:30px;background:linear-gradient(135deg,#0f1f4d,#3a5ae0);border:0;margin:0 auto 10px;box-shadow:0 10px 22px #2a47b840}
+.brand h1{font-size:17px!important;line-height:1.2;margin:0;color:#fff;letter-spacing:.3px;font-weight:850}
+.brand h1:after{content:none!important}
+.brand p{margin:2px 0 0;font-size:11px;color:#c9d6ff;font-weight:600}
+.global-back-btn{flex:0 0 auto}
+/* login */
+.auth-card{border-radius:22px!important;padding:24px 20px!important}
+.auth-brand{text-align:center;margin-bottom:6px}.auth-brand h2{margin:0 0 4px;font-size:21px;color:var(--navy)}.auth-brand p{margin:0}
+.password-field{display:flex;gap:8px;align-items:flex-start}.password-field input{flex:1;margin:6px 0 14px}
+.password-field button{flex:0 0 72px;height:48px;min-height:48px;margin:6px 0 14px;padding:0}
+/* home */
+#home .welcome-line{display:flex!important;justify-content:space-between;align-items:flex-start;gap:10px;background:linear-gradient(135deg,#0f1f4d,#2a47b8 70%,#4a68e8)!important;border-radius:20px!important;padding:18px!important;margin:0 0 14px!important;min-height:0!important;width:auto!important;box-shadow:0 10px 24px #1f3a8a26}
+#home .welcome-title{font-size:20px!important;font-weight:850;color:#fff!important}
+#home .welcome-sub{font-size:13px!important;color:#dce5ff!important;margin-top:4px}
+#home .streak-pill{align-self:flex-start;background:#ffffff22!important;color:#fff!important;border:1px solid #ffffff3d!important;box-shadow:none!important}
+#home .daily-card{margin:0 0 14px!important;transform:none!important}
+.xp-card{margin:0 0 6px!important}
+.section-heading{display:flex;align-items:center;gap:8px;font-size:17px!important;font-weight:850;color:var(--ink)!important;margin:22px 0 12px!important}
+.section-heading:before{content:"";width:4px;height:18px;border-radius:4px;background:linear-gradient(var(--sa),var(--sb))}
+/* practice tiles with icons */
+#home .practice-grid{display:grid!important;grid-template-columns:1fr 1fr;gap:12px}
+#home .practice-grid button{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;min-height:98px;padding:14px!important;text-align:left;font-size:14px!important;font-weight:800!important;color:var(--ink)!important;background:#fff!important;border:1px solid var(--bd)!important;border-radius:16px!important;box-shadow:0 1px 2px #1018280a,0 4px 12px #1018280a!important}
+#home .practice-grid button:before{content:"";width:40px;height:40px;border-radius:12px;background-repeat:no-repeat;background-position:center;background-size:22px,100%;background-color:var(--c1,#3157d5)}
+#home .practice-grid button:active{transform:scale(.97)!important}
+#home .practice-grid button[onclick*="startMockTest"]{--c1:#3157d5}
+#home .practice-grid button[onclick*="openSubjectChooser"]{--c1:#0f8f9c}
+#home .practice-grid button[onclick*="openMonthlyTests"]{--c1:#8b5cf6}
+#home .practice-grid button[onclick*="openPreviousPapers"]{--c1:#f59e0b}
+#home .practice-grid button[onclick*="openLiveTests"]{--c1:#e11d48;grid-column:1/-1;flex-direction:row;align-items:center;min-height:68px;gap:12px}
+#home .practice-grid button[onclick*="startMockTest"]:before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 4h6v3H9z'/><path d='M7 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1'/><path d='m9 14 2 2 4-4'/></svg>")}
+#home .practice-grid button[onclick*="openSubjectChooser"]:before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z'/><path d='M4 19a2 2 0 0 0 2 2h13'/></svg>")}
+#home .practice-grid button[onclick*="openMonthlyTests"]:before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='5' width='18' height='16' rx='2'/><path d='M3 10h18M8 3v4M16 3v4'/></svg>")}
+#home .practice-grid button[onclick*="openPreviousPapers"]:before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 3h9l4 4v14H6z'/><path d='M14 3v5h5M9 13h6M9 17h6'/></svg>")}
+#home .practice-grid button[onclick*="openLiveTests"]:before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='2'/><path d='M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2'/></svg>")}
+#home{background:transparent!important;padding:14px 14px 96px!important;min-height:0!important}
+#home .welcome-line{flex-direction:column!important}
+/* topics */
+.topic-list-item{margin:0 0 10px!important;box-shadow:none}
+.topic-list-item .topic-number{background:linear-gradient(135deg,var(--sa),var(--sb))!important;color:#fff!important}
+.topic-count{margin-left:auto;font-size:11px;font-weight:800;color:var(--sa);background:#eef2ff;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.topic-empty{text-align:center;padding:30px 14px;color:var(--mut);font-size:14px;line-height:1.7;border:1px dashed #cfd8ea;border-radius:16px;background:#fafbff;font-size:15px}
+.topic-empty b{color:var(--ink)}.topic-empty small{font-size:12px}
+body.topics-active:has(#topicList .topic-empty) .topic-start-bar{display:none!important}
+#topics .card:has(.topic-empty)+.card{display:none}
+#topicList>*:nth-child(n+9),.history-test-card:nth-child(n+7){animation:none!important}
+/* 3-dot menu */
+.more-menu{width:min(292px,calc(100vw - 24px))!important;padding:8px!important;border-radius:16px!important;box-shadow:0 18px 40px #0f1f4d30!important;border:1px solid var(--bd)!important}
+#menuUser{padding:10px 12px 12px;border-bottom:1px solid var(--bd);margin-bottom:6px}
+#menuUser b{display:block;font-size:15px;color:var(--ink)}#menuUser span{display:block;font-size:12px;color:var(--mut);word-break:break-all}
+.menu-sep{height:1px;background:#edf0f6;margin:6px 8px}
+.more-menu button{min-height:44px!important;border-radius:10px!important;font-size:14px!important;font-weight:650!important;color:#1f2d4d!important}
+#studentLogoutMenuItem{color:#c0392b!important}
+#accountLoginMenuItem,#adminLogoutMenuItem{display:none!important}
+.adm-chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.adm-chips button{flex:1 1 120px;min-height:40px;font-size:12px}
+#admin .adm-tabs{top:64px}
+/* bottom nav + footer */
+.bottom-nav{border-top:1px solid var(--bd)!important;box-shadow:0 -4px 14px #1018280d!important}
+body.auth-locked .bottom-nav,body.auth-locked .app-footer{display:none!important}
+.app-footer{color:#9aa5ba!important;font-size:11px!important}
+body.dark-theme{background:#101827!important}
+body.dark-theme #home .practice-grid button{background:#1b2739!important;color:#e8eef9!important;border-color:#34435a!important}
+body.dark-theme .topic-empty{background:#1b2739;border-color:#34435a}
+body.dark-theme .more-menu button{color:#e8eef9!important}
+body.dark-theme #menuUser b{color:#e8eef9}
+</style>
+<script id="ui-pro-v3-js">
+/* Lock zoom: no pinch, no double-tap, no ctrl+wheel */
+["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
+document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener("wheel",e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&["+","-","=","0"].includes(e.key))e.preventDefault()});
 </script>
 </body>
 </html>
