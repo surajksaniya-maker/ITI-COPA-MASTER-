@@ -571,6 +571,87 @@ body.dark-theme .lb-pos{background:#172233;color:#dbe6ff}
 body.dark-theme .q-img-wrap img,body.dark-theme .rev-img{border-color:#40516c;background:#111d2e}
 body.dark-theme .batch-chip{background:#263b5d!important;color:#9fc6ff!important;border-color:#35445d!important}
 </style>
+<style id="iti-results-pro-v5">
+/* === Advanced Results & Analytics Tab + Live Batch Bar === */
+.live-batch-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;margin:10px 0 4px;border-radius:14px;background:#eef3ff;border:1px solid #d5e0ff;font-size:12.5px;color:#1d3478}
+.live-batch-bar.warn{background:#fff7e6;border-color:#f6d58e;color:#854d0e}
+.live-batch-bar button{flex:0 0 auto;min-height:32px!important;padding:5px 11px!important;font-size:11.5px!important;border-radius:99px!important}
+.res-hero-card{position:relative;overflow:hidden;border-radius:24px;padding:20px 18px;margin:0 0 14px;color:#fff;background:linear-gradient(135deg,#0f1f4d 0%,#2343a6 58%,#4c70e6 100%);box-shadow:0 14px 30px #162e7030}
+.res-hero-card:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;border:22px solid #ffffff12;right:-55px;top:-65px;pointer-events:none}
+.res-hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.res-kicker{font-size:10px;font-weight:850;letter-spacing:1.4px;color:#cbd8ff;text-transform:uppercase}
+.res-hero-card h2{margin:3px 0 4px;color:#fff!important;font-size:22px;line-height:1.2}
+.res-hero-sub{margin:0;font-size:12px;color:#dce5ff}
+.res-grade-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:850;background:#ffffff22;border:1px solid #ffffff38;color:#fff;margin-top:9px}
+.res-ring-box{flex:0 0 88px;width:88px;height:88px;position:relative;display:grid;place-items:center}
+.res-ring-box svg{width:88px;height:88px;transform:rotate(-90deg)}
+.res-ring-center{position:absolute;text-align:center;line-height:1.1}
+.res-ring-center b{display:block;font-size:18px;font-weight:900;color:#fff}
+.res-ring-center small{display:block;font-size:9.5px;color:#dce5ff;font-weight:700}
+.res-hero-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #ffffff26;position:relative;z-index:1}
+.res-hero-strip div{text-align:center}
+.res-hero-strip b{display:block;font-size:15px;font-weight:900;color:#fff}
+.res-hero-strip span{display:block;font-size:10px;color:#cbd8ff;font-weight:650}
+.res-kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.res-kpi{background:#fff;border:1px solid #e3e8f4;border-radius:18px;padding:13px 14px;box-shadow:0 6px 18px #192f700a;display:flex;align-items:center;gap:11px;min-width:0}
+.res-kpi-ic{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:grid;place-items:center;font-size:19px}
+.res-kpi-ic.c1{background:#eaf0ff}.res-kpi-ic.c2{background:#fff4d9}.res-kpi-ic.c3{background:#e4f7ee}.res-kpi-ic.c4{background:#f3ebff}
+.res-kpi b{display:block;font-size:19px;font-weight:900;color:#172b5f;line-height:1.15}
+.res-kpi span{display:block;font-size:11px;color:#738099;font-weight:700;margin-top:2px}
+.res-card{background:#fff;border:1px solid #e3e8f4;border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:0 7px 20px #192f700b}
+.res-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.res-card-head h3{margin:0;font-size:15.5px;color:#17264a}
+.res-card-head small{display:block;font-size:11px;color:#738099;margin-top:1px}
+.res-trend-badge{font-size:11px;font-weight:850;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.res-trend-badge.up{background:#e3f7ee;color:#0f7a52}.res-trend-badge.down{background:#ffecef;color:#be3441}.res-trend-badge.flat{background:#eef2ff;color:#304aab}
+.res-chart-wrap{position:relative;margin:4px 0 8px}
+.res-chart-svg{width:100%;height:auto;display:block;overflow:visible}
+.res-dot{cursor:pointer;transition:r .15s ease}
+.res-dot-ring{fill:none;stroke:#3157d5;stroke-width:2.5;opacity:0;transition:opacity .15s}
+.res-dot-ring.on{opacity:1}
+.res-inspector{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:13px;background:#f4f7ff;border:1px solid #dce5ff;font-size:12px}
+.res-inspector-tx{min-width:0;flex:1}
+.res-inspector-tx b{display:block;color:#17264a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.res-inspector-tx small{display:block;color:#64748b;font-size:11px;margin-top:1px}
+.res-inspector button{flex:0 0 auto;min-height:34px!important;padding:5px 11px!important;font-size:11.5px!important;border-radius:10px!important}
+.res-subj-list{display:grid;gap:11px}
+.res-subj-row b{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#1b2c59;margin-bottom:5px}
+.res-subj-row b span:last-child{font-weight:900;color:#2e51c6}
+.res-subj-track{height:8px;border-radius:99px;background:#edf0f7;overflow:hidden}
+.res-subj-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3157d5,#26a5a0)}
+.res-subj-track i.high{background:linear-gradient(90deg,#128c61,#34d399)}
+.res-subj-track i.low{background:linear-gradient(90deg,#d94b55,#f87171)}
+.res-subj-meta{display:flex;justify-content:space-between;font-size:10.5px;color:#738099;margin-top:3px;font-weight:650}
+.res-focus-box{margin-top:12px;padding:11px 12px;border-radius:14px;background:#fff8eb;border:1px solid #f7dc9c;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:#784a06}
+.res-focus-box button{flex:0 0 auto;min-height:32px!important;padding:5px 10px!important;font-size:11px!important;border-radius:9px!important}
+.res-toolbar{background:#fff;border:1px solid #e3e8f4;border-radius:18px;padding:12px;margin:0 0 12px;box-shadow:0 5px 15px #192f7008}
+.res-toolbar input{margin:0 0 9px!important;min-height:42px!important}
+.res-toolbar-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.res-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.res-chips::-webkit-scrollbar{display:none}
+.res-chip{flex:0 0 auto;min-height:34px!important;padding:5px 11px!important;border-radius:999px!important;font-size:11.5px!important;font-weight:750!important;background:#f1f4fb!important;color:#475569!important;border:1px solid #dce3f2!important;box-shadow:none!important}
+.res-chip.on{background:#1d3b8b!important;color:#fff!important;border-color:#1d3b8b!important}
+.res-toolbar select{flex:0 0 auto;width:auto!important;min-width:105px;min-height:34px!important;padding:5px 8px!important;margin:0!important;font-size:12px!important;border-radius:10px!important}
+.res-mode-pill{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:850;padding:3px 8px;border-radius:99px;background:#eef2ff;color:#304aab}
+.res-mode-pill.live{background:#ffe9ed;color:#be123c}
+.res-seg-bar{display:flex;height:7px;border-radius:99px;overflow:hidden;background:#edf0f6;margin:9px 0 10px;gap:1px}
+.res-seg-c{background:#16a475}.res-seg-w{background:#e04f5f}.res-seg-s{background:#cbd5e1}
+.res-dist-wrap{background:#fff;border:1px solid #e3e8f5;border-radius:16px;padding:12px 14px;margin:0 0 12px;box-shadow:0 6px 16px #192f700a}
+.res-dist-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:#1d2e58;margin-bottom:7px}
+body.dark-theme #history{background:#101827!important}
+body.dark-theme .res-kpi,body.dark-theme .res-card,body.dark-theme .res-toolbar,body.dark-theme .res-dist-wrap,body.dark-theme .history-test-card{background:#1b2739!important;border-color:#34435a!important;color:#e8eef9}
+body.dark-theme .res-kpi b,body.dark-theme .res-card-head h3,body.dark-theme .res-subj-row b,body.dark-theme .res-inspector-tx b,body.dark-theme .history-test-card h3,body.dark-theme .history-score-row strong,body.dark-theme .history-section-head h2{color:#edf2ff}
+body.dark-theme .res-inspector{background:#223149;border-color:#3b4d6b}
+body.dark-theme .res-subj-track,body.dark-theme .res-seg-bar{background:#26364f}
+body.dark-theme .res-chip{background:#223149!important;color:#cbd5e1!important;border-color:#34435a!important}
+body.dark-theme .res-chip.on{background:#3b63d6!important;color:#fff!important}
+body.dark-theme .live-batch-bar{background:#223149;border-color:#34435a;color:#dbe6ff}
+body.dark-theme .live-batch-bar.warn{background:#3b2d14;border-color:#78571a;color:#fde68a}
+body.dark-theme .res-focus-box{background:#362912;border-color:#78571a;color:#fde68a}
+body.dark-theme .res-mode-pill{background:#263b5d;color:#9fc6ff}
+body.dark-theme .res-mode-pill.live{background:#471d29;color:#fda4af}
+body.dark-theme .res-dist-head{color:#edf2ff}
+</style>
 <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body>
 <div id="authBootScreen" role="status" aria-live="polite" style="position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#f4f7fc;color:#203b70;font-family:inherit">
@@ -675,10 +756,11 @@ body.dark-theme .batch-chip{background:#263b5d!important;color:#9fc6ff!important
    <label>पूरा नाम</label><input id="signupName" autocomplete="name" placeholder="अपना नाम लिखें">
    <div class="row" style="gap:8px">
     <div><label>Trade / Course (Optional)</label><input id="signupTrade" list="itiTradeList" maxlength="40" placeholder="जैसे COPA, Electrician"></div>
-    <div><label>Batch / Year (Optional)</label><input id="signupBatch" maxlength="30" placeholder="जैसे 2025-26, Batch A"></div>
+    <div><label>Batch / Year (Optional)</label><input id="signupBatch" list="itiBatchList" maxlength="30" placeholder="जैसे 2025-26, 1st Year"></div>
    </div>
   </div>
   <datalist id="itiTradeList"><option value="COPA"></option><option value="Electrician"></option><option value="Fitter"></option><option value="Welder"></option><option value="Turner"></option><option value="Mechanic Diesel"></option></datalist>
+  <datalist id="itiBatchList"><option value="2024-25"></option><option value="2025-26"></option><option value="2026-27"></option><option value="2024"></option><option value="2025"></option><option value="2026"></option><option value="1st Year"></option><option value="2nd Year"></option><option value="Batch A"></option><option value="Batch B"></option></datalist>
   <label>Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="आपका Email" required>
   <label>Password</label><div class="password-field"><input id="authPassword" type="password" autocomplete="current-password" placeholder="कम-से-कम 6 अक्षर" required><button class="secondary" type="button" onclick="togglePasswordVisibility('authPassword',this)">Show</button></div>
   <div id="authConfirmWrap" class="hidden"><label>Password दोबारा लिखें</label><div class="password-field"><input id="authConfirm" type="password" autocomplete="new-password" placeholder="Password Confirm करें"><button class="secondary" type="button" onclick="togglePasswordVisibility('authConfirm',this)">Show</button></div></div>
@@ -726,18 +808,20 @@ body.dark-theme .batch-chip{background:#263b5d!important;color:#9fc6ff!important
 <section id="result" class="screen hidden result-screen">
  <div class="result-topbar"><span data-i18n="testResult">Test Result</span></div>
  <div class="result-content"><div class="score-card"><div class="score-ring"><span id="finalScore">16/20</span></div><h2 id="resultHeading">Great job!</h2><p id="resultText">COPA Theory · Daily Quiz</p></div>
- <div class="result-stats"><div><b id="correctCount">16</b><span data-i18n="correctLabel">Correct</span></div><div><b id="wrongCount">4</b><span data-i18n="wrongLabel">Wrong</span></div><div><b id="accuracyPct">80%</b><span data-i18n="accuracyLabel">Accuracy</span></div></div><div class="result-stats"><div><b id="unansweredCount">0</b><span>Unattempted</span></div><div><b id="obtainedMarks">32</b><span>Obtained Marks</span></div><div><b id="totalMarks">40</b><span>Total Marks</span></div></div>
+ <div class="result-stats"><div><b id="correctCount">16</b><span data-i18n="correctLabel">Correct</span></div><div><b id="wrongCount">4</b><span data-i18n="wrongLabel">Wrong</span></div><div><b id="accuracyPct">80%</b><span data-i18n="accuracyLabel">Accuracy</span></div></div> <div class="result-stats"><div><b id="unansweredCount">0</b><span>Unattempted</span></div><div><b id="obtainedMarks">32</b><span>Obtained Marks</span></div><div><b id="totalMarks">40</b><span>Total Marks</span></div></div>
+ <div id="resultDistBar" class="res-dist-wrap hidden"></div>
  <div class="weak-topic"><b data-i18n="weakTopicLabel">Weak topic</b><p id="weakTopic">Your topic needs more practice</p></div>
  <div id="liveLeaderboardBox" class="lb-card hidden"></div>
  <div id="review" class="answer-review"></div></div>
  <div class="result-actions"><button onclick="reviewWrongAnswers()" data-i18n="reviewWrong">Review all questions</button><button class="secondary" onclick="show('home')" data-i18n="backHome">Back to Home</button><button class="text-action" onclick="showHistory()" data-i18n="testHistory">Test History</button></div>
 </section>
-<section id="history" class="screen hidden"><div class="history-page"><div class="history-hero"><div class="history-hero-icon">🏆</div><div><div class="history-kicker">YOUR PERFORMANCE</div><h2>Test History</h2><p>अपनी तैयारी और पिछला प्रदर्शन देखें</p></div></div><div id="historySummary" class="history-summary"></div><div class="history-section-head"><div><h2>Recent Tests</h2><p>आपके सभी सेव किए गए टेस्ट रिकॉर्ड</p></div><span id="historyCount" class="history-count">0 Tests</span></div><div id="historyList" class="history-list"></div></div></section>
+<section id="history" class="screen hidden"><div class="history-page"><div id="historyProHero"><div class="history-hero"><div class="history-hero-icon">🏆</div><div><div class="history-kicker">YOUR PERFORMANCE</div><h2>Results &amp; Analytics</h2><p>अपनी तैयारी, ग्राफ और पिछला प्रदर्शन देखें</p></div></div></div><div id="historySummary" class="history-summary"></div><div id="historyAnalytics"></div><div class="history-section-head"><div><h2>Test Records</h2><p>आपके इस अकाउंट के सभी सेव किए गए टेस्ट</p></div><span id="historyCount" class="history-count">0 Tests</span></div><div id="historyToolbar" class="res-toolbar hidden"><input id="historySearch" type="search" placeholder="टॉपिक, विषय या टेस्ट नाम खोजें..." oninput="renderHistoryList()"><div class="res-toolbar-row"><div class="res-chips" id="historyFilterChips"><button type="button" class="res-chip on" onclick="setHistoryFilter('all',this)">All</button><button type="button" class="res-chip" onclick="setHistoryFilter('live',this)">🔴 Live</button><button type="button" class="res-chip" onclick="setHistoryFilter('high',this)">⭐ 80%+</button><button type="button" class="res-chip" onclick="setHistoryFilter('low',this)">⚠️ &lt;50%</button></div><select id="historySort" aria-label="Sort results" onchange="renderHistoryList()"><option value="newest">Newest</option><option value="highest">Highest %</option><option value="lowest">Lowest %</option></select></div></div><div id="historyList" class="history-list"></div></div></section>
 <section id="historyReview" class="screen hidden"><div class="history-review-page"><div id="historyReviewContent"></div><button class="secondary" style="width:100%;margin-top:10px" onclick="showHistory()">← वापस Test History पर जाएँ</button></div></section>
 
 <section id="liveTests" class="screen hidden"><div class="card">
- <h2>🔴 Live Test</h2><p class="muted">Scheduled और Instant दोनों प्रकार के टेस्ट यहाँ दिखाई देंगे। एक टेस्ट केवल एक बार दिया जा सकता है।</p>
+ <h2>🔴 Live Test</h2><p class="muted">Scheduled और Instant दोनों प्रकार के टेस्ट यहाँ दिखाई देंगे। केवल आपके Trade / Batch के लिए निर्धारित टेस्ट ही दिखेंगे।</p>
  <div class="row" style="gap:8px;flex-wrap:wrap"><button class="secondary" onclick="loadLiveTests()">↻ Refresh Tests</button><span id="liveTestStatus" class="muted small"></span></div>
+ <div id="liveStudentBatchBar" class="live-batch-bar hidden"></div>
  <div id="liveTestList" style="margin-top:12px"><p class="muted">Live Tests लोड हो रहे हैं...</p></div>
 </div></section>
 
@@ -830,9 +914,11 @@ body.dark-theme .batch-chip{background:#263b5d!important;color:#9fc6ff!important
     <label>Questions</label><select id="liveAdminCount"><option value="10">10 Questions</option><option value="20">20 Questions</option><option value="25">25 Questions</option><option value="50">50 Questions</option><option value="all">All available questions</option></select>
     <label for="liveAdminPasscode">Test Password / Passcode (Optional)</label>
     <div class="row" style="gap:8px;align-items:stretch"><input id="liveAdminPasscode" type="text" maxlength="32" autocomplete="off" placeholder="खाली छोड़ें = बिना Password (सभी के लिए खुला)" style="margin:5px 0 12px"><button type="button" class="secondary" style="flex:0 0 auto;margin:5px 0 12px;padding:0 14px" onclick="generateLivePasscode('liveAdminPasscode')">🎲 Auto</button></div>
-    <label for="liveAdminAllowedBatches">Allowed Trade / Batch (Optional)</label>
-    <input id="liveAdminAllowedBatches" type="text" maxlength="120" autocomplete="off" placeholder="खाली छोड़ें = सभी के लिए खुला · जैसे COPA, 2025-26">
-    <div class="batch-chips"><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedBatches','COPA')">+ COPA</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedBatches','Electrician')">+ Electrician</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedBatches','Fitter')">+ Fitter</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedBatches','2025-26')">+ 2025-26</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedBatches','2026-27')">+ 2026-27</button></div>
+    <div class="row" style="gap:10px;flex-wrap:wrap">
+     <div style="flex:1;min-width:140px"><label for="liveAdminAllowedTrade">Allowed Trade (Optional)</label><input id="liveAdminAllowedTrade" list="itiTradeList" type="text" maxlength="80" autocomplete="off" placeholder="खाली = सभी Trades · जैसे COPA"></div>
+     <div style="flex:1;min-width:140px"><label for="liveAdminAllowedBatch">Allowed Batch / Year (Optional)</label><input id="liveAdminAllowedBatch" list="itiBatchList" type="text" maxlength="80" autocomplete="off" placeholder="खाली = सभी Batch/Year · जैसे 2025-26"></div>
+    </div>
+    <div class="batch-chips"><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedTrade','COPA')">+ COPA</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedTrade','Electrician')">+ Electrician</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedTrade','Fitter')">+ Fitter</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedBatch','2025-26')">+ 2025-26</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedBatch','2026-27')">+ 2026-27</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedBatch','1st Year')">+ 1st Year</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedBatch','2nd Year')">+ 2nd Year</button></div>
     <div style="margin:6px 0 12px;padding:11px 12px;border:1px solid rgba(148,163,184,0.35);border-radius:12px;background:rgba(148,163,184,0.08)">
      <div style="font-size:12px;font-weight:800;margin-bottom:6px">🛡️ Exam Security &amp; Anti-Cheat Options</div>
      <label class="adm-check-row"><input type="checkbox" id="liveAdminShuffle" checked> 🔀 Questions और Options (A/B/C/D) Shuffle करें</label>
@@ -918,7 +1004,7 @@ body.dark-theme .batch-chip{background:#263b5d!important;color:#9fc6ff!important
  <div class="profile-panel-card"><div class="profile-card-heading"><div><h3>Learning Progress</h3><p>आपकी पढ़ाई की प्रगति</p></div><span>📚</span></div><div class="profile-progress-line"><div><b>Topics Practiced</b><strong id="profileTopicProgressText">0 / 0</strong></div><div class="profile-progress-track"><span id="profileTopicProgressBar" style="width:0%"></span></div></div><div class="profile-learning-stats"><div><b id="profileQuestionsPracticed">0</b><small>Questions Practiced</small></div><div><b id="profileTopicsPracticed">0</b><small>Topics Practiced</small></div><div><b id="profileAvailableTopics">0</b><small>Available Topics</small></div></div></div>
  <div class="profile-panel-card"><div class="profile-card-heading"><div><h3>Achievements</h3><p>मेहनत से अनलॉक करें उपलब्धियाँ</p></div><span>🏅</span></div><div id="profileAchievements" class="profile-achievements"></div></div>
  <button class="profile-menu-card" onclick="showHistory()"><span class="profile-menu-icon">📋</span><span><b>Test History</b><small>पुराने टेस्ट और Read-only Review देखें</small></span><span class="profile-chevron">›</span></button>
- <div class="profile-panel-card" id="profileEditCard"><div class="profile-card-heading"><div><h3>Personal Information</h3><p>अपनी विद्यार्थी जानकारी अपडेट करें</p></div><span>✏️</span></div><label>Student Name</label><input id="studentName" placeholder="अपना नाम लिखें"><label>Institute Name</label><input id="studentInstitute" placeholder="जैसे Govt ITI Sitamau Mandsaur MP"><div class="row" style="gap:8px"><div><label>Trade / Group</label><input id="studentTrade" list="itiTradeList" maxlength="40" placeholder="जैसे COPA"></div><div><label>Batch / Year</label><input id="studentBatch" maxlength="30" placeholder="जैसे 2025-26"></div></div><label>Email Address</label><input id="profileEmailField" readonly placeholder="Login email"><button onclick="saveStudentProfile()" class="profile-save-btn">Save Profile</button><p id="profileMsg" class="muted"></p></div>
+ <div class="profile-panel-card" id="profileEditCard"><div class="profile-card-heading"><div><h3>Personal Information</h3><p>अपनी विद्यार्थी जानकारी अपडेट करें</p></div><span>✏️</span></div><label>Student Name</label><input id="studentName" placeholder="अपना नाम लिखें"><label>Institute Name</label><input id="studentInstitute" placeholder="जैसे Govt ITI Sitamau Mandsaur MP"><div class="row" style="gap:8px"><div><label>Trade / Group</label><input id="studentTrade" list="itiTradeList" maxlength="40" placeholder="जैसे COPA"></div><div><label>Batch / Year</label><input id="studentBatch" list="itiBatchList" maxlength="30" placeholder="जैसे 2025-26"></div></div><label>Email Address</label><input id="profileEmailField" readonly placeholder="Login email"><button onclick="saveStudentProfile()" class="profile-save-btn">Save Profile</button><p id="profileMsg" class="muted"></p></div>
  <div class="profile-panel-card"><div class="profile-card-heading"><div><h3>Account Security</h3><p>अपने अकाउंट को सुरक्षित रखें</p></div><span>🔐</span></div><button class="profile-action-row" onclick="openInAppChangePassword()"><span>🔒</span><span><b>Change Password (ऐप में ही)</b><small>पुराना Password डालकर नया Password सेट करें — ईमेल की ज़रूरत नहीं</small></span><i>›</i></button><button class="profile-action-row" onclick="profileChangePassword()"><span>🔑</span><span><b>Forgot Password? Reset Link</b><small>पुराना Password याद नहीं है तो Registered email पर link भेजें</small></span><i>›</i></button><div class="profile-security-note">🛡️ आपका पासवर्ड ऐप में दिखाई नहीं देगा। Password reset Firebase के माध्यम से होगा।</div></div>
  <div class="profile-panel-card"><div class="profile-card-heading"><div><h3>Help & Support</h3><p>सहायता और ऐप की जानकारी</p></div><span>💬</span></div><button class="profile-action-row" onclick="profileSupport('help')"><span>❔</span><span><b>Frequently Asked Questions</b><small>ऐप इस्तेमाल करने में सहायता</small></span><i>›</i></button><button class="profile-action-row" onclick="profileSupport('report')"><span>🐞</span><span><b>Report a Problem</b><small>किसी समस्या की जानकारी दें</small></span><i>›</i></button><button class="profile-action-row" onclick="profileSupport('about')"><span>ℹ️</span><span><b>About ITI MASTER</b><small>App version और जानकारी</small></span><i>›</i></button></div>
  <button class="profile-logout-btn" onclick="profileLogout()">↪ &nbsp; Logout</button><p class="profile-version">ITI MASTER · Version 1.0</p>
@@ -960,7 +1046,7 @@ function isMainAdmin(){return !!(currentUser&&isAdminEmail(currentUser.email));}
 async function resolveAdminAccess(user){
  currentAdminRole="student";currentAdminPermissions={};currentAdminName="";
  if(!user||!user.email||!user.emailVerified||!db||!cloudFns)return false;
- if(isAdminEmail(user.email)){currentAdminRole="main_admin";currentAdminName=String(user.displayName||localStorage.getItem("iticopa_student_name")||"").trim();return true;}
+ if(isAdminEmail(user.email)){currentAdminRole="main_admin";currentAdminName=String(user.displayName||getAccountProfile(user.uid).name||"").trim();return true;}
  try{
   const roleSnap=await cloudFns.getDoc(cloudFns.doc(db,"admin_roles",user.uid));
   if(!roleSnap.exists())return false;
@@ -1093,25 +1179,36 @@ try{
   }
  }
  authMod.onAuthStateChanged(auth,async user=>{
+  const prevUid=lastAuthUid;
+  const nextUid=user?.uid||"";
   currentUser=user;
   const boot=document.getElementById("authBootScreen");
   if(boot)boot.style.display="none";
+  if(prevUid!==null&&prevUid!==nextUid){
+   resetAccountScopedUI();
+  }
+  lastAuthUid=nextUid;
   updateStudentMenu();
   // Restore Admin status from the verified Firebase session after refresh/reopen.
   onlineAdmin=await resolveAdminAccess(user);
   if(onlineAdmin) offlineAdmin=false;
   if(typeof updateAdminMenu==="function") updateAdminMenu();
   if(user){
+   clearSharedLegacyAccountKeys();
    document.getElementById("authMessage").textContent="";
    if(adminLoginPending) return;
    if(typeof show==="function") show("home");
    await loadStudentCloudProfile();
-   // Download the shared question bank after every successful student/admin
-   // session so a newly installed device does not depend on localStorage.
-   // pullCloud keeps the local/demo bank intact if the cloud collection is empty.
+   await syncUserCloudHistory();
+   renderStreak();
+   window.__refreshXP&&window.__refreshXP();
+   if(currentScreen==="history")showHistory();
+   if(currentScreen==="profilePanel")renderProfileDashboard();
+   if(currentScreen==="liveTests")loadLiveTests();
    if(typeof pullCloud === "function") await pullCloud({quiet:true});
   }else{
    onlineAdmin=false;
+   resetAccountScopedUI();
    if(typeof updateAdminMenu==="function") updateAdminMenu();
    if(typeof show==="function") show("authGate");
   }
@@ -1124,7 +1221,112 @@ try{
 }
 const $=id=>document.getElementById(id);
 const KEY="iticopamaster_questions_v1", HIST="iticopamaster_history_v1", STREAK_KEY="iticopamaster_streak_v1";
-try{localStorage.removeItem("iticopamaster_bookmarks_v1");}catch(e){}
+let lastAuthUid=null;
+function activeUid(){return currentUser?.uid||""}
+function scopedKey(base,uid=activeUid()){return uid?`${base}_u_${uid}`:`${base}_guest`}
+function clearSharedLegacyAccountKeys(){
+ try{
+  ["iticopamaster_history_v1","iticopamaster_streak_v1","iticopa_xp_v1","iticopamaster_last_result_v1","iticopa_student_name","iticopa_student_institute","iticopa_student_trade","iticopa_student_batch","iticopamaster_bookmarks_v1"].forEach(k=>localStorage.removeItem(k));
+ }catch(e){}
+}
+function getAccountProfile(uid=activeUid()){
+ if(!uid)return{name:"",institute:"",trade:"",batch:""};
+ try{const v=JSON.parse(localStorage.getItem(scopedKey("iticopa_profile_v1",uid))||"null");return v&&typeof v==="object"?{name:String(v.name||""),institute:String(v.institute||""),trade:String(v.trade||""),batch:String(v.batch||"")}:{name:"",institute:"",trade:"",batch:""}}catch(e){return{name:"",institute:"",trade:"",batch:""}}
+}
+function setAccountProfile(patch,uid=activeUid()){
+ if(!uid)return;
+ const cur=getAccountProfile(uid);
+ const next={...cur,...patch};
+ try{localStorage.setItem(scopedKey("iticopa_profile_v1",uid),JSON.stringify(next))}catch(e){}
+ return next;
+}
+function getAccountHistory(uid=activeUid()){
+ if(!uid)return[];
+ try{const v=JSON.parse(localStorage.getItem(scopedKey(HIST,uid))||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}
+}
+function setAccountHistory(arr,uid=activeUid()){
+ if(!uid)return;
+ try{localStorage.setItem(scopedKey(HIST,uid),JSON.stringify((Array.isArray(arr)?arr:[]).slice(0,100)))}catch(e){}
+}
+function getAccountStreak(uid=activeUid()){
+ if(!uid)return{count:0,lastDay:""};
+ try{const d=JSON.parse(localStorage.getItem(scopedKey(STREAK_KEY,uid))||"null");return d&&typeof d==="object"?{count:Number(d.count)||0,lastDay:String(d.lastDay||"")}:{count:0,lastDay:""}}catch(e){return{count:0,lastDay:""}}
+}
+function setAccountStreak(d,uid=activeUid()){
+ if(!uid)return;
+ try{localStorage.setItem(scopedKey(STREAK_KEY,uid),JSON.stringify({count:Number(d?.count)||0,lastDay:String(d?.lastDay||"")}))}catch(e){}
+}
+function getAccountXP(uid=activeUid()){
+ const fresh={xp:0,tests:0,best:0,maxStreak:0,last:""};
+ if(!uid)return fresh;
+ try{return Object.assign(fresh,JSON.parse(localStorage.getItem(scopedKey("iticopa_xp_v1",uid))||"{}"))}catch(e){return fresh}
+}
+function setAccountXP(obj,uid=activeUid()){
+ if(!uid)return;
+ try{localStorage.setItem(scopedKey("iticopa_xp_v1",uid),JSON.stringify(obj))}catch(e){}
+}
+function getAccountLastResult(uid=activeUid()){
+ if(!uid)return null;
+ try{return JSON.parse(localStorage.getItem(scopedKey("iticopamaster_last_result_v1",uid))||"null")}catch(e){return null}
+}
+function setAccountLastResult(res,uid=activeUid()){
+ if(!uid)return;
+ try{localStorage.setItem(scopedKey("iticopamaster_last_result_v1",uid),JSON.stringify(res))}catch(e){}
+}
+function persistUserProgressToCloud(extra={}){
+ if(!currentUser||!db||!cloudFns)return;
+ const xp=getAccountXP(),st=getAccountStreak();
+ cloudFns.setDoc(cloudFns.doc(db,"users",currentUser.uid),{streakCount:Number(st.count)||0,streakLastDay:String(st.lastDay||""),xp:Number(xp.xp)||0,xpTests:Number(xp.tests)||0,xpBest:Number(xp.best)||0,xpMaxStreak:Number(xp.maxStreak)||0,xpLast:String(xp.last||""),...extra,updatedAt:cloudFns.serverTimestamp()},{merge:true}).catch(()=>{});
+}
+window.__itiAcc={
+ getXP:()=>getAccountXP(),
+ setXP:o=>setAccountXP(o),
+ getStreak:()=>getAccountStreak(),
+ getLastResult:()=>getAccountLastResult(),
+ onXPUpdate:()=>persistUserProgressToCloud()
+};
+function resetAccountScopedUI(){
+ try{if(typeof stopLiveProctor==="function")stopLiveProctor()}catch(e){}
+ clearInterval(timerId);timerId=null;
+ activeLiveTest=null;liveResultCache=[];activeAnswerVault.clear();
+ quiz=[];answers={};index=0;finished=false;finalResult=null;
+ ["studentName","studentInstitute","studentTrade","studentBatch"].forEach(id=>{const el=$(id);if(el)el.value=""});
+ ["profileMsg","authMessage","loginMsg","adminMsg"].forEach(id=>{const el=$(id);if(el)el.textContent=""});
+ if($("historyList"))$("historyList").innerHTML="";
+ if($("historySummary"))$("historySummary").innerHTML="";
+ if($("historyAnalytics"))$("historyAnalytics").innerHTML="";
+ if($("historyCount"))$("historyCount").textContent="0 Tests";
+ if($("liveTestList"))$("liveTestList").innerHTML="<p class='muted'>Live Tests लोड हो रहे हैं...</p>";
+ if($("liveStudentBatchBar"))$("liveStudentBatchBar").classList.add("hidden");
+ if($("review"))$("review").innerHTML="";
+ if($("liveLeaderboardBox")){$("liveLeaderboardBox").classList.add("hidden");$("liveLeaderboardBox").innerHTML=""}
+ renderStreak();
+ window.__refreshXP&&window.__refreshXP();
+}
+async function syncUserCloudHistory(){
+ const uid=activeUid();
+ if(!uid||!db||!cloudFns)return;
+ try{
+  const sn=await cloudFns.getDocs(cloudFns.collection(db,"users",uid,"testHistory"));
+  const cloudItems=sn.docs.map(d=>{
+   const x=d.data()||{};
+   const ts=x.timestamp||(x.createdAt?.toMillis?x.createdAt.toMillis():0);
+   return {...x,id:x.id||d.id,timestamp:ts};
+  });
+  const localItems=getAccountHistory(uid);
+  const seen=new Set(),merged=[];
+  const sig=x=>x.id?("id:"+x.id):("sig:"+String(x.date||"")+"|"+String(x.subject||"")+"|"+String(x.topic||"")+"|"+String(x.score||0));
+  [...cloudItems,...localItems].forEach(item=>{
+   const k=sig(item);
+   if(seen.has(k))return;
+   seen.add(k);
+   merged.push(item);
+  });
+  merged.sort((a,b)=>(Number(b.timestamp)||0)-(Number(a.timestamp)||0));
+  setAccountHistory(merged.slice(0,100),uid);
+ }catch(e){console.warn("User cloud history sync failed",e)}
+}
+clearSharedLegacyAccountKeys();
 let questions=JSON.parse(localStorage.getItem(KEY)||"[]"), subject="", topic="", quiz=[], answers={}, index=0, seconds=0, timerId=null, mode="exam", finished=false, finalResult=null;
 const demo=[
  {id:"demo1",subject:"COPA Trade Theory",topic:"Computer Fundamentals",question:"CPU का पूरा नाम क्या है?",options:["Central Processing Unit","Computer Processing Unit","Central Program Unit","Control Processing Unit"],correct:0,explanation:"CPU का पूरा नाम Central Processing Unit है।"},
@@ -1135,8 +1337,8 @@ if(!questions.length){questions=demo;saveLocal()}
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(questions))}catch(e){console.warn("Local storage full",e);alert("फ़ोन की Storage भर गई है, प्रश्न local में सेव नहीं हो सके। Cloud Sync का उपयोग करें या पुराने प्रश्न हटाएँ।")}}
 function localDayKey(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");return `${y}-${m}-${d}`}
 function shiftDayKey(key,days){const d=new Date(key+"T12:00:00");d.setDate(d.getDate()+days);return localDayKey(d)}
-function renderStreak(){const el=document.querySelector(".streak-pill");if(!el)return;let data={count:0,lastDay:""};try{data=JSON.parse(localStorage.getItem(STREAK_KEY)||"null")||data}catch(e){}const today=localDayKey();if(data.lastDay!==today&&data.lastDay!==shiftDayKey(today,-1))data.count=0;const lang=localStorage.getItem("iticopa_language")||"hi";el.textContent=lang==="en"?`Streak: ${data.count} ${data.count===1?"day":"days"}`:`लगातार ${data.count} दिन`;}
-function recordStreakDay(){let data={count:0,lastDay:""};try{data=JSON.parse(localStorage.getItem(STREAK_KEY)||"null")||data}catch(e){}const today=localDayKey();if(data.lastDay===today){}else if(data.lastDay===shiftDayKey(today,-1))data.count=(Number(data.count)||0)+1;else data.count=1;data.lastDay=today;localStorage.setItem(STREAK_KEY,JSON.stringify(data));renderStreak();}
+function renderStreak(){const el=document.querySelector(".streak-pill");if(!el)return;const data=getAccountStreak();const today=localDayKey();if(data.lastDay!==today&&data.lastDay!==shiftDayKey(today,-1))data.count=0;const lang=localStorage.getItem("iticopa_language")||"hi";el.textContent=lang==="en"?`Streak: ${data.count} ${data.count===1?"day":"days"}`:`लगातार ${data.count} दिन`;}
+function recordStreakDay(){if(!activeUid())return;const data=getAccountStreak();const today=localDayKey();if(data.lastDay===today){}else if(data.lastDay===shiftDayKey(today,-1))data.count=(Number(data.count)||0)+1;else data.count=1;data.lastDay=today;setAccountStreak(data);renderStreak();persistUserProgressToCloud();}
 let currentScreen="home", screenHistory=[], testOriginScreen="topics";
 let activeLiveTest=null, liveResultCache=[];
 const activeAnswerVault=new Map();
@@ -1195,23 +1397,50 @@ function shuffleQuestionWithOptions(q){
  const newCorrect=order.indexOf(oldCorrect);
  return{...q,options:order.map(k=>opts[k]),correct:newCorrect>=0?newCorrect:oldCorrect,_optOrder:order};
 }
-function splitBatchTokens(str){return String(str||"").split(/[,;|/\n]+/).map(s=>s.trim().toLowerCase()).filter(Boolean)}
+function normBatchVal(s){return String(s||"").trim().toLowerCase().replace(/\s*([-/])\s*/g,"$1").replace(/\s+/g," ")}
+function splitBatchTokens(str){return String(str||"").split(/[,;|\n]+/).map(s=>normBatchVal(s)).filter(Boolean)}
+function tokenMatchesOne(stuRaw,allowedTokens){
+ if(!allowedTokens.length)return true;
+ const stuTokens=splitBatchTokens(stuRaw);
+ if(!stuTokens.length)return false;
+ return allowedTokens.some(req=>stuTokens.some(tk=>{
+  if(tk===req)return true;
+  if(/^\d{4}$/.test(req)&&tk.startsWith(req+"-"))return true;
+  if(/^\d{4}$/.test(tk)&&req.startsWith(tk+"-"))return true;
+  return false;
+ }));
+}
 function studentBatchTokens(){
- const tr=($("studentTrade")?.value||localStorage.getItem("iticopa_student_trade")||"").trim();
- const bt=($("studentBatch")?.value||localStorage.getItem("iticopa_student_batch")||"").trim();
+ const prof=getAccountProfile();
+ const tr=String(prof.trade||$("studentTrade")?.value||"").trim();
+ const bt=String(prof.batch||$("studentBatch")?.value||"").trim();
  return{trade:tr,batch:bt,tokens:[...new Set([...splitBatchTokens(tr),...splitBatchTokens(bt)])]};
 }
+function classifyLegacyBatches(raw){
+ const all=splitBatchTokens(raw),trades=[],batches=[];
+ all.forEach(tk=>{if(/\d|year|batch|sem/i.test(tk))batches.push(tk);else trades.push(tk);});
+ return{trades,batches};
+}
 function matchesAllowedBatches(t){
- const allowed=splitBatchTokens(t?.allowedBatches||"");
- if(!allowed.length)return true;
+ let reqTrades=splitBatchTokens(t?.allowedTrade||"");
+ let reqBatches=splitBatchTokens(t?.allowedBatch||"");
+ if(!reqTrades.length&&!reqBatches.length&&t?.allowedBatches){
+  const leg=classifyLegacyBatches(t.allowedBatches);
+  reqTrades=leg.trades;reqBatches=leg.batches;
+ }
+ if(!reqTrades.length&&!reqBatches.length)return true;
  const stu=studentBatchTokens();
- if(!stu.tokens.length)return false;
- return allowed.some(req=>stu.tokens.some(tk=>tk===req||tk.includes(req)||req.includes(tk)));
+ const tradeOk=!reqTrades.length||tokenMatchesOne(stu.trade,reqTrades);
+ const batchOk=!reqBatches.length||tokenMatchesOne(stu.batch,reqBatches);
+ return tradeOk&&batchOk;
+}
+function formatTestTargetLabel(t){
+ return [t?.allowedTrade,t?.allowedBatch].filter(Boolean).join(" · ")||String(t?.allowedBatches||"").trim();
 }
 window.appendBatchTag=(id,tag)=>{
  const el=$(id);if(!el)return;
  const cur=String(el.value||"").split(",").map(x=>x.trim()).filter(Boolean);
- if(!cur.some(x=>x.toLowerCase()===tag.toLowerCase()))cur.push(tag);
+ if(!cur.some(x=>normBatchVal(x)===normBatchVal(tag)))cur.push(tag);
  el.value=cur.join(", ");
 };
 let proctorActive=null,proctorHandlers=null;
@@ -1598,30 +1827,134 @@ window.prevQuestion=()=>{if(index>0){index--;renderQuestion()}};
 window.exitTest=()=>{if(finished){globalGoBack();return}if(!confirm("क्या आप टेस्ट से बाहर जाना चाहते हैं? अभी तक के उत्तर और टेस्ट प्रगति सेव नहीं होंगे।"))return;stopLiveProctor();clearInterval(timerId);timerId=null;activeAnswerVault.clear();activeLiveTest=null;answers={};quiz=[];index=0;finished=false;finalResult=null;const origin=testOriginScreen&&$(testOriginScreen)?testOriginScreen:"topics";if(screenHistory[screenHistory.length-1]===origin)screenHistory.pop();paintScreen(origin)};
 window.finishTest=async()=>{if(finished||!quiz.length)return;finished=true;clearInterval(timerId);stopLiveProctor();const liveToSave=activeLiveTest;let serverRes=null;if(liveToSave&&liveToSave.serverProtected){try{const fn=await getCloudCallable("submitLiveTestSecure");const payload=quiz.map((q,i)=>({id:q.id,selected:answers[i]===undefined?null:answers[i],optionMap:q._optOrder||null}));const out=await fn({testId:liveToSave.id,answers:payload,tabSwitchCount:liveToSave.tabSwitchCount||0,autoSubmittedReason:liveToSave.autoSubmittedReason||""});serverRes=out?.data||null;}catch(e){console.warn("Server grading failed, falling back to local if available",e);}}let correct=0,wrong=0,unanswered=0,topicStats={};const reviewItems=[];if(serverRes&&Array.isArray(serverRes.reviewItems)){correct=Number(serverRes.correct)||0;wrong=Number(serverRes.wrong)||0;unanswered=Number(serverRes.unanswered)||0;serverRes.reviewItems.forEach(item=>{const tp=item.topic||topic||"General";topicStats[tp]=topicStats[tp]||{correct:0,total:0};topicStats[tp].total++;if(item.selected!==null&&item.selected!==undefined&&Number(item.selected)===Number(item.correct))topicStats[tp].correct++;reviewItems.push(item);});}else{quiz.forEach((q,i)=>{const vault=activeAnswerVault.get(i),corr=vault?vault.correct:Number(q.correct),expl=vault?vault.explanation:(q.explanation||"");const tp=q.topic||topic||"General";topicStats[tp]=topicStats[tp]||{correct:0,total:0};topicStats[tp].total++;if(answers[i]===undefined)unanswered++;else if(answers[i]===corr){correct++;topicStats[tp].correct++}else wrong++;reviewItems.push({question:q.question,options:[...(q.options||[])],correct:corr,selected:answers[i]===undefined?null:answers[i],explanation:expl,imageUrl:q.imageUrl||""});});}activeAnswerVault.clear();let score=serverRes?Number(serverRes.score):correct*2;let total=quiz.length;let maxScore=serverRes?Number(serverRes.maxScore):total*2;let pct=maxScore?score/maxScore*100:0;let accuracy=total?Math.round(correct/total*100):0;let weakest=Object.entries(topicStats).sort((a,b)=>(a[1].correct/a[1].total)-(b[1].correct/b[1].total))[0];
 // अंतिम परिणाम एक बार तैयार होता है; इसके बाद इसी टेस्ट के उत्तर/स्कोर नहीं बदले जा सकते।
-finalResult=Object.freeze({correct,wrong,unanswered,score,total,maxScore,pct,accuracy,subject,topic,weakTopic:weakest?weakest[0]:"No weak topic found",date:new Date().toLocaleString(),reviewItems});
+const historyId=(crypto.randomUUID?crypto.randomUUID():"h_"+Date.now()+"_"+Math.random().toString(36).slice(2));
+finalResult=Object.freeze({id:historyId,correct,wrong,unanswered,score,total,maxScore,pct,accuracy,subject,topic,isLive:!!liveToSave,liveTestId:liveToSave?.id||"",weakTopic:weakest?weakest[0]:"No weak topic found",date:new Date().toLocaleString(),timestamp:Date.now(),reviewItems});
 $("finalScore").textContent=`${score}/${maxScore}`;$("correctCount").textContent=correct;$("wrongCount").textContent=wrong;$("accuracyPct").textContent=accuracy+"%";if($("unansweredCount"))$("unansweredCount").textContent=unanswered;if($("obtainedMarks"))$("obtainedMarks").textContent=score;if($("totalMarks"))$("totalMarks").textContent=maxScore;$("resultHeading").textContent=accuracy>=80?"Great job!":accuracy>=50?"Good effort!":"Keep practicing!";$("resultText").textContent=`${subject==="COPA Trade Theory"?"COPA Theory":subject} · ${topic}`;$("weakTopic").textContent=finalResult.weakTopic==="No weak topic found"?finalResult.weakTopic:`${finalResult.weakTopic} needs more practice`;
+const distEl=$("resultDistBar");if(distEl){const tQ=Math.max(1,total),cW=(correct/tQ*100).toFixed(1),wW=(wrong/tQ*100).toFixed(1),sW=(unanswered/tQ*100).toFixed(1),grade=pct>=90?"A+ Outstanding":pct>=80?"A Excellent":pct>=65?"B+ Very Good":pct>=50?"B Good":"C Needs Practice";distEl.classList.remove("hidden");distEl.innerHTML=`<div class="res-dist-head"><span>Grade: <b>${grade}</b></span><span>${pct.toFixed(1)}% Score</span></div><div class="res-seg-bar" style="height:10px;margin:0 0 6px"><span class="res-seg-c" style="width:${cW}%"></span><span class="res-seg-w" style="width:${wW}%"></span><span class="res-seg-s" style="width:${sW}%"></span></div><div class="history-card-foot"><span>✓ ${correct} Correct</span><span>✕ ${wrong} Wrong</span><span>○ ${unanswered} Skipped</span></div>`;}
 $("review").innerHTML="<h3>Answer Review</h3>"+reviewItems.map((q,i)=>{const img=safeImageUrl(q.imageUrl);return `<div><b>${i+1}. ${esc(q.question)}</b>${img?`<img class="rev-img" src="${esc(img)}" alt="Question diagram" onclick="openImageZoom(this.src)">`:""}<p class='small'>Your answer: ${q.selected===null||q.selected===undefined?"Not answered":esc((q.options||[])[q.selected]||"")}</p><p class='small' style='color:green'>Correct: ${esc((q.options||[])[q.correct]||"")}</p><p class='muted small'>${esc(q.explanation||"")}</p></div>`}).join("");
 const lbBox=$("liveLeaderboardBox");if(lbBox){if(liveToSave){lbBox.classList.remove("hidden");lbBox.innerHTML='<p class="muted small" style="margin:0">🏆 Live Rank और Leaderboard लोड हो रहा है...</p>';}else{lbBox.classList.add("hidden");lbBox.innerHTML="";}}
-let h=JSON.parse(localStorage.getItem(HIST)||"[]");h.unshift({...finalResult});localStorage.setItem(HIST,JSON.stringify(h.slice(0,100)));localStorage.setItem("iticopamaster_last_result_v1",JSON.stringify(finalResult));recordStreakDay();
+let h=getAccountHistory();h.unshift({...finalResult});setAccountHistory(h);setAccountLastResult(finalResult);recordStreakDay();
  // Result screen is rendered immediately; cloud persistence continues in the background.
  const resultToSave=finalResult;
  paintScreen("result");
- if(currentUser&&db&&cloudFns){const historyId=crypto.randomUUID();cloudFns.setDoc(cloudFns.doc(db,"users",currentUser.uid,"testHistory",historyId),{...resultToSave,createdAt:cloudFns.serverTimestamp()}).catch(err=>console.warn("Cloud history save failed",err));}
+ if(currentUser&&db&&cloudFns){cloudFns.setDoc(cloudFns.doc(db,"users",currentUser.uid,"testHistory",historyId),{...resultToSave,createdAt:cloudFns.serverTimestamp()}).catch(err=>console.warn("Cloud history save failed",err));}
  if(liveToSave){saveLiveTestResult(resultToSave,serverRes).catch(err=>console.warn("Live result save failed",err));}
 };
+let historyFilterMode="all", historyChartPoints=[];
+function resSafeNum(v){return Number.isFinite(Number(v))?Number(v):0}
+function resPctOf(x){const m=resSafeNum(x.maxScore||x.total);return Math.max(0,Math.min(100,resSafeNum(x.pct!==undefined?x.pct:(m?resSafeNum(x.score)/m*100:0))))}
+function resGradeOf(p){return p>=90?["A+","Outstanding"]:p>=80?["A","Excellent"]:p>=65?["B+","Very Good"]:p>=50?["B","Good Effort"]:["C","Keep Practicing"]}
+window.setHistoryFilter=(mode,btn)=>{
+ historyFilterMode=mode||"all";
+ document.querySelectorAll("#historyFilterChips .res-chip").forEach(b=>b.classList.remove("on"));
+ if(btn)btn.classList.add("on");
+ renderHistoryList();
+};
+window.selectChartPoint=idx=>{
+ const pt=historyChartPoints[idx];if(!pt)return;
+ document.querySelectorAll("#historyAnalytics .res-dot-ring").forEach((el,k)=>el.classList.toggle("on",k===idx));
+ const ins=$("resChartInspector");if(!ins)return;
+ ins.innerHTML=`<div class="res-inspector-tx"><b>${esc((pt.item.subject||"Test")+(pt.item.topic?" · "+pt.item.topic:""))}</b><small>${esc(pt.item.date||"")} · Score ${resSafeNum(pt.item.score)}/${resSafeNum(pt.item.maxScore||pt.item.total)} (${pt.pct.toFixed(1)}%)</small></div><button type="button" onclick="openHistoryTest(${pt.realIdx})">Review →</button>`;
+};
+window.renderHistoryList=()=>{
+ const raw=getAccountHistory(),listEl=$("historyList"),cntEl=$("historyCount");
+ if(!listEl)return;
+ const q=($("historySearch")?.value||"").trim().toLowerCase();
+ const sortBy=$("historySort")?.value||"newest";
+ let rows=raw.map((x,realIdx)=>({x,realIdx,pct:resPctOf(x)}));
+ if(historyFilterMode==="live")rows=rows.filter(r=>r.x.isLive||/live/i.test(String(r.x.subject||"")));
+ else if(historyFilterMode==="high")rows=rows.filter(r=>r.pct>=80);
+ else if(historyFilterMode==="low")rows=rows.filter(r=>r.pct<50);
+ if(q)rows=rows.filter(r=>(String(r.x.subject||"")+" "+String(r.x.topic||"")+" "+String(r.x.date||"")).toLowerCase().includes(q));
+ if(sortBy==="highest")rows.sort((a,b)=>b.pct-a.pct);
+ else if(sortBy==="lowest")rows.sort((a,b)=>a.pct-b.pct);
+ if(cntEl)cntEl.textContent=rows.length+(rows.length!==raw.length?` / ${raw.length}`:"")+" Tests";
+ if(!raw.length){
+  listEl.innerHTML=`<div class="history-empty"><div>📊</div><h3>No Test History Yet</h3><p>जब आप अपना पहला टेस्ट पूरा करेंगे, उसका रिजल्ट और ग्राफ यहाँ दिखाई देगा।</p><button onclick="show('home')">Start Your First Test</button></div>`;
+  return;
+ }
+ if(!rows.length){
+  listEl.innerHTML=`<div class="history-empty"><div>🔍</div><h3>कोई टेस्ट नहीं मिला</h3><p>Search या Filter बदलकर देखें।</p></div>`;
+  return;
+ }
+ listEl.innerHTML=rows.map(({x,realIdx,pct},i)=>{
+  const max=resSafeNum(x.maxScore||x.total),score=resSafeNum(x.score);
+  const c=resSafeNum(x.correct),w=resSafeNum(x.wrong),u=resSafeNum(x.unanswered),tot=Math.max(1,c+w+u);
+  const tone=pct>=80?"excellent":pct>=50?"average":"needs-work";
+  const [grade,gLabel]=resGradeOf(pct);
+  const isLive=!!x.isLive;
+  const modePill=isLive?'<span class="res-mode-pill live">🔴 LIVE TEST</span>':/^Monthly/i.test(String(x.subject||"")||String(x.topic||""))?'<span class="res-mode-pill">📅 MONTHLY</span>':/^Previous/i.test(String(x.subject||"")||String(x.topic||""))?'<span class="res-mode-pill">📄 PAPER</span>':/Mock|Daily/i.test(String(x.subject||""))?'<span class="res-mode-pill">⚡ PRACTICE</span>':'<span class="res-mode-pill">📘 TOPIC TEST</span>';
+  return `<article class="history-test-card" role="button" tabindex="0" onclick="openHistoryTest(${realIdx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openHistoryTest(${realIdx})}"><div class="history-card-top"><div style="display:flex;align-items:center;gap:6px"><span class="history-test-index">${String(i+1).padStart(2,"0")}</span>${modePill}</div><span class="history-result-tag ${tone}">${grade} · ${gLabel}</span></div><h3>${esc((x.subject||"Test")+(x.topic?" – "+x.topic:""))}</h3><div class="history-date">◷ &nbsp;${esc(x.date||"Date not available")}</div><div class="history-score-row"><div><strong>${score}/${max||x.total||0}</strong><small>Marks Obtained</small></div><div class="history-percent ${tone}">${pct.toFixed(1)}<small>%</small></div></div><div class="res-seg-bar"><span class="res-seg-c" style="width:${(c/tot*100).toFixed(1)}%"></span><span class="res-seg-w" style="width:${(w/tot*100).toFixed(1)}%"></span><span class="res-seg-s" style="width:${(u/tot*100).toFixed(1)}%"></span></div><div class="history-card-foot"><span>✓ ${c} Correct</span><span>✕ ${w} Wrong</span><span>○ ${u} Skipped</span></div><div class="history-open-hint"><span>📖 ${Array.isArray(x.reviewItems)?x.reviewItems.length:(x.total||0)} प्रश्न देखें</span><span>View Detailed Review →</span></div></article>`;
+ }).join("");
+};
 window.showHistory=()=>{
- let h=[];try{h=JSON.parse(localStorage.getItem(HIST)||"[]");if(!Array.isArray(h))h=[]}catch(e){h=[]}
- const safeNum=v=>Number.isFinite(Number(v))?Number(v):0;
- const pctOf=x=>Math.max(0,Math.min(100,safeNum(x.pct!==undefined?x.pct:(safeNum(x.maxScore||x.total)?safeNum(x.score)/safeNum(x.maxScore||x.total)*100:0))));
- const avg=h.length?h.reduce((a,x)=>a+pctOf(x),0)/h.length:0;
- const best=h.length?Math.max(...h.map(pctOf)):0;
- $("historyCount").textContent=h.length+" Tests";
- $("historySummary").innerHTML=h.length?`<div class="history-stat"><span class="history-stat-icon">📝</span><b>${h.length}</b><small>Total Tests</small></div><div class="history-stat"><span class="history-stat-icon">🎯</span><b>${avg.toFixed(1)}%</b><small>Average Score</small></div><div class="history-stat"><span class="history-stat-icon">⭐</span><b>${best.toFixed(1)}%</b><small>Best Score</small></div>`:`<div class="history-summary-empty">अभी तक कोई टेस्ट पूरा नहीं हुआ है। पहला टेस्ट देकर अपनी Progress देखें।</div>`;
- $("historyList").innerHTML=h.length?h.map((x,i)=>{const max=safeNum(x.maxScore||x.total),score=safeNum(x.score),pct=pctOf(x),tone=pct>=80?"excellent":pct>=50?"average":"needs-work",label=pct>=80?"Excellent":pct>=50?"Good effort":"Keep practicing";return `<article class="history-test-card" role="button" tabindex="0" onclick="openHistoryTest(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openHistoryTest(${i})}"><div class="history-card-top"><span class="history-test-index">${String(i+1).padStart(2,"0")}</span><span class="history-result-tag ${tone}">${label}</span></div><h3>${esc((x.subject||"Test")+(x.topic?" – "+x.topic:""))}</h3><div class="history-date">◷ &nbsp;${esc(x.date||"Date not available")}</div><div class="history-score-row"><div><strong>${score}/${max||x.total||0}</strong><small>Marks Obtained</small></div><div class="history-percent ${tone}">${pct.toFixed(1)}<small>%</small></div></div><div class="history-progress"><span class="${tone}" style="width:${pct}%"></span></div><div class="history-card-foot"><span>✓ ${safeNum(x.correct)} Correct</span><span>✕ ${safeNum(x.wrong)} Wrong</span><span>○ ${safeNum(x.unanswered)} Skipped</span></div><div class="history-open-hint"><span>📖 ${Array.isArray(x.reviewItems)?x.reviewItems.length:(x.total||0)} प्रश्न देखें</span><span>View Details →</span></div></article>`}).join(""):`<div class="history-empty"><div>📚</div><h3>No Test History Yet</h3><p>जब आप अपना पहला टेस्ट पूरा करेंगे, उसका रिजल्ट यहाँ दिखाई देगा।</p><button onclick="show('home')">Start Your First Test</button></div>`;
+ const h=getAccountHistory(),prof=getAccountProfile(),st=getAccountStreak();
+ const heroEl=$("historyProHero"),sumEl=$("historySummary"),anaEl=$("historyAnalytics"),tbEl=$("historyToolbar");
+ const pcts=h.map(resPctOf);
+ const avg=h.length?pcts.reduce((a,b)=>a+b,0)/h.length:0;
+ const best=h.length?Math.max(...pcts):0;
+ const totalQ=h.reduce((s,x)=>s+resSafeNum(x.correct)+resSafeNum(x.wrong)+resSafeNum(x.unanswered),0);
+ const totalC=h.reduce((s,x)=>s+resSafeNum(x.correct),0);
+ const totalW=h.reduce((s,x)=>s+resSafeNum(x.wrong),0);
+ const overallAcc=totalQ?Math.round(totalC/totalQ*100):0;
+ const liveCount=h.filter(x=>x.isLive).length;
+ const [grade,gradeLabel]=resGradeOf(avg);
+ const circ=2*Math.PI*35,dashOffset=circ-(circ*Math.min(100,avg)/100);
+ if(heroEl){
+  const uLabel=prof.name||currentUser?.displayName||currentUser?.email||"Student";
+  heroEl.innerHTML=`<div class="res-hero-card"><div class="res-hero-top"><div><div class="res-kicker">PERFORMANCE DASHBOARD</div><h2>${esc(uLabel)}</h2><p class="res-hero-sub">${esc([prof.trade,prof.batch].filter(Boolean).join(" · ")||currentUser?.email||"अपनी तैयारी का विश्लेषण देखें")}</p><span class="res-grade-pill">${h.length?`🏅 Grade ${grade} · ${gradeLabel}`:"🎯 Ready for First Test"}</span></div><div class="res-ring-box"><svg viewBox="0 0 88 88"><circle cx="44" cy="44" r="35" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="8"/><circle cx="44" cy="44" r="35" fill="none" stroke="${avg>=80?"#34d399":avg>=50?"#fbbf24":"#fb7185"}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}"/></svg><div class="res-ring-center"><b>${avg.toFixed(0)}%</b><small>Avg Score</small></div></div></div><div class="res-hero-strip"><div><b>${totalC}</b><span>✓ Total Correct</span></div><div><b>${totalW}</b><span>✕ Total Wrong</span></div><div><b>🔥 ${st.count||0}d</b><span>Study Streak</span></div></div></div>`;
+ }
+ if(sumEl){
+  sumEl.className="res-kpi-grid";
+  sumEl.innerHTML=h.length
+   ?`<div class="res-kpi"><span class="res-kpi-ic c1">📝</span><div><b>${h.length}${liveCount?` <small style="font-size:11px;color:#e11d48">(${liveCount} Live)</small>`:""}</b><span>Tests Completed</span></div></div><div class="res-kpi"><span class="res-kpi-ic c2">⭐</span><div><b>${best.toFixed(1)}%</b><span>Best Score</span></div></div><div class="res-kpi"><span class="res-kpi-ic c3">🎯</span><div><b>${overallAcc}%</b><span>Overall Accuracy</span></div></div><div class="res-kpi"><span class="res-kpi-ic c4">💡</span><div><b>${totalQ}</b><span>Questions Solved</span></div></div>`
+   :`<div class="history-summary-empty" style="grid-column:1/-1">इस अकाउंट में अभी कोई टेस्ट पूरा नहीं हुआ है। पहला टेस्ट देकर अपना Analytics Graph देखें।</div>`;
+ }
+ if(tbEl)tbEl.classList.toggle("hidden",!h.length);
+ if(anaEl){
+  if(!h.length){anaEl.innerHTML="";}
+  else{
+   // Chronological last 12 tests for chart (oldest left -> newest right)
+   const recent=h.slice(0,12).map((item,realIdx)=>({item,realIdx,pct:resPctOf(item)})).reverse();
+   historyChartPoints=recent;
+   const W=340,H=132,PL=28,PR=12,PT=14,PB=22,cw=W-PL-PR,ch=H-PT-PB;
+   const coords=recent.map((pt,i)=>{
+    const x=recent.length===1?(PL+cw/2):(PL+(i/(recent.length-1))*cw);
+    const y=PT+ch-(pt.pct/100)*ch;
+    return{x:+x.toFixed(1),y:+y.toFixed(1),...pt};
+   });
+   const linePts=coords.map(c=>`${c.x},${c.y}`).join(" ");
+   const areaD=coords.length?`M ${coords[0].x},${PT+ch} L ${coords.map(c=>`${c.x},${c.y}`).join(" L ")} L ${coords[coords.length-1].x},${PT+ch} Z`:"";
+   let trendHtml='<span class="res-trend-badge flat">📊 Baseline</span>';
+   if(recent.length>=2){
+    const split=Math.max(1,Math.floor(recent.length/2));
+    const earlyAvg=recent.slice(0,split).reduce((s,p)=>s+p.pct,0)/split;
+    const lateAvg=recent.slice(split).reduce((s,p)=>s+p.pct,0)/(recent.length-split);
+    const diff=lateAvg-earlyAvg;
+    if(diff>=2)trendHtml=`<span class="res-trend-badge up">📈 +${diff.toFixed(1)}% Improving</span>`;
+    else if(diff<=-2)trendHtml=`<span class="res-trend-badge down">📉 ${diff.toFixed(1)}% Dip</span>`;
+    else trendHtml=`<span class="res-trend-badge flat">➖ Steady</span>`;
+   }
+   const lastPt=coords[coords.length-1];
+   // Subject breakdown
+   const subjMap=new Map(),weakMap=new Map();
+   h.forEach(x=>{
+    const s=String(x.subject||"General").replace("COPA Trade Theory","COPA Theory"),p=resPctOf(x);
+    if(!subjMap.has(s))subjMap.set(s,{name:s,sum:0,best:0,cnt:0});
+    const g=subjMap.get(s);g.sum+=p;g.cnt++;g.best=Math.max(g.best,p);
+    if(x.weakTopic&&x.weakTopic!=="No weak topic found")weakMap.set(x.weakTopic,(weakMap.get(x.weakTopic)||0)+1);
+   });
+   const subjs=[...subjMap.values()].sort((a,b)=>(b.sum/b.cnt)-(a.sum/a.cnt));
+   const topWeak=[...weakMap.entries()].sort((a,b)=>b[1]-a[1])[0]?.[0]||"";
+   anaEl.innerHTML=`<div class="res-card"><div class="res-card-head"><div><h3>📈 Performance Trend</h3><small>पिछले ${recent.length} टेस्ट का स्कोर ग्राफ (टैप करके देखें)</small></div>${trendHtml}</div><div class="res-chart-wrap"><svg class="res-chart-svg" viewBox="0 0 ${W} ${H}" aria-label="Score trend chart"><defs><linearGradient id="resAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3157d5" stop-opacity="0.30"/><stop offset="100%" stop-color="#3157d5" stop-opacity="0.01"/></linearGradient></defs>${[0,50,80,100].map(v=>{const y=(PT+ch-(v/100)*ch).toFixed(1);return `<line x1="${PL}" y1="${y}" x2="${W-PR}" y2="${y}" stroke="${v===80?"#10b98166":"#94a3b838"}" stroke-dasharray="${v===0?"0":"4 3"}" stroke-width="1"/><text x="${PL-5}" y="${Number(y)+3}" text-anchor="end" font-size="9" fill="#8492a6">${v}%</text>`}).join("")}${areaD?`<path d="${areaD}" fill="url(#resAreaGrad)"/>`:""}${coords.length>1?`<polyline fill="none" stroke="#3157d5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${linePts}"/>`:""}${coords.map((c,i)=>`<g onclick="selectChartPoint(${i})"><circle class="res-dot-ring ${i===coords.length-1?"on":""}" cx="${c.x}" cy="${c.y}" r="8"/><circle class="res-dot" cx="${c.x}" cy="${c.y}" r="4.5" fill="${c.pct>=80?"#13845b":c.pct>=50?"#d97706":"#dc2626"}" stroke="#fff" stroke-width="1.5"/><circle cx="${c.x}" cy="${c.y}" r="14" fill="transparent" style="cursor:pointer"/><text x="${c.x}" y="${H-5}" text-anchor="middle" font-size="8.5" fill="#8492a6">#${i+1}</text></g>`).join("")}</svg></div><div id="resChartInspector" class="res-inspector"><div class="res-inspector-tx"><b>${esc((lastPt.item.subject||"Test")+(lastPt.item.topic?" · "+lastPt.item.topic:""))}</b><small>${esc(lastPt.item.date||"")} · Score ${resSafeNum(lastPt.item.score)}/${resSafeNum(lastPt.item.maxScore||lastPt.item.total)} (${lastPt.pct.toFixed(1)}%)</small></div><button type="button" onclick="openHistoryTest(${lastPt.realIdx})">Review →</button></div></div>
+   <div class="res-card"><div class="res-card-head"><div><h3>📚 Subject-wise Mastery</h3><small>विषय के अनुसार औसत और सर्वश्रेष्ठ प्रदर्शन</small></div></div><div class="res-subj-list">${subjs.slice(0,5).map(s=>{const av=s.sum/s.cnt,cls=av>=80?"high":av<50?"low":"";return `<div class="res-subj-row"><b><span>${esc(s.name)}</span><span>${av.toFixed(0)}%</span></b><div class="res-subj-track"><i class="${cls}" style="width:${Math.max(4,av).toFixed(0)}%"></i></div><div class="res-subj-meta"><span>${s.cnt} ${s.cnt===1?"Test":"Tests"}</span><span>Best: ${s.best.toFixed(0)}%</span></div></div>`}).join("")}</div>${topWeak?`<div class="res-focus-box"><span>🎯 <b>Focus Area:</b> ${esc(topWeak)}</span><button type="button" onclick="show('home')">Practice →</button></div>`:""}</div>`;
+  }
+ }
+ renderHistoryList();
  show("history");
 };
 window.openHistoryTest=(historyIndex)=>{
- let h=[];try{h=JSON.parse(localStorage.getItem(HIST)||"[]");if(!Array.isArray(h))h=[]}catch(e){}
+ const h=getAccountHistory();
  const x=h[historyIndex];if(!x)return;
  const items=Array.isArray(x.reviewItems)?x.reviewItems:[];
  const pct=Math.max(0,Math.min(100,Number(x.pct)||0));
@@ -1647,9 +1980,7 @@ window.submitStudentAuth=async()=>{
    if(password!==$('authConfirm').value){msg.textContent='दोनों Password एक जैसे नहीं हैं।';return;}
    const cred=await cloudFns.createUserWithEmailAndPassword(auth,email,password);
    await cloudFns.updateProfile(cred.user,{displayName:name});
-   localStorage.setItem('iticopa_student_name',name);
-   if(trade)localStorage.setItem('iticopa_student_trade',trade);
-   if(batch)localStorage.setItem('iticopa_student_batch',batch);
+   setAccountProfile({name,institute:'',trade,batch},cred.user.uid);
    await cloudFns.setDoc(cloudFns.doc(db,'users',cred.user.uid),{name,email,institute:'',trade,batch,createdAt:cloudFns.serverTimestamp(),updatedAt:cloudFns.serverTimestamp()});
    msg.textContent='Account बन गया।';
   }else{await cloudFns.signInWithEmailAndPassword(auth,email,password);msg.textContent='Login सफल।';}
@@ -1697,8 +2028,8 @@ window.completeCustomEmailAction=async()=>{
   button.disabled=false;button.textContent="फिर कोशिश करें";
  }
 };
-window.studentSignOut=async()=>{if(auth&&currentUser){await cloudFns.signOut(auth);}else{currentUser=null;updateStudentMenu();show("authGate");}};
-async function loadStudentCloudProfile(){if(!currentUser||!db)return;try{const snap=await cloudFns.getDoc(cloudFns.doc(db,'users',currentUser.uid));if(snap.exists()){const d=snap.data();if(d.name&&!currentAdminName)currentAdminName=String(d.name).trim();if(d.name)localStorage.setItem('iticopa_student_name',d.name);if(d.institute!==undefined)localStorage.setItem('iticopa_student_institute',d.institute||'');if(d.trade!==undefined)localStorage.setItem('iticopa_student_trade',d.trade||'');if(d.batch!==undefined)localStorage.setItem('iticopa_student_batch',d.batch||'');if($('studentName'))$('studentName').value=d.name||currentUser.displayName||'';if($('studentInstitute'))$('studentInstitute').value=d.institute||'';if($('studentTrade'))$('studentTrade').value=d.trade||'';if($('studentBatch'))$('studentBatch').value=d.batch||'';}else if(currentUser.displayName){$('studentName').value=currentUser.displayName;}}catch(e){console.warn('Profile read failed',e);}}
+window.studentSignOut=async()=>{if(auth&&currentUser){await cloudFns.signOut(auth);}else{currentUser=null;resetAccountScopedUI();updateStudentMenu();show("authGate");}};
+async function loadStudentCloudProfile(){if(!currentUser||!db)return;const uid=currentUser.uid;try{const snap=await cloudFns.getDoc(cloudFns.doc(db,'users',uid));if(snap.exists()){const d=snap.data()||{};if(d.name&&!currentAdminName)currentAdminName=String(d.name).trim();setAccountProfile({name:d.name||currentUser.displayName||'',institute:d.institute||'',trade:d.trade||'',batch:d.batch||''},uid);if(d.streakCount!==undefined||d.streakLastDay!==undefined){const curSt=getAccountStreak(uid);if((Number(d.streakCount)||0)>=(curSt.count||0)||d.streakLastDay)setAccountStreak({count:Number(d.streakCount)||0,lastDay:String(d.streakLastDay||'')},uid);}if(d.xp!==undefined){const curXp=getAccountXP(uid);if((Number(d.xp)||0)>=(curXp.xp||0))setAccountXP({xp:Number(d.xp)||0,tests:Number(d.xpTests)||0,best:Number(d.xpBest)||0,maxStreak:Number(d.xpMaxStreak)||0,last:String(d.xpLast||'')},uid);}if($('studentName'))$('studentName').value=d.name||currentUser.displayName||'';if($('studentInstitute'))$('studentInstitute').value=d.institute||'';if($('studentTrade'))$('studentTrade').value=d.trade||'';if($('studentBatch'))$('studentBatch').value=d.batch||'';}else{setAccountProfile({name:currentUser.displayName||'',institute:'',trade:'',batch:''},uid);if($('studentName'))$('studentName').value=currentUser.displayName||'';}}catch(e){console.warn('Profile read failed',e);}}
 function openOfflineAdmin(){const msg=$("loginMsg");if(msg)msg.textContent="Offline Admin Login बंद है। सुरक्षा के लिए Admin को Firebase Email और Password से Login करना होगा।";return false;}
 function adminLoginErrorMessage(e){
  const map={
@@ -1793,8 +2124,8 @@ $("liveAdminSubject")?.addEventListener("change",refreshLiveTopicOptions);
 function setLiveTestDateDefaults(){const n=new Date();if($("liveAdminStart")&&!$("liveAdminStart").value)$("liveAdminStart").value=localDateTimeValue(new Date(n.getTime()+5*60000));if($("liveAdminEnd")&&!$("liveAdminEnd").value)$("liveAdminEnd").value=localDateTimeValue(new Date(n.getTime()+24*60000));}
 $("liveAdminMode")?.addEventListener("change",()=>{const n=new Date();if($("liveAdminMode").value==="instant"){$("liveAdminStart").value=localDateTimeValue(n);$("liveAdminEnd").value=localDateTimeValue(new Date(n.getTime()+86400000))}else setLiveTestDateDefaults()});
 setLiveTestDateDefaults();
-function liveTestCard(t,id,attempted=false){const n=Date.now(),st=Number(t.startAt||t.createdAt||n),en=Number(t.endAt||n+86400000),state=n<st?"UPCOMING":n>en?"COMPLETED":"LIVE NOW",batchOk=matchesAllowedBatches(t),can=n>=st&&n<=en&&!attempted&&batchOk;return `<article class="admin-question-card" style="margin:10px 0"><div class="row" style="justify-content:space-between;align-items:flex-start"><b>${esc(t.title||"Live Test")}</b><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${t.passcodeProtected?'<span class="adm-badge lock">🔑 Passcode</span>':''}${t.allowedBatches?`<span class="adm-badge pub">🎓 ${esc(t.allowedBatches)}</span>`:''}${state==="LIVE NOW"?'<span class="adm-badge live pulse">🟢 LIVE NOW</span>':state==="UPCOMING"?'<span class="adm-badge up">🟡 UPCOMING</span>':'<span class="adm-badge done">⚫ COMPLETED</span>'}</div></div><p class="muted small">${esc(t.subject||"")} · ${esc(t.topic||"")} · ${Number(t.questionCount||0)} प्रश्न · ${Number(t.duration||0)} मिनट${t.proctorGuard!==false?" · 🛡️ Anti-Cheat ON":""}</p><p class="muted small">Start: ${esc(new Date(st).toLocaleString())} · End: ${esc(new Date(en).toLocaleString())}</p>${state==="UPCOMING"?`<p class="live-cd small" data-start="${st}"></p>`:""}${t.instructions?`<p class="small">${esc(t.instructions)}</p>`:""}${t.locked?'<p class="muted small">🔒 Admin ने यह Test Lock किया है।</p>':attempted?`<p class="muted small">✅ आप यह टेस्ट पहले दे चुके हैं।</p>${t.leaderboard!==false?`<button type="button" class="secondary" onclick="openLiveLeaderboardModal('${id}','${esc(String(t.title||"Live Test").replace(/'/g,""))}')">🏆 Rank &amp; Leaderboard देखें</button>`:""}`:!batchOk?`<p class="muted small" style="color:#b45309">🎓 यह टेस्ट केवल <b>${esc(t.allowedBatches)}</b> के लिए है।</p><button type="button" class="secondary" onclick="showProfile()">👤 Profile में Trade/Batch सेट करें</button>`:can?`<button onclick="startLiveTest('${id}')">${t.passcodeProtected?"🔑 Start Live Test":"Start Live Test"}</button>`:state==="UPCOMING"?'<button disabled class="secondary">अभी शुरू नहीं हुआ</button>':`<button disabled class="secondary">समय समाप्त</button>${t.leaderboard!==false?` <button type="button" class="secondary" style="margin-top:6px" onclick="openLiveLeaderboardModal('${id}','${esc(String(t.title||"Live Test").replace(/'/g,""))}')">🏆 Leaderboard देखें</button>`:""}`}</article>`}
-window.loadLiveTests=async()=>{const list=$("liveTestList"),status=$("liveTestStatus");if(!list)return;if(!currentUser||!db||!cloudFns){list.innerHTML="<p class='muted'>Live Test के लिए Login और Internet जरूरी है।</p>";return}status.textContent="Loading...";try{const sn=await cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,"liveTests"),cloudFns.where("published","==",true))),ts=sn.docs.map(d=>({id:d.id,...d.data()})).filter(t=>(Number(t.endAt)||0)>Date.now()-7*864e5).sort((a,b)=>(a.startAt||0)-(b.startAt||0)).slice(-15);if(!ts.length){list.innerHTML="<p class='muted'>अभी कोई Live Test उपलब्ध नहीं है।</p>";status.textContent="";return}const doneFlags=await Promise.all(ts.map(async t=>{try{return (await cloudFns.getDoc(cloudFns.doc(db,"liveTests",t.id,"results",currentUser.uid))).exists()}catch(e){return false}}));const cards=ts.map((t,i)=>liveTestCard(t,t.id,doneFlags[i]));list.innerHTML=cards.join("");status.textContent=ts.length+" tests"}catch(e){list.innerHTML="<p class='muted'>Live Tests लोड नहीं हुए। Firestore Rules जाँचें।</p>";status.textContent=e.message||"Error"}};
+function liveTestCard(t,id,attempted=false){const n=Date.now(),st=Number(t.startAt||t.createdAt||n),en=Number(t.endAt||n+86400000),state=n<st?"UPCOMING":n>en?"COMPLETED":"LIVE NOW",targetLbl=formatTestTargetLabel(t),batchOk=matchesAllowedBatches(t),can=n>=st&&n<=en&&!attempted&&batchOk;return `<article class="admin-question-card" style="margin:10px 0"><div class="row" style="justify-content:space-between;align-items:flex-start"><b>${esc(t.title||"Live Test")}</b><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${t.passcodeProtected?'<span class="adm-badge lock">🔑 Passcode</span>':''}${targetLbl?`<span class="adm-badge pub">🎓 ${esc(targetLbl)}</span>`:''}${state==="LIVE NOW"?'<span class="adm-badge live pulse">🟢 LIVE NOW</span>':state==="UPCOMING"?'<span class="adm-badge up">🟡 UPCOMING</span>':'<span class="adm-badge done">⚫ COMPLETED</span>'}</div></div><p class="muted small">${esc(t.subject||"")} · ${esc(t.topic||"")} · ${Number(t.questionCount||0)} प्रश्न · ${Number(t.duration||0)} मिनट${t.proctorGuard!==false?" · 🛡️ Anti-Cheat ON":""}</p><p class="muted small">Start: ${esc(new Date(st).toLocaleString())} · End: ${esc(new Date(en).toLocaleString())}</p>${state==="UPCOMING"?`<p class="live-cd small" data-start="${st}"></p>`:""}${t.instructions?`<p class="small">${esc(t.instructions)}</p>`:""}${t.locked?'<p class="muted small">🔒 Admin ने यह Test Lock किया है।</p>':attempted?`<p class="muted small">✅ आप यह टेस्ट पहले दे चुके हैं।</p>${t.leaderboard!==false?`<button type="button" class="secondary" onclick="openLiveLeaderboardModal('${id}','${esc(String(t.title||"Live Test").replace(/'/g,""))}')">🏆 Rank &amp; Leaderboard देखें</button>`:""}`:can?`<button onclick="startLiveTest('${id}')">${t.passcodeProtected?"🔑 Start Live Test":"Start Live Test"}</button>`:state==="UPCOMING"?'<button disabled class="secondary">अभी शुरू नहीं हुआ</button>':`<button disabled class="secondary">समय समाप्त</button>${t.leaderboard!==false?` <button type="button" class="secondary" style="margin-top:6px" onclick="openLiveLeaderboardModal('${id}','${esc(String(t.title||"Live Test").replace(/'/g,""))}')">🏆 Leaderboard देखें</button>`:""}`}</article>`}
+window.loadLiveTests=async()=>{const list=$("liveTestList"),status=$("liveTestStatus"),bar=$("liveStudentBatchBar");if(!list)return;if(!currentUser||!db||!cloudFns){if(bar)bar.classList.add("hidden");list.innerHTML="<p class='muted'>Live Test के लिए Login और Internet जरूरी है।</p>";return}status.textContent="Loading...";try{const curProf=getAccountProfile();if(!curProf.trade&&!curProf.batch)await loadStudentCloudProfile();const stu=studentBatchTokens();if(bar){const hasInfo=Boolean(stu.trade||stu.batch);bar.classList.remove("hidden");bar.innerHTML=hasInfo?`<span>🎓 आपकी Profile: <b>${esc([stu.trade,stu.batch].filter(Boolean).join(" · "))}</b> (सिर्फ़ आपके Trade/Batch के Tests दिख रहे हैं)</span><button type="button" class="secondary" onclick="showProfile()">बदलें</button>`:`<span>⚠️ Profile में Trade और Batch/Year सेट नहीं है — Batch-specific Live Tests तभी दिखेंगे जब Profile अपडेट होगी।</span><button type="button" class="secondary" onclick="showProfile()">Set Trade/Batch</button>`;}const sn=await cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,"liveTests"),cloudFns.where("published","==",true))),allTs=sn.docs.map(d=>({id:d.id,...d.data()})).filter(t=>(Number(t.endAt)||0)>Date.now()-7*864e5).sort((a,b)=>(a.startAt||0)-(b.startAt||0)),ts=allTs.filter(t=>matchesAllowedBatches(t)).slice(-15);if(!ts.length){list.innerHTML=`<p class='muted'>${allTs.length?"आपके Trade / Batch के लिए अभी कोई Live Test उपलब्ध नहीं है।":"अभी कोई Live Test उपलब्ध नहीं है।"}</p>`;status.textContent="0 tests";return}const doneFlags=await Promise.all(ts.map(async t=>{try{return (await cloudFns.getDoc(cloudFns.doc(db,"liveTests",t.id,"results",currentUser.uid))).exists()}catch(e){return false}}));const cards=ts.map((t,i)=>liveTestCard(t,t.id,doneFlags[i]));list.innerHTML=cards.join("");status.textContent=ts.length+" tests"}catch(e){list.innerHTML="<p class='muted'>Live Tests लोड नहीं हुए। Firestore Rules जाँचें।</p>";status.textContent=e.message||"Error"}};
 window.createLiveTest=async()=>{
  if(!requireAdmin("live"))return;const msg=$("liveAdminMsg"),btn=document.querySelector('#liveTestAdminPanel button.success[onclick="createLiveTest()"]');
  if(!db||!cloudFns){msg.textContent="Firebase connection उपलब्ध नहीं है। Admin को Online Login करना होगा।";return}
@@ -1809,22 +2140,24 @@ window.createLiveTest=async()=>{
  const rawPasscode=($("liveAdminPasscode")?.value||"").trim();
  const passcodeSalt=rawPasscode?makeLiveSalt():"";
  const passcodeHash=rawPasscode?await hashLivePasscode(passcodeSalt,rawPasscode):"";
- const allowedBatches=($("liveAdminAllowedBatches")?.value||"").trim();
+ const allowedTrade=($("liveAdminAllowedTrade")?.value||"").trim();
+ const allowedBatch=($("liveAdminAllowedBatch")?.value||"").trim();
+ const allowedBatches=[allowedTrade,allowedBatch].filter(Boolean).join(", ");
  const shuffleOptions=$("liveAdminShuffle")?$("liveAdminShuffle").checked:true;
  const proctorGuard=$("liveAdminProctor")?$("liveAdminProctor").checked:true;
  const fullscreenMode=$("liveAdminFullscreen")?$("liveAdminFullscreen").checked:true;
  const serverProtected=!!($("liveAdminServerMode")?.checked&&isServerSecurityEnabled());
- const creatorName=String(currentAdminName||currentUser.displayName||localStorage.getItem("iticopa_student_name")||"").trim();
- const data={title,subject:sub,topic:top,duration:dur,mode:modeVal,startAt:start.getTime(),endAt:end.getTime(),questionCount:pool.length,instructions:$("liveAdminInstructions").value.trim(),attempts:1,marksPerQuestion:2,negativeMarking:0,resultMode:"after",leaderboard:true,lateEntry:true,published:true,locked:false,passcodeProtected:!!rawPasscode,passcodeSalt,passcodeHash,allowedBatches,shuffleOptions,proctorGuard,fullscreenMode,serverProtected,questionStorage:"subcollection",createdBy:currentUser.uid,createdByEmail:currentUser.email||"",createdByName:creatorName,createdByRole:currentAdminRole,createdAt:Date.now()};
+ const creatorName=String(currentAdminName||currentUser.displayName||getAccountProfile().name||"").trim();
+ const data={title,subject:sub,topic:top,duration:dur,mode:modeVal,startAt:start.getTime(),endAt:end.getTime(),questionCount:pool.length,instructions:$("liveAdminInstructions").value.trim(),attempts:1,marksPerQuestion:2,negativeMarking:0,resultMode:"after",leaderboard:true,lateEntry:true,published:true,locked:false,passcodeProtected:!!rawPasscode,passcodeSalt,passcodeHash,allowedTrade,allowedBatch,allowedBatches,shuffleOptions,proctorGuard,fullscreenMode,serverProtected,questionStorage:"subcollection",createdBy:currentUser.uid,createdByEmail:currentUser.email||"",createdByName:creatorName,createdByRole:currentAdminRole,createdAt:Date.now()};
  if(btn){btn.disabled=true;btn.textContent="Saving Test..."}msg.textContent=`${pool.length} प्रश्नों वाला Live Test बनाया जा रहा है...`;
  let createdRef=null;try{createdRef=await cloudFns.addDoc(cloudFns.collection(db,"liveTests"),data);
   for(let i=0;i<pool.length;i+=400){const batch=cloudFns.writeBatch(db);pool.slice(i,i+400).forEach(q=>{const qref=cloudFns.doc(cloudFns.collection(db,"liveTests",createdRef.id,"questions"));batch.set(qref,{id:qref.id,question:q.question,options:q.options,correct:Number(q.correct),explanation:q.explanation||"",imageUrl:q.imageUrl||"",topic:q.topic||q.chapter||top,subject:q.subject||sub,serverOnly:serverProtected})});await batch.commit()}
-  msg.textContent=`Live Test सफलतापूर्वक Publish हुआ${rawPasscode?" (🔑 Passcode)":""}${allowedBatches?" ("+allowedBatches+")":""}। ${pool.length} प्रश्न सेव हुए। ID: ${createdRef.id}`;$("liveAdminTitle").value="";$("liveAdminInstructions").value="";if($("liveAdminPasscode"))$("liveAdminPasscode").value="";if($("liveAdminAllowedBatches"))$("liveAdminAllowedBatches").value="";await loadAdminLiveTests();if(hasAdminPermission("locks"))loadTestLockManager();
+  msg.textContent=`Live Test सफलतापूर्वक Publish हुआ${rawPasscode?" (🔑 Passcode)":""}${allowedBatches?" ("+allowedBatches+")":""}। ${pool.length} प्रश्न सेव हुए। ID: ${createdRef.id}`;$("liveAdminTitle").value="";$("liveAdminInstructions").value="";if($("liveAdminPasscode"))$("liveAdminPasscode").value="";if($("liveAdminAllowedTrade"))$("liveAdminAllowedTrade").value="";if($("liveAdminAllowedBatch"))$("liveAdminAllowedBatch").value="";await loadAdminLiveTests();if(hasAdminPermission("locks"))loadTestLockManager();
  }catch(e){console.error("Create Live Test failed",e);msg.textContent="Live Test सेव नहीं हुआ: "+(e.code?e.code+" — ":"")+e.message+(createdRef?" (Test ID: "+createdRef.id+"; Questions save अधूरा हो सकता है।)":"")}finally{if(btn){btn.disabled=false;btn.textContent="＋ Create & Publish Live Test"}}
 };
-window.startLiveTest=async id=>{if(!currentUser||!db||!cloudFns){alert("पहले Login करें।");return}try{const sn=await cloudFns.getDoc(cloudFns.doc(db,"liveTests",id));if(!sn.exists()){alert("Test उपलब्ध नहीं है।");return}const t=sn.data(),n=Date.now();if(!t.published||t.locked||n<t.startAt||n>t.endAt){alert(t.locked?"यह Live Test Admin द्वारा Lock किया गया है।":"यह टेस्ट अभी उपलब्ध नहीं है।");return}if(!matchesAllowedBatches(t)){alert(`यह Live Test केवल "${t.allowedBatches}" के विद्यार्थियों के लिए है। कृपया Student Profile में अपना Trade और Batch अपडेट करें।`);return}const rr=cloudFns.doc(db,"liveTests",id,"results",currentUser.uid);const old=await cloudFns.getDoc(rr);if(old.exists()){alert("आप यह टेस्ट पहले दे चुके हैं।");return}let enteredPass="";if(t.passcodeProtected&&(t.passcodeHash||t.serverProtected)){if(t.serverProtected){enteredPass=prompt("Admin द्वारा दिया गया Test Password लिखें:")||"";if(!enteredPass.trim())return;}else{const verified=await promptLivePasscode(t);if(!verified)return;}}let testQuestions=[];if(t.serverProtected){try{const fn=await getCloudCallable("startLiveTestSecure");const out=await fn({testId:id,passcode:enteredPass});testQuestions=Array.isArray(out?.data?.questions)?out.data.questions:[];}catch(err){alert("Server test start failed: "+(err.message||"Cloud Function उपलब्ध नहीं है।"));return;}}else{testQuestions=Array.isArray(t.questions)?t.questions:[];if(!testQuestions.length&&t.questionStorage==="subcollection"){const qs=await cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"questions"));testQuestions=qs.docs.map(d=>d.data());}}if(!testQuestions.length){alert("प्रश्न उपलब्ध नहीं हैं।");return}const rulesMsg=(t.instructions?t.instructions+"\n\n":"")+(t.proctorGuard!==false?"🛡️ ध्यान दें: टेस्ट के दौरान App/Tab न बदलें (3 बार बदलने पर Auto-Submit हो जाएगा)।\n\n":"")+"टेस्ट शुरू करें?";if(!confirm(rulesMsg))return;if(t.fullscreenMode&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{});}const nowStart=Date.now();const safeTestMeta={...t};delete safeTestMeta.passcodeHash;delete safeTestMeta.passcodeSalt;activeLiveTest={id,...safeTestMeta,startedAt:nowStart,tabSwitchCount:0,autoSubmittedReason:""};subject=t.subject;topic=t.topic;const doShuffle=t.shuffleOptions!==false;let prepared=doShuffle?shuffle([...testQuestions]):[...testQuestions];activeAnswerVault.clear();if(doShuffle){prepared=prepared.map(q=>shuffleQuestionWithOptions(q));}quiz=prepared.map((q,idx)=>{if(!t.serverProtected){activeAnswerVault.set(idx,{correct:Number(q.correct),explanation:q.explanation||""});}const clean={...q};delete clean.correct;delete clean.explanation;return clean;});answers={};index=0;finished=false;finalResult=null;seconds=Math.max(1,Math.floor(Math.min(Number(t.duration)*60000,Number(t.endAt)-nowStart)/1000));const lbBox=$("liveLeaderboardBox");if(lbBox){lbBox.classList.add("hidden");lbBox.innerHTML=""}testOriginScreen="liveTests";renderQuestion();show("quiz");startLiveProctor({enabled:t.proctorGuard!==false});clearInterval(timerId);timerId=setInterval(()=>{seconds--;if($("timer"))$("timer").textContent=formatTime(seconds);if(seconds<=0)finishTest()},1000)}catch(e){alert("Test start error: "+e.message)}};
-async function saveLiveTestResult(r,serverRes=null){if(!activeLiveTest||!currentUser||!db||!cloudFns)return;const t=activeLiveTest,stu=studentBatchTokens(),data={uid:currentUser.uid,email:currentUser.email||"",name:($("studentName")?.value||localStorage.getItem("iticopa_student_name")||currentUser.displayName||currentUser.email||"Student").trim(),trade:stu.trade,batch:stu.batch,subject:t.subject,topic:t.topic,title:t.title,score:r.score,maxScore:r.maxScore,correct:r.correct,wrong:r.wrong,unanswered:r.unanswered,pct:r.pct,accuracy:r.accuracy,date:new Date().toISOString(),startedAt:t.startedAt,submittedAt:Date.now(),durationSeconds:Math.floor((Date.now()-t.startedAt)/1000),tabSwitchCount:Number(t.tabSwitchCount)||0,autoSubmittedReason:String(t.autoSubmittedReason||""),serverGraded:!!serverRes,reviewItems:r.reviewItems};activeLiveTest=null;try{await cloudFns.setDoc(cloudFns.doc(db,"liveTests",t.id,"results",currentUser.uid),data);$("resultHeading").textContent=data.autoSubmittedReason?"Auto-Submitted (Proctor Limit)":"Live Test Submitted";$("resultText").textContent=t.title+" · Result Saved";const lbBox=$("liveLeaderboardBox");if(lbBox&&t.leaderboard!==false){await renderLiveLeaderboard(t.id,lbBox);}}catch(e){console.error(e);if($("resultText"))$("resultText").textContent=t.title+" · Result local में दिखाया गया; Cloud save असफल";const lbBox=$("liveLeaderboardBox");if(lbBox)lbBox.innerHTML='<p class="muted small">Result Cloud पर सेव नहीं हुआ, इसलिए Rank लोड नहीं हो सकी।</p>';}}
-window.loadAdminLiveTests=async()=>{if(!(hasAdminPermission("live")||hasAdminPermission("results"))||!db||!cloudFns){alert("Live Tests या Results Permission जरूरी है।");return;}const box=$("adminLiveTestList"),sel=$("adminResultTestSelect");try{box.innerHTML='<div class="adm-empty"><span class="adm-spin"></span> लोड हो रहा है...</div>';const sn=await cloudFns.getDocs(cloudFns.collection(db,"liveTests"));let ts=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));if(!isMainAdmin()&&currentAdminRole==="sub_admin"&&currentUser)ts=ts.filter(t=>t.createdBy===currentUser.uid);if(isMainAdmin())await hydrateLiveOwners(ts);window.__liveStats&&window.__liveStats(ts);box.innerHTML=ts.length?ts.map(t=>`<div class="admin-question-card adm-test"><div class="adm-test-head"><b>${esc(t.title)}</b>${admStateBadge(t)}</div><div class="adm-badges">${t.published?'<span class="adm-badge pub">Published</span>':'<span class="adm-badge unpub">Unpublished</span>'}${t.locked?'<span class="adm-badge lock">🔒 Locked</span>':''}${t.passcodeProtected?'<span class="adm-badge lock">🔑 Passcode</span>':''}${t.allowedBatches?`<span class="adm-badge pub">🎓 ${esc(t.allowedBatches)}</span>`:''}${t.proctorGuard!==false?'<span class="adm-badge live">🛡️ Anti-Cheat</span>':''}${liveOwnerChip(t)}</div><p class="muted small">${esc(t.subject)} · ${esc(t.topic)} · ${t.questionCount} प्रश्न · ${Number(t.duration)||0} मिनट</p><p class="muted small">🕒 ${esc(new Date(Number(t.startAt)).toLocaleString())} → ${esc(new Date(Number(t.endAt)).toLocaleString())}</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="secondary" onclick="toggleLivePublish('${t.id}',${!t.published})">${t.published?"Unpublish":"Publish"}</button>${hasAdminPermission("locks")?`<button data-live-lock-id="${esc(t.id)}" class="secondary" onclick="setLiveTestLock('${t.id}',${!t.locked},this)">${t.locked?"Unlock":"Lock"}</button>`:""}<button onclick="openLiveEdit('${t.id}')">✏️ Edit</button><button class="secondary" onclick="duplicateLiveTest('${t.id}')">📄 Duplicate</button>${hasAdminPermission("results")?`<button class="secondary" onclick="selectLiveResults('${t.id}')">View Results</button>`:""}<button class="danger" onclick="deleteLiveTest('${t.id}')">Delete</button></div></div>`).join(""):'<div class="adm-empty">📭<br>अभी कोई Live Test नहीं है।<br><small>नीचे "＋ नया Live Test बनाएँ" से बनाएँ।</small></div>';sel.innerHTML='<option value="">Select Live Test</option>'+ts.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join("")}catch(e){box.innerHTML="<p class='muted'>Load error: "+esc(e.message)+"</p>"}};
+window.startLiveTest=async id=>{if(!currentUser||!db||!cloudFns){alert("पहले Login करें।");return}try{const sn=await cloudFns.getDoc(cloudFns.doc(db,"liveTests",id));if(!sn.exists()){alert("Test उपलब्ध नहीं है।");return}const t=sn.data(),n=Date.now();if(!t.published||t.locked||n<t.startAt||n>t.endAt){alert(t.locked?"यह Live Test Admin द्वारा Lock किया गया है।":"यह टेस्ट अभी उपलब्ध नहीं है।");return}if(!matchesAllowedBatches(t)){alert(`यह Live Test केवल "${formatTestTargetLabel(t)}" के विद्यार्थियों के लिए है। कृपया Student Profile में अपना Trade और Batch अपडेट करें।`);return}const rr=cloudFns.doc(db,"liveTests",id,"results",currentUser.uid);const old=await cloudFns.getDoc(rr);if(old.exists()){alert("आप यह टेस्ट पहले दे चुके हैं।");return}let enteredPass="";if(t.passcodeProtected&&(t.passcodeHash||t.serverProtected)){if(t.serverProtected){enteredPass=prompt("Admin द्वारा दिया गया Test Password लिखें:")||"";if(!enteredPass.trim())return;}else{const verified=await promptLivePasscode(t);if(!verified)return;}}let testQuestions=[];if(t.serverProtected){try{const fn=await getCloudCallable("startLiveTestSecure");const out=await fn({testId:id,passcode:enteredPass});testQuestions=Array.isArray(out?.data?.questions)?out.data.questions:[];}catch(err){alert("Server test start failed: "+(err.message||"Cloud Function उपलब्ध नहीं है।"));return;}}else{testQuestions=Array.isArray(t.questions)?t.questions:[];if(!testQuestions.length&&t.questionStorage==="subcollection"){const qs=await cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"questions"));testQuestions=qs.docs.map(d=>d.data());}}if(!testQuestions.length){alert("प्रश्न उपलब्ध नहीं हैं।");return}const rulesMsg=(t.instructions?t.instructions+"\n\n":"")+(t.proctorGuard!==false?"🛡️ ध्यान दें: टेस्ट के दौरान App/Tab न बदलें (3 बार बदलने पर Auto-Submit हो जाएगा)।\n\n":"")+"टेस्ट शुरू करें?";if(!confirm(rulesMsg))return;if(t.fullscreenMode&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{});}const nowStart=Date.now();const safeTestMeta={...t};delete safeTestMeta.passcodeHash;delete safeTestMeta.passcodeSalt;activeLiveTest={id,...safeTestMeta,startedAt:nowStart,tabSwitchCount:0,autoSubmittedReason:""};subject=t.subject;topic=t.topic;const doShuffle=t.shuffleOptions!==false;let prepared=doShuffle?shuffle([...testQuestions]):[...testQuestions];activeAnswerVault.clear();if(doShuffle){prepared=prepared.map(q=>shuffleQuestionWithOptions(q));}quiz=prepared.map((q,idx)=>{if(!t.serverProtected){activeAnswerVault.set(idx,{correct:Number(q.correct),explanation:q.explanation||""});}const clean={...q};delete clean.correct;delete clean.explanation;return clean;});answers={};index=0;finished=false;finalResult=null;seconds=Math.max(1,Math.floor(Math.min(Number(t.duration)*60000,Number(t.endAt)-nowStart)/1000));const lbBox=$("liveLeaderboardBox");if(lbBox){lbBox.classList.add("hidden");lbBox.innerHTML=""}testOriginScreen="liveTests";renderQuestion();show("quiz");startLiveProctor({enabled:t.proctorGuard!==false});clearInterval(timerId);timerId=setInterval(()=>{seconds--;if($("timer"))$("timer").textContent=formatTime(seconds);if(seconds<=0)finishTest()},1000)}catch(e){alert("Test start error: "+e.message)}};
+async function saveLiveTestResult(r,serverRes=null){if(!activeLiveTest||!currentUser||!db||!cloudFns)return;const t=activeLiveTest,stu=studentBatchTokens(),prof=getAccountProfile(),data={uid:currentUser.uid,email:currentUser.email||"",name:($("studentName")?.value||prof.name||currentUser.displayName||currentUser.email||"Student").trim(),trade:stu.trade,batch:stu.batch,subject:t.subject,topic:t.topic,title:t.title,score:r.score,maxScore:r.maxScore,correct:r.correct,wrong:r.wrong,unanswered:r.unanswered,pct:r.pct,accuracy:r.accuracy,date:new Date().toISOString(),startedAt:t.startedAt,submittedAt:Date.now(),durationSeconds:Math.floor((Date.now()-t.startedAt)/1000),tabSwitchCount:Number(t.tabSwitchCount)||0,autoSubmittedReason:String(t.autoSubmittedReason||""),serverGraded:!!serverRes,reviewItems:r.reviewItems};activeLiveTest=null;try{await cloudFns.setDoc(cloudFns.doc(db,"liveTests",t.id,"results",currentUser.uid),data);$("resultHeading").textContent=data.autoSubmittedReason?"Auto-Submitted (Proctor Limit)":"Live Test Submitted";$("resultText").textContent=t.title+" · Result Saved";const lbBox=$("liveLeaderboardBox");if(lbBox&&t.leaderboard!==false){await renderLiveLeaderboard(t.id,lbBox);}}catch(e){console.error(e);if($("resultText"))$("resultText").textContent=t.title+" · Result local में दिखाया गया; Cloud save असफल";const lbBox=$("liveLeaderboardBox");if(lbBox)lbBox.innerHTML='<p class="muted small">Result Cloud पर सेव नहीं हुआ, इसलिए Rank लोड नहीं हो सकी।</p>';}}
+window.loadAdminLiveTests=async()=>{if(!(hasAdminPermission("live")||hasAdminPermission("results"))||!db||!cloudFns){alert("Live Tests या Results Permission जरूरी है।");return;}const box=$("adminLiveTestList"),sel=$("adminResultTestSelect");try{box.innerHTML='<div class="adm-empty"><span class="adm-spin"></span> लोड हो रहा है...</div>';const sn=await cloudFns.getDocs(cloudFns.collection(db,"liveTests"));let ts=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));if(!isMainAdmin()&&currentAdminRole==="sub_admin"&&currentUser)ts=ts.filter(t=>t.createdBy===currentUser.uid);if(isMainAdmin())await hydrateLiveOwners(ts);window.__liveStats&&window.__liveStats(ts);box.innerHTML=ts.length?ts.map(t=>{const tgt=formatTestTargetLabel(t);return `<div class="admin-question-card adm-test"><div class="adm-test-head"><b>${esc(t.title)}</b>${admStateBadge(t)}</div><div class="adm-badges">${t.published?'<span class="adm-badge pub">Published</span>':'<span class="adm-badge unpub">Unpublished</span>'}${t.locked?'<span class="adm-badge lock">🔒 Locked</span>':''}${t.passcodeProtected?'<span class="adm-badge lock">🔑 Passcode</span>':''}${tgt?`<span class="adm-badge pub">🎓 ${esc(tgt)}</span>`:''}${t.proctorGuard!==false?'<span class="adm-badge live">🛡️ Anti-Cheat</span>':''}${liveOwnerChip(t)}</div><p class="muted small">${esc(t.subject)} · ${esc(t.topic)} · ${t.questionCount} प्रश्न · ${Number(t.duration)||0} मिनट</p><p class="muted small">🕒 ${esc(new Date(Number(t.startAt)).toLocaleString())} → ${esc(new Date(Number(t.endAt)).toLocaleString())}</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="secondary" onclick="toggleLivePublish('${t.id}',${!t.published})">${t.published?"Unpublish":"Publish"}</button>${hasAdminPermission("locks")?`<button data-live-lock-id="${esc(t.id)}" class="secondary" onclick="setLiveTestLock('${t.id}',${!t.locked},this)">${t.locked?"Unlock":"Lock"}</button>`:""}<button onclick="openLiveEdit('${t.id}')">✏️ Edit</button><button class="secondary" onclick="duplicateLiveTest('${t.id}')">📄 Duplicate</button>${hasAdminPermission("results")?`<button class="secondary" onclick="selectLiveResults('${t.id}')">View Results</button>`:""}<button class="danger" onclick="deleteLiveTest('${t.id}')">Delete</button></div></div>`;}).join(""):'<div class="adm-empty">📭<br>अभी कोई Live Test नहीं है।<br><small>नीचे "＋ नया Live Test बनाएँ" से बनाएँ।</small></div>';sel.innerHTML='<option value="">Select Live Test</option>'+ts.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join("")}catch(e){box.innerHTML="<p class='muted'>Load error: "+esc(e.message)+"</p>"}};
 window.toggleLivePublish=async(id,p)=>{if(!requireAdmin("live"))return;if(!(await assertLiveTestOwnership(id))){denyOtherOwnerTest();await loadAdminLiveTests();return}try{await cloudFns.updateDoc(cloudFns.doc(db,"liveTests",id),{published:p});await loadAdminLiveTests()}catch(e){alert(e.message)}};
 window.deleteLiveTest=async id=>{if(!requireAdmin("live"))return;if(!(await assertLiveTestOwnership(id))){denyOtherOwnerTest();await loadAdminLiveTests();return}if(!confirm("इस Live Test को हटाएँ?"))return;try{await cloudFns.deleteDoc(cloudFns.doc(db,"liveTests",id));await loadAdminLiveTests()}catch(e){alert(e.message)}};
 window.selectLiveResults=async id=>{
@@ -1858,7 +2191,7 @@ window.openLiveEdit=async id=>{
    <label>Instructions</label><textarea id="leInstr" rows="3">${esc(t.instructions||"")}</textarea>
    <label>Duration (Minutes)</label><input id="leDur" type="number" min="1" max="240" value="${Number(t.duration)||30}">
    <div class="row"><div><label>Start Date & Time</label><input id="leStart" type="datetime-local" value="${localDateTimeValue(n(t.startAt))}"></div><div><label>End Date & Time</label><input id="leEnd" type="datetime-local" value="${localDateTimeValue(n(t.endAt))}"></div></div>
-   <label for="leAllowedBatches">Allowed Trade / Batch (Optional)</label><input id="leAllowedBatches" type="text" maxlength="120" value="${esc(t.allowedBatches||"")}" placeholder="खाली = सभी के लिए खुला · जैसे COPA, 2025-26">
+   ${(()=>{const leg=classifyLegacyBatches(t.allowedBatches||"");const initTr=t.allowedTrade!==undefined?t.allowedTrade:leg.trades.join(", ");const initBt=t.allowedBatch!==undefined?t.allowedBatch:leg.batches.join(", ");return `<div class="row"><div><label for="leAllowedTrade">Allowed Trade (Optional)</label><input id="leAllowedTrade" list="itiTradeList" type="text" maxlength="80" value="${esc(initTr)}" placeholder="खाली = सभी Trades"></div><div><label for="leAllowedBatch">Allowed Batch / Year (Optional)</label><input id="leAllowedBatch" list="itiBatchList" type="text" maxlength="80" value="${esc(initBt)}" placeholder="खाली = सभी Batch/Year"></div></div>`;})()}
    <div style="margin:8px 0 12px;padding:12px;border:1px solid rgba(148,163,184,0.35);border-radius:12px;background:rgba(148,163,184,0.1)">
     <div id="lePassStatus" style="font-size:13px;font-weight:750;margin-bottom:6px">${t.passcodeProtected?"🔑 Password Status: Protected (Password सेट है)":"🔓 Password Status: Open (कोई Password नहीं)"}</div>
     <label for="lePasscode">${t.passcodeProtected?"नया Password लिखें (न बदलना हो तो खाली छोड़ें)":"Test Password सेट करें (Optional)"}</label>
@@ -1889,7 +2222,8 @@ window.saveLiveEditDetails=async()=>{
  const title=$("leTitle").value.trim(),dur=Math.max(1,Math.min(240,Number($("leDur").value)||30)),st=new Date($("leStart").value),en=new Date($("leEnd").value);
  if(!title){msg.textContent="Title खाली नहीं हो सकता।";return}
  if(!Number.isFinite(st.getTime())||!Number.isFinite(en.getTime())||en<=st){msg.textContent="Start और End Date/Time सही भरें। End, Start के बाद होना चाहिए।";return}
- try{const upd={title,instructions:$("leInstr").value.trim(),duration:dur,startAt:st.getTime(),endAt:en.getTime(),allowedBatches:($("leAllowedBatches")?.value||"").trim(),shuffleOptions:!!$("leShuffle")?.checked,proctorGuard:!!$("leProctor")?.checked,fullscreenMode:!!$("leFullscreen")?.checked,editedAt:Date.now(),editedBy:currentUser.uid};
+ try{const allowedTrade=($("leAllowedTrade")?.value||"").trim(),allowedBatch=($("leAllowedBatch")?.value||"").trim(),allowedBatches=[allowedTrade,allowedBatch].filter(Boolean).join(", ");
+  const upd={title,instructions:$("leInstr").value.trim(),duration:dur,startAt:st.getTime(),endAt:en.getTime(),allowedTrade,allowedBatch,allowedBatches,shuffleOptions:!!$("leShuffle")?.checked,proctorGuard:!!$("leProctor")?.checked,fullscreenMode:!!$("leFullscreen")?.checked,editedAt:Date.now(),editedBy:currentUser.uid};
   const newPass=($("lePasscode")?.value||"").trim(),removePass=!!$("leRemovePass")?.checked;
   if(removePass){upd.passcodeProtected=false;upd.passcodeSalt="";upd.passcodeHash=""}
   else if(newPass){const s=makeLiveSalt();upd.passcodeProtected=true;upd.passcodeSalt=s;upd.passcodeHash=await hashLivePasscode(s,newPass)}
@@ -1954,7 +2288,7 @@ window.duplicateLiveTest=async id=>{
  try{
   const [sn,qs]=await Promise.all([cloudFns.getDoc(cloudFns.doc(db,"liveTests",id)),cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"questions"))]);
   if(!sn.exists()){alert("Test नहीं मिला।");return}
-  const creatorName=String(currentAdminName||currentUser.displayName||localStorage.getItem("iticopa_student_name")||"").trim();
+  const creatorName=String(currentAdminName||currentUser.displayName||getAccountProfile().name||"").trim();
   const t=sn.data(),span=Math.max(3600000,(Number(t.endAt)-Number(t.startAt))||86400000),st=Date.now()+3600000,data={...t,title:(t.title||"Live Test")+" (Copy)",mode:"scheduled",published:false,locked:false,startAt:st,endAt:st+span,createdBy:currentUser.uid,createdByEmail:currentUser.email||"",createdByName:creatorName,createdByRole:currentAdminRole,createdAt:Date.now()};
   delete data.editedAt;delete data.editedBy;delete data.lockUpdatedAt;delete data.lockUpdatedBy;
   const ref=await cloudFns.addDoc(cloudFns.collection(db,"liveTests"),data);
@@ -2473,24 +2807,24 @@ window.menuAction=async action=>{const m=$("moreMenu");m.classList.add('hidden')
  else if(action==='help')alert('Help & Support\n1. विषय चुनकर Topic खोलें।\n2. उपलब्ध Chapter / Topic चुनें और टेस्ट का समय देखें।\n3. Admin Login में केवल CSV Import से प्रश्न जोड़ें।\n4. Backup Questions से JSON बैकअप डाउनलोड करें।');
 };
 window.renderProfileDashboard=()=>{
- const getHistory=()=>{try{const v=JSON.parse(localStorage.getItem(HIST)||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}};
- const h=getHistory(),pct=x=>Math.max(0,Math.min(100,Number(x.pct!==undefined?x.pct:(Number(x.maxScore||x.total)?Number(x.score)/Number(x.maxScore||x.total)*100:0))||0));
+ const h=getAccountHistory(),pct=x=>Math.max(0,Math.min(100,Number(x.pct!==undefined?x.pct:(Number(x.maxScore||x.total)?Number(x.score)/Number(x.maxScore||x.total)*100:0))||0));
  const avg=h.length?h.reduce((a,x)=>a+pct(x),0)/h.length:0,best=h.length?Math.max(...h.map(pct)):0;
  const testedTopics=new Set(h.map(x=>String(x.topic||"")).filter(Boolean));
  const availableTopics=new Set(questions.map(q=>String(q.chapter||q.topic||"")).filter(Boolean));
  const practicedQuestions=h.reduce((n,x)=>n+(Array.isArray(x.reviewItems)?x.reviewItems.length:Number(x.total)||0),0);
  const progress=availableTopics.size?Math.min(100,testedTopics.size/availableTopics.size*100):0;
- const streak=(()=>{try{const d=JSON.parse(localStorage.getItem(STREAK_KEY)||"{}");return Number(d.count)||0}catch(e){return 0}})();
- const name=$('studentName')?.value||localStorage.getItem('iticopa_student_name')||currentUser?.displayName||'Student Name';
- const institute=$('studentInstitute')?.value||localStorage.getItem('iticopa_student_institute')||'ITI MASTER Student';
- const trade=$('studentTrade')?.value||localStorage.getItem('iticopa_student_trade')||'';
- const batch=$('studentBatch')?.value||localStorage.getItem('iticopa_student_batch')||'';
+ const streak=getAccountStreak().count||0;
+ const prof=getAccountProfile();
+ const name=prof.name||currentUser?.displayName||'Student Name';
+ const institute=prof.institute||'ITI MASTER Student';
+ const trade=prof.trade||'';
+ const batch=prof.batch||'';
  const email=currentUser?.email||$('authEmail')?.value||'Login email not available';
  const subMeta=[institute.trim()||'ITI MASTER Student',trade.trim(),batch.trim()].filter(Boolean).join(' · ');
  $('profileDisplayName').textContent=name.trim()||'Student Name';$('profileDisplayEmail').textContent=email;$('profileDisplayInstitute').textContent=subMeta;$('profileEmailField').value=email;
- $('studentName').value=localStorage.getItem('iticopa_student_name')||currentUser?.displayName||'';$('studentInstitute').value=localStorage.getItem('iticopa_student_institute')||'';
- if($('studentTrade'))$('studentTrade').value=localStorage.getItem('iticopa_student_trade')||'';
- if($('studentBatch'))$('studentBatch').value=localStorage.getItem('iticopa_student_batch')||'';
+ $('studentName').value=prof.name||currentUser?.displayName||'';$('studentInstitute').value=prof.institute||'';
+ if($('studentTrade'))$('studentTrade').value=trade;
+ if($('studentBatch'))$('studentBatch').value=batch;
  $('profileTotalTests').textContent=h.length;$('profileBestScore').textContent=best.toFixed(0)+'%';$('profileAccuracy').textContent=avg.toFixed(0)+'%';$('profileStreak').textContent=streak+' days';
  $('profileQuestionsPracticed').textContent=practicedQuestions;$('profileTopicsPracticed').textContent=testedTopics.size;$('profileAvailableTopics').textContent=availableTopics.size;$('profileTopicProgressText').textContent=testedTopics.size+' / '+availableTopics.size;$('profileTopicProgressBar').style.width=progress+'%';
  const achievements=[['🎯','First Test','कम-से-कम 1 टेस्ट',h.length>=1],['🔥','7 Day Streak','7 दिन लगातार अभ्यास',streak>=7],['🏆','90% Score','किसी टेस्ट में 90%+',best>=90],['📚','10 Tests','10 टेस्ट पूरे करें',h.length>=10],['💡','100 Questions','100 प्रश्न हल करें',practicedQuestions>=100],['⭐','Perfect Score','किसी टेस्ट में 100%',best>=100]];
@@ -2536,7 +2870,7 @@ window.submitInAppChangePassword=async()=>{
 window.profileChangePassword=()=>{if(!currentUser?.email){alert('Password reset के लिए पहले Student Account में Login करें।');return;}if(!confirm(currentUser.email+' पर Password Reset Link भेजें?'))return;$('authEmail').value=currentUser.email;show('authGate');setAuthMode('login');resetStudentPassword();};
 window.profileSupport=kind=>{if(kind==='help')alert('Help & Support\n1. Home से Subject चुनें।\n2. Topic या Chapter चुनकर Test शुरू करें।\n3. Results में Test History खोलें।\n4. पुराने टेस्ट का Review केवल देखने के लिए है।');else if(kind==='report'){const issue=prompt('कृपया समस्या लिखें:');if(issue){const report='ITI MASTER Problem Report\n'+issue;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(report).then(()=>alert('आपकी समस्या का विवरण कॉपी हो गया है। इसे अपने Admin/Support संपर्क को भेजें।')).catch(()=>alert(report));else alert(report);}}else alert('ITI MASTER\nVersion 1.0\nUpgrade your level & learn from your mistakes.');};
 window.profileLogout=async()=>{if(!confirm('क्या आप अपने अकाउंट से Logout करना चाहते हैं?'))return;await window.studentSignOut();};
-window.saveStudentProfile=async()=>{const name=$('studentName').value.trim(),institute=$('studentInstitute').value.trim(),trade=($('studentTrade')?.value||'').trim().slice(0,40),batch=($('studentBatch')?.value||'').trim().slice(0,30);localStorage.setItem('iticopa_student_name',name);localStorage.setItem('iticopa_student_institute',institute);localStorage.setItem('iticopa_student_trade',trade);localStorage.setItem('iticopa_student_batch',batch);if(currentUser&&db){try{await cloudFns.setDoc(cloudFns.doc(db,'users',currentUser.uid),{name,institute,trade,batch,email:currentUser.email,updatedAt:cloudFns.serverTimestamp()},{merge:true});$('profileMsg').textContent='Profile सुरक्षित रूप से Online सेव हो गई।';renderProfileDashboard();}catch(e){$('profileMsg').textContent='Local में सेव हुई, Cloud सेव नहीं हुई: '+e.message;}}else $('profileMsg').textContent='Profile इस मोबाइल में सेव हुई। Login करें ताकि Online सेव हो सके।'};
+window.saveStudentProfile=async()=>{const name=$('studentName').value.trim(),institute=$('studentInstitute').value.trim(),trade=($('studentTrade')?.value||'').trim().slice(0,40),batch=($('studentBatch')?.value||'').trim().slice(0,30);setAccountProfile({name,institute,trade,batch});if(currentUser&&db){try{await cloudFns.setDoc(cloudFns.doc(db,'users',currentUser.uid),{name,institute,trade,batch,email:currentUser.email,updatedAt:cloudFns.serverTimestamp()},{merge:true});$('profileMsg').textContent='Profile सुरक्षित रूप से Online सेव हो गई।';renderProfileDashboard();}catch(e){$('profileMsg').textContent='Local में सेव हुई, Cloud सेव नहीं हुई: '+e.message;}}else $('profileMsg').textContent='Profile इस मोबाइल में सेव हुई। Login करें ताकि Online सेव हो सके।'};
 window.changeFont=delta=>{let size=parseFloat(localStorage.getItem('iticopa_font_size')||'15');size=Math.max(13,Math.min(20,size+delta));document.documentElement.style.fontSize=size+'px';localStorage.setItem('iticopa_font_size',size);updateFontStatus()};
 function updateFontStatus(){let size=parseFloat(localStorage.getItem('iticopa_font_size')||'15');document.documentElement.style.fontSize=size+'px';$('fontStatus').textContent='Current font size: '+size+'px'}
 window.toggleTheme=()=>{document.body.classList.toggle('dark-theme');localStorage.setItem('iticopa_dark_theme',document.body.classList.contains('dark-theme')?'1':'0')};
@@ -2750,38 +3084,35 @@ body.dark-theme .live-cd{color:#fbbf24}
 </style>
 <script id="ui-polish-v2-js">
 (()=>{
-const $=id=>document.getElementById(id),LS=localStorage,fresh=()=>({xp:0,tests:0,best:0,maxStreak:0,last:""});
+const $=id=>document.getElementById(id),fresh=()=>({xp:0,tests:0,best:0,maxStreak:0,last:""});
 const watch=(el,fn)=>{if(el)new MutationObserver(fn).observe(el,{childList:true,characterData:true,subtree:true})};
-// Subject-wise colour theme
 const setSubj=e=>{const t=(e.textContent||"").trim();if(t)document.body.dataset.subject=/employ/i.test(t)?"employ":"copa"};
 ["subjectName","quizTopSubject"].forEach(id=>{const e=$(id);watch(e,()=>setSubj(e))});
-// Timer turns red in the last minute
 const tm=$("timer");watch(tm,()=>{const m=/^(\d+):(\d+)/.exec(tm.textContent||"");tm.classList.toggle("timer-low",!!m&&(+m[1]*60+ +m[2])<=60)});
-// XP, level and badges
-const getX=()=>{try{return Object.assign(fresh(),JSON.parse(LS.getItem("iticopa_xp_v1")||"{}"))}catch(e){return fresh()}};
-const streak=()=>{try{return Number(JSON.parse(LS.getItem("iticopamaster_streak_v1")||"{}").count)||0}catch(e){return 0}};
+const getX=()=>{try{return window.__itiAcc?window.__itiAcc.getXP():fresh()}catch(e){return fresh()}};
+const setX=x=>{try{window.__itiAcc&&window.__itiAcc.setXP(x)}catch(e){}};
+const streak=()=>{try{return window.__itiAcc?Number(window.__itiAcc.getStreak().count)||0:0}catch(e){return 0}};
 const BADGES=[["🎯","First Test",x=>x.tests>=1],["📚","10 Tests",x=>x.tests>=10],["⭐","80% Score",x=>x.best>=80],["🏆","Perfect 100%",x=>x.best>=100],["🔥","7-Day Streak",x=>x.maxStreak>=7]];
 function renderXP(){
  const home=$("home");if(!home)return;let c=$("xpCard");
  if(!c){c=document.createElement("div");c.id="xpCard";c.className="xp-card";const d=home.querySelector(".daily-card");const lb=home.querySelector(".live-banner"),at=lb||d;at?at.after(c):home.prepend(c)}
- const x=getX();x.maxStreak=Math.max(x.maxStreak,streak());LS.setItem("iticopa_xp_v1",JSON.stringify(x));
+ const x=getX();x.maxStreak=Math.max(x.maxStreak,streak());setX(x);
  let l=1,rem=x.xp,need=100;while(rem>=need){rem-=need;l++;need=100+(l-1)*50}
  c.innerHTML=`<div class="xp-top"><div class="xp-lvl">Lv ${l}</div><div class="xp-meta"><b>${x.xp} XP</b><span>${need-rem} XP to Level ${l+1}</span></div></div><div class="xp-bar"><span style="width:${Math.round(rem/need*100)}%"></span></div><div class="xp-badges">${BADGES.map(b=>`<span class="xp-b ${b[2](x)?"on":""}"><i>${b[0]}</i><small>${b[1]}</small></span>`).join("")}</div>`;
 }
+window.__refreshXP=renderXP;
 function award(){
- let r;try{r=JSON.parse(LS.getItem("iticopamaster_last_result_v1")||"null")}catch(e){}if(!r)return;
- const key=r.date+"|"+r.score,x=getX();if(x.last===key)return;
+ const r=window.__itiAcc?window.__itiAcc.getLastResult():null;if(!r)return;
+ const key=(r.id||r.date)+"|"+r.score,x=getX();if(x.last===key)return;
  const acc=Number(r.accuracy)||0;x.xp+=(Number(r.correct)||0)*5+10+(acc>=80?20:0);x.tests++;x.best=Math.max(x.best,acc);x.last=key;
- LS.setItem("iticopa_xp_v1",JSON.stringify(x));renderXP();
+ setX(x);window.__itiAcc?.onXPUpdate&&window.__itiAcc.onXPUpdate();renderXP();
 }
-// Result screen: animated ring + confetti
 function confetti(){const w=document.createElement("div");w.className="confetti";const col=["#f5c84c","#34d399","#5b78f0","#fb923c","#ec4899"];for(let i=0;i<40;i++){const p=document.createElement("i");p.style.cssText=`left:${Math.random()*100}%;background:${col[i%5]};animation-delay:${Math.random()*.6}s;animation-duration:${1.8+Math.random()*1.4}s`;w.appendChild(p)}document.body.appendChild(w);setTimeout(()=>w.remove(),3600)}
 const acc=$("accuracyPct");watch(acc,()=>{
  const p=parseInt(acc.textContent)||0,r=document.querySelector(".score-ring");
  if(r){r.style.setProperty("--p",0);r.style.setProperty("--ringc",p>=80?"#34d399":p>=50?"#f5c84c":"#fb923c");requestAnimationFrame(()=>requestAnimationFrame(()=>r.style.setProperty("--p",p)))}
  award();if(p>=80)confetti();
 });
-// Live test countdown
 const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return(d?d+"d ":"")+(h||d?h+"h ":"")+m+"m "+String(s%60).padStart(2,"0")+"s"};
 setInterval(()=>document.querySelectorAll(".live-cd").forEach(e=>{const d=Number(e.dataset.start)-Date.now();e.textContent=d>0?"⏳ शुरू होने में: "+fmt(d):"✅ अब शुरू हो गया — Refresh करें"}),1000);
 renderXP();
