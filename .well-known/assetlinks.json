@@ -1,9 +1,0 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.surajksaniya_maker.twa",
-        "sha256_cert_fingerprints": ["43:DC:B7:20:7E:84:C8:1C:C5:9F:58:BA:D2:56:33:D1:82:26:A0:09:7F:F4:7C:00:BB:26:1F:6B:12:22:64:F5"]
-      }
-    }]
-
