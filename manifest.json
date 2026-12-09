@@ -1,5 +1,5 @@
 {
-  "background_color": "#0d84a1",
+  "background_color": "#0b2f99",
   "dir": "ltr",
   "display": "standalone",
   "name": "ITI MASTER",
@@ -7,7 +7,7 @@
   "scope": "/ITI-MASTER/",
   "short_name": "ITI MASTER",
   "start_url": "/ITI-MASTER/",
-  "theme_color": "#ffffff",
+  "theme_color": "#0b2f99",
   "id": "iti-master",
   "description": "ITI MASTER - Online MCQ Test App for COPA Trade Theory and Employability Skills.",
   "lang": "en",
