@@ -410,6 +410,110 @@ body.dark-theme .quiz-options .option{border-color:#40516c!important}
 }
 </style>
 
+
+<style id="subadmin-ui">
+#admin .sa-wrap{--ink:#0f1b3d;--sub:#64708a;--ln:#e4e9f2;--bg2:#f6f8fc;--ac:#3157d5;--acs:#eef2ff;color:var(--ink)}
+#admin .sa-ic{width:17px;height:17px;flex:0 0 auto;display:block}
+#admin [data-ic]{display:inline-flex;align-items:center}
+#admin .sa-hero{position:relative;overflow:hidden;display:flex;gap:14px;align-items:center;padding:18px;border-radius:20px;background:linear-gradient(135deg,#0f1b3d 0%,#22388f 60%,#3157d5 100%);color:#fff;margin-bottom:12px;box-shadow:0 10px 24px #1b2f7835}
+#admin .sa-hero::after{content:"";position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:#ffffff12}
+#admin .sa-hero-ic{position:relative;z-index:1;flex:0 0 48px;height:48px;border-radius:14px;background:#ffffff1f;border:1px solid #ffffff2e;justify-content:center}
+#admin .sa-hero-ic .sa-ic{width:24px;height:24px}
+#admin .sa-hero>div{position:relative;z-index:1}
+#admin .sa-hero small{display:block;font-size:10px;letter-spacing:1.6px;font-weight:800;color:#b9c8ff;margin-bottom:3px}
+#admin .sa-hero h3{margin:0 0 4px;font-size:19px;color:#fff;font-weight:800}
+#admin .sa-hero p{margin:0;font-size:12px;line-height:1.55;color:#d6defa}
+#admin .sa-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+#admin .sa-stats div{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:11px 4px 9px;text-align:center;position:relative;overflow:hidden}
+#admin .sa-stats div::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ac)}
+#admin .sa-stats .ok::before{background:#13845b}#admin .sa-stats .warn::before{background:#e0930f}#admin .sa-stats .bad::before{background:#d94b55}
+#admin .sa-stats b{display:block;font-size:21px;font-weight:800;line-height:1.2}
+#admin .sa-stats small{font-size:10.5px;font-weight:700;color:var(--sub)}
+#admin .sa-card{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 1px 2px #1018280a,0 6px 16px #1018280a}
+#admin .sa-card-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--ln)}
+#admin .sa-card-h h4{margin:0;font-size:16px;font-weight:800;color:var(--ink)}
+#admin .sa-card-h p{margin:3px 0 0;font-size:12px;color:var(--sub);font-weight:550}
+#admin .sa-ghost{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;min-height:0;font-size:12px;font-weight:750;border-radius:10px;background:var(--bg2);color:#304aab;border:1px solid var(--ln);box-shadow:none}
+#admin .sa-note{display:flex;gap:9px;align-items:flex-start;font-size:12px;line-height:1.5;color:#32508f;background:#eef3ff;border:1px solid #dbe5ff;border-radius:12px;padding:10px 12px;margin-bottom:14px}
+#admin .sa-note .sa-ic{margin-top:1px}
+#admin .sa-step{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--ink);margin:16px 0 8px}
+#admin .sa-step i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:11px}
+#admin .sa-count{margin-left:auto;text-transform:none;letter-spacing:0;font-size:11px;font-weight:700;color:var(--sub)}
+#admin .sa-wrap label em{font-style:normal;font-weight:600;color:var(--sub)}
+#admin .sa-hint{font-size:11.5px;color:var(--sub);margin:-4px 0 12px;line-height:1.5}
+#admin .sa-presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#admin .sa-preset{text-align:left;padding:11px 12px;border-radius:13px;background:var(--bg2);color:var(--ink);border:1.5px solid var(--ln);box-shadow:none}
+#admin .sa-preset b{display:block;font-size:13px}#admin .sa-preset small{display:block;font-size:11px;font-weight:600;color:var(--sub);margin-top:2px}
+#admin .sa-preset.on{border-color:var(--ac);background:var(--acs)}#admin .sa-preset.on b{color:var(--ac)}
+#admin .sa-perm{position:relative;display:flex;align-items:center;gap:12px;padding:11px 12px;margin:0 0 8px;border:1.5px solid var(--ln);border-radius:14px;background:var(--card);cursor:pointer;text-transform:none;letter-spacing:0;transition:border-color .15s,background .15s}
+#admin .sa-perm input{position:absolute;opacity:0;width:0;height:0;min-height:0;margin:0;padding:0}
+#admin .sa-perm-ic{flex:0 0 38px;height:38px;border-radius:11px;background:var(--bg2);color:#4a5a80;display:grid;place-items:center}
+#admin .sa-perm-tx{flex:1;min-width:0}
+#admin .sa-perm-tx b{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink)}
+#admin .sa-perm-tx small{display:block;font-size:11.5px;font-weight:550;color:var(--sub);line-height:1.4;margin-top:2px}
+#admin .sa-perm-tx em{font-style:normal;font-size:9.5px;font-weight:800;background:#fff0f1;color:#bd3441;border-radius:6px;padding:2px 6px}
+#admin .sa-switch{flex:0 0 42px;height:24px;border-radius:99px;background:#cdd5e4;position:relative;transition:.2s}
+#admin .sa-switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:.2s}
+#admin .sa-perm input:checked~.sa-switch{background:#13845b}#admin .sa-perm input:checked~.sa-switch::after{left:21px}
+#admin .sa-perm:has(input:checked){border-color:#b8c7ff;background:#f6f8ff}
+#admin .sa-perm:has(input:checked) .sa-perm-ic{background:var(--acs);color:var(--ac)}
+#admin .sa-perm input:focus-visible~.sa-switch{outline:3px solid #91a6ff88;outline-offset:2px}
+#admin .sa-primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:6px;padding:14px;border-radius:13px;font-size:14.5px;background:linear-gradient(135deg,#3157d5,#466be8)}
+#admin .sa-msg{font-size:12.5px;font-weight:650;color:var(--sub);margin:10px 0 0;min-height:16px}
+#admin #subAdminEmail[readonly]{background:#eef1f7;color:#5b6a86}
+#admin .sa-search{position:relative;margin-bottom:10px}
+#admin .sa-search>span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--sub);pointer-events:none}
+#admin .sa-search input{margin:0;padding-left:38px}
+#admin .sa-seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}
+#admin .sa-seg::-webkit-scrollbar{display:none}
+#admin .sa-seg button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;min-height:0;font-size:12px;border-radius:99px;background:var(--bg2);color:var(--sub);border:1px solid var(--ln);box-shadow:none}
+#admin .sa-seg button span{background:#e3e8f4;color:#4a5a80;border-radius:99px;padding:1px 7px;font-size:10.5px}
+#admin .sa-seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}#admin .sa-seg button.on span{background:#ffffff2e;color:#fff}
+#admin .sa-item{border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:10px;background:var(--card);border-left:4px solid #13845b}
+#admin .sa-item.suspended{border-left-color:#e0930f}#admin .sa-item.expired{border-left-color:#d94b55}
+#admin .sa-item-top{display:flex;align-items:center;gap:11px}
+#admin .sa-avatar{flex:0 0 42px;height:42px;border-radius:13px;color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px}
+#admin .sa-avatar.c0{background:linear-gradient(135deg,#3157d5,#6a86f2)}#admin .sa-avatar.c1{background:linear-gradient(135deg,#0e8f6e,#34c29a)}#admin .sa-avatar.c2{background:linear-gradient(135deg,#c2410c,#f59e0b)}#admin .sa-avatar.c3{background:linear-gradient(135deg,#7c3aed,#a78bfa)}#admin .sa-avatar.c4{background:linear-gradient(135deg,#be185d,#f472b6)}#admin .sa-avatar.c5{background:linear-gradient(135deg,#0369a1,#38bdf8)}
+#admin .sa-item-id{flex:1;min-width:0}
+#admin .sa-item-id b{display:block;font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#admin .sa-item-id small{display:block;font-size:11.5px;color:var(--sub);font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#admin .sa-pill{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;border-radius:99px;padding:4px 10px;white-space:nowrap}
+#admin .sa-pill i{width:6px;height:6px;border-radius:50%;background:currentColor}
+#admin .sa-pill.active{background:#e4f6ee;color:#0e7a52}#admin .sa-pill.suspended{background:#fff3e0;color:#a15b00}#admin .sa-pill.expired{background:#ffe9eb;color:#bd3441}
+#admin .sa-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0;font-size:11.5px;color:var(--sub);font-weight:600}
+#admin .sa-meta span{display:inline-flex;align-items:center;gap:5px}#admin .sa-meta .sa-ic{width:14px;height:14px}
+#admin .sa-access{background:var(--bg2);border-radius:12px;padding:10px 11px;margin-bottom:11px}
+#admin .sa-access>b{display:block;font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--sub);margin-bottom:7px}
+#admin .sa-chips{display:flex;flex-wrap:wrap;gap:6px}
+#admin .sa-chips span{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;background:var(--card);color:#304aab;border:1px solid var(--ln);border-radius:8px;padding:4px 8px}
+#admin .sa-chips .sa-ic{width:13px;height:13px}
+#admin .sa-actions{display:flex;gap:7px}
+#admin .sa-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 6px;min-height:0;font-size:12px;border-radius:10px;background:var(--card);color:#304aab;border:1px solid var(--ln);box-shadow:none}
+#admin .sa-btn .sa-ic{width:15px;height:15px}
+#admin .sa-btn.danger{color:#bd3441;border-color:#ffd5d9;background:#fff7f8}
+#admin .sa-empty{text-align:center;padding:22px 10px;color:var(--sub)}
+#admin .sa-empty>span{width:46px;height:46px;border-radius:14px;background:var(--bg2);justify-content:center;margin-bottom:8px}
+#admin .sa-empty .sa-ic{width:22px;height:22px}
+#admin .sa-empty b{display:block;color:var(--ink);font-size:14px;margin-bottom:3px}#admin .sa-empty small{font-size:12px}
+#admin .sa-timeline{margin-top:6px}
+#admin .sa-tl{display:flex;gap:12px;padding:9px 0;position:relative}
+#admin .sa-tl:not(:last-child)::before{content:"";position:absolute;left:16px;top:42px;bottom:-6px;width:2px;background:var(--ln)}
+#admin .sa-tl-ic{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--acs);color:var(--ac)}
+#admin .sa-tl-ic.ok{background:#e4f6ee;color:#0e7a52}#admin .sa-tl-ic.bad{background:#ffe9eb;color:#bd3441}
+#admin .sa-tl b{display:block;font-size:13px;color:var(--ink)}
+#admin .sa-tl small{display:block;font-size:11.5px;color:var(--sub);font-weight:550;line-height:1.45;word-break:break-all}
+body.dark-theme #admin .sa-wrap{--ink:#e8eef9;--sub:#aab7cc;--ln:#34435a;--bg2:#1b2739;--acs:#243a63;--ac:#8fb0ff}
+body.dark-theme #admin .sa-card,body.dark-theme #admin .sa-stats div,body.dark-theme #admin .sa-item,body.dark-theme #admin .sa-perm{background:#223149}
+body.dark-theme #admin .sa-perm:has(input:checked){background:#243a63;border-color:#4a6bb8}
+body.dark-theme #admin .sa-chips span,body.dark-theme #admin .sa-btn{background:#1b2739;color:#9fc6ff}
+body.dark-theme #admin .sa-btn.danger{background:#3a2229;color:#ff9aa4;border-color:#5b3039}
+body.dark-theme #admin .sa-note{background:#1f3158;border-color:#35508f;color:#b9d0ff}
+body.dark-theme #admin .sa-ghost,body.dark-theme #admin .sa-seg button span{color:#9fc6ff}
+body.dark-theme #admin .sa-seg button.on{background:#e8eef9;color:#101827}
+body.dark-theme #admin .sa-seg button.on span{background:#10182722;color:#101827}
+body.dark-theme #admin .sa-pill.active{background:#143a2d;color:#6ee7b7}body.dark-theme #admin .sa-pill.suspended{background:#3d2d10;color:#fbbf24}body.dark-theme #admin .sa-pill.expired{background:#40181e;color:#ff9aa4}
+@media(max-width:380px){#admin .sa-actions{flex-direction:column}#admin .sa-presets{grid-template-columns:1fr}#admin .sa-stats b{font-size:18px}}
+</style>
 </head>
 <body>
 <div id="authBootScreen" role="status" aria-live="polite" style="position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#f4f7fc;color:#203b70;font-family:inherit">
@@ -544,13 +648,72 @@ body.dark-theme .quiz-options .option{border-color:#40516c!important}
 <section id="admin" class="screen hidden">
  <div class="card">
   <div class="admin-hero"><div class="topline"><div><h2>⚙️ ITI MASTER</h2><p>ADMIN CONTROL PANEL</p></div></div></div>
-  <div class="adm-tabs" id="admTabs" role="tablist" aria-label="Admin sections"><button type="button" class="adm-tab" role="tab" id="admTab-dash" aria-selected="true" onclick="admTab('dash')">📊 Dashboard</button><button type="button" class="adm-tab" role="tab" id="admTab-live" aria-selected="false" onclick="admTab('live')">🔴 Live Tests</button><button type="button" class="adm-tab" role="tab" id="admTab-locks" aria-selected="false" onclick="admTab('locks')">🔒 Locks</button><button type="button" class="adm-tab" role="tab" id="admTab-ques" aria-selected="false" onclick="admTab('ques')">📚 Questions</button><button type="button" class="adm-tab" role="tab" id="admTab-results" aria-selected="false" onclick="admTab('results')">🏆 Results</button><button type="button" class="adm-tab" role="tab" id="admTab-settings" aria-selected="false" onclick="admTab('settings')">🛡️ Settings</button></div>
+  <div class="adm-tabs" id="admTabs" role="tablist" aria-label="Admin sections"><button type="button" class="adm-tab" role="tab" id="admTab-dash" aria-selected="true" onclick="admTab('dash')">📊 Dashboard</button><button type="button" class="adm-tab hidden" role="tab" id="admTab-subadmin" aria-selected="false" onclick="admTab('subadmin')">👥 Sub Admin</button><button type="button" class="adm-tab" role="tab" id="admTab-live" aria-selected="false" onclick="admTab('live')">🔴 Live Tests</button><button type="button" class="adm-tab" role="tab" id="admTab-locks" aria-selected="false" onclick="admTab('locks')">🔒 Locks</button><button type="button" class="adm-tab" role="tab" id="admTab-ques" aria-selected="false" onclick="admTab('ques')">📚 Questions</button><button type="button" class="adm-tab" role="tab" id="admTab-results" aria-selected="false" onclick="admTab('results')">🏆 Results</button><button type="button" class="adm-tab" role="tab" id="admTab-settings" aria-selected="false" onclick="admTab('settings')">🛡️ Settings</button></div>
   <p id="adminMsg" class="muted adm-status" role="status"></p>
   <div class="adm-pane on" id="admPane-dash" role="tabpanel">
  <h3 class="adm-h">📊 Overview</h3><div class="admin-stats"><div class="admin-stat"><b id="totalQ">0</b><span>Total Questions</span></div><div class="admin-stat"><b id="adminSubjectCount">0</b><span>Subjects</span></div><div class="admin-stat"><b id="adminTopicCount">0</b><span>Topics / Chapters</span></div><div class="admin-stat"><b id="admStatLive">–</b><span>Live Tests</span></div><div class="admin-stat"><b id="admStatPub">–</b><span>Published</span></div><div class="admin-stat"><b id="admStatNow">–</b><span>Live Now</span></div></div>  <p class="muted small">Logged in as: <b id="adminWho">-</b></p>
  <h3 class="adm-h">⚡ Quick Actions</h3>
- <div class="adm-quick"><button type="button" onclick="admGo('live','admCreateAcc')"><b>＋ नया Live Test</b><small>Test बनाएँ और Publish करें</small></button><button type="button" onclick="admGo('ques','admChapUp')"><b>📥 Questions Upload</b><small>CSV से Chapter / Topic जोड़ें</small></button><button type="button" onclick="admGo('results')"><b>🏆 Results देखें</b><small>Rank और Score</small></button><button type="button" onclick="admGo('settings')"><b>🛡️ Backup लें</b><small>Export / Restore / Sync</small></button></div>
+ <div class="adm-quick"><button type="button" onclick="admGo('live','admCreateAcc')"><b>＋ नया Live Test</b><small>Test बनाएँ और Publish करें</small></button><button type="button" onclick="admGo('ques','admChapUp')"><b>📥 Questions Upload</b><small>CSV से Chapter / Topic जोड़ें</small></button><button type="button" onclick="admGo('results')"><b>🏆 Results देखें</b><small>Rank और Score</small></button><button type="button" onclick="admGo('subadmin')"><b>👥 Sub Admin</b><small>Team और Permissions</small></button><button type="button" onclick="admGo('locks')"><b>🔒 Locks</b><small>Test / Topic Lock-Unlock</small></button><button type="button" onclick="admGo('settings')"><b>🛡️ Backup लें</b><small>Export / Restore / Sync</small></button></div>
 </div>
+  <div class="adm-pane" id="admPane-subadmin" role="tabpanel">
+   <div id="subAdminManagementCard" class="sa-wrap">
+
+    <div class="sa-hero">
+     <span class="sa-hero-ic" data-ic="users"></span>
+     <div><small>ACCESS CONTROL</small><h3>Team &amp; Access</h3><p>Sub Admin को सिर्फ वही Sections दें जिनकी ज़रूरत है। Access कभी भी Suspend, Renew या Remove करें।</p></div>
+    </div>
+
+    <div class="sa-stats">
+     <div><b id="saTotal">0</b><small>Total</small></div>
+     <div class="ok"><b id="saActive">0</b><small>Active</small></div>
+     <div class="warn"><b id="saSuspended">0</b><small>Suspended</small></div>
+     <div class="bad"><b id="saExpired">0</b><small>Expired</small></div>
+    </div>
+
+    <section class="sa-card" id="saFormCard">
+     <div class="sa-card-h">
+      <div><h4 id="saFormTitle">Add Sub Admin</h4><p id="saFormSub">नया team member जोड़ें और permissions तय करें</p></div>
+      <button type="button" id="saCancelEdit" class="sa-ghost hidden" onclick="resetSubAdminForm()">Cancel</button>
+     </div>
+     <div class="sa-note"><span data-ic="info"></span><span>Sub Admin ने पहले Student Account बनाकर कम-से-कम एक बार Login किया होना चाहिए।</span></div>
+
+     <div class="sa-step"><i>1</i>Account</div>
+     <label for="saName">Full Name <em>(optional)</em></label>
+     <input id="saName" type="text" maxlength="60" placeholder="जैसे Rahul Sharma" autocomplete="off">
+     <label for="subAdminEmail">Registered Email</label>
+     <input id="subAdminEmail" type="email" placeholder="student@example.com" autocomplete="off">
+
+     <div class="sa-step"><i>2</i>Role Preset</div>
+     <div class="sa-presets" id="saPresets"></div>
+
+     <div class="sa-step"><i>3</i>Permissions <span id="saPermCount" class="sa-count"></span></div>
+     <div id="subAdminPermissionChecks" onchange="saUpdateCount()"></div>
+
+     <div class="sa-step"><i>4</i>Access Duration</div>
+     <select id="saExpiry"></select>
+     <p class="sa-hint">Duration पूरी होते ही Sub Admin का Panel Access अपने-आप बंद हो जाएगा।</p>
+
+     <button type="button" class="sa-primary" onclick="saveSubAdminRole()"><span data-ic="check"></span>Save Sub Admin</button>
+     <p id="subAdminMsg" class="sa-msg" role="status"></p>
+    </section>
+
+    <section class="sa-card">
+     <div class="sa-card-h"><div><h4>Team Members</h4><p>सभी Sub Admin और उनका Access</p></div></div>
+     <div class="sa-search"><span data-ic="search"></span><input id="saSearch" type="search" placeholder="Name या Email से खोजें" oninput="renderSubAdminList()"></div>
+     <div id="saFilters" class="sa-seg"></div>
+     <div id="subAdminList"><p class="muted">Loading…</p></div>
+    </section>
+
+    <section class="sa-card">
+     <div class="sa-card-h">
+      <div><h4>Activity Log</h4><p>पिछले 20 बदलाव</p></div>
+      <button type="button" class="sa-ghost" onclick="exportSubAdminActivityCSV()"><span data-ic="download"></span>CSV</button>
+     </div>
+     <select id="saLogFilter" onchange="renderSubAdminActivity()"><option value="">सभी Actions</option><option>Added</option><option>Updated</option><option>Suspended</option><option>Activated</option><option>Removed</option></select>
+     <div id="subAdminActivity"><p class="muted">Activity लोड नहीं हुई।</p></div>
+    </section>
+   </div>
+  </div>
   <div class="adm-pane" id="admPane-live" role="tabpanel">
  <div class="adm-sec-head"><h3 class="adm-h">📋 Created Live Tests</h3><button type="button" class="secondary" onclick="loadAdminLiveTests()">↻ Refresh</button></div>
  <div id="adminLiveTestList"><div class="adm-empty">Refresh दबाकर Tests लोड करें।</div></div>
@@ -619,16 +782,6 @@ body.dark-theme .quiz-options .option{border-color:#40516c!important}
     <button class="secondary" onclick="exportLiveResultsCSV()">⬇ Download Results CSV</button>
 </div></div>
   <div class="adm-pane" id="admPane-settings" role="tabpanel">
-   <div class="admin-subcard" id="subAdminManagementCard" style="display:none">
-    <h3 class="admin-section-title">👥 Sub Admin Management</h3>
-    <p class="admin-hint">Sub Admin को Admin Panel के वही विकल्प मिलेंगे जिनकी अनुमति Main Admin देगा। Sub Admin पहले सामान्य Student Account बनाए और कम-से-कम एक बार Login करे।</p>
-    <label>Registered Student Email</label><input id="subAdminEmail" type="email" placeholder="student@example.com">
-    <div id="subAdminPermissionChecks" class="admin-subcard" style="margin:10px 0"></div>
-    <button type="button" class="success" onclick="saveSubAdminRole()">＋ Add / Update Sub Admin</button>
-    <p id="subAdminMsg" class="muted small" role="status"></p>
-    <h3 class="admin-section-title" style="margin-top:16px">📋 Sub Admin List</h3><div id="subAdminList"><p class="muted">Load करें।</p></div>
-    <h3 class="admin-section-title" style="margin-top:16px">🕘 Admin Activity History</h3><div id="subAdminActivity"><p class="muted">Activity लोड नहीं हुई।</p></div>
-   </div>
    <div class="admin-subcard"><h3 class="admin-section-title">🛡️ Backup, Restore & History</h3><p class="admin-hint">महत्वपूर्ण बदलाव से पहले अपने प्रश्नों का Backup रखें। हटाने और Restore से पहले History Snapshot बनाया जाता है।</p>
    <div class="admin-tools"><button class="secondary" onclick="exportBackup()">⬇ Export Backup</button><button class="secondary" onclick="document.getElementById('restoreBackupFile').click()">⬆ Restore Backup</button><button class="secondary" onclick="showAdminHistory()">🕘 History / Restore</button><button class="secondary" onclick="syncNow()">☁ Sync Cloud</button></div>
    <input type="file" id="restoreBackupFile" accept=".json,application/json" style="display:none" onchange="importBackupFile(event)">
@@ -693,10 +846,11 @@ async function resolveAdminAccess(user){
   if(!roleSnap.exists())return false;
   const role=roleSnap.data()||{};
   if(role.role!=="sub_admin"||role.status!=="active"||String(role.email||"").toLowerCase()!==String(user.email).toLowerCase())return false;
+  if(role.expiresAt&&Number(role.expiresAt)<Date.now())return false;
   currentAdminRole="sub_admin";currentAdminPermissions=role.permissions||{};return true;
  }catch(e){console.warn("Sub Admin role check failed",e);return false;}
 }
-function hasAdminPermission(key){return offlineAdmin||isMainAdmin()||(currentAdminRole==="sub_admin"&&currentAdminPermissions[key]===true);}
+function hasAdminPermission(key){if(key==="subadmin")return isMainAdmin();return offlineAdmin||isMainAdmin()||(currentAdminRole==="sub_admin"&&currentAdminPermissions[key]===true);}
 function activeAdminPermission(){const active=document.querySelector(".adm-pane.on");return active?.id?.replace("admPane-","")||"dash";}
 
 let auth=null, db=null, cloudFns=null, currentUser=null, offlineAdmin=false, onlineAdmin=false, adminLoginPending=false, activePasswordResetCode=null, activeEmailActionCode=null, activeEmailActionMode=null;
@@ -1338,15 +1492,16 @@ window.duplicateLiveTest=async id=>{
 function admStateBadge(t){const n=Date.now(),st=Number(t.startAt)||0,en=Number(t.endAt)||0;return n<st?'<span class="adm-badge up">🟡 UPCOMING</span>':n>en?'<span class="adm-badge done">⚫ COMPLETED</span>':'<span class="adm-badge live">🟢 LIVE NOW</span>'}
 window.__liveStats=ts=>{const n=Date.now(),set=(i,v)=>{const e=$(i);if(e)e.textContent=v};set("admStatLive",ts.length);set("admStatPub",ts.filter(t=>t.published).length);set("admStatNow",ts.filter(t=>t.published&&!t.locked&&n>=Number(t.startAt)&&n<=Number(t.endAt)).length)};
 window.admTab=(name,silent)=>{
+ if(name==="subadmin"&&!isMainAdmin()){if(!silent)alert("Sub Admin Management केवल Main Admin के लिए है।");return;}
  if(onlineAdmin&&!hasAdminPermission(name)){if(!silent)alert("इस Admin Section की Permission नहीं है।");return;}
- const ids=["dash","live","locks","ques","results","settings"];if(!ids.includes(name))name="dash";
+ const ids=["dash","subadmin","live","locks","ques","results","settings"];if(!ids.includes(name))name="dash";
  ids.forEach(k=>{const p=$("admPane-"+k),b=$("admTab-"+k);if(p)p.classList.toggle("on",k===name);if(b){b.setAttribute("aria-selected",k===name?"true":"false");b.tabIndex=k===name?0:-1;if(k===name)b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}});
  try{sessionStorage.setItem("adm_tab",name)}catch(e){}
- if(!silent&&db&&cloudFns&&onlineAdmin&&currentUser){if((name==="live"||name==="results")&&(hasAdminPermission("live")||hasAdminPermission("results")))loadAdminLiveTests();if(name==="locks")loadTestLockManager()}
+ if(!silent&&db&&cloudFns&&onlineAdmin&&currentUser){if((name==="live"||name==="results")&&(hasAdminPermission("live")||hasAdminPermission("results")))loadAdminLiveTests();if(name==="locks")loadTestLockManager();if(name==="subadmin"&&isMainAdmin())loadSubAdminManagement()}
  if(!silent)window.scrollTo({top:0,behavior:"smooth"});
 };
 window.admGo=(tab,accId)=>{admTab(tab);if(accId){const a=$(accId);if(a){a.open=true;setTimeout(()=>a.scrollIntoView({behavior:"smooth",block:"start"}),120)}}};
-$("admTabs")?.addEventListener("keydown",e=>{const ids=["dash","live","ques","results","settings"],cur=ids.findIndex(k=>$("admTab-"+k).getAttribute("aria-selected")==="true");if(e.key==="ArrowRight"){admTab(ids[(cur+1)%ids.length],true);$("admTab-"+ids[(cur+1)%ids.length]).focus()}else if(e.key==="ArrowLeft"){admTab(ids[(cur+ids.length-1)%ids.length],true);$("admTab-"+ids[(cur+ids.length-1)%ids.length]).focus()}});
+$("admTabs")?.addEventListener("keydown",e=>{const ids=["dash","subadmin","live","locks","ques","results","settings"].filter(k=>$("admTab-"+k)&&!$("admTab-"+k).classList.contains("hidden")),cur=ids.findIndex(k=>$("admTab-"+k).getAttribute("aria-selected")==="true");if(cur<0)return;let n=null;if(e.key==="ArrowRight")n=ids[(cur+1)%ids.length];else if(e.key==="ArrowLeft")n=ids[(cur+ids.length-1)%ids.length];if(n){admTab(n,true);$("admTab-"+n).focus()}});
 try{admTab(sessionStorage.getItem("adm_tab")||"dash",true)}catch(e){}
 
 
@@ -1380,7 +1535,7 @@ function requireAdmin(permission){
 }
 const SUBADMIN_PERMISSION_LABELS={dash:"Dashboard / Overview",live:"Live Tests और Test Creation / Edit / Publish",locks:"Locks / Lock-Unlock Tests और Topics",ques:"Questions / CSV Upload / Topic व Chapter Management",results:"Results / Leaderboard / CSV Export",settings:"Settings / Backup / Restore / History / Cloud Sync"};
 function applyAdminPermissions(){
- const keys=["dash","live","locks","ques","results","settings"];
+ const keys=["dash","subadmin","live","locks","ques","results","settings"];
  keys.forEach(k=>{
   const allowed=hasAdminPermission(k);
   const tab=$("admTab-"+k),pane=$("admPane-"+k);
@@ -1392,19 +1547,121 @@ function applyAdminPermissions(){
  const first=keys.find(k=>hasAdminPermission(k));
  if(first&&(!hasAdminPermission(activeAdminPermission())||!$("admPane-"+activeAdminPermission())?.classList.contains("on")))window.admTab(first,true);
 }
-function subAdminPermissionHTML(selected={}){return Object.entries(SUBADMIN_PERMISSION_LABELS).map(([k,label])=>`<label style="display:flex;align-items:center;gap:9px;margin:9px 0"><input type="checkbox" class="subadmin-permission" value="${k}" ${selected[k]===true?"checked":""} style="width:18px;height:18px"> <span>${esc(label)}</span></label>`).join("");}
+const SA_ICONS={
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6M18.5 14.6A6.5 6.5 0 0 1 21.5 20"/>',
+ dash:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+ live:'<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/>',
+ locks:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ ques:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16v-4"/>',
+ results:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+ settings:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+ pause:'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',
+ play:'<path d="M7 5l12 7-12 7z"/>',
+ trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+ download:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+ renew:'<path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/>',
+ log:'<path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/>'
+};
+const saIc=n=>`<svg class="sa-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SA_ICONS[n]||""}</svg>`;
+function saHydrate(){document.querySelectorAll("#admPane-subadmin [data-ic]").forEach(e=>{if(!e.firstChild)e.innerHTML=saIc(e.dataset.ic)});}
+const SA_PERMS={
+ dash:{ic:"dash",n:"Dashboard",d:"Overview और statistics देखना"},
+ live:{ic:"live",n:"Live Tests",d:"Test बनाना, Edit और Publish करना"},
+ locks:{ic:"locks",n:"Locks",d:"Tests / Topics Lock-Unlock करना"},
+ ques:{ic:"ques",n:"Questions",d:"Question Bank, CSV Upload, Topic व Chapter"},
+ results:{ic:"results",n:"Results",d:"Results, Leaderboard और CSV Export"},
+ settings:{ic:"settings",n:"Settings",d:"Backup, Restore, History और Cloud Sync",risk:true}
+};
+const SA_PRESETS={
+ content:{n:"Content Manager",d:"Questions + Dashboard",p:["dash","ques"]},
+ test:{n:"Test Manager",d:"Live Tests + Locks",p:["dash","live","locks"]},
+ viewer:{n:"Result Viewer",d:"Results देखना",p:["dash","results"]},
+ full:{n:"Full Access",d:"सभी Sections",p:Object.keys(SA_PERMS)}
+};
+function subAdminPermissionHTML(selected={}){return Object.entries(SA_PERMS).map(([k,m])=>`<label class="sa-perm"><input type="checkbox" class="subadmin-permission" value="${k}" ${selected[k]===true?"checked":""}><span class="sa-perm-ic">${saIc(m.ic)}</span><span class="sa-perm-tx"><b>${esc(m.n)}${m.risk?'<em>High Risk</em>':''}</b><small>${esc(m.d)}</small></span><span class="sa-switch" aria-hidden="true"></span></label>`).join("");}
+window.saUpdateCount=()=>{
+ const on=[...document.querySelectorAll(".subadmin-permission")].filter(x=>x.checked).map(x=>x.value),c=$("saPermCount");
+ if(c)c.textContent=on.length+" / "+Object.keys(SA_PERMS).length+" selected";
+ document.querySelectorAll("#saPresets .sa-preset").forEach(ch=>{const want=SA_PRESETS[ch.dataset.preset].p;ch.classList.toggle("on",want.length===on.length&&want.every(x=>on.includes(x)))});
+};
+window.applySubAdminPreset=name=>{const want=(SA_PRESETS[name]||{p:[]}).p;document.querySelectorAll(".subadmin-permission").forEach(el=>el.checked=want.includes(el.value));saUpdateCount();};
+function saDate(n){n=Number(n);return n?new Date(n).toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):"—";}
+function saAgo(n){n=Number(n)||0;if(!n)return"";const m=Math.floor((Date.now()-n)/60000);if(m<1)return"अभी";if(m<60)return m+" मिनट पहले";const h=Math.floor(m/60);if(h<24)return h+" घंटे पहले";const d=Math.floor(h/24);if(d<30)return d+" दिन पहले";return saDate(n);}
+function saRenderExpiry(cur){
+ const el=$("saExpiry");if(!el)return;cur=Number(cur)||0;
+ let h=[["0","No expiry (हमेशा के लिए)"],["7","7 days"],["30","30 days"],["90","90 days"]].map(o=>`<option value="${o[0]}">${o[1]}</option>`).join("");
+ if(cur)h=`<option value="keep">Keep current — ${saDate(cur)}</option>`+h;
+ el.innerHTML=h;el.value=cur?"keep":"0";
+}
+function saRenderForm(sel,expiresAt){
+ const pc=$("subAdminPermissionChecks");if(pc)pc.innerHTML=subAdminPermissionHTML(sel||{});
+ const pr=$("saPresets");if(pr)pr.innerHTML=Object.entries(SA_PRESETS).map(([k,v])=>`<button type="button" class="sa-preset" data-preset="${k}" onclick="applySubAdminPreset('${k}')"><b>${esc(v.n)}</b><small>${esc(v.d)}</small></button>`).join("");
+ saRenderExpiry(expiresAt);saUpdateCount();
+}
+window.resetSubAdminForm=()=>{
+ const e=$("subAdminEmail");if(e){e.value="";e.readOnly=false}
+ if($("saName"))$("saName").value="";
+ saRenderForm({});
+ $("saFormTitle").textContent="Add Sub Admin";$("saFormSub").textContent="नया team member जोड़ें और permissions तय करें";$("saCancelEdit")?.classList.add("hidden");
+};
+function saState(r){if(r.expiresAt&&Number(r.expiresAt)<Date.now())return"expired";return r.status==="active"?"active":"suspended";}
+function saExpiryText(r){const e=Number(r.expiresAt)||0;if(!e)return"No expiry";const d=Math.ceil((e-Date.now())/864e5);if(d<0)return"Expired "+Math.abs(d)+" दिन पहले";if(d===0)return"आज expire होगा";return d+" दिन बाकी · "+saDate(e);}
+function saAvatarClass(t){let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))>>>0;return"c"+(h%6);}
+window.setSaFilter=f=>{window.__saFilter=f;renderSubAdminList();};
+window.renderSubAdminList=()=>{
+ const host=$("subAdminList"),fh=$("saFilters");if(!host)return;
+ const rows=window.__subAdminRows||[],q=($("saSearch")?.value||"").trim().toLowerCase(),f=window.__saFilter||"all";
+ const cnt={all:rows.length,active:0,suspended:0,expired:0};rows.forEach(r=>cnt[saState(r)]++);
+ if(fh)fh.innerHTML=[["all","All"],["active","Active"],["suspended","Suspended"],["expired","Expired"]].map(([k,l])=>`<button type="button" class="${f===k?"on":""}" onclick="setSaFilter('${k}')">${l}<span>${cnt[k]}</span></button>`).join("");
+ if(!rows.length){host.innerHTML='<div class="sa-empty"><span data-ic="users"></span><b>अभी कोई Sub Admin नहीं है</b><small>ऊपर Form भरकर पहला team member जोड़ें।</small></div>';saHydrate();return;}
+ const list=rows.filter(r=>(f==="all"||saState(r)===f)&&(!q||(String(r.email||"")+" "+String(r.displayName||"")).toLowerCase().includes(q)));
+ if(!list.length){host.innerHTML='<div class="sa-empty"><span data-ic="search"></span><b>कोई परिणाम नहीं</b><small>Filter या Search बदलकर देखें।</small></div>';saHydrate();return;}
+ host.innerHTML=list.map(r=>{
+  const st=saState(r),perms=Object.keys(SA_PERMS).filter(k=>(r.permissions||{})[k]),u=esc(r.uid),full=perms.length===Object.keys(SA_PERMS).length;
+  const label=st==="active"?"Active":st==="suspended"?"Suspended":"Expired",nm=r.displayName||r.email||r.uid;
+  const btn2=st==="expired"?`<button type="button" class="sa-btn" onclick="editSubAdminRole('${u}')">${saIc("renew")}Renew</button>`:`<button type="button" class="sa-btn" onclick="setSubAdminStatus('${u}','${st==="active"?"suspended":"active"}')">${saIc(st==="active"?"pause":"play")}${st==="active"?"Suspend":"Activate"}</button>`;
+  return `<article class="sa-item ${st}"><div class="sa-item-top"><div class="sa-avatar ${saAvatarClass(r.email)}">${esc(String(nm).charAt(0).toUpperCase())}</div><div class="sa-item-id"><b>${esc(nm)}</b><small>${r.displayName?esc(r.email||""):"Added "+saDate(r.createdAt)}</small></div><span class="sa-pill ${st}"><i></i>${label}</span></div>
+  <div class="sa-meta"><span>${saIc("clock")}${esc(saExpiryText(r))}</span><span>${saIc("cal")}Updated ${esc(saAgo(r.updatedAt)||"—")}</span></div>
+  <div class="sa-access"><b>${full?"Full Access":perms.length+" of "+Object.keys(SA_PERMS).length+" sections"}</b><div class="sa-chips">${perms.length?perms.map(k=>`<span>${saIc(SA_PERMS[k].ic)}${esc(SA_PERMS[k].n)}</span>`).join(""):"<span>No permission</span>"}</div></div>
+  <div class="sa-actions"><button type="button" class="sa-btn" onclick="editSubAdminRole('${u}')">${saIc("edit")}Edit</button>${btn2}<button type="button" class="sa-btn danger" onclick="removeSubAdminRole('${u}')">${saIc("trash")}Remove</button></div></article>`;
+ }).join("");
+};
+window.renderSubAdminActivity=()=>{
+ const host=$("subAdminActivity");if(!host)return;
+ const f=$("saLogFilter")?.value||"",list=window.__subAdminRows||[];
+ const rows=(window.__saLogs||[]).filter(x=>!f||String(x.action||"").includes(f));
+ if(!rows.length){host.innerHTML='<div class="sa-empty"><span data-ic="log"></span><b>कोई Activity नहीं</b><small>Sub Admin में बदलाव होते ही यहाँ दिखेगा।</small></div>';saHydrate();return;}
+ const tone=a=>/Added|Activated/.test(a)?"ok":/Suspended|Removed/.test(a)?"bad":"info";
+ const ic=a=>/Added/.test(a)?"users":/Updated/.test(a)?"edit":/Suspended/.test(a)?"pause":/Activated/.test(a)?"play":/Removed/.test(a)?"trash":"log";
+ host.innerHTML='<div class="sa-timeline">'+rows.map(x=>{const who=x.targetEmail||(list.find(r=>r.uid===x.targetUid)||{}).email||"";return `<div class="sa-tl"><span class="sa-tl-ic ${tone(String(x.action||""))}">${saIc(ic(String(x.action||"")))}</span><div><b>${esc(x.action||"Activity")}</b>${who?`<small>${esc(who)}</small>`:""}<small>by ${esc(x.actorEmail||"Admin")} · ${esc(saAgo(x.createdAt))}</small></div></div>`}).join("")+'</div>';
+};
+window.exportSubAdminActivityCSV=()=>{
+ const rows=window.__saLogs||[];if(!rows.length){alert("Export के लिए Activity उपलब्ध नहीं है।");return;}
+ const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+ const csv=["Time,Action,Target,By"].concat(rows.map(x=>[new Date(Number(x.createdAt)||0).toLocaleString(),x.action,x.targetEmail||"",x.actorEmail||""].map(q).join(","))).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download="sub-admin-activity.csv";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+};
 window.loadSubAdminManagement=async()=>{
  if(!isMainAdmin()||!db||!cloudFns)return;
- const checks=$("subAdminPermissionChecks");if(checks)checks.innerHTML="<b>Panel Permissions चुनें</b>"+subAdminPermissionHTML({});
- const host=$("subAdminList"),activity=$("subAdminActivity");
+ const pc=$("subAdminPermissionChecks");if(pc&&!pc.children.length)saRenderForm({});
+ const host=$("subAdminList");
  try{
   const [roles,logs]=await Promise.all([cloudFns.getDocs(cloudFns.collection(db,"admin_roles")),cloudFns.getDocs(cloudFns.collection(db,"admin_activity"))]);
   const list=roles.docs.map(d=>({uid:d.id,...d.data()})).sort((a,b)=>String(a.email||"").localeCompare(String(b.email||"")));
-  if(host)host.innerHTML=list.length?list.map(r=>`<div class="admin-question-card"><b>${esc(r.email||r.uid)}</b><p class="muted small">${r.status==="active"?"🟢 Active":"⛔ Suspended"} · ${Object.keys(r.permissions||{}).filter(k=>r.permissions[k]).length} Permissions</p><div class="q-actions"><button class="secondary" onclick="editSubAdminRole('${r.uid}')">Edit Permissions</button><button class="secondary" onclick="setSubAdminStatus('${r.uid}','${r.status==="active"?"suspended":"active"}')">${r.status==="active"?"Suspend":"Activate"}</button><button class="danger" onclick="removeSubAdminRole('${r.uid}')">Remove</button></div></div>`).join(""):"<p class='muted'>अभी कोई Sub Admin नहीं है।</p>";
-  const rows=logs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0)).slice(0,20);
-  if(activity)activity.innerHTML=rows.length?rows.map(x=>`<p class="muted small">${esc(new Date(Number(x.createdAt)||Date.now()).toLocaleString())} · ${esc(x.action||"Activity")} · ${esc(x.targetEmail||"")}</p>`).join(""):"<p class='muted'>अभी कोई Activity नहीं है।</p>";
+  window.__subAdminRows=list;
+  window.__saLogs=logs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0)).slice(0,20);
+  const set=(i,v)=>{const e=$(i);if(e)e.textContent=v},c={active:0,suspended:0,expired:0};list.forEach(r=>c[saState(r)]++);
+  set("saTotal",list.length);set("saActive",c.active);set("saSuspended",c.suspended);set("saExpired",c.expired);
+  renderSubAdminList();renderSubAdminActivity();saHydrate();
  }catch(e){if(host)host.innerHTML="<p class='muted'>Sub Admin सूची लोड नहीं हुई: "+esc(e.message)+"</p>";}
 };
+try{saRenderForm({});saHydrate();}catch(e){}
 window.saveSubAdminRole=async()=>{
  if(!isMainAdmin()||!db||!cloudFns){alert("केवल Main Admin यह बदलाव कर सकता है।");return;}
  const msg=$("subAdminMsg"),email=$("subAdminEmail").value.trim().toLowerCase();
@@ -1418,18 +1675,25 @@ window.saveSubAdminRole=async()=>{
   const found=await cloudFns.getDocs(q);
   if(found.empty){msg.textContent="यह Email users में नहीं मिला। पहले इस Email से Student Account बनाएँ और एक बार Login करें।";return;}
   const uid=found.docs[0].id,existing=await cloudFns.getDoc(cloudFns.doc(db,"admin_roles",uid));
-  const data={role:"sub_admin",email,status:"active",permissions,updatedAt:Date.now(),updatedBy:currentUser.uid};
+  const ex=existing.exists()?existing.data():{},dv=$("saExpiry")?.value||"0";
+  const data={role:"sub_admin",email,status:ex.status||"active",permissions,displayName:($("saName")?.value||"").trim().slice(0,60),updatedAt:Date.now(),updatedBy:currentUser.uid};
+  if(dv==="0")data.expiresAt=null;else if(dv!=="keep")data.expiresAt=Date.now()+Number(dv)*86400000;
   if(!existing.exists())Object.assign(data,{createdAt:Date.now(),createdBy:currentUser.uid});
   await cloudFns.setDoc(cloudFns.doc(db,"admin_roles",uid),data,{merge:true});
   await cloudFns.addDoc(cloudFns.collection(db,"admin_activity"),{action:existing.exists()?"Updated Sub Admin":"Added Sub Admin",targetEmail:email,actorEmail:currentUser.email,createdAt:Date.now()});
-  msg.textContent="Sub Admin Permission सफलतापूर्वक सेव हुई। अगली बार Login पर बदलाव लागू होंगे।";$("subAdminEmail").value="";await loadSubAdminManagement();
+  msg.textContent="✅ Sub Admin सेव हो गया। अगली बार Login पर बदलाव लागू होंगे।";resetSubAdminForm();await loadSubAdminManagement();
  }catch(e){msg.textContent="Save नहीं हुआ: "+(e.message||e);}
 };
 window.editSubAdminRole=async uid=>{
  if(!isMainAdmin())return;
- try{const snap=await cloudFns.getDoc(cloudFns.doc(db,"admin_roles",uid));if(!snap.exists())return;const r=snap.data();$("subAdminEmail").value=r.email||"";$("subAdminPermissionChecks").innerHTML="<b>Panel Permissions चुनें</b>"+subAdminPermissionHTML(r.permissions||{});$("subAdminMsg").textContent="Permissions बदलकर Add / Update Sub Admin दबाएँ।";window.scrollTo({top:$("subAdminManagementCard").offsetTop,behavior:"smooth"});}catch(e){alert(e.message)}
+ try{const snap=await cloudFns.getDoc(cloudFns.doc(db,"admin_roles",uid));if(!snap.exists())return;const r=snap.data();
+  const e=$("subAdminEmail");e.value=r.email||"";e.readOnly=true;$("saName").value=r.displayName||"";saRenderForm(r.permissions||{},r.expiresAt);
+  $("saFormTitle").textContent="Edit Sub Admin";$("saFormSub").textContent="Permissions या Access Duration बदलकर Save करें";$("saCancelEdit").classList.remove("hidden");
+  $("subAdminMsg").textContent="";
+  $("saFormCard").scrollIntoView({behavior:"smooth",block:"start"});
+ }catch(e){alert(e.message)}
 };
-window.setSubAdminStatus=async(uid,status)=>{if(!isMainAdmin()||!confirm(status==="suspended"?"इस Sub Admin को Suspend करें?":"इस Sub Admin को फिर Active करें?"))return;try{await cloudFns.updateDoc(cloudFns.doc(db,"admin_roles",uid),{status,updatedAt:Date.now(),updatedBy:currentUser.uid});await cloudFns.addDoc(cloudFns.collection(db,"admin_activity"),{action:status==="active"?"Activated Sub Admin":"Suspended Sub Admin",targetUid:uid,actorEmail:currentUser.email,createdAt:Date.now()});await loadSubAdminManagement()}catch(e){alert("Status update नहीं हुआ: "+e.message)}};
+window.setSubAdminStatus=async(uid,status)=>{if(!isMainAdmin()||!confirm(status==="suspended"?"इस Sub Admin को Suspend करें?":"इस Sub Admin को फिर Active करें?"))return;try{await cloudFns.updateDoc(cloudFns.doc(db,"admin_roles",uid),{status,updatedAt:Date.now(),updatedBy:currentUser.uid});await cloudFns.addDoc(cloudFns.collection(db,"admin_activity"),{action:status==="active"?"Activated Sub Admin":"Suspended Sub Admin",targetUid:uid,targetEmail:((window.__subAdminRows||[]).find(x=>x.uid===uid)||{}).email||"",actorEmail:currentUser.email,createdAt:Date.now()});await loadSubAdminManagement()}catch(e){alert("Status update नहीं हुआ: "+e.message)}};
 window.removeSubAdminRole=async uid=>{if(!isMainAdmin()||!confirm("इस Sub Admin का Admin Access हटाएँ? उसका Student Account नहीं हटेगा।"))return;try{const ref=cloudFns.doc(db,"admin_roles",uid),snap=await cloudFns.getDoc(ref),email=snap.exists()?snap.data().email:"";await cloudFns.deleteDoc(ref);await cloudFns.addDoc(cloudFns.collection(db,"admin_activity"),{action:"Removed Sub Admin",targetEmail:email,targetUid:uid,actorEmail:currentUser.email,createdAt:Date.now()});await loadSubAdminManagement()}catch(e){alert("Remove नहीं हुआ: "+e.message)}};
 
 const selectedQuestionIds=new Set();

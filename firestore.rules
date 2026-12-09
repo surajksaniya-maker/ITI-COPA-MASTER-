@@ -6,31 +6,65 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    function mainAdminEmails() {
+      return [
+        'surajksaniya@gmail.com',
+        'pmaheshwari148@gmail.com'
+      ];
+    }
+
     function isMainAdmin() {
       return signedIn()
         && request.auth.token.email_verified == true
-        && request.auth.token.email in [
-          'surajksaniya@gmail.com',
-          'pmaheshwari148@gmail.com'
-        ];
+        && request.auth.token.email in mainAdminEmails();
     }
 
     function rolePath() {
       return /databases/$(database)/documents/admin_roles/$(request.auth.uid);
     }
 
+    function roleData() {
+      return get(rolePath()).data;
+    }
+
+    // NEW: Sub Admin access auto-expiry (expiresAt = milliseconds, or null/missing = no expiry)
+    function roleNotExpired() {
+      let exp = roleData().get('expiresAt', null);
+      return exp == null || request.time.toMillis() < exp;
+    }
+
     function isActiveSubAdmin() {
       return signedIn()
+        && request.auth.token.email_verified == true
         && exists(rolePath())
-        && get(rolePath()).data.role == 'sub_admin'
-        && get(rolePath()).data.status == 'active'
-        && get(rolePath()).data.email == request.auth.token.email;
+        && roleData().role == 'sub_admin'
+        && roleData().status == 'active'
+        && roleData().email == request.auth.token.email
+        && roleNotExpired();
     }
 
     function hasPermission(permission) {
       return isMainAdmin()
         || (isActiveSubAdmin()
-          && get(rolePath()).data.permissions[permission] == true);
+          && roleData().permissions.get(permission, false) == true);
+    }
+
+    // NEW: shape check for documents written to admin_roles
+    function validRoleDoc() {
+      let d = request.resource.data;
+      return d.keys().hasOnly([
+          'role', 'email', 'status', 'permissions', 'displayName',
+          'expiresAt', 'createdAt', 'createdBy', 'updatedAt', 'updatedBy'
+        ])
+        && d.keys().hasAll(['role', 'email', 'status', 'permissions'])
+        && d.role == 'sub_admin'
+        && d.status in ['active', 'suspended']
+        && d.email is string
+        && !(d.email in mainAdminEmails())
+        && d.permissions is map
+        && d.permissions.keys().hasOnly(['dash', 'live', 'locks', 'ques', 'results', 'settings'])
+        && (!('displayName' in d) || (d.displayName is string && d.displayName.size() <= 60))
+        && (!('expiresAt' in d) || d.expiresAt == null || d.expiresAt is number);
     }
 
     function canManageLiveTests() {
@@ -143,7 +177,8 @@ service cloud.firestore {
     // Main Admin-controlled Sub Admin roles
     match /admin_roles/{uid} {
       allow read: if isMainAdmin() || (signedIn() && request.auth.uid == uid);
-      allow create, update, delete: if isMainAdmin();
+      allow create, update: if isMainAdmin() && validRoleDoc();
+      allow delete: if isMainAdmin();
     }
 
     // Audit trail: Main Admin can view; logged-in admins can append their own activity.
@@ -151,6 +186,10 @@ service cloud.firestore {
       allow read: if isMainAdmin();
       allow create: if signedIn()
         && (isMainAdmin() || isActiveSubAdmin())
+        && request.resource.data.keys().hasOnly([
+          'action', 'targetEmail', 'targetUid', 'actorEmail', 'createdAt'
+        ])
+        && request.resource.data.keys().hasAll(['action', 'actorEmail', 'createdAt'])
         && request.resource.data.actorEmail == request.auth.token.email;
       allow update, delete: if isMainAdmin();
     }
