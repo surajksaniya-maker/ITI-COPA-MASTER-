@@ -670,7 +670,8 @@ const firebaseConfig = {
  appId: "1:541104046570:web:461d8c421cc8234af8b293"
 };
 const FIREBASE_READY = true;
-const ADMIN_EMAIL="surajksaniya@gmail.com";
+const ADMIN_EMAILS=new Set(["surajksaniya@gmail.com","pmaheshwari148@gmail.com"]);
+function isAdminEmail(email){return ADMIN_EMAILS.has(String(email||"").trim().toLowerCase());}
 let auth=null, db=null, cloudFns=null, currentUser=null, offlineAdmin=false, onlineAdmin=false, adminLoginPending=false, activePasswordResetCode=null, activeEmailActionCode=null, activeEmailActionMode=null;
 function updateStudentMenu(){
  const loggedIn=!!currentUser;
@@ -747,7 +748,7 @@ try{
   if(boot)boot.style.display="none";
   updateStudentMenu();
   // Restore Admin status from the verified Firebase session after refresh/reopen.
-  onlineAdmin=!!(user && (user.email||'').toLowerCase()===ADMIN_EMAIL);
+  onlineAdmin=!!(user && isAdminEmail(user.email));
   if(onlineAdmin) offlineAdmin=false;
   if(typeof updateAdminMenu==="function") updateAdminMenu();
   if(user){
@@ -791,7 +792,7 @@ let activeLiveTest=null, liveResultCache=[];
 function paintScreen(id){if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){id="home";}currentScreen=id;document.body.classList.toggle("topics-active",id==="topics");document.body.classList.toggle("auth-locked",id==="authGate");document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));$(id).classList.remove("hidden");document.body.classList.toggle("quiz-mode",id==="quiz");document.body.classList.toggle("result-mode",id==="result");const back=$("globalBackBtn");if(back)back.classList.toggle("hidden",id==="home"||id==="quiz");const navKey=(id==="home")?"home":(["subjectPicker","topics","testSettings","quiz"].includes(id)?"tests":(["result","history","historyReview"].includes(id)?"results":(id==="profilePanel"?"profile":"")));document.querySelectorAll(".bottom-nav [data-nav]").forEach(btn=>{const active=!!navKey&&btn.dataset.nav===navKey;btn.classList.toggle("active",active);if(active)btn.setAttribute("aria-current","page");else btn.removeAttribute("aria-current");});window.scrollTo({top:0,behavior:"instant"});}
 function show(id){if(!$(id))return;if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){alert("Admin Dashboard केवल अधिकृत Admin Account से खुलेगा।");id="home";}if(id==="home"){screenHistory=[];}else if(id!==currentScreen){screenHistory.push(currentScreen);}paintScreen(id);if(id==="topics")prefetchTopicLocks()}
 window.togglePasswordVisibility=(id,btn)=>{const el=$(id);if(!el)return;const visible=el.type==='password';el.type=visible?'text':'password';btn.textContent=visible?'Hide':'Show';btn.setAttribute('aria-pressed',String(visible));};
-window.updateAdminMenu=()=>{const active=!!(currentUser&&onlineAdmin&&(currentUser.email||"").toLowerCase()===ADMIN_EMAIL);$('adminLoginMenuItem')?.classList.toggle('hidden',active);$('adminDashboardMenuItem')?.classList.toggle('hidden',!active);$('adminLogoutMenuItem')?.classList.toggle('hidden',!active);};window.updateAdminMenu();
+window.updateAdminMenu=()=>{const active=!!(currentUser&&onlineAdmin&&isAdminEmail(currentUser.email));$('adminLoginMenuItem')?.classList.toggle('hidden',active);$('adminDashboardMenuItem')?.classList.toggle('hidden',!active);$('adminLogoutMenuItem')?.classList.toggle('hidden',!active);};window.updateAdminMenu();
 window.show=show;
 // Safety fallback: if Firebase cannot initialize on this device, reveal Login
 // instead of leaving the startup screen stuck forever.
@@ -1324,21 +1325,21 @@ window.adminSignIn=async()=>{
  const email=$("adminEmail").value.trim().toLowerCase();
  const password=$("adminPassword").value;
  const msg=$("loginMsg");
- if(email!==ADMIN_EMAIL){msg.textContent="इस Email को Admin access की अनुमति नहीं है।";return;}
+ if(!isAdminEmail(email)){msg.textContent="इस Email को Admin access की अनुमति नहीं है।";return;}
  if(!password){msg.textContent="Admin Firebase Password भरें।";return;}
  if(!auth||!cloudFns||!online()){msg.textContent="Admin Login के लिए Internet और Firebase connection जरूरी है।";return;}
  adminLoginPending=true;msg.textContent="Firebase Login हो रहा है…";
  try{
   const cred=await cloudFns.signInWithEmailAndPassword(auth,email,password);
   currentUser=cred.user;
-  if((cred.user.email||"").toLowerCase()!==ADMIN_EMAIL){await cloudFns.signOut(auth);msg.textContent="इस अकाउंट को Admin access की अनुमति नहीं है।";return;}
-  onlineAdmin=true;offlineAdmin=false;updateAdminMenu();$("adminWho").textContent=cred.user.email||ADMIN_EMAIL;
+  if(!isAdminEmail(cred.user.email)){await cloudFns.signOut(auth);msg.textContent="इस अकाउंट को Admin access की अनुमति नहीं है।";return;}
+  onlineAdmin=true;offlineAdmin=false;updateAdminMenu();$("adminWho").textContent=cred.user.email||"Admin";
   show("admin");renderAdminQuestions();refreshLiveTopicOptions();await pullCloud();await Promise.all([loadAdminLiveTests(),loadTestLockManager()]);msg.textContent="Online Admin Login सफल। Dashboard खुल गया है।";
  }catch(e){onlineAdmin=false;msg.textContent=adminLoginErrorMessage(e);}
  finally{adminLoginPending=false;}
 };
 window.adminSignOut=async()=>{offlineAdmin=false;onlineAdmin=false;updateAdminMenu();if(auth&&currentUser&&cloudFns){try{await cloudFns.signOut(auth)}catch(e){console.warn(e)}}show("home");};
-function requireAdmin(){if(!(currentUser&&onlineAdmin&&(currentUser.email||"").toLowerCase()===ADMIN_EMAIL)){alert("केवल अधिकृत Admin Email से Login करने पर प्रश्नों में बदलाव किया जा सकता है।");return false}return true}
+function requireAdmin(){if(!(currentUser&&onlineAdmin&&isAdminEmail(currentUser.email))){alert("केवल अधिकृत Admin Email से Login करने पर प्रश्नों में बदलाव किया जा सकता है।");return false}return true}
 const selectedQuestionIds=new Set();
 const ADMIN_HISTORY_KEY="iticopa_admin_history_v1";
 function readAdminHistory(){try{return JSON.parse(localStorage.getItem(ADMIN_HISTORY_KEY)||"[]")}catch(e){return []}}
@@ -1613,7 +1614,7 @@ window.menuAction=async action=>{const m=$("moreMenu");m.classList.add('hidden')
   else show('adminLogin');
  }
  else if(action==='admin'){
-  if(onlineAdmin && currentUser && (currentUser.email||'').toLowerCase()===ADMIN_EMAIL){show('admin');renderAdminQuestions();refreshLiveTopicOptions();pullCloud();loadAdminLiveTests();loadTestLockManager();}
+  if(onlineAdmin && currentUser && isAdminEmail(currentUser.email)){show('admin');renderAdminQuestions();refreshLiveTopicOptions();pullCloud();loadAdminLiveTests();loadTestLockManager();}
   else show('adminLogin');
  }
  else if(action==='history')showHistory();
