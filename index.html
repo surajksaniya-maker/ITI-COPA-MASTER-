@@ -7,15 +7,16 @@
 <meta name="application-name" content="ITI MASTER">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#123b70">
+<meta name="theme-color" content="#0b2f99">
 <title>ITI MASTER</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
+html{background:#0b2f99}
 :root{--navy:#12345a;--blue:#1769aa;--bg:#f3f6fb;--card:#fff;--text:#172334;--muted:#64748b;--green:#16834a;--red:#c0392b}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--text)}
 header{background:linear-gradient(135deg,#102b4c,#1769aa);color:#fff;padding:20px 16px}
@@ -657,10 +658,16 @@ body.dark-theme .res-dist-head{color:#edf2ff}
 </style>
 <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body>
-<div id="authBootScreen" role="status" aria-live="polite" style="position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#f4f7fc;color:#203b70;font-family:inherit">
- <div style="font-size:23px;font-weight:900;letter-spacing:.3px">ITI MASTER</div>
- <div style="font-size:13px;font-weight:650;color:#64748b">आपका अकाउंट लोड हो रहा है…</div>
- <div style="width:30px;height:30px;border:3px solid #d8e3f5;border-top-color:#2865bd;border-radius:50%;animation:authBootSpin .8s linear infinite"></div>
+<div id="authBootScreen" role="status" aria-live="polite" style="position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:radial-gradient(circle at 50% 34%,#1a5ae8 0%,#0b2f99 54%,#071b61 100%);color:#ffffff;font-family:inherit;padding:24px;text-align:center">
+ <div style="width:94px;height:94px;border-radius:26px;background:linear-gradient(155deg,#1249d6,#0a2c8a);border:2px solid rgba(255,255,255,.26);box-shadow:0 18px 42px rgba(4,14,56,.52),0 0 0 8px rgba(245,184,0,.14);display:grid;place-items:center;position:relative">
+  <span style="font-size:44px;line-height:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))" aria-hidden="true">🎓</span>
+  <span style="position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#f5b800,#ffd54f);color:#091f62;font-size:10px;font-weight:900;letter-spacing:.9px;padding:3px 10px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.28);white-space:nowrap">ITI MASTER</span>
+ </div>
+ <div style="margin-top:6px">
+  <div style="font-size:24px;font-weight:900;letter-spacing:.6px;color:#ffffff">ITI MASTER</div>
+  <div style="font-size:12.5px;font-weight:650;color:#cfe0ff;margin-top:3px">Smart MCQ &amp; CBT Learning Platform</div>
+ </div>
+ <div style="width:28px;height:28px;border:3px solid rgba(255,255,255,.24);border-top-color:#f5b800;border-radius:50%;animation:authBootSpin .75s linear infinite;margin-top:4px"></div>
 </div>
 <style>@keyframes authBootSpin{to{transform:rotate(360deg)}}</style>
 <section id="inAppChangePasswordModal" role="dialog" aria-modal="true" aria-labelledby="cpTitle" style="display:none;position:fixed;inset:0;z-index:6500;align-items:center;justify-content:center;padding:18px;background:#0f172acc;overflow:auto;font-family:Arial,'Noto Sans Devanagari',sans-serif">
@@ -710,6 +717,47 @@ body.dark-theme .res-dist-head{color:#edf2ff}
    <button type="button" class="secondary" style="flex:0 0 auto;min-height:38px;padding:6px 12px" onclick="closeLiveLeaderboardModal()">✕</button>
   </div>
   <div id="lbmBody"></div>
+ </div>
+</section>
+<section id="supportModal" role="dialog" aria-modal="true" aria-labelledby="supTitle" class="sup-modal-backdrop" style="display:none">
+ <div class="sup-modal-card">
+  <div class="sup-modal-head">
+   <div>
+    <h2 id="supTitle">🛟 Help &amp; Support</h2>
+    <p>सहायता माँगें या ऐप Glitch की शिकायत सीधे Main Admin को भेजें</p>
+   </div>
+   <button type="button" class="secondary sup-close-btn" onclick="closeSupportModal()" aria-label="Close">✕</button>
+  </div>
+  <details class="sup-faq">
+   <summary>💡 सामान्य सवाल (Quick Help)</summary>
+   <ul>
+    <li><b>Live Test नहीं दिख रहा?</b> Student Profile → Edit में जाकर सही Trade और Batch/Year सेव करें।</li>
+    <li><b>Data Cloud पर सेव नहीं हो रहा?</b> Admin को Firebase Console में Firestore Rules पब्लिश करनी होंगी।</li>
+    <li><b>Password भूल गए?</b> Login स्क्रीन पर <i>Forgot Password?</i> से ईमेल रिसेट लिंक लें।</li>
+   </ul>
+  </details>
+  <div class="sup-form">
+   <label for="supType">समस्या का प्रकार / Category <span class="req">*</span></label>
+   <select id="supType">
+    <option value="App Glitch / Bug">🐞 App Glitch / Technical Bug</option>
+    <option value="Question / Answer Error">❓ Question या Answer में गलती</option>
+    <option value="Live Test / Score Issue">🔴 Live Test / Rank / Score समस्या</option>
+    <option value="Account / Login / Profile Help">👤 Account, Login या Profile सहायता</option>
+    <option value="Suggestion / Other">💡 सुझाव / अन्य सहायता</option>
+   </select>
+   <label for="supPhone">Mobile Number (संपर्क हेतु)</label>
+   <input id="supPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंकों का Mobile Number">
+   <label for="supSubject">संक्षिप्त शीर्षक / Subject <span class="req">*</span></label>
+   <input id="supSubject" maxlength="90" placeholder="जैसे: Profile cloud save नहीं हो रही / Quiz glitch">
+   <label for="supMessage">पूरी समस्या लिखें / Details <span class="req">*</span></label>
+   <textarea id="supMessage" maxlength="1200" rows="4" placeholder="कृपया बताएं किस स्क्रीन पर क्या दिक्कत आ रही है ताकि Main Admin तुरंत समाधान कर सकें..."></textarea>
+   <div id="supSenderMeta" class="sup-sender-meta"></div>
+   <p id="supStatus" class="sup-status" role="status"></p>
+   <button id="supSubmitBtn" type="button" onclick="submitSupportTicket()" style="width:100%">📨 सीधे Main Admin को भेजें</button>
+   <div id="supMailtoBar" class="hidden" style="margin-top:8px">
+    <a id="supMailtoLink" class="btn secondary" href="mailto:surajksaniya@gmail.com,pmaheshwari148@gmail.com" style="display:flex;justify-content:center;align-items:center;text-decoration:none;width:100%">✉️ Email App (Gmail) से भी भेजें</a>
+   </div>
+  </div>
  </div>
 </section>
 <section id="customPasswordResetPage" aria-labelledby="resetPageTitle" style="display:none;position:fixed;inset:0;z-index:6000;align-items:center;justify-content:center;padding:20px;background:linear-gradient(145deg,#101f3d,#3157d5);font-family:Arial,'Noto Sans Devanagari',sans-serif;overflow:auto">
@@ -819,6 +867,8 @@ body.dark-theme .res-dist-head{color:#edf2ff}
     <div><label for="signupInstitute">ITI / Institute Name <span class="req">*</span></label><input id="signupInstitute" autocomplete="organization" maxlength="80" placeholder="जैसे Govt ITI Sitamau"></div>
     <div><label for="signupRoll">Roll / Reg. No. <span class="req">*</span></label><input id="signupRoll" maxlength="30" placeholder="जैसे 25010042"></div>
    </div>
+   <label for="signupPhone">Mobile Number <span class="req">*</span></label>
+   <input id="signupPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10 अंकों का Mobile Number (जैसे 9876543210)">
   </div>
   <datalist id="itiTradeList"><option value="COPA"></option><option value="Electrician"></option><option value="Fitter"></option><option value="Welder"></option><option value="Turner"></option><option value="Mechanic Diesel"></option></datalist>
   <datalist id="itiBatchList"><option value="2024-25"></option><option value="2025-26"></option><option value="2026-27"></option><option value="2024"></option><option value="2025"></option><option value="2026"></option><option value="1st Year"></option><option value="2nd Year"></option><option value="Batch A"></option><option value="Batch B"></option></datalist>
@@ -925,7 +975,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
 <section id="admin" class="screen hidden">
  <div class="card">
   <div class="admin-hero"><div class="topline"><div><h2>⚙️ ITI MASTER</h2><p id="adminPanelSub">ADMIN CONTROL PANEL</p></div></div><span id="adminPanelRole" hidden>● MAIN ADMIN</span></div>
-  <div class="adm-tabs" id="admTabs" role="tablist" aria-label="Admin sections"><button type="button" class="adm-tab" role="tab" id="admTab-dash" aria-selected="true" onclick="admTab('dash')">📊 Dashboard</button><button type="button" class="adm-tab hidden" role="tab" id="admTab-subadmin" aria-selected="false" onclick="admTab('subadmin')">👥 Sub Admin</button><button type="button" class="adm-tab" role="tab" id="admTab-live" aria-selected="false" onclick="admTab('live')">🔴 Live Tests</button><button type="button" class="adm-tab" role="tab" id="admTab-locks" aria-selected="false" onclick="admTab('locks')">🔒 Locks</button><button type="button" class="adm-tab" role="tab" id="admTab-ques" aria-selected="false" onclick="admTab('ques')">📚 Questions</button><button type="button" class="adm-tab" role="tab" id="admTab-results" aria-selected="false" onclick="admTab('results')">🏆 Results</button><button type="button" class="adm-tab" role="tab" id="admTab-settings" aria-selected="false" onclick="admTab('settings')">🛡️ Settings</button></div>
+  <div class="adm-tabs" id="admTabs" role="tablist" aria-label="Admin sections"><button type="button" class="adm-tab" role="tab" id="admTab-dash" aria-selected="true" onclick="admTab('dash')">📊 Dashboard</button><button type="button" class="adm-tab hidden" role="tab" id="admTab-subadmin" aria-selected="false" onclick="admTab('subadmin')">👥 Sub Admin</button><button type="button" class="adm-tab" role="tab" id="admTab-live" aria-selected="false" onclick="admTab('live')">🔴 Live Tests</button><button type="button" class="adm-tab" role="tab" id="admTab-locks" aria-selected="false" onclick="admTab('locks')">🔒 Locks</button><button type="button" class="adm-tab" role="tab" id="admTab-ques" aria-selected="false" onclick="admTab('ques')">📚 Questions</button><button type="button" class="adm-tab" role="tab" id="admTab-results" aria-selected="false" onclick="admTab('results')">🏆 Results</button><button type="button" class="adm-tab hidden" role="tab" id="admTab-support" aria-selected="false" onclick="admTab('support')">🛟 Support</button><button type="button" class="adm-tab" role="tab" id="admTab-settings" aria-selected="false" onclick="admTab('settings')">🛡️ Settings</button></div>
   <p id="adminMsg" class="muted adm-status" role="status"></p>
   <div class="adm-pane on" id="admPane-dash" role="tabpanel">
  <h3 class="adm-h">📊 Overview</h3><div class="admin-stats"><div class="admin-stat"><b id="totalQ">0</b><span>Total Questions</span></div><div class="admin-stat"><b id="adminSubjectCount">0</b><span>Subjects</span></div><div class="admin-stat"><b id="adminTopicCount">0</b><span>Topics / Chapters</span></div><div class="admin-stat"><b id="admStatLive">–</b><span>Live Tests</span></div><div class="admin-stat"><b id="admStatPub">–</b><span>Published</span></div><div class="admin-stat"><b id="admStatNow">–</b><span>Live Now</span></div></div>  <p class="muted small">Logged in as: <b id="adminWho">-</b></p>
@@ -1090,6 +1140,13 @@ body.dark-theme .res-dist-head{color:#edf2ff}
   </div>
  <div class="admin-subcard"><h3 class="admin-section-title">👤 Account</h3><p class="admin-hint">Admin Account से बाहर निकलने के लिए Logout करें।</p><button type="button" class="danger" onclick="adminSignOut()">↪ Admin Logout</button></div>
 </div>
+  <div class="adm-pane" id="admPane-support" role="tabpanel">
+   <div class="admin-subcard">
+    <div class="adm-sec-head"><h3 class="adm-h" style="margin:0">🛟 Student Support &amp; Glitch Inbox</h3><button type="button" class="secondary" onclick="loadAdminSupportTickets()">↻ Refresh</button></div>
+    <p class="admin-hint" style="margin-top:6px">विद्यार्थियों द्वारा भेजी गई शिकायतें Main Admin Email (<b>surajksaniya@gmail.com</b>, <b>pmaheshwari148@gmail.com</b>) और यहाँ दोनों जगह दिखती हैं।</p>
+    <div id="adminSupportList"><p class="muted">लोड हो रहा है...</p></div>
+   </div>
+  </div>
  </div>
 </section>
 <section id="profilePanel" class="screen hidden"><div class="profile-page">
@@ -1120,7 +1177,8 @@ body.dark-theme .res-dist-head{color:#edf2ff}
    <button type="button" class="profile-inline-edit-btn" onclick="openProfileEdit(true)">✏️ Edit</button>
   </div>
   <div class="profile-details-grid">
-   <div class="profile-detail-box"><small>Full Name</small><b id="profValName">-</b></div>
+   <div class="profile-detail-box full"><small>Full Name</small><b id="profValName">-</b></div>
+   <div class="profile-detail-box"><small>Mobile Number</small><b id="profValPhone">-</b></div>
    <div class="profile-detail-box"><small>Roll / Reg. No.</small><b id="profValRoll">-</b></div>
    <div class="profile-detail-box"><small>Trade / Course</small><b id="profValTrade">-</b></div>
    <div class="profile-detail-box"><small>Batch / Year</small><b id="profValBatch">-</b></div>
@@ -1175,13 +1233,17 @@ body.dark-theme .res-dist-head{color:#edf2ff}
     <label for="studentBatch">अपना Batch / Year लिखें <span class="req">*</span></label>
     <input id="studentBatch" list="itiBatchList" maxlength="30" placeholder="जैसे 2023-25">
    </div>
-   <div class="pf-field">
+   <div class="pf-field full">
     <label for="studentInstitute">ITI / Institute Name <span class="req">*</span></label>
     <input id="studentInstitute" autocomplete="organization" maxlength="80" placeholder="जैसे Govt ITI Sitamau">
    </div>
    <div class="pf-field">
     <label for="studentRoll">Roll / Reg. No. <span class="req">*</span></label>
     <input id="studentRoll" maxlength="30" placeholder="जैसे 25010042">
+   </div>
+   <div class="pf-field">
+    <label for="studentPhone">Mobile Number <span class="req">*</span></label>
+    <input id="studentPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10 अंकों का Number">
    </div>
    <div class="pf-field full">
     <label for="profileEmailField">Email Address</label>
@@ -1199,6 +1261,11 @@ body.dark-theme .res-dist-head{color:#edf2ff}
   <div class="profile-card-heading"><div><h3>Account Security</h3><p>अपने अकाउंट को सुरक्षित रखें</p></div><span>🔐</span></div>
   <button type="button" class="profile-action-row" onclick="openInAppChangePassword()"><span>🔒</span><span><b>Change Password (ऐप में ही)</b><small>पुराना Password डालकर नया Password सेट करें</small></span><i>›</i></button>
   <button type="button" class="profile-action-row" onclick="profileChangePassword()"><span>🔑</span><span><b>Forgot Password? Reset Link</b><small>Registered email पर Password reset link भेजें</small></span><i>›</i></button>
+ </div>
+
+ <div class="profile-panel-card">
+  <div class="profile-card-heading"><div><h3>Help &amp; Support</h3><p>किसी Glitch या समस्या की शिकायत सीधे Main Admin को भेजें</p></div><span>🛟</span></div>
+  <button type="button" class="profile-action-row" onclick="openSupportModal()"><span>📩</span><span><b>Report Glitch / Ask for Help</b><small>सीधे Main Admin के Email पर संदेश भेजें</small></span><i>›</i></button>
  </div>
 
  <button type="button" class="profile-logout-btn" onclick="profileLogout()">↪ &nbsp; Logout</button>
@@ -1282,7 +1349,7 @@ async function resolveAdminAccess(user){
   currentAdminRole="sub_admin";currentAdminPermissions=role.permissions||{};currentAdminName=String(role.displayName||user.displayName||"").trim();return true;
  }catch(e){console.warn("Sub Admin role check failed",e);return false;}
 }
-function hasAdminPermission(key){if(key==="subadmin")return isMainAdmin();return offlineAdmin||isMainAdmin()||(currentAdminRole==="sub_admin"&&currentAdminPermissions[key]===true);}
+function hasAdminPermission(key){if(key==="subadmin"||key==="support")return isMainAdmin();return offlineAdmin||isMainAdmin()||(currentAdminRole==="sub_admin"&&currentAdminPermissions[key]===true);}
 function activeAdminPermission(){const active=document.querySelector(".adm-pane.on");return active?.id?.replace("admPane-","")||"dash";}
 /* ===== Live Test Ownership (Main Admin = sab, Sub Admin = sirf apne banaye tests) ===== */
 function isSubAdmin(){return currentAdminRole==="sub_admin";}
@@ -1456,8 +1523,8 @@ function clearSharedLegacyAccountKeys(){
  }catch(e){}
 }
 function getAccountProfile(uid=activeUid()){
- if(!uid)return{name:"",institute:"",trade:"",batch:"",roll:""};
- try{const v=JSON.parse(localStorage.getItem(scopedKey("iticopa_profile_v1",uid))||"null");return v&&typeof v==="object"?{name:String(v.name||""),institute:String(v.institute||""),trade:String(v.trade||""),batch:String(v.batch||""),roll:String(v.roll||"")}:{name:"",institute:"",trade:"",batch:"",roll:""}}catch(e){return{name:"",institute:"",trade:"",batch:"",roll:""}}
+ if(!uid)return{name:"",institute:"",trade:"",batch:"",roll:"",phone:""};
+ try{const v=JSON.parse(localStorage.getItem(scopedKey("iticopa_profile_v1",uid))||"null");return v&&typeof v==="object"?{name:String(v.name||""),institute:String(v.institute||""),trade:String(v.trade||""),batch:String(v.batch||""),roll:String(v.roll||""),phone:String(v.phone||"")}:{name:"",institute:"",trade:"",batch:"",roll:"",phone:""}}catch(e){return{name:"",institute:"",trade:"",batch:"",roll:"",phone:""}}
 }
 function setAccountProfile(patch,uid=activeUid()){
  if(!uid)return;
@@ -1516,7 +1583,7 @@ function resetAccountScopedUI(){
  clearInterval(timerId);timerId=null;
  activeLiveTest=null;liveResultCache=[];activeAnswerVault.clear();
  quiz=[];answers={};index=0;finished=false;finalResult=null;
- ["studentName","studentInstitute","studentTrade","studentBatch","studentRoll"].forEach(id=>{const el=$(id);if(el)el.value=""});
+ ["studentName","studentInstitute","studentTrade","studentBatch","studentRoll","studentPhone"].forEach(id=>{const el=$(id);if(el)el.value=""});
  ["profileMsg","authMessage","loginMsg","adminMsg"].forEach(id=>{const el=$(id);if(el)el.textContent=""});
  if($("historyList"))$("historyList").innerHTML="";
  if($("historySummary"))$("historySummary").innerHTML="";
@@ -1777,7 +1844,7 @@ window.toggleServerSecurityMode=enabled=>{
  if(m)m.textContent=enabled?"☁️ Cloud Functions Mode ऑन हो गया है। सुनिश्चित करें कि नीचे दिए Functions deploy हैं।":"Standard Firestore Mode सक्रिय है (तुरंत काम करता है)।";
 };
 const SECURITY_BLUEPRINTS={
- rules:`rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    function isSignedIn() { return request.auth != null; }\n    function isMainAdmin() {\n      return isSignedIn() && request.auth.token.email in ["surajksaniya@gmail.com","pmaheshwari148@gmail.com"];\n    }\n    function isActiveSubAdmin() {\n      return isSignedIn() && exists(/databases/$(database)/documents/admin_roles/$(request.auth.uid))\n        && get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.status == "active";\n    }\n    function isAdmin() { return isMainAdmin() || isActiveSubAdmin(); }\n\n    match /users/{uid} {\n      allow read, write: if isSignedIn() && (request.auth.uid == uid || isAdmin());\n      match /testHistory/{id} { allow read, write: if isSignedIn() && request.auth.uid == uid; }\n    }\n    match /admin_roles/{uid} { allow read: if isSignedIn() && (request.auth.uid == uid || isMainAdmin()); allow write: if isMainAdmin(); }\n    match /admin_activity/{id} { allow read, write: if isMainAdmin(); }\n    match /questions/{id} { allow read: if isSignedIn(); allow write: if isAdmin(); }\n    match /topicLocks/{id} { allow read: if isSignedIn(); allow write: if isAdmin(); }\n\n    match /liveTests/{testId} {\n      allow read: if isSignedIn();\n      allow write: if isAdmin();\n      match /questions/{qId} {\n        // Server-side mode: block direct client read if Cloud Function startLiveTestSecure is deployed\n        allow read: if isAdmin() || resource.data.serverOnly != true;\n        allow write: if isAdmin();\n      }\n      match /results/{uid} {\n        allow read: if isSignedIn();\n        allow create, update: if isAdmin() || (isSignedIn() && request.auth.uid == uid);\n        allow delete: if isAdmin();\n      }\n    }\n  }\n}`,
+ rules:`rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    function isSignedIn() { return request.auth != null; }\n    function isMainAdmin() {\n      return isSignedIn() && request.auth.token.email in ["surajksaniya@gmail.com","pmaheshwari148@gmail.com"];\n    }\n    function isActiveSubAdmin() {\n      return isSignedIn() && exists(/databases/$(database)/documents/admin_roles/$(request.auth.uid))\n        && get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.status == "active";\n    }\n    function isAdmin() { return isMainAdmin() || isActiveSubAdmin(); }\n\n    match /users/{uid} {\n      allow read, write: if isSignedIn() && (request.auth.uid == uid || isAdmin());\n      match /testHistory/{id} { allow read, write: if isSignedIn() && request.auth.uid == uid; }\n    }\n    match /supportTickets/{id} {\n      allow create: if isSignedIn() && request.resource.data.uid == request.auth.uid;\n      allow read: if isSignedIn() && (resource.data.uid == request.auth.uid || isMainAdmin());\n      allow update, delete: if isMainAdmin();\n    }\n    match /admin_roles/{uid} { allow read: if isSignedIn() && (request.auth.uid == uid || isMainAdmin()); allow write: if isMainAdmin(); }\n    match /admin_activity/{id} { allow read, write: if isMainAdmin(); }\n    match /questions/{id} { allow read: if isSignedIn(); allow write: if isAdmin(); }\n    match /topicLocks/{id} { allow read: if isSignedIn(); allow write: if isAdmin(); }\n\n    match /liveTests/{testId} {\n      allow read: if isSignedIn();\n      allow write: if isAdmin();\n      match /questions/{qId} {\n        allow read: if isAdmin() || resource.data.serverOnly != true;\n        allow write: if isAdmin();\n      }\n      match /results/{uid} {\n        allow read: if isSignedIn();\n        allow create, update: if isAdmin() || (isSignedIn() && request.auth.uid == uid);\n        allow delete: if isAdmin();\n      }\n    }\n  }\n}`,
  functions:`const { onCall, HttpsError } = require("firebase-functions/v2/https");\nconst admin = require("firebase-admin");\nconst crypto = require("crypto");\nadmin.initializeApp();\nconst db = admin.firestore();\n\nexports.startLiveTestSecure = onCall(async (req) => {\n  if (!req.auth) throw new HttpsError("unauthenticated", "Login required");\n  const { testId, passcode } = req.data || {};\n  const testRef = db.collection("liveTests").doc(String(testId));\n  const snap = await testRef.get();\n  if (!snap.exists) throw new HttpsError("not-found", "Test not found");\n  const t = snap.data();\n  const now = Date.now();\n  if (!t.published || t.locked || now < t.startAt || now > t.endAt) {\n    throw new HttpsError("failed-precondition", "Test unavailable");\n  }\n  const resSnap = await testRef.collection("results").doc(req.auth.uid).get();\n  if (resSnap.exists) throw new HttpsError("already-exists", "Already attempted");\n  if (t.passcodeProtected && t.passcodeHash) {\n    const raw = String(t.passcodeSalt || "") + ":" + String(passcode || "").trim();\n    const hash = crypto.createHash("sha256").update(raw).digest("hex");\n    if (hash !== t.passcodeHash) throw new HttpsError("permission-denied", "Invalid passcode");\n  }\n  const qsSnap = await testRef.collection("questions").get();\n  const safeQuestions = qsSnap.docs.map((d) => {\n    const q = d.data();\n    return { id: d.id, question: q.question, options: q.options, imageUrl: q.imageUrl || "", topic: q.topic || "" };\n  });\n  return { questions: safeQuestions };\n});\n\nexports.submitLiveTestSecure = onCall(async (req) => {\n  if (!req.auth) throw new HttpsError("unauthenticated", "Login required");\n  const { testId, answers, tabSwitchCount, autoSubmittedReason } = req.data || {};\n  const testRef = db.collection("liveTests").doc(String(testId));\n  const qsSnap = await testRef.collection("questions").get();\n  const qMap = new Map(qsSnap.docs.map((d) => [d.id, d.data()]));\n  let correct = 0, wrong = 0, unanswered = 0;\n  const reviewItems = (answers || []).map((a) => {\n    const q = qMap.get(a.id);\n    if (!q) return null;\n    const corr = Number(q.correct);\n    const sel = a.selected === null || a.selected === undefined ? null : (Array.isArray(a.optionMap) ? a.optionMap[a.selected] : Number(a.selected));\n    if (sel === null) unanswered++; else if (sel === corr) correct++; else wrong++;\n    return { question: q.question, options: q.options, correct: corr, selected: sel, explanation: q.explanation || "", imageUrl: q.imageUrl || "", topic: q.topic || "" };\n  }).filter(Boolean);\n  const total = reviewItems.length, score = correct * 2, maxScore = total * 2;\n  return { correct, wrong, unanswered, score, maxScore, pct: maxScore ? score / maxScore * 100 : 0, accuracy: total ? Math.round(correct / total * 100) : 0, reviewItems, tabSwitchCount: Number(tabSwitchCount) || 0, autoSubmittedReason: String(autoSubmittedReason || "") };\n});`
 };
 window.copySecurityTemplate=async kind=>{
@@ -2257,6 +2324,12 @@ window.openHistoryTest=(historyIndex)=>{
 let studentAuthMode="login";
 window.toggleOtherInput=(selId,wrapId)=>{const s=$(selId),w=$(wrapId);if(w&&s)w.classList.toggle("hidden",s.value!=="__other__");};
 window.setAuthMode=(mode)=>{studentAuthMode=mode==="signup"?"signup":"login";$('loginTab').classList.toggle('active',studentAuthMode==='login');$('signupTab').classList.toggle('active',studentAuthMode==='signup');$('signupNameWrap').classList.toggle('hidden',studentAuthMode!=='signup');$('authConfirmWrap').classList.toggle('hidden',studentAuthMode!=='signup');toggleOtherInput('signupTrade','signupTradeOtherWrap');toggleOtherInput('signupBatch','signupBatchOtherWrap');$('authSubmit').textContent=studentAuthMode==='signup'?'Create Account':'Login';$('authPassword').autocomplete=studentAuthMode==='signup'?'new-password':'current-password';$('authMessage').textContent='';};
+function normalizePhone10(raw){
+ let d=String(raw||"").replace(/\D/g,"");
+ if(d.length===12&&d.startsWith("91"))d=d.slice(2);
+ if(d.length===11&&d.startsWith("0"))d=d.slice(1);
+ return d;
+}
 window.submitStudentAuth=async()=>{
  const email=$('authEmail').value.trim().toLowerCase(),password=$('authPassword').value;
  const msg=$('authMessage');msg.textContent='';
@@ -2272,16 +2345,18 @@ window.submitStudentAuth=async()=>{
    const batch=(rawBatch==='__other__'?($('signupBatchOther')?.value||'').trim():rawBatch).slice(0,30);
    const institute=($('signupInstitute')?.value||'').trim().slice(0,80);
    const roll=($('signupRoll')?.value||'').trim().slice(0,30);
+   const phone=normalizePhone10($('signupPhone')?.value||'');
    if(!name){msg.textContent='अपना पूरा नाम लिखें।';$('signupName')?.focus();return;}
    if(!trade){msg.textContent='अपना Trade / Course चुनें या लिखें।';$('signupTrade')?.focus();return;}
    if(!batch){msg.textContent='अपना Batch / Year चुनें या लिखें।';$('signupBatch')?.focus();return;}
    if(!institute){msg.textContent='अपना ITI / Institute Name लिखें।';$('signupInstitute')?.focus();return;}
    if(!roll){msg.textContent='अपना Roll / Registration Number लिखें।';$('signupRoll')?.focus();return;}
+   if(!/^\d{10}$/.test(phone)){msg.textContent='सही 10 अंकों का Mobile Number लिखें।';$('signupPhone')?.focus();return;}
    if(password!==$('authConfirm').value){msg.textContent='दोनों Password एक जैसे नहीं हैं।';$('authConfirm')?.focus();return;}
    const cred=await cloudFns.createUserWithEmailAndPassword(auth,email,password);
    await cloudFns.updateProfile(cred.user,{displayName:name});
-   setAccountProfile({name,institute,trade,batch,roll},cred.user.uid);
-   await cloudFns.setDoc(cloudFns.doc(db,'users',cred.user.uid),{name,email,institute,trade,batch,roll,createdAt:cloudFns.serverTimestamp(),updatedAt:cloudFns.serverTimestamp()});
+   setAccountProfile({name,institute,trade,batch,roll,phone},cred.user.uid);
+   await cloudFns.setDoc(cloudFns.doc(db,'users',cred.user.uid),{name,email,phone,institute,trade,batch,roll,createdAt:cloudFns.serverTimestamp(),updatedAt:cloudFns.serverTimestamp()},{merge:true}).catch(e=>console.warn('Cloud profile init failed',e));
    renderHomePersonalization();
    msg.textContent='Account बन गया।';
   }else{await cloudFns.signInWithEmailAndPassword(auth,email,password);msg.textContent='Login सफल।';}
@@ -2330,7 +2405,7 @@ window.completeCustomEmailAction=async()=>{
  }
 };
 window.studentSignOut=async()=>{if(auth&&currentUser){await cloudFns.signOut(auth);}else{currentUser=null;resetAccountScopedUI();updateStudentMenu();show("authGate");}};
-async function loadStudentCloudProfile(){if(!currentUser||!db)return;const uid=currentUser.uid;try{const snap=await cloudFns.getDoc(cloudFns.doc(db,'users',uid));if(snap.exists()){const d=snap.data()||{};if(d.name&&!currentAdminName)currentAdminName=String(d.name).trim();setAccountProfile({name:d.name||currentUser.displayName||'',institute:d.institute||'',trade:d.trade||'',batch:d.batch||'',roll:d.roll||''},uid);if(d.streakCount!==undefined||d.streakLastDay!==undefined){const curSt=getAccountStreak(uid);if((Number(d.streakCount)||0)>=(curSt.count||0)||d.streakLastDay)setAccountStreak({count:Number(d.streakCount)||0,lastDay:String(d.streakLastDay||'')},uid);}if(d.xp!==undefined){const curXp=getAccountXP(uid);if((Number(d.xp)||0)>=(curXp.xp||0))setAccountXP({xp:Number(d.xp)||0,tests:Number(d.xpTests)||0,best:Number(d.xpBest)||0,maxStreak:Number(d.xpMaxStreak)||0,last:String(d.xpLast||'')},uid);}if($('studentName'))$('studentName').value=d.name||currentUser.displayName||'';if($('studentInstitute'))$('studentInstitute').value=d.institute||'';if($('studentRoll'))$('studentRoll').value=d.roll||'';if(window.syncProfileCombo){syncProfileCombo('studentTradeSelect','studentTrade','studentTradeOtherWrap',d.trade||'');syncProfileCombo('studentBatchSelect','studentBatch','studentBatchOtherWrap',d.batch||'');}else{if($('studentTrade'))$('studentTrade').value=d.trade||'';if($('studentBatch'))$('studentBatch').value=d.batch||'';}}else{setAccountProfile({name:currentUser.displayName||'',institute:'',trade:'',batch:'',roll:''},uid);if($('studentName'))$('studentName').value=currentUser.displayName||'';if(window.syncProfileCombo){syncProfileCombo('studentTradeSelect','studentTrade','studentTradeOtherWrap','');syncProfileCombo('studentBatchSelect','studentBatch','studentBatchOtherWrap','');}}renderHomePersonalization();}catch(e){console.warn('Profile read failed',e);}}
+async function loadStudentCloudProfile(){if(!currentUser||!db)return;const uid=currentUser.uid;try{const snap=await cloudFns.getDoc(cloudFns.doc(db,'users',uid));if(snap.exists()){const d=snap.data()||{};if(d.name&&!currentAdminName)currentAdminName=String(d.name).trim();const phone=String(d.phone||d.mobile||'').trim();setAccountProfile({name:d.name||currentUser.displayName||'',institute:d.institute||'',trade:d.trade||'',batch:d.batch||'',roll:d.roll||'',phone},uid);if(d.streakCount!==undefined||d.streakLastDay!==undefined){const curSt=getAccountStreak(uid);if((Number(d.streakCount)||0)>=(curSt.count||0)||d.streakLastDay)setAccountStreak({count:Number(d.streakCount)||0,lastDay:String(d.streakLastDay||'')},uid);}if(d.xp!==undefined){const curXp=getAccountXP(uid);if((Number(d.xp)||0)>=(curXp.xp||0))setAccountXP({xp:Number(d.xp)||0,tests:Number(d.xpTests)||0,best:Number(d.xpBest)||0,maxStreak:Number(d.xpMaxStreak)||0,last:String(d.xpLast||'')},uid);}if($('studentName'))$('studentName').value=d.name||currentUser.displayName||'';if($('studentInstitute'))$('studentInstitute').value=d.institute||'';if($('studentRoll'))$('studentRoll').value=d.roll||'';if($('studentPhone'))$('studentPhone').value=phone;if(window.syncProfileCombo){syncProfileCombo('studentTradeSelect','studentTrade','studentTradeOtherWrap',d.trade||'');syncProfileCombo('studentBatchSelect','studentBatch','studentBatchOtherWrap',d.batch||'');}else{if($('studentTrade'))$('studentTrade').value=d.trade||'';if($('studentBatch'))$('studentBatch').value=d.batch||'';}}else{setAccountProfile({name:currentUser.displayName||'',institute:'',trade:'',batch:'',roll:'',phone:''},uid);if($('studentName'))$('studentName').value=currentUser.displayName||'';if($('studentPhone'))$('studentPhone').value='';if(window.syncProfileCombo){syncProfileCombo('studentTradeSelect','studentTrade','studentTradeOtherWrap','');syncProfileCombo('studentBatchSelect','studentBatch','studentBatchOtherWrap','');}}renderHomePersonalization();}catch(e){console.warn('Profile read failed',e);}}
 function openOfflineAdmin(){const msg=$("loginMsg");if(msg)msg.textContent="Offline Admin Login बंद है। सुरक्षा के लिए Admin को Firebase Email और Password से Login करना होगा।";return false;}
 function adminLoginErrorMessage(e){
  const map={
@@ -2603,16 +2678,16 @@ window.duplicateLiveTest=async id=>{
 function admStateBadge(t){const n=Date.now(),st=Number(t.startAt)||0,en=Number(t.endAt)||0;return n<st?'<span class="adm-badge up">🟡 UPCOMING</span>':n>en?'<span class="adm-badge done">⚫ COMPLETED</span>':'<span class="adm-badge live">🟢 LIVE NOW</span>'}
 window.__liveStats=ts=>{const n=Date.now(),set=(i,v)=>{const e=$(i);if(e)e.textContent=v};set("admStatLive",ts.length);set("admStatPub",ts.filter(t=>t.published).length);set("admStatNow",ts.filter(t=>t.published&&!t.locked&&n>=Number(t.startAt)&&n<=Number(t.endAt)).length)};
 window.admTab=(name,silent)=>{
- if(name==="subadmin"&&!isMainAdmin()){if(!silent)alert("Sub Admin Management केवल Main Admin के लिए है।");return;}
+ if((name==="subadmin"||name==="support")&&!isMainAdmin()){if(!silent)alert("यह Section केवल Main Admin के लिए है।");return;}
  if(onlineAdmin&&!hasAdminPermission(name)){if(!silent)alert("इस Admin Section की Permission नहीं है।");return;}
- const ids=["dash","subadmin","live","locks","ques","results","settings"];if(!ids.includes(name))name="dash";
+ const ids=["dash","subadmin","live","locks","ques","results","support","settings"];if(!ids.includes(name))name="dash";
  ids.forEach(k=>{const p=$("admPane-"+k),b=$("admTab-"+k);if(p)p.classList.toggle("on",k===name);if(b){b.setAttribute("aria-selected",k===name?"true":"false");b.tabIndex=k===name?0:-1;if(k===name)b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}});
  try{sessionStorage.setItem("adm_tab",name)}catch(e){}
- if(!silent&&db&&cloudFns&&onlineAdmin&&currentUser){if((name==="live"||name==="results")&&(hasAdminPermission("live")||hasAdminPermission("results")))loadAdminLiveTests();if(name==="locks")loadTestLockManager();if(name==="subadmin"&&isMainAdmin())loadSubAdminManagement()}
+ if(!silent&&db&&cloudFns&&onlineAdmin&&currentUser){if((name==="live"||name==="results")&&(hasAdminPermission("live")||hasAdminPermission("results")))loadAdminLiveTests();if(name==="locks")loadTestLockManager();if(name==="subadmin"&&isMainAdmin())loadSubAdminManagement();if(name==="support"&&isMainAdmin())loadAdminSupportTickets();}
  if(!silent)window.scrollTo({top:0,behavior:"smooth"});
 };
 window.admGo=(tab,accId)=>{admTab(tab);if(accId){const a=$(accId);if(a){a.open=true;setTimeout(()=>a.scrollIntoView({behavior:"smooth",block:"start"}),120)}}};
-$("admTabs")?.addEventListener("keydown",e=>{const ids=["dash","subadmin","live","locks","ques","results","settings"].filter(k=>$("admTab-"+k)&&!$("admTab-"+k).classList.contains("hidden")),cur=ids.findIndex(k=>$("admTab-"+k).getAttribute("aria-selected")==="true");if(cur<0)return;let n=null;if(e.key==="ArrowRight")n=ids[(cur+1)%ids.length];else if(e.key==="ArrowLeft")n=ids[(cur+ids.length-1)%ids.length];if(n){admTab(n,true);$("admTab-"+n).focus()}});
+$("admTabs")?.addEventListener("keydown",e=>{const ids=["dash","subadmin","live","locks","ques","results","support","settings"].filter(k=>$("admTab-"+k)&&!$("admTab-"+k).classList.contains("hidden")),cur=ids.findIndex(k=>$("admTab-"+k).getAttribute("aria-selected")==="true");if(cur<0)return;let n=null;if(e.key==="ArrowRight")n=ids[(cur+1)%ids.length];else if(e.key==="ArrowLeft")n=ids[(cur+ids.length-1)%ids.length];if(n){admTab(n,true);$("admTab-"+n).focus()}});
 try{admTab(sessionStorage.getItem("adm_tab")||"dash",true)}catch(e){}
 
 
@@ -2648,7 +2723,7 @@ const SUBADMIN_PERMISSION_LABELS={dash:"Dashboard / Overview",live:"Live Tests �
 function applyAdminPermissions(){
  const apSub=$("adminPanelSub");if(apSub)apSub.textContent=currentAdminRole==="sub_admin"?"SUB ADMIN CONTROL PANEL":"ADMIN CONTROL PANEL";
  const apRole=$("adminPanelRole");if(apRole){apRole.hidden=false;apRole.textContent=currentAdminRole==="sub_admin"?"● SUB ADMIN":"● MAIN ADMIN";apRole.style.background=currentAdminRole==="sub_admin"?"#e0930f33":"#ffffff1c";apRole.style.borderColor=currentAdminRole==="sub_admin"?"#ffca6a7a":"#ffffff30"}
- const keys=["dash","subadmin","live","locks","ques","results","settings"];
+ const keys=["dash","subadmin","live","locks","ques","results","support","settings"];
  keys.forEach(k=>{
   const allowed=hasAdminPermission(k);
   const tab=$("admTab-"+k),pane=$("admPane-"+k);
@@ -3139,7 +3214,7 @@ window.menuAction=async action=>{const m=$("moreMenu");m.classList.add('hidden')
  else if(action==='backup')exportBackup();
  else if(action==='share'){const data={title:'ITI MASTER',text:'ITI MASTER - Online + Offline Learning & MCQ Test App',url:location.href};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText(data.text+' '+data.url);alert('App share text copied.')}else alert(data.text)}catch(err){if(err.name!=='AbortError')alert('Share सुविधा उपलब्ध नहीं है।')}}
  else if(action==='about')alert('ITI MASTER\nVersion 1.0\nOnline + Offline Learning & MCQ Test App\nITI Trade Theory और Employability Skills की तैयारी के लिए।');
- else if(action==='help')alert('Help & Support\n1. Home से Subject या Practice Test खोलें।\n2. Live Tests और Study Notes सीधे Bottom Nav या Menu से खोलें।\n3. Student Profile में अपना Trade और Batch सही सेट रखें।\n4. Results में अपनी पूरी Test History और Analytics देखें।');
+ else if(action==='help')openSupportModal();
 };
 window.syncProfileCombo=(selId,inpId,wrapId,val)=>{
  const sel=$(selId),inp=$(inpId),wrap=$(wrapId);
@@ -3184,6 +3259,7 @@ window.openProfileEdit=(open=true)=>{
   if($('studentName'))$('studentName').value=prof.name||currentUser?.displayName||'';
   if($('studentInstitute'))$('studentInstitute').value=prof.institute||'';
   if($('studentRoll'))$('studentRoll').value=prof.roll||'';
+  if($('studentPhone'))$('studentPhone').value=prof.phone||'';
   syncProfileCombo('studentTradeSelect','studentTrade','studentTradeOtherWrap',prof.trade||'');
   syncProfileCombo('studentBatchSelect','studentBatch','studentBatchOtherWrap',prof.batch||'');
   editCard?.scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -3199,6 +3275,7 @@ window.renderProfileDashboard=()=>{
  const trade=(prof.trade||'').trim();
  const batch=(prof.batch||'').trim();
  const roll=(prof.roll||'').trim();
+ const phone=(prof.phone||'').trim();
  const email=currentUser?.email||$('authEmail')?.value||'Not available';
  const init=(name.charAt(0)||'S').toUpperCase();
  const subMeta=[institute||'ITI MASTER Student',trade,batch,roll?'Roll: '+roll:''].filter(Boolean).join(' · ');
@@ -3208,6 +3285,7 @@ window.renderProfileDashboard=()=>{
  if($('profileDisplayInstitute'))$('profileDisplayInstitute').textContent=subMeta;
  if($('profileHeroMeta'))$('profileHeroMeta').textContent=trade&&batch?(trade+' · '+batch):(trade||batch||'ITI Student Account');
  if($('profValName'))$('profValName').textContent=name||'—';
+ if($('profValPhone'))$('profValPhone').textContent=phone||'Not set';
  if($('profValRoll'))$('profValRoll').textContent=roll||'Not set';
  if($('profValTrade'))$('profValTrade').textContent=trade||'Not set';
  if($('profValBatch'))$('profValBatch').textContent=batch||'Not set';
@@ -3217,6 +3295,7 @@ window.renderProfileDashboard=()=>{
  if($('studentName'))$('studentName').value=prof.name||currentUser?.displayName||'';
  if($('studentInstitute'))$('studentInstitute').value=institute;
  if($('studentRoll'))$('studentRoll').value=roll;
+ if($('studentPhone'))$('studentPhone').value=phone;
  syncProfileCombo('studentTradeSelect','studentTrade','studentTradeOtherWrap',trade);
  syncProfileCombo('studentBatchSelect','studentBatch','studentBatchOtherWrap',batch);
  if($('profileTotalTests'))$('profileTotalTests').textContent=h.length;
@@ -3262,7 +3341,121 @@ window.submitInAppChangePassword=async()=>{
  }
 };
 window.profileChangePassword=()=>{if(!currentUser?.email){alert('Password reset के लिए पहले Student Account में Login करें।');return;}if(!confirm(currentUser.email+' पर Password Reset Link भेजें?'))return;$('authEmail').value=currentUser.email;show('authGate');setAuthMode('login');resetStudentPassword();};
-window.profileSupport=kind=>{if(kind==='help')alert('Help & Support\n1. Home से Subject चुनें।\n2. Topic या Chapter चुनकर Test शुरू करें।\n3. Results में Test History खोलें।\n4. पुराने टेस्ट का Review केवल देखने के लिए है।');else if(kind==='report'){const issue=prompt('कृपया समस्या लिखें:');if(issue){const report='ITI MASTER Problem Report\n'+issue;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(report).then(()=>alert('आपकी समस्या का विवरण कॉपी हो गया है। इसे अपने Admin/Support संपर्क को भेजें।')).catch(()=>alert(report));else alert(report);}}else alert('ITI MASTER\nVersion 1.0\nUpgrade your level & learn from your mistakes.');};
+window.openSupportModal=()=>{
+ const m=$('supportModal');if(!m)return;
+ const prof=getAccountProfile();
+ if($('supPhone'))$('supPhone').value=prof.phone||'';
+ if($('supSubject'))$('supSubject').value='';
+ if($('supMessage'))$('supMessage').value='';
+ const st=$('supStatus');if(st){st.style.display='none';st.textContent='';}
+ const mb=$('supMailtoBar');if(mb)mb.classList.add('hidden');
+ const btn=$('supSubmitBtn');if(btn){btn.disabled=false;btn.textContent='📨 सीधे Main Admin को भेजें';}
+ const meta=$('supSenderMeta');
+ if(meta){
+  const nm=prof.name||currentUser?.displayName||'Guest Student';
+  const em=currentUser?.email||'No Email';
+  const tb=[prof.trade,prof.batch].filter(Boolean).join(' / ')||'No Trade/Batch';
+  meta.textContent=`Sender: ${nm} · ${em} · ${tb}`;
+ }
+ m.style.display='flex';
+};
+window.closeSupportModal=()=>{const m=$('supportModal');if(m)m.style.display='none';};
+window.submitSupportTicket=async()=>{
+ const type=($('supType')?.value||'App Glitch / Bug').trim();
+ const phone=normalizePhone10($('supPhone')?.value||'');
+ const subject=($('supSubject')?.value||'').trim().slice(0,90);
+ const message=($('supMessage')?.value||'').trim().slice(0,1200);
+ const st=$('supStatus'),btn=$('supSubmitBtn'),mb=$('supMailtoBar'),ml=$('supMailtoLink');
+ const showSt=(text,ok)=>{if(!st)return;st.style.display='block';st.textContent=text;st.className='sup-status '+(ok?'ok':'err');};
+ if(!subject){showSt('पहले समस्या का संक्षिप्त शीर्षक (Subject) लिखें।',false);$('supSubject')?.focus();return;}
+ if(message.length<8){showSt('कृपया समस्या कम-से-कम 8 अक्षरों में विस्तार से लिखें।',false);$('supMessage')?.focus();return;}
+ const prof=getAccountProfile();
+ const name=(prof.name||currentUser?.displayName||'Student').trim();
+ const email=(currentUser?.email||'Not logged in').trim();
+ const tradeBatch=[prof.trade,prof.batch].filter(Boolean).join(' / ')||'Not set';
+ const adminEmails=Array.from(ADMIN_EMAILS);
+ const bodyTxt=`Category: ${type}\nStudent: ${name}\nEmail: ${email}\nMobile: ${phone||prof.phone||'Not provided'}\nTrade / Batch: ${tradeBatch}\nInstitute: ${prof.institute||'Not set'}\nRoll No: ${prof.roll||'Not set'}\nScreen: ${currentScreen||'unknown'}\n\nMessage:\n${message}`;
+ const mailHref=`mailto:${encodeURIComponent(adminEmails.join(','))}?subject=${encodeURIComponent(`[ITI MASTER ${type}] ${subject}`)}&body=${encodeURIComponent(bodyTxt)}`;
+ if(ml)ml.href=mailHref;
+ if(btn){btn.disabled=true;btn.textContent='भेजा जा रहा है…';}
+ let savedCloud=false,sentEmail=false;
+ if(currentUser&&db&&cloudFns){
+  try{
+   await cloudFns.addDoc(cloudFns.collection(db,'supportTickets'),{
+    uid:currentUser.uid,name,email,phone:phone||prof.phone||'',trade:prof.trade||'',batch:prof.batch||'',institute:prof.institute||'',roll:prof.roll||'',
+    type,subject,message,screen:currentScreen||'',status:'open',createdAtMs:Date.now(),createdAt:cloudFns.serverTimestamp()
+   });
+   savedCloud=true;
+  }catch(e){console.warn('Support Firestore save skipped',e);}
+ }
+ try{
+  const res=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(adminEmails[0]),{
+   method:'POST',
+   headers:{'Content-Type':'application/json','Accept':'application/json'},
+   body:JSON.stringify({
+    _subject:`[ITI MASTER ${type}] ${subject}`,
+    _cc:adminEmails.slice(1).join(','),
+    _replyto:currentUser?.email||undefined,
+    _template:'table',
+    _captcha:'false',
+    Category:type,
+    Student_Name:name,
+    Student_Email:email,
+    Mobile_Number:phone||prof.phone||'Not provided',
+    Trade_Batch:tradeBatch,
+    Institute:prof.institute||'Not set',
+    Roll_No:prof.roll||'Not set',
+    Screen:currentScreen||'unknown',
+    Message:message
+   })
+  });
+  if(res.ok){const data=await res.json().catch(()=>({}));if(data.success===true||data.success==='true'||res.status===200)sentEmail=true;}
+ }catch(e){console.warn('Support email post failed',e);}
+ if(mb)mb.classList.remove('hidden');
+ if(sentEmail||savedCloud){
+  showSt(sentEmail?'✅ आपकी शिकायत/सहायता Main Admin के Email पर भेज दी गई है! नीचे Gmail बटन से तुरंत कॉपी भी भेज सकते हैं।':'✅ आपकी शिकायत Admin Support Inbox में दर्ज हो गई है! तुरंत Email भेजने के लिए नीचे Gmail बटन दबाएँ।',true);
+  if(btn){btn.textContent='✓ Sent to Main Admin';}
+ }else{
+  showSt('⚠️ नेटवर्क से ऑटो-ईमेल नहीं जा पाया। कृपया नीचे दिए Email App (Gmail) बटन से सीधे Main Admin को भेजें।',false);
+  if(btn){btn.disabled=false;btn.textContent='📨 फिर कोशिश करें';}
+ }
+};
+window.loadAdminSupportTickets=async()=>{
+ const box=$('adminSupportList');if(!box)return;
+ if(!isMainAdmin()||!db||!cloudFns){box.innerHTML='<p class="muted">केवल Main Admin देख सकते हैं।</p>';return;}
+ box.innerHTML='<p class="muted"><span class="adm-spin"></span> शिकायतें लोड हो रही हैं...</p>';
+ try{
+  const sn=await cloudFns.getDocs(cloudFns.collection(db,'supportTickets'));
+  const list=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(Number(b.createdAtMs)||0)-(Number(a.createdAtMs)||0));
+  if(!list.length){box.innerHTML='<div class="adm-empty">अभी कोई Support Ticket या शिकायत नहीं आई है।</div>';return;}
+  box.innerHTML=list.map(t=>{
+   const done=t.status==='resolved';
+   const dt=t.createdAtMs?new Date(Number(t.createdAtMs)).toLocaleString():'Recent';
+   const replyHref=`mailto:${encodeURIComponent(t.email||'')}?subject=${encodeURIComponent('Re: [ITI MASTER] '+(t.subject||'Support'))}`;
+   return `<article class="admin-question-card" style="margin:10px 0">
+    <div class="row" style="justify-content:space-between;align-items:flex-start">
+     <b>${esc(t.subject||'Support Request')}</b>
+     <span class="adm-badge ${done?'live':'lock'}">${done?'✅ Resolved':'🟡 Open'}</span>
+    </div>
+    <p class="muted small" style="margin:4px 0">📌 ${esc(t.type||'Issue')} · ${esc(dt)}</p>
+    <p class="small" style="margin:6px 0">${esc(t.message||'')}</p>
+    <p class="muted small" style="margin:4px 0">👤 ${esc(t.name||'Student')} · 📞 ${esc(t.phone||'N/A')} · ✉️ ${esc(t.email||'N/A')}<br>🎓 ${esc([t.trade,t.batch,t.roll?'Roll: '+t.roll:'',t.institute].filter(Boolean).join(' · ')||'Details N/A')}</p>
+    <div class="q-actions">
+     <button type="button" class="${done?'secondary':'success'}" onclick="resolveSupportTicket('${esc(t.id)}','${done?'open':'resolved'}')">${done?'↺ Reopen':'✓ Mark Resolved'}</button>
+     ${t.email?`<a class="btn secondary" href="${replyHref}" style="text-decoration:none;display:inline-flex;align-items:center">✉️ Reply Email</a>`:''}
+    </div>
+   </article>`;
+  }).join('');
+ }catch(e){
+  box.innerHTML='<p class="muted">Support Tickets लोड नहीं हो पाए ('+esc(e.code||e.message)+')। Settings में जाकर updated Firestore Rules पब्लिश करें।</p>';
+ }
+};
+window.resolveSupportTicket=async(id,nextStatus)=>{
+ if(!isMainAdmin()||!db||!cloudFns)return;
+ try{await cloudFns.updateDoc(cloudFns.doc(db,'supportTickets',id),{status:nextStatus});loadAdminSupportTickets();}
+ catch(e){alert('Update नहीं हो पाया: '+e.message);}
+};
+window.profileSupport=kind=>{openSupportModal();};
 window.profileLogout=async()=>{if(!confirm('क्या आप अपने अकाउंट से Logout करना चाहते हैं?'))return;await window.studentSignOut();};
 window.saveStudentProfile=async()=>{
  const msg=$('profileMsg'),savedMsg=$('profileSavedMsg');
@@ -3273,20 +3466,26 @@ window.saveStudentProfile=async()=>{
  const batch=(rawBatch==='__other__'?($('studentBatch')?.value||'').trim():(rawBatch||($('studentBatch')?.value||'').trim())).slice(0,30);
  const institute=($('studentInstitute')?.value||'').trim().slice(0,80);
  const roll=($('studentRoll')?.value||'').trim().slice(0,30);
+ const phone=normalizePhone10($('studentPhone')?.value||'');
  if(!name){if(msg)msg.textContent='अपना पूरा नाम लिखें।';$('studentName')?.focus();return;}
  if(!trade){if(msg)msg.textContent='अपना Trade / Course चुनें या लिखें।';$('studentTradeSelect')?.focus();return;}
  if(!batch){if(msg)msg.textContent='अपना Batch / Year चुनें या लिखें।';$('studentBatchSelect')?.focus();return;}
  if(!institute){if(msg)msg.textContent='अपना ITI / Institute Name लिखें।';$('studentInstitute')?.focus();return;}
  if(!roll){if(msg)msg.textContent='अपना Roll / Reg. No. लिखें।';$('studentRoll')?.focus();return;}
- setAccountProfile({name,institute,trade,batch,roll});
+ if(!/^\d{10}$/.test(phone)){if(msg)msg.textContent='सही 10 अंकों का Mobile Number लिखें।';$('studentPhone')?.focus();return;}
+ setAccountProfile({name,institute,trade,batch,roll,phone});
  renderHomePersonalization();
  let notice='✅ Profile इस डिवाइस में सेव हो गई।';
  if(currentUser&&db&&cloudFns){
   try{
    if(name&&currentUser.displayName!==name){await cloudFns.updateProfile(currentUser,{displayName:name}).catch(()=>{});}
-   await cloudFns.setDoc(cloudFns.doc(db,'users',currentUser.uid),{name,institute,trade,batch,roll,email:currentUser.email,updatedAt:cloudFns.serverTimestamp()},{merge:true});
-   notice='✅ Student Details सुरक्षित रूप से Online सेव हो गईं।';
-  }catch(e){notice='Local में सेव हुई, Cloud सेव नहीं हुई: '+e.message;}
+   await cloudFns.setDoc(cloudFns.doc(db,'users',currentUser.uid),{name,institute,trade,batch,roll,phone,email:currentUser.email,updatedAt:cloudFns.serverTimestamp()},{merge:true});
+   notice='✅ Student Details सुरक्षित रूप से Cloud पर सेव हो गईं।';
+  }catch(e){
+   notice=(e.code==='permission-denied'||String(e.message||'').includes('permission'))
+    ?'⚠️ Local में सेव हुई, Cloud सेव के लिए Admin को Firebase Console में updated Firestore Rules पब्लिश करनी होंगी (Permission denied)।'
+    :'Local में सेव हुई, Cloud सेव नहीं हुई: '+e.message;
+  }
  }
  renderProfileDashboard();
  openProfileEdit(false);
@@ -4044,6 +4243,44 @@ body.dark-theme #inAppChangePasswordModal button[onclick*="closeInAppChangePassw
 }
 body.dark-theme #pwBody,body.dark-theme #lpmTestName,body.dark-theme #cpEmail{color:#cbd5e1!important}
 body.dark-theme #pwTitle{color:#fca5a5!important}
+
+/* Help & Support Modal Styling (Light + Dark) */
+.sup-modal-backdrop{
+ position:fixed;inset:0;z-index:6700;display:flex;align-items:center;justify-content:center;
+ padding:16px;background:rgba(10,18,38,.78);overflow:auto;
+}
+.sup-modal-card{
+ width:100%;max-width:460px;max-height:90vh;overflow:auto;
+ background:var(--surface,#fff);color:var(--ink,#13203d);
+ border:1px solid var(--border,#e2e8f4);border-radius:22px;padding:20px;
+ box-shadow:0 22px 56px rgba(8,16,42,.45);
+}
+.sup-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.sup-modal-head h2{margin:0;font-size:19px}
+.sup-modal-head p{margin:3px 0 0;font-size:12px;color:var(--ink-mut,#64748b)}
+.sup-close-btn{flex:0 0 auto;min-height:36px!important;padding:6px 12px!important;border-radius:10px!important}
+.sup-faq{
+ background:var(--surface-2,#f7f9fd);border:1px solid var(--border,#e2e8f4);
+ border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:12.5px;
+}
+.sup-faq summary{cursor:pointer;font-weight:800;color:var(--brand,#1b3b8b)}
+.sup-faq ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:5px;line-height:1.45;color:var(--ink,#13203d)}
+.sup-form label{display:block;margin:8px 0 4px}
+.sup-form input,.sup-form select,.sup-form textarea{margin:0 0 6px!important}
+.sup-sender-meta{
+ font-size:11.5px;font-weight:700;color:var(--ink-mut,#64748b);
+ background:var(--surface-2,#f7f9fd);border:1px solid var(--border,#e2e8f4);
+ border-radius:10px;padding:8px 10px;margin:4px 0 10px;overflow-wrap:anywhere;
+}
+.sup-status{display:none;padding:10px 12px;border-radius:12px;font-size:12.5px;font-weight:700;margin:0 0 10px;line-height:1.45}
+.sup-status.ok{background:#dcfce7;color:#166534;border:1px solid #bbf7d0}
+.sup-status.err{background:#fee2e2;color:#991b1b;border:1px solid #fecaca}
+body.dark-theme .sup-modal-card{background:#162235!important;color:#edf3ff!important;border-color:#2e415e!important}
+body.dark-theme .sup-faq,body.dark-theme .sup-sender-meta{background:#1d2c44!important;border-color:#2e415e!important;color:#cbd5e1!important}
+body.dark-theme .sup-faq summary{color:#9fc6ff!important}
+body.dark-theme .sup-faq ul{color:#e2e8f0!important}
+body.dark-theme .sup-status.ok{background:#13382b;color:#86efac;border-color:#23674f}
+body.dark-theme .sup-status.err{background:#3d1b22;color:#fda4af;border-color:#74313c}
 </style>
 </body>
 </html>
