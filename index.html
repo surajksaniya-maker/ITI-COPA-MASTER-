@@ -317,6 +317,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #246bce20;border-color
 
 
 .auth-locked .app-header,.auth-locked .bottom-nav{display:none!important}
+ .permission-hidden{display:none!important}
 </style>
 
 <style id="ultra-premium-finish">
@@ -618,6 +619,16 @@ body.dark-theme .quiz-options .option{border-color:#40516c!important}
     <button class="secondary" onclick="exportLiveResultsCSV()">⬇ Download Results CSV</button>
 </div></div>
   <div class="adm-pane" id="admPane-settings" role="tabpanel">
+   <div class="admin-subcard" id="subAdminManagementCard" style="display:none">
+    <h3 class="admin-section-title">👥 Sub Admin Management</h3>
+    <p class="admin-hint">Sub Admin को Admin Panel के वही विकल्प मिलेंगे जिनकी अनुमति Main Admin देगा। Sub Admin पहले सामान्य Student Account बनाए और कम-से-कम एक बार Login करे।</p>
+    <label>Registered Student Email</label><input id="subAdminEmail" type="email" placeholder="student@example.com">
+    <div id="subAdminPermissionChecks" class="admin-subcard" style="margin:10px 0"></div>
+    <button type="button" class="success" onclick="saveSubAdminRole()">＋ Add / Update Sub Admin</button>
+    <p id="subAdminMsg" class="muted small" role="status"></p>
+    <h3 class="admin-section-title" style="margin-top:16px">📋 Sub Admin List</h3><div id="subAdminList"><p class="muted">Load करें।</p></div>
+    <h3 class="admin-section-title" style="margin-top:16px">🕘 Admin Activity History</h3><div id="subAdminActivity"><p class="muted">Activity लोड नहीं हुई।</p></div>
+   </div>
    <div class="admin-subcard"><h3 class="admin-section-title">🛡️ Backup, Restore & History</h3><p class="admin-hint">महत्वपूर्ण बदलाव से पहले अपने प्रश्नों का Backup रखें। हटाने और Restore से पहले History Snapshot बनाया जाता है।</p>
    <div class="admin-tools"><button class="secondary" onclick="exportBackup()">⬇ Export Backup</button><button class="secondary" onclick="document.getElementById('restoreBackupFile').click()">⬆ Restore Backup</button><button class="secondary" onclick="showAdminHistory()">🕘 History / Restore</button><button class="secondary" onclick="syncNow()">☁ Sync Cloud</button></div>
    <input type="file" id="restoreBackupFile" accept=".json,application/json" style="display:none" onchange="importBackupFile(event)">
@@ -672,7 +683,24 @@ const firebaseConfig = {
 const FIREBASE_READY = true;
 const ADMIN_EMAILS=new Set(["surajksaniya@gmail.com","pmaheshwari148@gmail.com"]);
 function isAdminEmail(email){return ADMIN_EMAILS.has(String(email||"").trim().toLowerCase());}
+function isMainAdmin(){return !!(currentUser&&isAdminEmail(currentUser.email));}
+async function resolveAdminAccess(user){
+ currentAdminRole="student";currentAdminPermissions={};
+ if(!user||!user.email||!user.emailVerified||!db||!cloudFns)return false;
+ if(isAdminEmail(user.email)){currentAdminRole="main_admin";return true;}
+ try{
+  const roleSnap=await cloudFns.getDoc(cloudFns.doc(db,"admin_roles",user.uid));
+  if(!roleSnap.exists())return false;
+  const role=roleSnap.data()||{};
+  if(role.role!=="sub_admin"||role.status!=="active"||String(role.email||"").toLowerCase()!==String(user.email).toLowerCase())return false;
+  currentAdminRole="sub_admin";currentAdminPermissions=role.permissions||{};return true;
+ }catch(e){console.warn("Sub Admin role check failed",e);return false;}
+}
+function hasAdminPermission(key){return offlineAdmin||isMainAdmin()||(currentAdminRole==="sub_admin"&&currentAdminPermissions[key]===true);}
+function activeAdminPermission(){const active=document.querySelector(".adm-pane.on");return active?.id?.replace("admPane-","")||"dash";}
+
 let auth=null, db=null, cloudFns=null, currentUser=null, offlineAdmin=false, onlineAdmin=false, adminLoginPending=false, activePasswordResetCode=null, activeEmailActionCode=null, activeEmailActionMode=null;
+let currentAdminRole="student", currentAdminPermissions={};
 function updateStudentMenu(){
  const loggedIn=!!currentUser;
  const accountItem=document.getElementById("accountLoginMenuItem");
@@ -748,7 +776,7 @@ try{
   if(boot)boot.style.display="none";
   updateStudentMenu();
   // Restore Admin status from the verified Firebase session after refresh/reopen.
-  onlineAdmin=!!(user && isAdminEmail(user.email));
+  onlineAdmin=await resolveAdminAccess(user);
   if(onlineAdmin) offlineAdmin=false;
   if(typeof updateAdminMenu==="function") updateAdminMenu();
   if(user){
@@ -792,7 +820,7 @@ let activeLiveTest=null, liveResultCache=[];
 function paintScreen(id){if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){id="home";}currentScreen=id;document.body.classList.toggle("topics-active",id==="topics");document.body.classList.toggle("auth-locked",id==="authGate");document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));$(id).classList.remove("hidden");document.body.classList.toggle("quiz-mode",id==="quiz");document.body.classList.toggle("result-mode",id==="result");const back=$("globalBackBtn");if(back)back.classList.toggle("hidden",id==="home"||id==="quiz");const navKey=(id==="home")?"home":(["subjectPicker","topics","testSettings","quiz"].includes(id)?"tests":(["result","history","historyReview"].includes(id)?"results":(id==="profilePanel"?"profile":"")));document.querySelectorAll(".bottom-nav [data-nav]").forEach(btn=>{const active=!!navKey&&btn.dataset.nav===navKey;btn.classList.toggle("active",active);if(active)btn.setAttribute("aria-current","page");else btn.removeAttribute("aria-current");});window.scrollTo({top:0,behavior:"instant"});}
 function show(id){if(!$(id))return;if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){alert("Admin Dashboard केवल अधिकृत Admin Account से खुलेगा।");id="home";}if(id==="home"){screenHistory=[];}else if(id!==currentScreen){screenHistory.push(currentScreen);}paintScreen(id);if(id==="topics")prefetchTopicLocks()}
 window.togglePasswordVisibility=(id,btn)=>{const el=$(id);if(!el)return;const visible=el.type==='password';el.type=visible?'text':'password';btn.textContent=visible?'Hide':'Show';btn.setAttribute('aria-pressed',String(visible));};
-window.updateAdminMenu=()=>{const active=!!(currentUser&&onlineAdmin&&isAdminEmail(currentUser.email));$('adminLoginMenuItem')?.classList.toggle('hidden',active);$('adminDashboardMenuItem')?.classList.toggle('hidden',!active);$('adminLogoutMenuItem')?.classList.toggle('hidden',!active);};window.updateAdminMenu();
+window.updateAdminMenu=()=>{const active=!!(currentUser&&onlineAdmin);$('adminLoginMenuItem')?.classList.toggle('hidden',active);$('adminDashboardMenuItem')?.classList.toggle('hidden',!active);$('adminLogoutMenuItem')?.classList.toggle('hidden',!active);};window.updateAdminMenu();
 window.show=show;
 // Safety fallback: if Firebase cannot initialize on this device, reveal Login
 // instead of leaving the startup screen stuck forever.
@@ -887,7 +915,7 @@ let activeTopicNames=[];
 const topicLockId=(sub,top)=>encodeURIComponent(String(sub||'')+'|||'+String(top||''));
 const topicLockCache=new Map();
 function topicLockKey(sub,top){return String(sub||'')+'|||'+String(top||'')}
-function topicLockButton(sub,top){const locked=topicLockCache.get(topicLockKey(sub,top))===true;return `<button class="${locked?'success':'secondary'}" data-lock-key="${esc(topicLockKey(sub,top))}" onclick="setTopicLock('${topicLockId(sub,top)}',${!locked},this)">${locked?'🔓 Unlock':'🔒 Lock'}</button>`;}
+function topicLockButton(sub,top){if(!hasAdminPermission("locks"))return "";const locked=topicLockCache.get(topicLockKey(sub,top))===true;return `<button class="${locked?'success':'secondary'}" data-lock-key="${esc(topicLockKey(sub,top))}" onclick="setTopicLock('${topicLockId(sub,top)}',${!locked},this)">${locked?'🔓 Unlock':'🔒 Lock'}</button>`;}
 async function getTopicLock(sub,top){if(!db||!cloudFns)return {locked:false,readError:true};if(Date.now()-lockMapAt<30000)return lockMap.get(topicLockId(sub,top))||{locked:false};try{const snap=await cloudFns.getDoc(cloudFns.doc(db,"topicLocks",topicLockId(sub,top)));const data=snap.exists()?snap.data():{locked:false};topicLockCache.set(topicLockKey(sub,top),!!data.locked);return data}catch(e){console.warn("Topic lock read failed",e);return {locked:false,readError:true}}}
 // ---- Admin Locks tab: Subject -> Chapter/Topic ----
 const lk={sec:null,filter:"all",term:"",locks:new Map(),live:[],view:[],loaded:false,busy:false};
@@ -956,7 +984,7 @@ window.lkBulk=async lock=>{
  await lkApply(list,lock);
 };
 async function lkApply(list,lock){
- if(lk.busy||!requireAdmin()||!db||!cloudFns)return;
+ if(lk.busy||!requireAdmin("locks")||!db||!cloudFns)return;
  lk.busy=true;
  const msg=$("testLockMsg"),snapLocks=new Map(lk.locks),snapLive=lk.live.map(t=>({...t}));
  list.forEach(x=>{if(x.live){const t=lk.live.find(t=>t.id===x.id);if(t)t.locked=lock}else x.keys.forEach(k=>lk.locks.set(topicLockKey(k[0],k[1]),lock))});
@@ -983,7 +1011,7 @@ async function lkApply(list,lock){
  }finally{lk.busy=false}
 }
 window.loadTestLockManager=async()=>{
- if(!requireAdmin()||!db||!cloudFns)return;
+ if(!requireAdmin("locks")||!db||!cloudFns)return;
  const root=$("lkRoot");
  if(root&&!lk.loaded)root.innerHTML="<p class='muted'>लोड हो रहा है...</p>";
  try{
@@ -998,7 +1026,7 @@ window.loadTestLockManager=async()=>{
  }
 };
 window.setTopicLock=async(encoded,locked,button)=>{
- if(!requireAdmin()||!db||!cloudFns)return;
+ if(!requireAdmin("locks")||!db||!cloudFns)return;
  const key=decodeURIComponent(encoded),parts=key.split("|||"),sub=parts[0]||"",top=parts.slice(1).join("|||")||"";
  if(button){button.disabled=true;button.textContent="Saving…"}
  try{
@@ -1010,7 +1038,7 @@ window.setTopicLock=async(encoded,locked,button)=>{
  }catch(e){if(button){button.disabled=false;button.textContent=locked?"🔒 Lock":"🔓 Unlock"}const msg=$("testLockMsg");if(msg)msg.textContent="बदलाव सेव नहीं हुआ: "+e.message;console.error(e)}
 };
 window.setLiveTestLock=async(id,locked,button)=>{
- if(!requireAdmin()||!db||!cloudFns)return;
+ if(!requireAdmin("locks")||!db||!cloudFns)return;
  if(button){button.disabled=true;button.textContent="Saving…"}
  try{
   await cloudFns.updateDoc(cloudFns.doc(db,"liveTests",id),{locked,lockUpdatedAt:Date.now(),lockUpdatedBy:currentUser.uid});
@@ -1177,7 +1205,7 @@ setLiveTestDateDefaults();
 function liveTestCard(t,id,attempted=false){const n=Date.now(),st=Number(t.startAt||t.createdAt||n),en=Number(t.endAt||n+86400000),state=n<st?"UPCOMING":n>en?"COMPLETED":"LIVE NOW",can=n>=st&&n<=en&&!attempted;return `<article class="admin-question-card" style="margin:10px 0"><div class="row" style="justify-content:space-between"><b>${esc(t.title||"Live Test")}</b>${state==="LIVE NOW"?'<span class="adm-badge live pulse">🟢 LIVE NOW</span>':state==="UPCOMING"?'<span class="adm-badge up">🟡 UPCOMING</span>':'<span class="adm-badge done">⚫ COMPLETED</span>'}</div><p class="muted small">${esc(t.subject||"")} · ${esc(t.topic||"")} · ${Number(t.questionCount||0)} प्रश्न · ${Number(t.duration||0)} मिनट</p><p class="muted small">Start: ${esc(new Date(st).toLocaleString())} · End: ${esc(new Date(en).toLocaleString())}</p>${state==="UPCOMING"?`<p class="live-cd small" data-start="${st}"></p>`:""}${t.instructions?`<p class="small">${esc(t.instructions)}</p>`:""}${t.locked?'<p class="muted small">🔒 Admin ने यह Test Lock किया है।</p>':attempted?'<p class="muted small">आप यह टेस्ट पहले दे चुके हैं।</p>':can?`<button onclick="startLiveTest('${id}')">Start Live Test</button>`:state==="UPCOMING"?'<button disabled class="secondary">अभी शुरू नहीं हुआ</button>':'<button disabled class="secondary">समय समाप्त</button>'}</article>`}
 window.loadLiveTests=async()=>{const list=$("liveTestList"),status=$("liveTestStatus");if(!list)return;if(!currentUser||!db||!cloudFns){list.innerHTML="<p class='muted'>Live Test के लिए Login और Internet जरूरी है।</p>";return}status.textContent="Loading...";try{const sn=await cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,"liveTests"),cloudFns.where("published","==",true))),ts=sn.docs.map(d=>({id:d.id,...d.data()})).filter(t=>(Number(t.endAt)||0)>Date.now()-7*864e5).sort((a,b)=>(a.startAt||0)-(b.startAt||0)).slice(-15);if(!ts.length){list.innerHTML="<p class='muted'>अभी कोई Live Test उपलब्ध नहीं है।</p>";status.textContent="";return}const doneFlags=await Promise.all(ts.map(async t=>{try{return (await cloudFns.getDoc(cloudFns.doc(db,"liveTests",t.id,"results",currentUser.uid))).exists()}catch(e){return false}}));const cards=ts.map((t,i)=>liveTestCard(t,t.id,doneFlags[i]));list.innerHTML=cards.join("");status.textContent=ts.length+" tests"}catch(e){list.innerHTML="<p class='muted'>Live Tests लोड नहीं हुए। Firestore Rules जाँचें।</p>";status.textContent=e.message||"Error"}};
 window.createLiveTest=async()=>{
- if(!requireAdmin())return;const msg=$("liveAdminMsg"),btn=document.querySelector('#liveTestAdminPanel button.success[onclick="createLiveTest()"]');
+ if(!requireAdmin("live"))return;const msg=$("liveAdminMsg"),btn=document.querySelector('#liveTestAdminPanel button.success[onclick="createLiveTest()"]');
  if(!db||!cloudFns){msg.textContent="Firebase connection उपलब्ध नहीं है। Admin को Online Login करना होगा।";return}
  const title=$("liveAdminTitle").value.trim(),sub=$("liveAdminSubject").value,top=$("liveAdminTopic").value,dur=Math.max(1,Math.min(240,Number($("liveAdminDuration").value)||30)),modeVal=$("liveAdminMode").value,count=$("liveAdminCount").value;
  if(!title||!top){msg.textContent="Test Title और Topic चुनें।";return}
@@ -1191,14 +1219,14 @@ window.createLiveTest=async()=>{
  if(btn){btn.disabled=true;btn.textContent="Saving Test..."}msg.textContent=`${pool.length} प्रश्नों वाला Live Test बनाया जा रहा है...`;
  let createdRef=null;try{createdRef=await cloudFns.addDoc(cloudFns.collection(db,"liveTests"),data);
   for(let i=0;i<pool.length;i+=400){const batch=cloudFns.writeBatch(db);pool.slice(i,i+400).forEach(q=>{const qref=cloudFns.doc(cloudFns.collection(db,"liveTests",createdRef.id,"questions"));batch.set(qref,{id:qref.id,question:q.question,options:q.options,correct:Number(q.correct),explanation:q.explanation||"",topic:q.topic||q.chapter||top,subject:q.subject||sub})});await batch.commit()}
-  msg.textContent=`Live Test सफलतापूर्वक Publish हुआ। ${pool.length} प्रश्न सेव हुए। ID: ${createdRef.id}`;$("liveAdminTitle").value="";$("liveAdminInstructions").value="";await loadAdminLiveTests();loadTestLockManager();
+  msg.textContent=`Live Test सफलतापूर्वक Publish हुआ। ${pool.length} प्रश्न सेव हुए। ID: ${createdRef.id}`;$("liveAdminTitle").value="";$("liveAdminInstructions").value="";await loadAdminLiveTests();if(hasAdminPermission("locks"))loadTestLockManager();
  }catch(e){console.error("Create Live Test failed",e);msg.textContent="Live Test सेव नहीं हुआ: "+(e.code?e.code+" — ":"")+e.message+(createdRef?" (Test ID: "+createdRef.id+"; Questions save अधूरा हो सकता है।)":"")}finally{if(btn){btn.disabled=false;btn.textContent="＋ Create & Publish Live Test"}}
 };
 window.startLiveTest=async id=>{if(!currentUser||!db||!cloudFns){alert("पहले Login करें।");return}try{const sn=await cloudFns.getDoc(cloudFns.doc(db,"liveTests",id));if(!sn.exists()){alert("Test उपलब्ध नहीं है।");return}const t=sn.data(),n=Date.now();if(!t.published||t.locked||n<t.startAt||n>t.endAt){alert(t.locked?"यह Live Test Admin द्वारा Lock किया गया है।":"यह टेस्ट अभी उपलब्ध नहीं है।");return}const rr=cloudFns.doc(db,"liveTests",id,"results",currentUser.uid);let testQuestions=Array.isArray(t.questions)?t.questions:[];const [old,qs]=await Promise.all([cloudFns.getDoc(rr),(!testQuestions.length&&t.questionStorage==="subcollection")?cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"questions")):Promise.resolve(null)]);if(old.exists()){alert("आप यह टेस्ट पहले दे चुके हैं।");return}if(t.instructions&&!confirm(t.instructions+"\n\nटेस्ट शुरू करें?"))return;if(qs)testQuestions=qs.docs.map(d=>d.data());activeLiveTest={id,...t,startedAt:n};subject=t.subject;topic=t.topic;quiz=shuffle([...testQuestions]);answers={};index=0;finished=false;finalResult=null;seconds=Math.max(1,Math.floor(Math.min(Number(t.duration)*60000,Number(t.endAt)-n)/1000));if(!quiz.length){activeLiveTest=null;alert("प्रश्न उपलब्ध नहीं हैं।");return}testOriginScreen="liveTests";renderQuestion();show("quiz");clearInterval(timerId);timerId=setInterval(()=>{seconds--;if($("timer"))$("timer").textContent=formatTime(seconds);if(seconds<=0)finishTest()},1000)}catch(e){alert("Test start error: "+e.message)}};
 async function saveLiveTestResult(r){if(!activeLiveTest||!currentUser||!db||!cloudFns)return;const t=activeLiveTest,data={uid:currentUser.uid,email:currentUser.email||"",name:currentUser.displayName||currentUser.email||"Student",subject:t.subject,topic:t.topic,title:t.title,score:r.score,maxScore:r.maxScore,correct:r.correct,wrong:r.wrong,unanswered:r.unanswered,pct:r.pct,accuracy:r.accuracy,date:new Date().toISOString(),startedAt:t.startedAt,submittedAt:Date.now(),durationSeconds:Math.floor((Date.now()-t.startedAt)/1000),reviewItems:r.reviewItems};try{await cloudFns.setDoc(cloudFns.doc(db,"liveTests",t.id,"results",currentUser.uid),data);$("resultHeading").textContent="Live Test Submitted";$("resultText").textContent=t.title+" · Result Saved"}catch(e){console.error(e);if($("resultText"))$("resultText").textContent=t.title+" · Result local में दिखाया गया; Cloud save असफल"}}
-window.loadAdminLiveTests=async()=>{if(!requireAdmin()||!db||!cloudFns)return;const box=$("adminLiveTestList"),sel=$("adminResultTestSelect");try{box.innerHTML='<div class="adm-empty"><span class="adm-spin"></span> लोड हो रहा है...</div>';const sn=await cloudFns.getDocs(cloudFns.collection(db,"liveTests")),ts=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));window.__liveStats&&window.__liveStats(ts);box.innerHTML=ts.length?ts.map(t=>`<div class="admin-question-card adm-test"><div class="adm-test-head"><b>${esc(t.title)}</b>${admStateBadge(t)}</div><div class="adm-badges">${t.published?'<span class="adm-badge pub">Published</span>':'<span class="adm-badge unpub">Unpublished</span>'}${t.locked?'<span class="adm-badge lock">🔒 Locked</span>':''}</div><p class="muted small">${esc(t.subject)} · ${esc(t.topic)} · ${t.questionCount} प्रश्न · ${Number(t.duration)||0} मिनट</p><p class="muted small">🕒 ${esc(new Date(Number(t.startAt)).toLocaleString())} → ${esc(new Date(Number(t.endAt)).toLocaleString())}</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="secondary" onclick="toggleLivePublish('${t.id}',${!t.published})">${t.published?"Unpublish":"Publish"}</button><button data-live-lock-id="${esc(t.id)}" class="secondary" onclick="setLiveTestLock('${t.id}',${!t.locked},this)">${t.locked?"Unlock":"Lock"}</button><button onclick="openLiveEdit('${t.id}')">✏️ Edit</button><button class="secondary" onclick="duplicateLiveTest('${t.id}')">📄 Duplicate</button><button class="secondary" onclick="selectLiveResults('${t.id}')">View Results</button><button class="danger" onclick="deleteLiveTest('${t.id}')">Delete</button></div></div>`).join(""):'<div class="adm-empty">📭<br>अभी कोई Live Test नहीं है।<br><small>नीचे "＋ नया Live Test बनाएँ" से बनाएँ।</small></div>';sel.innerHTML='<option value="">Select Live Test</option>'+ts.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join("")}catch(e){box.innerHTML="<p class='muted'>Load error: "+esc(e.message)+"</p>"}};
-window.toggleLivePublish=async(id,p)=>{if(!requireAdmin())return;try{await cloudFns.updateDoc(cloudFns.doc(db,"liveTests",id),{published:p});await loadAdminLiveTests()}catch(e){alert(e.message)}};
-window.deleteLiveTest=async id=>{if(!requireAdmin()||!confirm("इस Live Test को हटाएँ?"))return;try{await cloudFns.deleteDoc(cloudFns.doc(db,"liveTests",id));await loadAdminLiveTests()}catch(e){alert(e.message)}};
+window.loadAdminLiveTests=async()=>{if(!(hasAdminPermission("live")||hasAdminPermission("results"))||!db||!cloudFns){alert("Live Tests या Results Permission जरूरी है।");return;}const box=$("adminLiveTestList"),sel=$("adminResultTestSelect");try{box.innerHTML='<div class="adm-empty"><span class="adm-spin"></span> लोड हो रहा है...</div>';const sn=await cloudFns.getDocs(cloudFns.collection(db,"liveTests")),ts=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));window.__liveStats&&window.__liveStats(ts);box.innerHTML=ts.length?ts.map(t=>`<div class="admin-question-card adm-test"><div class="adm-test-head"><b>${esc(t.title)}</b>${admStateBadge(t)}</div><div class="adm-badges">${t.published?'<span class="adm-badge pub">Published</span>':'<span class="adm-badge unpub">Unpublished</span>'}${t.locked?'<span class="adm-badge lock">🔒 Locked</span>':''}</div><p class="muted small">${esc(t.subject)} · ${esc(t.topic)} · ${t.questionCount} प्रश्न · ${Number(t.duration)||0} मिनट</p><p class="muted small">🕒 ${esc(new Date(Number(t.startAt)).toLocaleString())} → ${esc(new Date(Number(t.endAt)).toLocaleString())}</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="secondary" onclick="toggleLivePublish('${t.id}',${!t.published})">${t.published?"Unpublish":"Publish"}</button>${hasAdminPermission("locks")?`<button data-live-lock-id="${esc(t.id)}" class="secondary" onclick="setLiveTestLock('${t.id}',${!t.locked},this)">${t.locked?"Unlock":"Lock"}</button>`:""}<button onclick="openLiveEdit('${t.id}')">✏️ Edit</button><button class="secondary" onclick="duplicateLiveTest('${t.id}')">📄 Duplicate</button>${hasAdminPermission("results")?`<button class="secondary" onclick="selectLiveResults('${t.id}')">View Results</button>`:""}<button class="danger" onclick="deleteLiveTest('${t.id}')">Delete</button></div></div>`).join(""):'<div class="adm-empty">📭<br>अभी कोई Live Test नहीं है।<br><small>नीचे "＋ नया Live Test बनाएँ" से बनाएँ।</small></div>';sel.innerHTML='<option value="">Select Live Test</option>'+ts.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join("")}catch(e){box.innerHTML="<p class='muted'>Load error: "+esc(e.message)+"</p>"}};
+window.toggleLivePublish=async(id,p)=>{if(!requireAdmin("live"))return;try{await cloudFns.updateDoc(cloudFns.doc(db,"liveTests",id),{published:p});await loadAdminLiveTests()}catch(e){alert(e.message)}};
+window.deleteLiveTest=async id=>{if(!requireAdmin("live")||!confirm("इस Live Test को हटाएँ?"))return;try{await cloudFns.deleteDoc(cloudFns.doc(db,"liveTests",id));await loadAdminLiveTests()}catch(e){alert(e.message)}};
 window.selectLiveResults=async id=>{
  const sel=$("adminResultTestSelect");if(sel)sel.value=id;
  admTab("results",true);
@@ -1206,17 +1234,17 @@ window.selectLiveResults=async id=>{
  await loadLiveTestResults();
  const pane=$("admPane-results");if(pane){const h=(document.querySelector("header.app-header")?.offsetHeight||0)+(($("admTabs")?.offsetHeight)||0);window.scrollTo({top:Math.max(0,pane.getBoundingClientRect().top+window.scrollY-h-8),behavior:"auto"})}
 };
-window.loadLiveTestResults=async()=>{if(!requireAdmin())return;const id=$("adminResultTestSelect").value,box=$("adminLiveResults");if(!id){box.innerHTML="<p class='muted'>पहले टेस्ट चुनें।</p>";return}try{const sn=await cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"results"));liveResultCache=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(Number(b.score)||0)-(Number(a.score)||0)||(Number(a.durationSeconds)||0)-(Number(b.durationSeconds)||0));box.innerHTML=liveResultCache.length?`<p><b>Participants: ${liveResultCache.length}</b></p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th>Rank</th><th>Student</th><th>Marks</th><th>Correct</th><th>Wrong</th><th>Skipped</th></tr></thead><tbody>${liveResultCache.map((r,i)=>`<tr><td>${["🥇","🥈","🥉"][i]||i+1}</td><td>${esc(r.name||r.email||"Student")}<br><small>${esc(r.email||"")}</small></td><td><b>${Number(r.score)||0}/${Number(r.maxScore)||0}</b></td><td>${Number(r.correct)||0}</td><td>${Number(r.wrong)||0}</td><td>${Number(r.unanswered)||0}</td></tr>`).join("")}</tbody></table></div>`:'<div class="adm-empty">📭<br>अभी किसी विद्यार्थी ने यह टेस्ट submit नहीं किया है।</div>'}catch(e){box.innerHTML="<p class='muted'>Results load error: "+esc(e.message)+"</p>"}};
-window.exportLiveResultsCSV=()=>{if(!requireAdmin())return;if(!liveResultCache.length){alert("पहले Results लोड करें।");return}const rows=[["Rank","Name","Email","Score","Max Score","Correct","Wrong","Unanswered","Accuracy","Submitted At"],...liveResultCache.map((r,i)=>[i+1,r.name,r.email,r.score,r.maxScore,r.correct,r.wrong,r.unanswered,r.accuracy,r.date])],csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n"),blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ITI_MASTER_Live_Test_Results.csv";a.click();URL.revokeObjectURL(url)};
+window.loadLiveTestResults=async()=>{if(!requireAdmin("results"))return;const id=$("adminResultTestSelect").value,box=$("adminLiveResults");if(!id){box.innerHTML="<p class='muted'>पहले टेस्ट चुनें।</p>";return}try{const sn=await cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"results"));liveResultCache=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(Number(b.score)||0)-(Number(a.score)||0)||(Number(a.durationSeconds)||0)-(Number(b.durationSeconds)||0));box.innerHTML=liveResultCache.length?`<p><b>Participants: ${liveResultCache.length}</b></p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th>Rank</th><th>Student</th><th>Marks</th><th>Correct</th><th>Wrong</th><th>Skipped</th></tr></thead><tbody>${liveResultCache.map((r,i)=>`<tr><td>${["🥇","🥈","🥉"][i]||i+1}</td><td>${esc(r.name||r.email||"Student")}<br><small>${esc(r.email||"")}</small></td><td><b>${Number(r.score)||0}/${Number(r.maxScore)||0}</b></td><td>${Number(r.correct)||0}</td><td>${Number(r.wrong)||0}</td><td>${Number(r.unanswered)||0}</td></tr>`).join("")}</tbody></table></div>`:'<div class="adm-empty">📭<br>अभी किसी विद्यार्थी ने यह टेस्ट submit नहीं किया है।</div>'}catch(e){box.innerHTML="<p class='muted'>Results load error: "+esc(e.message)+"</p>"}};
+window.exportLiveResultsCSV=()=>{if(!requireAdmin("results"))return;if(!liveResultCache.length){alert("पहले Results लोड करें।");return}const rows=[["Rank","Name","Email","Score","Max Score","Correct","Wrong","Unanswered","Accuracy","Submitted At"],...liveResultCache.map((r,i)=>[i+1,r.name,r.email,r.score,r.maxScore,r.correct,r.wrong,r.unanswered,r.accuracy,r.date])],csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n"),blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ITI_MASTER_Live_Test_Results.csv";a.click();URL.revokeObjectURL(url)};
 
 // ---------------- LIVE TEST EDIT / DUPLICATE (Admin) ----------------
 let liveEdit=null;
 function liveRecalc(r){const items=Array.isArray(r.reviewItems)?r.reviewItems:[];let c=0,w=0,u=0;items.forEach(x=>{if(x.selected===null||x.selected===undefined)u++;else if(Number(x.selected)===Number(x.correct))c++;else w++});const total=items.length,max=total*2;return{correct:c,wrong:w,unanswered:u,score:c*2,maxScore:max,pct:max?c*2/max*100:0,accuracy:total?Math.round(c/total*100):0,reviewItems:items}}
 async function liveSyncResults(fn){const sn=await cloudFns.getDocs(cloudFns.collection(db,"liveTests",liveEdit.id,"results"));for(let i=0;i<sn.docs.length;i+=400){const b=cloudFns.writeBatch(db);sn.docs.slice(i,i+400).forEach(d=>{const r=d.data();b.update(d.ref,liveRecalc({...r,reviewItems:fn(Array.isArray(r.reviewItems)?r.reviewItems:[])}))});await b.commit()}return sn.size}
 window.openLiveEdit=async id=>{
- if(!requireAdmin())return;if(!db||!cloudFns){alert("Firebase connection उपलब्ध नहीं है।");return}
+ if(!requireAdmin("live"))return;if(!db||!cloudFns){alert("Firebase connection उपलब्ध नहीं है।");return}
  try{
-  const [sn,qs,rs]=await Promise.all([cloudFns.getDoc(cloudFns.doc(db,"liveTests",id)),cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"questions")),cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"results"))]);
+  const [sn,qs,rs]=await Promise.all([cloudFns.getDoc(cloudFns.doc(db,"liveTests",id)),cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"questions")),hasAdminPermission("results")?cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"results")):Promise.resolve({size:0,docs:[]})]);
   if(!sn.exists()){alert("Test नहीं मिला।");return}
   const t=sn.data();liveEdit={id,t,qs:qs.docs.map(d=>({...d.data(),id:d.id})),attempts:rs.size,legacy:Array.isArray(t.questions)&&t.questions.length>0&&!qs.size,editingId:null};
   let m=$("liveEditModal");if(!m){m=document.createElement("div");m.id="liveEditModal";m.style.cssText="position:fixed;inset:0;z-index:3000;background:#0008;display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow:auto";document.body.appendChild(m)}
@@ -1244,7 +1272,7 @@ function renderLiveEditQs(){
   ${liveEdit.qs.map((q,i)=>`<div class="admin-question-card" style="margin:8px 0"><b>${i+1}. ${esc(String(q.question||"").slice(0,120))}</b><p class="muted small">सही उत्तर: ${"ABCD"[Number(q.correct)]||"?"}</p><div class="row"><button class="secondary" onclick="openLiveQForm('${esc(q.id)}')">✏️ Edit</button><button class="danger" onclick="deleteLiveQuestion('${esc(q.id)}')">❌ Delete</button></div></div>`).join("")}`;
 }
 window.saveLiveEditDetails=async()=>{
- if(!requireAdmin()||!liveEdit)return;const msg=$("leMsg");
+ if(!requireAdmin("live")||!liveEdit)return;const msg=$("leMsg");
  const title=$("leTitle").value.trim(),dur=Math.max(1,Math.min(240,Number($("leDur").value)||30)),st=new Date($("leStart").value),en=new Date($("leEnd").value);
  if(!title){msg.textContent="Title खाली नहीं हो सकता।";return}
  if(!Number.isFinite(st.getTime())||!Number.isFinite(en.getTime())||en<=st){msg.textContent="Start और End Date/Time सही भरें। End, Start के बाद होना चाहिए।";return}
@@ -1264,7 +1292,7 @@ window.openLiveQForm=qid=>{
 };
 async function liveAfterQChange(){const ref=cloudFns.doc(db,"liveTests",liveEdit.id);liveEdit.t.questionCount=liveEdit.qs.length;await cloudFns.updateDoc(ref,{questionCount:liveEdit.qs.length,editedAt:Date.now(),editedBy:currentUser.uid});renderLiveEditQs()}
 window.saveLiveQuestion=async()=>{
- if(!requireAdmin()||!liveEdit)return;const msg=$("lqMsg"),qid=liveEdit.editingId;
+ if(!requireAdmin("live")||!liveEdit)return;const msg=$("lqMsg"),qid=liveEdit.editingId;
  const question=$("lqText").value.trim(),options=[0,1,2,3].map(k=>$("lqO"+k).value.trim()),correct=Number($("lqCorrect").value),explanation=$("lqExp").value.trim();
  if(!question||options.some(o=>!o)){msg.textContent="प्रश्न और चारों Options भरें।";return}
  const upd=!!$("leUpdRes")?.checked;
@@ -1282,7 +1310,7 @@ window.saveLiveQuestion=async()=>{
  }catch(e){msg.textContent="Save नहीं हुआ: "+(e.code?e.code+" — ":"")+e.message}
 };
 window.deleteLiveQuestion=async qid=>{
- if(!requireAdmin()||!liveEdit)return;const q=liveEdit.qs.find(x=>x.id===qid);if(!q)return;
+ if(!requireAdmin("live")||!liveEdit)return;const q=liveEdit.qs.find(x=>x.id===qid);if(!q)return;
  if(liveEdit.qs.length<=1){alert("कम से कम 1 प्रश्न रहना ज़रूरी है।");return}
  const upd=!!$("leUpdRes")?.checked;
  if(!confirm(`इस प्रश्न को हटाएँ?\n\n${String(q.question).slice(0,100)}${liveEdit.attempts?`\n\n${liveEdit.attempts} विद्यार्थी यह टेस्ट दे चुके हैं। ${upd?"उनके Results से भी यह प्रश्न हटेगा और Score दोबारा बनेगा।":"उनके पुराने Results नहीं बदलेंगे।"}`:""}`))return;
@@ -1292,7 +1320,7 @@ window.deleteLiveQuestion=async qid=>{
  catch(e){alert("Delete नहीं हुआ: "+(e.code?e.code+" — ":"")+e.message)}
 };
 window.duplicateLiveTest=async id=>{
- if(!requireAdmin())return;if(!db||!cloudFns){alert("Firebase connection उपलब्ध नहीं है।");return}
+ if(!requireAdmin("live"))return;if(!db||!cloudFns){alert("Firebase connection उपलब्ध नहीं है।");return}
  if(!confirm("इस Test की Copy बनाएँ?\nCopy Unpublished रहेगी, Edit करके Publish करें।"))return;
  try{
   const [sn,qs]=await Promise.all([cloudFns.getDoc(cloudFns.doc(db,"liveTests",id)),cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"questions"))]);
@@ -1310,10 +1338,11 @@ window.duplicateLiveTest=async id=>{
 function admStateBadge(t){const n=Date.now(),st=Number(t.startAt)||0,en=Number(t.endAt)||0;return n<st?'<span class="adm-badge up">🟡 UPCOMING</span>':n>en?'<span class="adm-badge done">⚫ COMPLETED</span>':'<span class="adm-badge live">🟢 LIVE NOW</span>'}
 window.__liveStats=ts=>{const n=Date.now(),set=(i,v)=>{const e=$(i);if(e)e.textContent=v};set("admStatLive",ts.length);set("admStatPub",ts.filter(t=>t.published).length);set("admStatNow",ts.filter(t=>t.published&&!t.locked&&n>=Number(t.startAt)&&n<=Number(t.endAt)).length)};
 window.admTab=(name,silent)=>{
+ if(onlineAdmin&&!hasAdminPermission(name)){if(!silent)alert("इस Admin Section की Permission नहीं है।");return;}
  const ids=["dash","live","locks","ques","results","settings"];if(!ids.includes(name))name="dash";
  ids.forEach(k=>{const p=$("admPane-"+k),b=$("admTab-"+k);if(p)p.classList.toggle("on",k===name);if(b){b.setAttribute("aria-selected",k===name?"true":"false");b.tabIndex=k===name?0:-1;if(k===name)b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}});
  try{sessionStorage.setItem("adm_tab",name)}catch(e){}
- if(!silent&&db&&cloudFns&&onlineAdmin&&currentUser){if(name==="live"||name==="results"||name==="dash")loadAdminLiveTests();if(name==="locks")loadTestLockManager()}
+ if(!silent&&db&&cloudFns&&onlineAdmin&&currentUser){if((name==="live"||name==="results")&&(hasAdminPermission("live")||hasAdminPermission("results")))loadAdminLiveTests();if(name==="locks")loadTestLockManager()}
  if(!silent)window.scrollTo({top:0,behavior:"smooth"});
 };
 window.admGo=(tab,accId)=>{admTab(tab);if(accId){const a=$(accId);if(a){a.open=true;setTimeout(()=>a.scrollIntoView({behavior:"smooth",block:"start"}),120)}}};
@@ -1325,37 +1354,100 @@ window.adminSignIn=async()=>{
  const email=$("adminEmail").value.trim().toLowerCase();
  const password=$("adminPassword").value;
  const msg=$("loginMsg");
- if(!isAdminEmail(email)){msg.textContent="इस Email को Admin access की अनुमति नहीं है।";return;}
- if(!password){msg.textContent="Admin Firebase Password भरें।";return;}
+ if(!email){msg.textContent="Admin Email भरें।";return;}
+ if(!password){msg.textContent="Firebase Password भरें।";return;}
  if(!auth||!cloudFns||!online()){msg.textContent="Admin Login के लिए Internet और Firebase connection जरूरी है।";return;}
  adminLoginPending=true;msg.textContent="Firebase Login हो रहा है…";
  try{
   const cred=await cloudFns.signInWithEmailAndPassword(auth,email,password);
   currentUser=cred.user;
-  if(!isAdminEmail(cred.user.email)){await cloudFns.signOut(auth);msg.textContent="इस अकाउंट को Admin access की अनुमति नहीं है।";return;}
-  onlineAdmin=true;offlineAdmin=false;updateAdminMenu();$("adminWho").textContent=cred.user.email||"Admin";
-  show("admin");renderAdminQuestions();refreshLiveTopicOptions();await pullCloud();await Promise.all([loadAdminLiveTests(),loadTestLockManager()]);msg.textContent="Online Admin Login सफल। Dashboard खुल गया है।";
- }catch(e){onlineAdmin=false;msg.textContent=adminLoginErrorMessage(e);}
+  onlineAdmin=await resolveAdminAccess(cred.user);
+  if(!onlineAdmin){await cloudFns.signOut(auth);currentUser=null;currentAdminRole="student";currentAdminPermissions={};msg.textContent="इस Email को Admin या Sub Admin की अनुमति नहीं है। Main Admin से संपर्क करें।";return;}
+  offlineAdmin=false;updateAdminMenu();$("adminWho").textContent=(cred.user.email||"Admin")+(currentAdminRole==="sub_admin"?" · Sub Admin":" · Main Admin");
+  show("admin");applyAdminPermissions();renderAdminQuestions();refreshLiveTopicOptions();await pullCloud();
+  const jobs=[];if(hasAdminPermission("live")||hasAdminPermission("results"))jobs.push(loadAdminLiveTests());if(hasAdminPermission("locks"))jobs.push(loadTestLockManager());await Promise.all(jobs);
+  if(isMainAdmin())loadSubAdminManagement();
+  msg.textContent=(currentAdminRole==="sub_admin"?"Sub Admin":"Main Admin")+" Login सफल। Dashboard खुल गया है।";
+ }catch(e){onlineAdmin=false;currentAdminRole="student";currentAdminPermissions={};msg.textContent=adminLoginErrorMessage(e);}
  finally{adminLoginPending=false;}
 };
-window.adminSignOut=async()=>{offlineAdmin=false;onlineAdmin=false;updateAdminMenu();if(auth&&currentUser&&cloudFns){try{await cloudFns.signOut(auth)}catch(e){console.warn(e)}}show("home");};
-function requireAdmin(){if(!(currentUser&&onlineAdmin&&isAdminEmail(currentUser.email))){alert("केवल अधिकृत Admin Email से Login करने पर प्रश्नों में बदलाव किया जा सकता है।");return false}return true}
+window.adminSignOut=async()=>{offlineAdmin=false;onlineAdmin=false;currentAdminRole="student";currentAdminPermissions={};updateAdminMenu();if(auth&&currentUser&&cloudFns){try{await cloudFns.signOut(auth)}catch(e){console.warn(e)}}show("home");};
+function requireAdmin(permission){
+ if(!(currentUser&&onlineAdmin)){alert("Admin Login जरूरी है।");return false;}
+ const needed=permission||activeAdminPermission();
+ if(!hasAdminPermission(needed)){alert("इस विकल्प की Permission Main Admin ने नहीं दी है।");return false;}
+ return true;
+}
+const SUBADMIN_PERMISSION_LABELS={dash:"Dashboard / Overview",live:"Live Tests और Test Creation / Edit / Publish",locks:"Locks / Lock-Unlock Tests और Topics",ques:"Questions / CSV Upload / Topic व Chapter Management",results:"Results / Leaderboard / CSV Export",settings:"Settings / Backup / Restore / History / Cloud Sync"};
+function applyAdminPermissions(){
+ const keys=["dash","live","locks","ques","results","settings"];
+ keys.forEach(k=>{
+  const allowed=hasAdminPermission(k);
+  const tab=$("admTab-"+k),pane=$("admPane-"+k);
+  if(tab)tab.classList.toggle("hidden",!allowed);
+  if(pane)pane.classList.toggle("permission-hidden",!allowed);
+ });
+ const card=$("subAdminManagementCard");if(card)card.style.display=isMainAdmin()?"block":"none";
+ document.querySelectorAll(".adm-quick button").forEach(btn=>{const m=String(btn.getAttribute("onclick")||"").match(/admGo\('([^']+)'/);if(m)btn.style.display=hasAdminPermission(m[1])?"":"none";});
+ const first=keys.find(k=>hasAdminPermission(k));
+ if(first&&(!hasAdminPermission(activeAdminPermission())||!$("admPane-"+activeAdminPermission())?.classList.contains("on")))window.admTab(first,true);
+}
+function subAdminPermissionHTML(selected={}){return Object.entries(SUBADMIN_PERMISSION_LABELS).map(([k,label])=>`<label style="display:flex;align-items:center;gap:9px;margin:9px 0"><input type="checkbox" class="subadmin-permission" value="${k}" ${selected[k]===true?"checked":""} style="width:18px;height:18px"> <span>${esc(label)}</span></label>`).join("");}
+window.loadSubAdminManagement=async()=>{
+ if(!isMainAdmin()||!db||!cloudFns)return;
+ const checks=$("subAdminPermissionChecks");if(checks)checks.innerHTML="<b>Panel Permissions चुनें</b>"+subAdminPermissionHTML({});
+ const host=$("subAdminList"),activity=$("subAdminActivity");
+ try{
+  const [roles,logs]=await Promise.all([cloudFns.getDocs(cloudFns.collection(db,"admin_roles")),cloudFns.getDocs(cloudFns.collection(db,"admin_activity"))]);
+  const list=roles.docs.map(d=>({uid:d.id,...d.data()})).sort((a,b)=>String(a.email||"").localeCompare(String(b.email||"")));
+  if(host)host.innerHTML=list.length?list.map(r=>`<div class="admin-question-card"><b>${esc(r.email||r.uid)}</b><p class="muted small">${r.status==="active"?"🟢 Active":"⛔ Suspended"} · ${Object.keys(r.permissions||{}).filter(k=>r.permissions[k]).length} Permissions</p><div class="q-actions"><button class="secondary" onclick="editSubAdminRole('${r.uid}')">Edit Permissions</button><button class="secondary" onclick="setSubAdminStatus('${r.uid}','${r.status==="active"?"suspended":"active"}')">${r.status==="active"?"Suspend":"Activate"}</button><button class="danger" onclick="removeSubAdminRole('${r.uid}')">Remove</button></div></div>`).join(""):"<p class='muted'>अभी कोई Sub Admin नहीं है।</p>";
+  const rows=logs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0)).slice(0,20);
+  if(activity)activity.innerHTML=rows.length?rows.map(x=>`<p class="muted small">${esc(new Date(Number(x.createdAt)||Date.now()).toLocaleString())} · ${esc(x.action||"Activity")} · ${esc(x.targetEmail||"")}</p>`).join(""):"<p class='muted'>अभी कोई Activity नहीं है।</p>";
+ }catch(e){if(host)host.innerHTML="<p class='muted'>Sub Admin सूची लोड नहीं हुई: "+esc(e.message)+"</p>";}
+};
+window.saveSubAdminRole=async()=>{
+ if(!isMainAdmin()||!db||!cloudFns){alert("केवल Main Admin यह बदलाव कर सकता है।");return;}
+ const msg=$("subAdminMsg"),email=$("subAdminEmail").value.trim().toLowerCase();
+ if(!email||!email.includes("@")){msg.textContent="सही Email लिखें।";return;}
+ if(isAdminEmail(email)){msg.textContent="Main Admin ईमेल को Sub Admin नहीं बनाया जा सकता।";return;}
+ const permissions={};document.querySelectorAll(".subadmin-permission").forEach(el=>permissions[el.value]=el.checked);
+ if(!Object.values(permissions).some(Boolean)){msg.textContent="कम-से-कम एक Permission चुनें।";return;}
+ msg.textContent="Registered Student Account खोज रहे हैं…";
+ try{
+  const q=cloudFns.query(cloudFns.collection(db,"users"),cloudFns.where("email","==",email));
+  const found=await cloudFns.getDocs(q);
+  if(found.empty){msg.textContent="यह Email users में नहीं मिला। पहले इस Email से Student Account बनाएँ और एक बार Login करें।";return;}
+  const uid=found.docs[0].id,existing=await cloudFns.getDoc(cloudFns.doc(db,"admin_roles",uid));
+  const data={role:"sub_admin",email,status:"active",permissions,updatedAt:Date.now(),updatedBy:currentUser.uid};
+  if(!existing.exists())Object.assign(data,{createdAt:Date.now(),createdBy:currentUser.uid});
+  await cloudFns.setDoc(cloudFns.doc(db,"admin_roles",uid),data,{merge:true});
+  await cloudFns.addDoc(cloudFns.collection(db,"admin_activity"),{action:existing.exists()?"Updated Sub Admin":"Added Sub Admin",targetEmail:email,actorEmail:currentUser.email,createdAt:Date.now()});
+  msg.textContent="Sub Admin Permission सफलतापूर्वक सेव हुई। अगली बार Login पर बदलाव लागू होंगे।";$("subAdminEmail").value="";await loadSubAdminManagement();
+ }catch(e){msg.textContent="Save नहीं हुआ: "+(e.message||e);}
+};
+window.editSubAdminRole=async uid=>{
+ if(!isMainAdmin())return;
+ try{const snap=await cloudFns.getDoc(cloudFns.doc(db,"admin_roles",uid));if(!snap.exists())return;const r=snap.data();$("subAdminEmail").value=r.email||"";$("subAdminPermissionChecks").innerHTML="<b>Panel Permissions चुनें</b>"+subAdminPermissionHTML(r.permissions||{});$("subAdminMsg").textContent="Permissions बदलकर Add / Update Sub Admin दबाएँ।";window.scrollTo({top:$("subAdminManagementCard").offsetTop,behavior:"smooth"});}catch(e){alert(e.message)}
+};
+window.setSubAdminStatus=async(uid,status)=>{if(!isMainAdmin()||!confirm(status==="suspended"?"इस Sub Admin को Suspend करें?":"इस Sub Admin को फिर Active करें?"))return;try{await cloudFns.updateDoc(cloudFns.doc(db,"admin_roles",uid),{status,updatedAt:Date.now(),updatedBy:currentUser.uid});await cloudFns.addDoc(cloudFns.collection(db,"admin_activity"),{action:status==="active"?"Activated Sub Admin":"Suspended Sub Admin",targetUid:uid,actorEmail:currentUser.email,createdAt:Date.now()});await loadSubAdminManagement()}catch(e){alert("Status update नहीं हुआ: "+e.message)}};
+window.removeSubAdminRole=async uid=>{if(!isMainAdmin()||!confirm("इस Sub Admin का Admin Access हटाएँ? उसका Student Account नहीं हटेगा।"))return;try{const ref=cloudFns.doc(db,"admin_roles",uid),snap=await cloudFns.getDoc(ref),email=snap.exists()?snap.data().email:"";await cloudFns.deleteDoc(ref);await cloudFns.addDoc(cloudFns.collection(db,"admin_activity"),{action:"Removed Sub Admin",targetEmail:email,targetUid:uid,actorEmail:currentUser.email,createdAt:Date.now()});await loadSubAdminManagement()}catch(e){alert("Remove नहीं हुआ: "+e.message)}};
+
 const selectedQuestionIds=new Set();
 const ADMIN_HISTORY_KEY="iticopa_admin_history_v1";
 function readAdminHistory(){try{return JSON.parse(localStorage.getItem(ADMIN_HISTORY_KEY)||"[]")}catch(e){return []}}
 function saveAdminSnapshot(label){try{const h=readAdminHistory();h.unshift({id:Date.now(),label,createdAt:new Date().toLocaleString(),questions:JSON.parse(JSON.stringify(questions))});localStorage.setItem(ADMIN_HISTORY_KEY,JSON.stringify(h.slice(0,20)));}catch(e){console.warn("History snapshot failed",e)}}
 window.showAdminHistory=()=>{const panel=$("adminHistoryPanel");panel.classList.toggle("hidden");const h=readAdminHistory();$("adminHistoryList").innerHTML=h.length?h.map(x=>`<div class="admin-question-card"><b>${esc(x.label)}</b><p class="muted small">${esc(x.createdAt)} · ${x.questions.length} प्रश्न</p><button class="secondary" onclick="restoreAdminSnapshot(${x.id})">Restore this version</button></div>`).join(""):"<p class='muted'>अभी कोई History उपलब्ध नहीं है।</p>"};
-window.restoreAdminSnapshot=async id=>{if(!requireAdmin())return;const snap=readAdminHistory().find(x=>x.id===id);if(!snap)return;if(!confirm(`${snap.createdAt} वाले Backup से ${snap.questions.length} प्रश्न Restore करें? वर्तमान प्रश्नों का Snapshot पहले सुरक्षित होगा।`))return;saveAdminSnapshot("Before restore");questions=JSON.parse(JSON.stringify(snap.questions));selectedQuestionIds.clear();saveLocal();await syncNow(false);renderAdminQuestions();$("adminMsg").textContent="Backup Restore हो गया।";showAdminHistory()};
+window.restoreAdminSnapshot=async id=>{if(!requireAdmin("settings"))return;const snap=readAdminHistory().find(x=>x.id===id);if(!snap)return;if(!confirm(`${snap.createdAt} वाले Backup से ${snap.questions.length} प्रश्न Restore करें? वर्तमान प्रश्नों का Snapshot पहले सुरक्षित होगा।`))return;saveAdminSnapshot("Before restore");questions=JSON.parse(JSON.stringify(snap.questions));selectedQuestionIds.clear();saveLocal();await syncNow(false);renderAdminQuestions();$("adminMsg").textContent="Backup Restore हो गया।";showAdminHistory()};
 window.updateQuestionSelectionUI=()=>{const term=($("adminQuestionSearch")?.value||"").trim().toLowerCase();const visible=questions.filter(q=>(q.question+" "+q.topic+" "+q.subject).toLowerCase().includes(term));const count=selectedQuestionIds.size;const master=$("selectAllQuestions"),del=$("deleteSelectedQuestionsBtn");if($("selectedQuestionCount"))$("selectedQuestionCount").textContent=count?`${count} प्रश्न चुने गए`:"";if(master){master.disabled=visible.length===0;master.checked=visible.length>0&&visible.every(q=>selectedQuestionIds.has(q.id));master.indeterminate=!master.checked&&visible.some(q=>selectedQuestionIds.has(q.id));}if(del){del.style.display=count>0?"inline-flex":"none";del.disabled=count===0;del.textContent=master&&master.checked?"Delete All / सभी हटाएँ":"Delete Selected / चुने हुए हटाएँ"}};
 window.setQuestionSelected=(id,checked)=>{if(checked)selectedQuestionIds.add(id);else selectedQuestionIds.delete(id);updateQuestionSelectionUI()};
 window.selectAllVisibleQuestions=checked=>{const term=($("adminQuestionSearch")?.value||"").trim().toLowerCase();questions.filter(q=>(q.question+" "+q.topic+" "+q.subject).toLowerCase().includes(term)).forEach(q=>{if(checked)selectedQuestionIds.add(q.id);else selectedQuestionIds.delete(q.id)});renderAdminQuestions()};
-window.deleteSelectedQuestions=async()=>{if(!requireAdmin())return;const ids=[...selectedQuestionIds].filter(id=>questions.some(q=>q.id===id));if(!ids.length){alert("पहले प्रश्न चुनें।");return}if(!confirm(`क्या आप चुने गए ${ids.length} प्रश्नों को हटाना चाहते हैं? Restore के लिए History Snapshot बनाया जाएगा।`))return;saveAdminSnapshot("Before deleting "+ids.length+" questions");questions=questions.filter(q=>!ids.includes(q.id));ids.forEach(id=>selectedQuestionIds.delete(id));saveLocal();let cloudFailed=0;if(db&&online()){const results=await Promise.allSettled(ids.map(id=>cloudFns.deleteDoc(cloudFns.doc(db,"questions",id))));cloudFailed=results.filter(x=>x.status==="rejected").length}renderAdminQuestions();const msg=ids.length+" प्रश्न हटाए गए।"+(cloudFailed?" Cloud से "+cloudFailed+" प्रश्न नहीं हट पाए; बाद में Cloud Sync जाँचें।":"");$("adminMsg").textContent=msg;alert(msg)};
-window.duplicateQuestion=async id=>{if(!requireAdmin())return;const q=questions.find(x=>x.id===id);if(!q)return;saveAdminSnapshot("Before duplicate question");const copy={...JSON.parse(JSON.stringify(q)),id:(crypto.randomUUID?crypto.randomUUID():"q_"+Date.now()+"_"+Math.random().toString(36).slice(2)),question:q.question+" (Copy)"};questions.push(copy);saveLocal();await syncNow(false);renderAdminQuestions();$("adminMsg").textContent="प्रश्न की Copy बना दी गई है।"};
+window.deleteSelectedQuestions=async()=>{if(!requireAdmin("ques"))return;const ids=[...selectedQuestionIds].filter(id=>questions.some(q=>q.id===id));if(!ids.length){alert("पहले प्रश्न चुनें।");return}if(!confirm(`क्या आप चुने गए ${ids.length} प्रश्नों को हटाना चाहते हैं? Restore के लिए History Snapshot बनाया जाएगा।`))return;saveAdminSnapshot("Before deleting "+ids.length+" questions");questions=questions.filter(q=>!ids.includes(q.id));ids.forEach(id=>selectedQuestionIds.delete(id));saveLocal();let cloudFailed=0;if(db&&online()){const results=await Promise.allSettled(ids.map(id=>cloudFns.deleteDoc(cloudFns.doc(db,"questions",id))));cloudFailed=results.filter(x=>x.status==="rejected").length}renderAdminQuestions();const msg=ids.length+" प्रश्न हटाए गए।"+(cloudFailed?" Cloud से "+cloudFailed+" प्रश्न नहीं हट पाए; बाद में Cloud Sync जाँचें।":"");$("adminMsg").textContent=msg;alert(msg)};
+window.duplicateQuestion=async id=>{if(!requireAdmin("ques"))return;const q=questions.find(x=>x.id===id);if(!q)return;saveAdminSnapshot("Before duplicate question");const copy={...JSON.parse(JSON.stringify(q)),id:(crypto.randomUUID?crypto.randomUUID():"q_"+Date.now()+"_"+Math.random().toString(36).slice(2)),question:q.question+" (Copy)"};questions.push(copy);saveLocal();await syncNow(false);renderAdminQuestions();$("adminMsg").textContent="प्रश्न की Copy बना दी गई है।"};
 let adminQLimit=50,adminQTerm=null;window.adminQMore=()=>{adminQLimit+=50;renderAdminQuestions()};
 const MOCK_TEST_LIMIT=50;
 window.renderAdminQuestions=()=>{if(!$("adminQuestionList"))return;$("totalQ").textContent=questions.length;$("adminSubjectCount").textContent=new Set(questions.map(q=>q.subject).filter(Boolean)).size;$("adminTopicCount").textContent=new Set(questions.map(q=>(q.subject||"")+"::"+(q.topic||""))).size;const ch=$("chapterName")?.value.trim().toLowerCase(),sub=$("chapterSubject")?.value;const chapterMatches=ch?questions.filter(q=>String(q.subject||"")===sub&&String(q.topic||"").trim().toLowerCase()===ch):[];if($("chapterSelectedCount"))$("chapterSelectedCount").textContent=`Chapter के ${chapterMatches.filter(q=>selectedQuestionIds.has(q.id)).length} / ${chapterMatches.length} प्रश्न चुने गए।`;const term=($("adminQuestionSearch")?.value||"").trim().toLowerCase();const list=questions.filter(q=>(q.question+" "+q.topic+" "+q.subject).toLowerCase().includes(term));if(term!==adminQTerm){adminQTerm=term;adminQLimit=50}const shown=list.slice(0,adminQLimit);$("adminQuestionList").innerHTML=(shown.map(q=>`<div class="admin-question-card"><div class="row" style="align-items:flex-start;gap:10px"><input type="checkbox" aria-label="प्रश्न चुनें" ${selectedQuestionIds.has(q.id)?"checked":""} onchange="setQuestionSelected('${q.id}',this.checked)" style="width:20px;height:20px;flex:0 0 auto;margin-top:3px"><div style="flex:1;min-width:0"><b>${esc(q.question)}</b><p class="muted small">${esc(q.subject)} • ${esc(q.topic)}</p><div class="q-actions"><button class="secondary" onclick="duplicateQuestion('${q.id}')">⧉ Duplicate</button><button class="danger" onclick="deleteQuestion('${q.id}')">Delete</button></div></div></div></div>`).join("")||"<p class='muted'>कोई प्रश्न नहीं मिला।</p>")+(list.length>shown.length?`<p class="muted small" style="text-align:center;margin:12px 0 6px">${shown.length} / ${list.length} प्रश्न दिखा रहे हैं</p><button type="button" class="secondary" style="width:100%;margin-bottom:10px" onclick="adminQMore()">⬇ और 50 प्रश्न दिखाएँ</button>`:"");updateQuestionSelectionUI();renderTopicManager();renderChapterManager()};
 window.editQuestion=id=>{
- if(!requireAdmin())return;
+ if(!requireAdmin("ques"))return;
  const q=questions.find(x=>x.id===id);if(!q)return;
  let modal=$("questionEditModal");
  if(!modal){modal=document.createElement("div");modal.id="questionEditModal";modal.style.cssText="position:fixed;inset:0;z-index:9999;background:#10182899;display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto";document.body.appendChild(modal);}
@@ -1373,13 +1465,13 @@ window.editQuestion=id=>{
 };
 window.closeQuestionEditor=()=>{const m=$("questionEditModal");if(m)m.remove()};
 window.saveEditedQuestion=async id=>{
- if(!requireAdmin())return;
+ if(!requireAdmin("ques"))return;
  const q=questions.find(x=>x.id===id);if(!q)return;
  const subject=$("qeSubject").value.trim(),topic=$("qeTopic").value.trim(),question=$("qeQuestion").value.trim(),options=["A","B","C","D"].map(k=>$(`qe${k}`).value.trim()),correct=Number($("qeCorrect").value),explanation=$("qeExplanation").value.trim();
  if(!subject||!topic||!question||options.some(x=>!x)||![0,1,2,3].includes(correct)){alert("कृपया Subject, Topic, Question और चारों Options भरें तथा सही उत्तर चुनें।");return}
  saveAdminSnapshot("Before editing question");Object.assign(q,{subject,topic,question,options,correct,explanation});saveLocal();await syncNow(false);closeQuestionEditor();renderAdminQuestions();renderTopicManager();const detail=$("topicDetailPanel");if(detail&&!detail.classList.contains("hidden"))openManagedTopic(encodeURIComponent(subject+"|||"+topic));$("adminMsg").textContent="Question सफलतापूर्वक Update हो गया।";
 };
-window.deleteQuestion=async id=>{if(!requireAdmin()||!confirm("इस प्रश्न को हटाएँ?"))return;saveAdminSnapshot("Before deleting one question");questions=questions.filter(q=>q.id!==id);selectedQuestionIds.delete(id);saveLocal();if(db&&online())try{await cloudFns.deleteDoc(cloudFns.doc(db,"questions",id))}catch(e){alert("Cloud delete failed: "+e.message)}renderAdminQuestions()};
+window.deleteQuestion=async id=>{if(!requireAdmin("ques")||!confirm("इस प्रश्न को हटाएँ?"))return;saveAdminSnapshot("Before deleting one question");questions=questions.filter(q=>q.id!==id);selectedQuestionIds.delete(id);saveLocal();if(db&&online())try{await cloudFns.deleteDoc(cloudFns.doc(db,"questions",id))}catch(e){alert("Cloud delete failed: "+e.message)}renderAdminQuestions()};
 let pendingCSVQuestions=[];
 window.csvFileChanged=()=>{
  const f=$("csvFile").files && $("csvFile").files[0];
@@ -1389,7 +1481,7 @@ window.csvFileChanged=()=>{
  $("saveImportedBtn").disabled=true;
 };
 window.importCSV=async()=>{
- if(!requireAdmin())return;
+ if(!requireAdmin("ques"))return;
  if(!$("chapterName").value.trim()){alert("पहले Chapter Name लिखें।");return}
  const input=$("csvFile"), f=input.files && input.files[0];
  if(!f){alert("पहले Choose File से CSV फाइल चुनें।");return}
@@ -1426,7 +1518,7 @@ window.importCSV=async()=>{
  }catch(err){console.error(err);alert("CSV पढ़ने में समस्या: "+(err.message||err))}
 };
 window.saveImportedCSV=async()=>{
- if(!requireAdmin())return;
+ if(!requireAdmin("ques"))return;
  if(!pendingCSVQuestions.length){alert("पहले CSV Load / Preview करें।");return}
  const chapterSubject=$("chapterSubject").value;
  const chapterName=$("chapterName").value.trim();
@@ -1449,7 +1541,7 @@ window.topicCSVFileChanged=()=>{
  pendingTopicCSVQuestions=[];$("topicCSVPreview").textContent="नई फाइल चुनने के बाद Load / Preview Topic CSV दबाएँ।";$("saveTopicCSVBtn").disabled=true;
 };
 window.importTopicCSV=async()=>{
- if(!requireAdmin())return;
+ if(!requireAdmin("ques"))return;
  if(!$("topicCSVName").value.trim()){alert("पहले Topic Name लिखें।");return}
  const f=$("topicCSVFile").files&&$("topicCSVFile").files[0];if(!f){alert("पहले Topic CSV File चुनें।");return}
  try{
@@ -1469,7 +1561,7 @@ window.importTopicCSV=async()=>{
  }catch(err){console.error(err);alert("Topic CSV पढ़ने में समस्या: "+(err.message||err))}
 };
 window.saveTopicCSV=async()=>{
- if(!requireAdmin())return;if(!pendingTopicCSVQuestions.length){alert("पहले Topic CSV Load / Preview करें।");return}
+ if(!requireAdmin("ques"))return;if(!pendingTopicCSVQuestions.length){alert("पहले Topic CSV Load / Preview करें।");return}
  const sub=$("topicCSVSubject").value, name=$("topicCSVName").value.trim();if(!name){alert("पहले Topic Name लिखें।");return}
  const ids=new Set(questions.map(q=>q.id));pendingTopicCSVQuestions.forEach(q=>{q.subject=sub;q.topic=name;if(ids.has(q.id))q.id="q_"+Date.now()+"_"+Math.random().toString(36).slice(2)});
  const count=pendingTopicCSVQuestions.length;saveAdminSnapshot("Before Topic CSV import");questions=questions.concat(pendingTopicCSVQuestions);saveLocal();await syncNow(false);renderAdminQuestions();
@@ -1488,7 +1580,7 @@ function managedKey(k){try{return decodeURIComponent(k).split("|||")}catch(e){re
 window.openManagedTopic=k=>{const [sub,top]=managedKey(k),panel=$("topicDetailPanel");const list=questions.filter(q=>(q.subject||"")===sub&&(q.topic||"")===top);panel.classList.remove("hidden");panel.innerHTML=`<div class="row" style="align-items:center;justify-content:space-between"><h3>${esc(top)}</h3><button class="secondary" onclick="closeManagedTopic()">Close</button></div><p class="muted small">${esc(sub)} · ${list.length} Questions</p>`+(list.length?list.map((q,i)=>`<div class="topic-detail-q"><b>${i+1}. ${esc(q.question)}</b><p>A. ${esc(q.options?.[0]||"")} · B. ${esc(q.options?.[1]||"")}<br>C. ${esc(q.options?.[2]||"")} · D. ${esc(q.options?.[3]||"")}</p><div class="q-actions"><button class="secondary" onclick="editQuestion('${q.id}')">Edit</button><button class="danger" onclick="deleteQuestion('${q.id}');openManagedTopic('${encodeURIComponent(sub+'|||'+top)}')">Delete</button></div></div>`).join(""):`<p class="muted">इस Topic में अभी कोई प्रश्न नहीं है।</p>`);};
 window.closeManagedTopic=()=>$("topicDetailPanel")?.classList.add("hidden");
 async function renameQuestionGroup(kind,k){
- if(!requireAdmin())return;
+ if(!requireAdmin("ques"))return;
  const [sub,oldRaw]=managedKey(k);
  const oldName=String(oldRaw||"").trim();
  if(!sub||!oldName){alert("यह "+kind+" नहीं मिला। सूची Refresh करके फिर कोशिश करें।");return}
@@ -1541,11 +1633,11 @@ async function renameQuestionGroup(kind,k){
  }
 }
 window.renameManagedTopic=k=>renameQuestionGroup("Topic",k);
-window.duplicateManagedTopic=async k=>{if(!requireAdmin())return;const [sub,top]=managedKey(k),list=questions.filter(q=>q.subject===sub&&q.topic===top);if(!list.length)return;const name=prompt("नई Duplicate Topic का नाम:",top+" (Copy)");if(!name||!name.trim())return;if(questions.some(q=>q.subject===sub&&q.topic===name.trim())){alert("यह Topic पहले से मौजूद है।");return}saveAdminSnapshot("Before duplicate topic: "+top);list.forEach(q=>questions.push({...JSON.parse(JSON.stringify(q)),id:(crypto.randomUUID?crypto.randomUUID():"q_"+Date.now()+Math.random()),topic:name.trim()}));saveLocal();await syncNow(false);renderAdminQuestions();renderTopicManager();};
-window.deleteManagedTopic=async k=>{if(!requireAdmin())return;const [sub,top]=managedKey(k),ids=questions.filter(q=>q.subject===sub&&q.topic===top).map(q=>q.id);if(!confirm(`Topic “${top}” और उसके ${ids.length} Questions को Delete करना है? History Snapshot बनेगा।`))return;saveAdminSnapshot("Before deleting topic: "+top);questions=questions.filter(q=>!(q.subject===sub&&q.topic===top));ids.forEach(id=>selectedQuestionIds.delete(id));saveLocal();if(db&&online())await Promise.allSettled(ids.map(id=>cloudFns.deleteDoc(cloudFns.doc(db,"questions",id))));renderAdminQuestions();renderTopicManager();closeManagedTopic();};
-window.deleteManagedTopicQuestions=async k=>{if(!requireAdmin())return;const [sub,top]=managedKey(k),ids=questions.filter(q=>q.subject===sub&&q.topic===top).map(q=>q.id);if(!ids.length)return;if(!confirm(`Topic “${top}” के सभी ${ids.length} Questions हटाएँ? Topic बना रहेगा।`))return;saveAdminSnapshot("Before deleting all questions: "+top);questions=questions.filter(q=>!(q.subject===sub&&q.topic===top));ids.forEach(id=>selectedQuestionIds.delete(id));saveLocal();if(db&&online())await Promise.allSettled(ids.map(id=>cloudFns.deleteDoc(cloudFns.doc(db,"questions",id))));renderAdminQuestions();renderTopicManager();openManagedTopic(encodeURIComponent(sub+"|||"+top));};
+window.duplicateManagedTopic=async k=>{if(!requireAdmin("ques"))return;const [sub,top]=managedKey(k),list=questions.filter(q=>q.subject===sub&&q.topic===top);if(!list.length)return;const name=prompt("नई Duplicate Topic का नाम:",top+" (Copy)");if(!name||!name.trim())return;if(questions.some(q=>q.subject===sub&&q.topic===name.trim())){alert("यह Topic पहले से मौजूद है।");return}saveAdminSnapshot("Before duplicate topic: "+top);list.forEach(q=>questions.push({...JSON.parse(JSON.stringify(q)),id:(crypto.randomUUID?crypto.randomUUID():"q_"+Date.now()+Math.random()),topic:name.trim()}));saveLocal();await syncNow(false);renderAdminQuestions();renderTopicManager();};
+window.deleteManagedTopic=async k=>{if(!requireAdmin("ques"))return;const [sub,top]=managedKey(k),ids=questions.filter(q=>q.subject===sub&&q.topic===top).map(q=>q.id);if(!confirm(`Topic “${top}” और उसके ${ids.length} Questions को Delete करना है? History Snapshot बनेगा।`))return;saveAdminSnapshot("Before deleting topic: "+top);questions=questions.filter(q=>!(q.subject===sub&&q.topic===top));ids.forEach(id=>selectedQuestionIds.delete(id));saveLocal();if(db&&online())await Promise.allSettled(ids.map(id=>cloudFns.deleteDoc(cloudFns.doc(db,"questions",id))));renderAdminQuestions();renderTopicManager();closeManagedTopic();};
+window.deleteManagedTopicQuestions=async k=>{if(!requireAdmin("ques"))return;const [sub,top]=managedKey(k),ids=questions.filter(q=>q.subject===sub&&q.topic===top).map(q=>q.id);if(!ids.length)return;if(!confirm(`Topic “${top}” के सभी ${ids.length} Questions हटाएँ? Topic बना रहेगा।`))return;saveAdminSnapshot("Before deleting all questions: "+top);questions=questions.filter(q=>!(q.subject===sub&&q.topic===top));ids.forEach(id=>selectedQuestionIds.delete(id));saveLocal();if(db&&online())await Promise.allSettled(ids.map(id=>cloudFns.deleteDoc(cloudFns.doc(db,"questions",id))));renderAdminQuestions();renderTopicManager();openManagedTopic(encodeURIComponent(sub+"|||"+top));};
 window.editManagedTopicQuestions=k=>{openManagedTopic(k);$("topicDetailPanel").scrollIntoView({behavior:"smooth",block:"start"});};
-window.startAppendTopicCSV=k=>{if(!requireAdmin())return;appendTopicTarget=managedKey(k);pendingAppendQuestions=[];$("topicAppendCSVFile").click();};
+window.startAppendTopicCSV=k=>{if(!requireAdmin("ques"))return;appendTopicTarget=managedKey(k);pendingAppendQuestions=[];$("topicAppendCSVFile").click();};
 window.loadAppendTopicCSV=async ev=>{const f=ev.target.files?.[0];if(!f||!appendTopicTarget)return;try{const rows=parseCSV((await f.text()).replace(/^\uFEFF/,""));const h=rows[0]?.map(x=>String(x||"").trim().toLowerCase())||[],expected=["subject","topic","question","a","b","c","d","correct","explanation"];if(!expected.every((x,i)=>h[i]===x))throw new Error("CSV Header होना चाहिए: subject,topic,question,A,B,C,D,correct,explanation");let skipped=0;pendingAppendQuestions=[];for(const r of rows.slice(1)){if(!r.some(x=>String(x||"").trim()))continue;const c="ABCD".indexOf(String(r[7]||"").trim().toUpperCase()),q={id:(crypto.randomUUID?crypto.randomUUID():"q_"+Date.now()+Math.random()),subject:appendTopicTarget[0],topic:appendTopicTarget[1],question:String(r[2]||"").trim(),options:r.slice(3,7).map(x=>String(x||"").trim()),correct:c,explanation:String(r[8]||"").trim()};if(!q.question||q.options.length!==4||q.options.some(x=>!x)||c<0){skipped++;continue}pendingAppendQuestions.push(q)}if(!pendingAppendQuestions.length)throw new Error("कोई वैध Question नहीं मिला।");if(!confirm(`${appendTopicTarget[1]} में ${pendingAppendQuestions.length} नए Questions CSV से जोड़ें?${skipped?" Invalid rows skipped: "+skipped:""}`))return;saveAdminSnapshot("Before CSV append to topic: "+appendTopicTarget[1]);questions.push(...pendingAppendQuestions);saveLocal();await syncNow(false);renderAdminQuestions();renderTopicManager();openManagedTopic(encodeURIComponent(appendTopicTarget[0]+"|||"+appendTopicTarget[1]));alert(`${pendingAppendQuestions.length} Questions उसी Topic में जोड़ दिए गए।`)}catch(e){alert("CSV Import Error: "+e.message)}finally{ev.target.value="";appendTopicTarget=null;pendingAppendQuestions=[]}};
 window.exportManagedTopicCSV=k=>{const [sub,top]=managedKey(k),list=questions.filter(q=>q.subject===sub&&q.topic===top);const rows=[["subject","topic","question","A","B","C","D","correct","explanation"],...list.map(q=>[q.subject,q.topic,q.question,...q.options,"ABCD"[q.correct],q.explanation||""])];const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");downloadBlob(new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}),top.replace(/[^a-z0-9_-]+/gi,"_")+".csv")};
 window.renderChapterManager=()=>{
@@ -1561,7 +1653,7 @@ window.renameManagedChapter=k=>renameQuestionGroup("Chapter",k);
 window.duplicateManagedChapter=k=>duplicateManagedTopic(k);window.startAppendChapterCSV=k=>startAppendTopicCSV(k);window.editManagedChapterQuestions=k=>{openManagedChapter(k);$("chapterDetailPanel")?.scrollIntoView({behavior:"smooth",block:"start"});};window.deleteManagedChapterQuestions=k=>deleteManagedTopicQuestions(k);window.deleteManagedChapter=k=>deleteManagedTopic(k);window.exportManagedChapterCSV=k=>exportManagedTopicCSV(k);
 
 window.exportBackup=()=>{const payload={app:"ITI MASTER",version:2,exportedAt:new Date().toISOString(),questions};let blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});downloadBlob(blob,"iti-master-backup.json")};
-window.importBackupFile=async event=>{if(!requireAdmin())return;const f=event.target.files&&event.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!data||(data.app!=="ITI MASTER"&&data.app!=="ITI COPA MASTER")||!Array.isArray(data.questions))throw new Error("यह ITI MASTER की वैध Backup JSON फाइल नहीं है।");const valid=data.questions.every(q=>q&&typeof q.question==="string"&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(Number(q.correct))&&Number(q.correct)>=0&&Number(q.correct)<=3);if(!valid)throw new Error("Backup में कुछ प्रश्नों का Format सही नहीं है।");if(!confirm(`${data.questions.length} प्रश्न Restore करने से वर्तमान Question Bank बदल जाएगा। पहले वर्तमान डेटा का Snapshot सुरक्षित होगा। जारी रखें?`))return;saveAdminSnapshot("Before importing backup");questions=data.questions.map(q=>({...q,id:q.id||("q_"+Date.now()+"_"+Math.random().toString(36).slice(2))}));selectedQuestionIds.clear();saveLocal();await syncNow(false);renderAdminQuestions();$("adminMsg").textContent=data.questions.length+" प्रश्न Backup से Restore हुए।";alert("Backup Restore सफल रहा।")}catch(e){alert("Backup Restore नहीं हुआ: "+e.message)}finally{event.target.value=""}};
+window.importBackupFile=async event=>{if(!requireAdmin("settings"))return;const f=event.target.files&&event.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!data||(data.app!=="ITI MASTER"&&data.app!=="ITI COPA MASTER")||!Array.isArray(data.questions))throw new Error("यह ITI MASTER की वैध Backup JSON फाइल नहीं है।");const valid=data.questions.every(q=>q&&typeof q.question==="string"&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(Number(q.correct))&&Number(q.correct)>=0&&Number(q.correct)<=3);if(!valid)throw new Error("Backup में कुछ प्रश्नों का Format सही नहीं है।");if(!confirm(`${data.questions.length} प्रश्न Restore करने से वर्तमान Question Bank बदल जाएगा। पहले वर्तमान डेटा का Snapshot सुरक्षित होगा। जारी रखें?`))return;saveAdminSnapshot("Before importing backup");questions=data.questions.map(q=>({...q,id:q.id||("q_"+Date.now()+"_"+Math.random().toString(36).slice(2))}));selectedQuestionIds.clear();saveLocal();await syncNow(false);renderAdminQuestions();$("adminMsg").textContent=data.questions.length+" प्रश्न Backup से Restore हुए।";alert("Backup Restore सफल रहा।")}catch(e){alert("Backup Restore नहीं हुआ: "+e.message)}finally{event.target.value=""}};
 function downloadBlob(blob,name){let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
 window.syncNow=async(showMsg=true)=>{if(!db||!online()){if(showMsg)alert("Cloud sync के लिए Firebase configure और internet जरूरी है।");return}if(!currentUser){if(showMsg)alert("Admin login जरूरी है।");return}try{const chunks=[];for(let i=0;i<questions.length;i+=450)chunks.push(questions.slice(i,i+450));for(let i=0;i<chunks.length;i+=3){await Promise.all(chunks.slice(i,i+3).map(group=>{const batch=cloudFns.writeBatch(db);group.forEach(q=>batch.set(cloudFns.doc(db,"questions",q.id),q));return batch.commit()}))}if(showMsg)alert("Cloud sync complete · "+questions.length+" questions")}catch(e){console.error("Cloud sync failed",e);alert("Sync error: "+e.message)}};
 async function pullCloud(options={}){
@@ -1610,11 +1702,11 @@ document.addEventListener('click',e=>{const m=$("moreMenu");if(m&&!m.classList.c
 window.menuAction=async action=>{const m=$("moreMenu");m.classList.add('hidden');document.querySelector('.menu-trigger')?.setAttribute('aria-expanded','false');
  if(action==='account')show('authGate');
  else if(action==='adminDashboard'){
-  if(offlineAdmin||onlineAdmin){show('admin');renderAdminQuestions();refreshLiveTopicOptions();if(onlineAdmin){pullCloud();loadAdminLiveTests();loadTestLockManager();}}
+  if(offlineAdmin||onlineAdmin){show('admin');applyAdminPermissions();renderAdminQuestions();refreshLiveTopicOptions();if(onlineAdmin){pullCloud();if(hasAdminPermission("live")||hasAdminPermission("results"))loadAdminLiveTests();if(hasAdminPermission("locks"))loadTestLockManager();if(isMainAdmin())loadSubAdminManagement();}}
   else show('adminLogin');
  }
  else if(action==='admin'){
-  if(onlineAdmin && currentUser && isAdminEmail(currentUser.email)){show('admin');renderAdminQuestions();refreshLiveTopicOptions();pullCloud();loadAdminLiveTests();loadTestLockManager();}
+  if(onlineAdmin && currentUser){show('admin');applyAdminPermissions();renderAdminQuestions();refreshLiveTopicOptions();pullCloud();if(hasAdminPermission("live")||hasAdminPermission("results"))loadAdminLiveTests();if(hasAdminPermission("locks"))loadTestLockManager();if(isMainAdmin())loadSubAdminManagement();}
   else show('adminLogin');
  }
  else if(action==='history')showHistory();
