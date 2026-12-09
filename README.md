@@ -18,5 +18,5 @@ Upload these updated files to the same website/repository paths, keeping the exi
 
 
 ## Correct GitHub Pages URL
-https://surajksaniya-maker.github.io/ITI-COPA-MASTER/
-The manifest id, start_url, and scope are set to /ITI-COPA-MASTER/ because this is a GitHub Pages project site.
+https://surajksaniya-maker.github.io/ITI-COPA-MASTER-/
+The manifest id, start_url, and scope are set to /ITI-COPA-MASTER-/ because this is a GitHub Pages project site.
