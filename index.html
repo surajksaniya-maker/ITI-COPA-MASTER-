@@ -1034,8 +1034,8 @@ body.dark-theme .res-dist-head{color:#edf2ff}
    <section class="sa-card" id="igAssignCard">
     <h4>Super Admin: Instructor को Trade / Group Assign करें</h4>
     <label>Instructor का Registered Email</label><input id="igInstructorEmail" type="email" placeholder="instructor@example.com">
-    <div class="row" style="gap:8px;flex-wrap:wrap"><div style="flex:1;min-width:140px"><label>Institute Name</label><input id="igInstitute" placeholder="Govt. ITI Sitamau"></div><div style="flex:1;min-width:140px"><label>Trade</label><input id="igTrade" placeholder="COPA"></div></div>
-    <div class="row" style="gap:8px;flex-wrap:wrap"><div style="flex:1;min-width:120px"><label>Batch</label><input id="igBatch" placeholder="Batch 1"></div><div style="flex:1;min-width:120px"><label>Year</label><input id="igYear" placeholder="2026-27 / 1st Year"></div></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><div style="flex:1;min-width:140px"><label>Institute Name</label><select id="igInstitute" required><option value="">Institute चुनें…</option></select></div><div style="flex:1;min-width:140px"><label>Trade</label><select id="igTrade" required><option value="">Trade चुनें…</option></select></div></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><div style="flex:1;min-width:120px"><label>Batch</label><select id="igBatch" required><option value="">Batch चुनें…</option></select></div><div style="flex:1;min-width:120px"><label>Year</label><select id="igYear" required><option value="">Year चुनें…</option></select></div></div>
     <button type="button" class="success" onclick="igAssignScope()">＋ Assign Group Scope</button><p id="igAssignMsg" class="muted small" role="status"></p>
    </section>
    <section class="sa-card" id="igInstructorCard">
@@ -4010,8 +4010,16 @@ window.igAssignScope=async()=>{
   msg.textContent='Instructor को Group Assignment दे दी गई।';$('igInstructorEmail').value='';await igInit();
  }catch(e){console.error(e);msg.textContent='Assignment सेव नहीं हुई: '+(e.message||e);}
 };
+function igPopulateAssignmentDropdowns(){
+ const fill=(id,placeholder,values)=>{const el=$(id);if(!el)return;const current=el.value;el.innerHTML=`<option value="">${placeholder}</option>`+values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');if(current&&values.includes(current))el.value=current;};
+ fill('igInstitute','Institute चुनें…',ITI_INSTITUTE_OPTIONS);
+ fill('igTrade','Trade चुनें…',TRADE_CATALOG.map(t=>t.name));
+ fill('igBatch','Batch चुनें…',PROFILE_BATCH_OPTIONS);
+ fill('igYear','Year चुनें…',PROFILE_YEAR_OPTIONS);
+}
 window.igInit=async()=>{
  if(!currentUser||!db||!cloudFns)return;
+ igPopulateAssignmentDropdowns();
  const adminCard=$('igAssignCard'),instCard=$('igInstructorCard'),stuPanel=$('igStudentPanel');
  if(adminCard)adminCard.hidden=!isMainAdmin();
  if(instCard)instCard.hidden=!igCanManage();
