@@ -840,37 +840,30 @@ body.dark-theme .res-dist-head{color:#edf2ff}
       <option value="Electrician">Electrician</option>
       <option value="Fitter">Fitter</option>
       <option value="Welder">Welder</option>
-      <option value="Turner">Turner</option>
-      <option value="Mechanic Diesel">Mechanic Diesel</option>
+      <option value="Mechanic Motor Vehicle (MMV)">Mechanic Motor Vehicle (MMV)</option>
+      <option value="Mechanic Electric Vehicle (MEV)">Mechanic Electric Vehicle (MEV)</option>
+      <option value="Stenographer (English)">Stenographer (English)</option>
       <option value="__other__">Other (अन्य Trade)</option>
      </select>
     </div>
     <div>
-     <label for="signupBatch">Batch / Year <span class="req">*</span></label>
-     <select id="signupBatch" onchange="toggleOtherInput('signupBatch','signupBatchOtherWrap')">
-      <option value="">Batch/Year चुनें…</option>
-      <option value="2024-25">2024-25</option>
-      <option value="2025-26">2025-26</option>
-      <option value="2026-27">2026-27</option>
-      <option value="1st Year">1st Year</option>
-      <option value="2nd Year">2nd Year</option>
-      <option value="Batch A">Batch A</option>
-      <option value="Batch B">Batch B</option>
-      <option value="__other__">Other (अन्य Batch)</option>
-     </select>
+     <label for="signupBatch">Batch <span class="req">*</span></label>
+     <select id="signupBatch" required><option value="">Batch चुनें…</option><option value="Batch 1">Batch 1</option><option value="Batch 2">Batch 2</option></select>
+    </div>
+    <div>
+     <label for="signupYear">Year <span class="req">*</span></label>
+     <select id="signupYear" required><option value="">Year चुनें…</option><option value="1st Year">1st Year</option><option value="2nd Year">2nd Year</option></select>
     </div>
    </div>
    <div id="signupTradeOtherWrap" class="hidden"><label for="signupTradeOther">अपना Trade लिखें <span class="req">*</span></label><input id="signupTradeOther" maxlength="40" placeholder="जैसे Electronics Mechanic"></div>
-   <div id="signupBatchOtherWrap" class="hidden"><label for="signupBatchOther">अपना Batch / Year लिखें <span class="req">*</span></label><input id="signupBatchOther" maxlength="30" placeholder="जैसे 2023-25"></div>
    <div class="row" style="gap:10px">
-    <div><label for="signupInstitute">ITI / Institute Name <span class="req">*</span></label><input id="signupInstitute" autocomplete="organization" maxlength="80" placeholder="जैसे Govt ITI Sitamau"></div>
+    <div><label for="signupInstitute">ITI / Institute Name <span class="req">*</span></label><input id="signupInstitute" list="itiInstituteList" autocomplete="off" maxlength="80" placeholder="ITI का नाम खोजें या चुनें…"></div>
     <div><label for="signupRoll">Roll / Reg. No. <span class="req">*</span></label><input id="signupRoll" maxlength="30" placeholder="जैसे 25010042"></div>
    </div>
    <label for="signupPhone">Mobile Number <span class="req">*</span></label>
    <input id="signupPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10 अंकों का Mobile Number (जैसे 9876543210)">
   </div>
-  <datalist id="itiTradeList"><option value="COPA"></option><option value="Electrician"></option><option value="Fitter"></option><option value="Welder"></option><option value="Turner"></option><option value="Mechanic Diesel"></option></datalist>
-  <datalist id="itiBatchList"><option value="2024-25"></option><option value="2025-26"></option><option value="2026-27"></option><option value="2024"></option><option value="2025"></option><option value="2026"></option><option value="1st Year"></option><option value="2nd Year"></option><option value="Batch A"></option><option value="Batch B"></option></datalist>
+  <datalist id="itiTradeList"><option value="COPA"></option><option value="Electrician"></option><option value="Fitter"></option><option value="Welder"></option><option value="Mechanic Motor Vehicle (MMV)"></option><option value="Mechanic Electric Vehicle (MEV)"></option><option value="Stenographer (English)"></option></datalist><datalist id="itiBatchList"><option value="Batch 1"></option><option value="Batch 2"></option><option value="1st Year"></option><option value="2nd Year"></option></datalist><datalist id="itiInstituteList"><option value="Govt. Industrial Training Institute, Mandsaur"></option><option value="Govt. Industrial Training Institute, Sitamau"></option><option value="Govt. Industrial Training Institute, Malhargarh"></option><option value="Govt. Mini Industrial Training Institute, Bhanpura"></option><option value="Govt. Industrial Training Institute, Shamgarh"></option><option value="Govt. Industrial Training Institute, Garoth"></option><option value="Sunrise Private ITI"></option><option value="Shri Sai Nath Private ITI"></option><option value="Elite Private ITI"></option><option value="Kalptaru Private ITI"></option><option value="Shradha Private ITI"></option><option value="Shri Kanhaiya Private ITI"></option><option value="Smt. Sohan Devi Private ITI"></option><option value="Shri Kanta Technical Private ITI"></option><option value="Vinayak Private ITI"></option><option value="College of Vocational Private ITI"></option><option value="New Sohan Devi Private ITI"></option><option value="Dr. B. R. Ambedkar Private ITI"></option><option value="Sanskar ITI"></option><option value="Vaishno Technical Private ITI"></option><option value="Dashpur Private ITI, Sitamau"></option><option value="Dashpur Private ITI, Daloda"></option><option value="Safal Private ITI"></option><option value="Eklavya Private ITI"></option><option value="Sankalp Private ITI"></option><option value="Shree Nand Kewer Baa Private ITI"></option><option value="Shri Ram Private ITI"></option><option value="Vishwakarma Private ITI"></option><option value="Vasudev Private ITI"></option><option value="APJ Private ITI"></option><option value="Excel Private ITI"></option></datalist>
   <label for="authEmail">Email <span class="req">*</span></label><input id="authEmail" type="email" autocomplete="email" placeholder="आपका Email" required>
   <label for="authPassword">Password <span class="req">*</span></label><div class="password-field"><input id="authPassword" type="password" autocomplete="current-password" placeholder="कम-से-कम 6 अक्षर" required><button class="secondary" type="button" onclick="togglePasswordVisibility('authPassword',this)">Show</button></div>
   <div id="authConfirmWrap" class="hidden"><label for="authConfirm">Password दोबारा लिखें <span class="req">*</span></label><div class="password-field"><input id="authConfirm" type="password" autocomplete="new-password" placeholder="Password Confirm करें"><button class="secondary" type="button" onclick="togglePasswordVisibility('authConfirm',this)">Show</button></div></div>
@@ -1040,9 +1033,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
    </div>
   </div>
   <div class="adm-pane" id="admPane-live" role="tabpanel">
- <div class="adm-sec-head"><h3 class="adm-h">📋 Created Live Tests</h3><button type="button" class="secondary" onclick="loadAdminLiveTests()">↻ Refresh</button></div>
- <div id="adminLiveTestList"><div class="adm-empty">Refresh दबाकर Tests लोड करें।</div></div>
- <details class="adm-acc" id="admCreateAcc"><summary>＋ नया Live Test बनाएँ</summary><div class="adm-acc-body"><div id="liveTestAdminPanel">    <p class="admin-hint">Question Bank में मौजूद प्रश्न चुनकर Scheduled या Instant Live Test बनाएँ।</p>
+ <details class="adm-acc" id="admCreateAcc" open><summary>＋ Create New Live Test</summary><div class="adm-acc-body"><div id="liveTestAdminPanel">    <p class="admin-hint">Question Bank में मौजूद प्रश्न चुनकर Scheduled या Instant Live Test बनाएँ।</p>
     <label>Test Title / टेस्ट का नाम</label><input id="liveAdminTitle" placeholder="जैसे COPA Computer Fundamentals Live Test">
     <label>Subject / विषय</label><select id="liveAdminSubject"><option value="COPA Trade Theory">COPA Theory</option><option value="Employability Skills">Employability Skills</option></select>
     <label>Topic / Chapter</label><select id="liveAdminTopic"><option value="">पहले Subject चुनें</option></select>
@@ -1061,7 +1052,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
      <div style="flex:1;min-width:140px"><label for="liveAdminAllowedTrade">Allowed Trade (Optional)</label><input id="liveAdminAllowedTrade" list="itiTradeList" type="text" maxlength="80" autocomplete="off" placeholder="खाली = सभी Trades · जैसे COPA"></div>
      <div style="flex:1;min-width:140px"><label for="liveAdminAllowedBatch">Allowed Batch / Year (Optional)</label><input id="liveAdminAllowedBatch" list="itiBatchList" type="text" maxlength="80" autocomplete="off" placeholder="खाली = सभी Batch/Year · जैसे 2025-26"></div>
     </div>
-    <div class="batch-chips"><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedTrade','COPA')">+ COPA</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedTrade','Electrician')">+ Electrician</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedTrade','Fitter')">+ Fitter</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedBatch','2025-26')">+ 2025-26</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedBatch','2026-27')">+ 2026-27</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedBatch','1st Year')">+ 1st Year</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedBatch','2nd Year')">+ 2nd Year</button></div>
+    <div class="batch-chips"><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedTrade','COPA')">+ COPA</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedTrade','Electrician')">+ Electrician</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedTrade','Fitter')">+ Fitter</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedBatch','Batch 1')">+ Batch 1</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedBatch','Batch 2')">+ Batch 2</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedBatch','1st Year')">+ 1st Year</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedBatch','2nd Year')">+ 2nd Year</button></div>
     <div style="margin:6px 0 12px;padding:11px 12px;border:1px solid rgba(148,163,184,0.35);border-radius:12px;background:rgba(148,163,184,0.08)">
      <div style="font-size:12px;font-weight:800;margin-bottom:6px">🛡️ Exam Security &amp; Anti-Cheat Options</div>
      <label class="adm-check-row"><input type="checkbox" id="liveAdminShuffle" checked> 🔀 Questions और Options (A/B/C/D) Shuffle करें</label>
@@ -1072,7 +1063,8 @@ body.dark-theme .res-dist-head{color:#edf2ff}
     <label>Instructions (Optional)</label><textarea id="liveAdminInstructions" rows="3" placeholder="टेस्ट शुरू करने से पहले निर्देश..."></textarea>
     <p class="muted small">Settings: 1 attempt · 2 marks per correct answer · Result &amp; Live Rank after submission · Leaderboard ON.</p>
     <button class="success" onclick="createLiveTest()">＋ Create &amp; Publish Live Test</button><p id="liveAdminMsg" class="muted small" role="status"></p></div></div></details>
-
+ <div class="adm-sec-head" style="margin-top:18px"><h3 class="adm-h">🕘 Live Test History</h3><button type="button" class="secondary" onclick="loadAdminLiveTests()">↻ Refresh</button></div>
+ <div id="adminLiveTestList"><div class="adm-empty">Live Test History लोड करने के लिए Refresh दबाएँ।</div></div>
 </div>
   <div class="adm-pane" id="admPane-locks" role="tabpanel"><div class="admin-subcard" id="testLockPanel"><div id="lkRoot"><p class="muted">लोड हो रहा है...</p></div><p id="testLockMsg" class="muted small" role="status"></p></div></div>
   <div class="adm-pane" id="admPane-ques" role="tabpanel">
@@ -1200,40 +1192,18 @@ body.dark-theme .res-dist-head{color:#edf2ff}
     <label for="studentTradeSelect">Trade / Course <span class="req">*</span></label>
     <select id="studentTradeSelect" onchange="onProfileComboChange('studentTradeSelect','studentTrade','studentTradeOtherWrap')">
      <option value="">Trade चुनें…</option>
-     <option value="COPA">COPA</option>
-     <option value="Electrician">Electrician</option>
-     <option value="Fitter">Fitter</option>
-     <option value="Welder">Welder</option>
-     <option value="Turner">Turner</option>
-     <option value="Mechanic Diesel">Mechanic Diesel</option>
-     <option value="__other__">Other (अन्य Trade)</option>
+<option value="COPA">COPA</option><option value="Electrician">Electrician</option><option value="Fitter">Fitter</option><option value="Welder">Welder</option><option value="Mechanic Motor Vehicle (MMV)">Mechanic Motor Vehicle (MMV)</option><option value="Mechanic Electric Vehicle (MEV)">Mechanic Electric Vehicle (MEV)</option><option value="Stenographer (English)">Stenographer (English)</option><option value="__other__">Other (अन्य Trade)</option>
     </select>
    </div>
-   <div class="pf-field">
-    <label for="studentBatchSelect">Batch / Year <span class="req">*</span></label>
-    <select id="studentBatchSelect" onchange="onProfileComboChange('studentBatchSelect','studentBatch','studentBatchOtherWrap')">
-     <option value="">Batch/Year चुनें…</option>
-     <option value="2024-25">2024-25</option>
-     <option value="2025-26">2025-26</option>
-     <option value="2026-27">2026-27</option>
-     <option value="1st Year">1st Year</option>
-     <option value="2nd Year">2nd Year</option>
-     <option value="Batch A">Batch A</option>
-     <option value="Batch B">Batch B</option>
-     <option value="__other__">Other (अन्य Batch)</option>
-    </select>
-   </div>
+   <div class="pf-field"><label for="studentBatchSelect">Batch <span class="req">*</span></label><select id="studentBatchSelect"><option value="">Batch चुनें…</option><option value="Batch 1">Batch 1</option><option value="Batch 2">Batch 2</option></select></div>
+   <div class="pf-field"><label for="studentYearSelect">Year <span class="req">*</span></label><select id="studentYearSelect"><option value="">Year चुनें…</option><option value="1st Year">1st Year</option><option value="2nd Year">2nd Year</option></select></div>
    <div id="studentTradeOtherWrap" class="pf-field full hidden">
     <label for="studentTrade">अपना Trade लिखें <span class="req">*</span></label>
     <input id="studentTrade" list="itiTradeList" maxlength="40" placeholder="जैसे Electronics Mechanic">
    </div>
-   <div id="studentBatchOtherWrap" class="pf-field full hidden">
-    <label for="studentBatch">अपना Batch / Year लिखें <span class="req">*</span></label>
-    <input id="studentBatch" list="itiBatchList" maxlength="30" placeholder="जैसे 2023-25">
-   </div>
    <div class="pf-field full">
     <label for="studentInstitute">ITI / Institute Name <span class="req">*</span></label>
-    <input id="studentInstitute" autocomplete="organization" maxlength="80" placeholder="जैसे Govt ITI Sitamau">
+    <input id="studentInstitute" list="itiInstituteList" autocomplete="off" maxlength="80" placeholder="ITI का नाम खोजें या चुनें…">
    </div>
    <div class="pf-field">
     <label for="studentRoll">Roll / Reg. No. <span class="req">*</span></label>
@@ -1672,8 +1642,8 @@ function clearSharedLegacyAccountKeys(){
  }catch(e){}
 }
 function getAccountProfile(uid=activeUid()){
- if(!uid)return{name:"",institute:"",trade:"",batch:"",roll:"",phone:""};
- try{const v=JSON.parse(localStorage.getItem(scopedKey("iticopa_profile_v1",uid))||"null");return v&&typeof v==="object"?{name:String(v.name||""),institute:String(v.institute||""),trade:String(v.trade||""),batch:String(v.batch||""),roll:String(v.roll||""),phone:String(v.phone||"")}:{name:"",institute:"",trade:"",batch:"",roll:"",phone:""}}catch(e){return{name:"",institute:"",trade:"",batch:"",roll:"",phone:""}}
+ if(!uid)return{name:"",institute:"",trade:"",batch:"",year:"",roll:"",phone:""};
+ try{const v=JSON.parse(localStorage.getItem(scopedKey("iticopa_profile_v1",uid))||"null");return v&&typeof v==="object"?{name:String(v.name||""),institute:String(v.institute||""),trade:String(v.trade||""),batch:String(v.batch||""),year:String(v.year||""),roll:String(v.roll||""),phone:String(v.phone||"")}:{name:"",institute:"",trade:"",batch:"",year:"",roll:"",phone:""}}catch(e){return{name:"",institute:"",trade:"",batch:"",year:"",roll:"",phone:""}}
 }
 function setAccountProfile(patch,uid=activeUid()){
  if(!uid)return;
@@ -1856,8 +1826,9 @@ function tokenMatchesOne(stuRaw,allowedTokens){
 function studentBatchTokens(){
  const prof=getAccountProfile();
  const tr=String(prof.trade||$("studentTrade")?.value||"").trim();
- const bt=String(prof.batch||$("studentBatch")?.value||"").trim();
- return{trade:tr,batch:bt,tokens:[...new Set([...splitBatchTokens(tr),...splitBatchTokens(bt)])]};
+ const bt=String(prof.batch||$("studentBatchSelect")?.value||"").trim();
+ const yr=String(prof.year||$("studentYearSelect")?.value||"").trim();
+ return{trade:tr,batch:[bt,yr].filter(Boolean).join(", "),tokens:[...new Set([...splitBatchTokens(tr),...splitBatchTokens(bt),...splitBatchTokens(yr)])]};
 }
 function classifyLegacyBatches(raw){
  const all=splitBatchTokens(raw),trades=[],batches=[];
@@ -2005,7 +1976,7 @@ window.copySecurityTemplate=async kind=>{
 function paintScreen(id){if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){id="home";}currentScreen=id;document.body.classList.toggle("topics-active",id==="topics");document.body.classList.toggle("auth-locked",id==="authGate");document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));$(id).classList.remove("hidden");document.body.classList.toggle("quiz-mode",id==="quiz");document.body.classList.toggle("result-mode",id==="result");const back=$("globalBackBtn");if(back)back.classList.toggle("hidden",id==="home"||id==="quiz");const navKey=(id==="home")?"home":(["subjectPicker","topics","testSettings","quiz","liveTests"].includes(id)?"tests":(["result","history","historyReview"].includes(id)?"results":(id==="notesPanel"?"notes":(id==="profilePanel"?"profile":""))));document.querySelectorAll(".bottom-nav [data-nav]").forEach(btn=>{const active=!!navKey&&btn.dataset.nav===navKey;btn.classList.toggle("active",active);if(active)btn.setAttribute("aria-current","page");else btn.removeAttribute("aria-current");});if(id==="home")renderHomePersonalization();window.scrollTo({top:0,behavior:"instant"});}
 function show(id){if(!$(id))return;if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){alert("Admin Dashboard केवल अधिकृत Admin Account से खुलेगा।");id="home";}if(id==="home"){screenHistory=[];}else if(id!==currentScreen){screenHistory.push(currentScreen);}paintScreen(id);if(id==="topics")prefetchTopicLocks()}
 window.togglePasswordVisibility=(id,btn)=>{const el=$(id);if(!el)return;const visible=el.type==='password';el.type=visible?'text':'password';btn.textContent=visible?'Hide':'Show';btn.setAttribute('aria-pressed',String(visible));};
-window.updateAdminMenu=()=>{const active=!!(currentUser&&onlineAdmin);$('adminLoginMenuItem')?.classList.toggle('hidden',active);$('adminDashboardMenuItem')?.classList.toggle('hidden',!active);$('adminLogoutMenuItem')?.classList.toggle('hidden',!active);};window.updateAdminMenu();
+window.updateAdminMenu=()=>{const active=!!(currentUser&&onlineAdmin&&getAdminSessionUid()===currentUser.uid);$('adminLoginMenuItem')?.classList.toggle('hidden',active);$('adminDashboardMenuItem')?.classList.toggle('hidden',!active);$('adminLogoutMenuItem')?.classList.toggle('hidden',!active);};window.updateAdminMenu();
 window.show=show;
 // Safety fallback: if Firebase cannot initialize on this device, reveal Login
 // instead of leaving the startup screen stuck forever.
@@ -2471,7 +2442,7 @@ window.openHistoryTest=(historyIndex)=>{
 };
 let studentAuthMode="login";
 window.toggleOtherInput=(selId,wrapId)=>{const s=$(selId),w=$(wrapId);if(w&&s)w.classList.toggle("hidden",s.value!=="__other__");};
-window.setAuthMode=(mode)=>{studentAuthMode=mode==="signup"?"signup":"login";$('loginTab').classList.toggle('active',studentAuthMode==='login');$('signupTab').classList.toggle('active',studentAuthMode==='signup');$('signupNameWrap').classList.toggle('hidden',studentAuthMode!=='signup');$('authConfirmWrap').classList.toggle('hidden',studentAuthMode!=='signup');toggleOtherInput('signupTrade','signupTradeOtherWrap');toggleOtherInput('signupBatch','signupBatchOtherWrap');$('authSubmit').textContent=studentAuthMode==='signup'?'Create Account':'Login';$('authPassword').autocomplete=studentAuthMode==='signup'?'new-password':'current-password';$('authMessage').textContent='';};
+window.setAuthMode=(mode)=>{studentAuthMode=mode==="signup"?"signup":"login";$('loginTab').classList.toggle('active',studentAuthMode==='login');$('signupTab').classList.toggle('active',studentAuthMode==='signup');$('signupNameWrap').classList.toggle('hidden',studentAuthMode!=='signup');$('authConfirmWrap').classList.toggle('hidden',studentAuthMode!=='signup');toggleOtherInput('signupTrade','signupTradeOtherWrap');$('authSubmit').textContent=studentAuthMode==='signup'?'Create Account':'Login';$('authPassword').autocomplete=studentAuthMode==='signup'?'new-password':'current-password';$('authMessage').textContent='';};
 function normalizePhone10(raw){
  let d=String(raw||"").replace(/\D/g,"");
  if(d.length===12&&d.startsWith("91"))d=d.slice(2);
@@ -2491,13 +2462,15 @@ window.submitStudentAuth=async()=>{
    const rawTrade=($('signupTrade')?.value||'').trim();
    const trade=(rawTrade==='__other__'?($('signupTradeOther')?.value||'').trim():rawTrade).slice(0,40);
    const rawBatch=($('signupBatch')?.value||'').trim();
-   const batch=(rawBatch==='__other__'?($('signupBatchOther')?.value||'').trim():rawBatch).slice(0,30);
+   const batch=rawBatch.slice(0,30);
+   const year=($('signupYear')?.value||'').trim();
    const institute=($('signupInstitute')?.value||'').trim().slice(0,80);
    const roll=($('signupRoll')?.value||'').trim().slice(0,30);
    const phone=normalizePhone10($('signupPhone')?.value||'');
    if(!name){msg.textContent='अपना पूरा नाम लिखें।';$('signupName')?.focus();return;}
    if(!trade){msg.textContent='अपना Trade / Course चुनें या लिखें।';$('signupTrade')?.focus();return;}
-   if(!batch){msg.textContent='अपना Batch / Year चुनें या लिखें।';$('signupBatch')?.focus();return;}
+   if(!batch){msg.textContent='Batch चुनें।';$('signupBatch')?.focus();return;}
+   if(!year){msg.textContent='Year चुनें।';$('signupYear')?.focus();return;}
    if(!institute){msg.textContent='अपना ITI / Institute Name लिखें।';$('signupInstitute')?.focus();return;}
    if(!roll){msg.textContent='अपना Roll / Registration Number लिखें।';$('signupRoll')?.focus();return;}
    if(!/^\d{10}$/.test(phone)){msg.textContent='सही 10 अंकों का Mobile Number लिखें।';$('signupPhone')?.focus();return;}
@@ -2508,8 +2481,8 @@ window.submitStudentAuth=async()=>{
    const cred=await cloudFns.createUserWithEmailAndPassword(auth,email,password);
    await stampAuthSessionGuard(cred.user.uid);
    await cloudFns.updateProfile(cred.user,{displayName:name});
-   setAccountProfile({name,institute,trade,batch,roll,phone},cred.user.uid);
-   await cloudFns.setDoc(cloudFns.doc(db,'users',cred.user.uid),{name,email,phone,institute,trade,batch,roll,createdAt:cloudFns.serverTimestamp(),updatedAt:cloudFns.serverTimestamp()},{merge:true}).catch(e=>console.warn('Cloud profile init failed',e));
+   setAccountProfile({name,institute,trade,batch,year,roll,phone},cred.user.uid);
+   await cloudFns.setDoc(cloudFns.doc(db,'users',cred.user.uid),{name,email,phone,institute,trade,batch,year,roll,createdAt:cloudFns.serverTimestamp(),updatedAt:cloudFns.serverTimestamp()},{merge:true}).catch(e=>console.warn('Cloud profile init failed',e));
    renderHomePersonalization();
    msg.textContent='Account बन गया।';
   }else{
@@ -2566,7 +2539,7 @@ window.completeCustomEmailAction=async()=>{
  }
 };
 window.studentSignOut=async()=>{clearAdminSession();updateAdminMenu();await clearAuthSessionGuard();if(auth&&currentUser){await cloudFns.signOut(auth);}else{currentUser=null;resetAccountScopedUI();updateStudentMenu();show("authGate");}};
-async function loadStudentCloudProfile(){if(!currentUser||!db)return;const uid=currentUser.uid;try{const snap=await cloudFns.getDoc(cloudFns.doc(db,'users',uid));if(snap.exists()){const d=snap.data()||{};if(d.name&&!currentAdminName)currentAdminName=String(d.name).trim();const phone=String(d.phone||d.mobile||'').trim();setAccountProfile({name:d.name||currentUser.displayName||'',institute:d.institute||'',trade:d.trade||'',batch:d.batch||'',roll:d.roll||'',phone},uid);if(d.streakCount!==undefined||d.streakLastDay!==undefined){const curSt=getAccountStreak(uid);if((Number(d.streakCount)||0)>=(curSt.count||0)||d.streakLastDay)setAccountStreak({count:Number(d.streakCount)||0,lastDay:String(d.streakLastDay||'')},uid);}if(d.xp!==undefined){const curXp=getAccountXP(uid);if((Number(d.xp)||0)>=(curXp.xp||0))setAccountXP({xp:Number(d.xp)||0,tests:Number(d.xpTests)||0,best:Number(d.xpBest)||0,maxStreak:Number(d.xpMaxStreak)||0,last:String(d.xpLast||'')},uid);}if($('studentName'))$('studentName').value=d.name||currentUser.displayName||'';if($('studentInstitute'))$('studentInstitute').value=d.institute||'';if($('studentRoll'))$('studentRoll').value=d.roll||'';if($('studentPhone'))$('studentPhone').value=phone;if(window.syncProfileCombo){syncProfileCombo('studentTradeSelect','studentTrade','studentTradeOtherWrap',d.trade||'');syncProfileCombo('studentBatchSelect','studentBatch','studentBatchOtherWrap',d.batch||'');}else{if($('studentTrade'))$('studentTrade').value=d.trade||'';if($('studentBatch'))$('studentBatch').value=d.batch||'';}}else{setAccountProfile({name:currentUser.displayName||'',institute:'',trade:'',batch:'',roll:'',phone:''},uid);if($('studentName'))$('studentName').value=currentUser.displayName||'';if($('studentPhone'))$('studentPhone').value='';if(window.syncProfileCombo){syncProfileCombo('studentTradeSelect','studentTrade','studentTradeOtherWrap','');syncProfileCombo('studentBatchSelect','studentBatch','studentBatchOtherWrap','');}}renderHomePersonalization();}catch(e){console.warn('Profile read failed',e);}}
+async function loadStudentCloudProfile(){if(!currentUser||!db)return;const uid=currentUser.uid;try{const snap=await cloudFns.getDoc(cloudFns.doc(db,'users',uid));if(snap.exists()){const d=snap.data()||{};if(d.name&&!currentAdminName)currentAdminName=String(d.name).trim();const phone=String(d.phone||d.mobile||'').trim();setAccountProfile({name:d.name||currentUser.displayName||'',institute:d.institute||'',trade:d.trade||'',batch:d.batch||'',roll:d.roll||'',phone},uid);if(d.streakCount!==undefined||d.streakLastDay!==undefined){const curSt=getAccountStreak(uid);if((Number(d.streakCount)||0)>=(curSt.count||0)||d.streakLastDay)setAccountStreak({count:Number(d.streakCount)||0,lastDay:String(d.streakLastDay||'')},uid);}if(d.xp!==undefined){const curXp=getAccountXP(uid);if((Number(d.xp)||0)>=(curXp.xp||0))setAccountXP({xp:Number(d.xp)||0,tests:Number(d.xpTests)||0,best:Number(d.xpBest)||0,maxStreak:Number(d.xpMaxStreak)||0,last:String(d.xpLast||'')},uid);}if($('studentName'))$('studentName').value=d.name||currentUser.displayName||'';if($('studentInstitute'))$('studentInstitute').value=d.institute||'';if($('studentRoll'))$('studentRoll').value=d.roll||'';if($('studentPhone'))$('studentPhone').value=phone;if(window.syncProfileCombo){syncProfileCombo('studentTradeSelect','studentTrade','studentTradeOtherWrap',d.trade||'');if($('studentBatchSelect'))$('studentBatchSelect').value=d.batch||'';if($('studentYearSelect'))$('studentYearSelect').value=d.year||'';}else{if($('studentTrade'))$('studentTrade').value=d.trade||'';if($('studentBatchSelect'))$('studentBatchSelect').value=d.batch||'';if($('studentYearSelect'))$('studentYearSelect').value=d.year||'';}}else{setAccountProfile({name:currentUser.displayName||'',institute:'',trade:'',batch:'',year:'',roll:'',phone:''},uid);if($('studentName'))$('studentName').value=currentUser.displayName||'';if($('studentPhone'))$('studentPhone').value='';if(window.syncProfileCombo){syncProfileCombo('studentTradeSelect','studentTrade','studentTradeOtherWrap','');if($('studentBatchSelect'))$('studentBatchSelect').value='';if($('studentYearSelect'))$('studentYearSelect').value='';}}renderHomePersonalization();}catch(e){console.warn('Profile read failed',e);}}
 function openOfflineAdmin(){const msg=$("loginMsg");if(msg)msg.textContent="Offline Admin Login बंद है। सुरक्षा के लिए Admin को Firebase Email और Password से Login करना होगा।";return false;}
 function adminLoginErrorMessage(e){
  const map={
@@ -3433,7 +3406,7 @@ window.openProfileEdit=(open=true)=>{
   if($('studentRoll'))$('studentRoll').value=prof.roll||'';
   if($('studentPhone'))$('studentPhone').value=prof.phone||'';
   syncProfileCombo('studentTradeSelect','studentTrade','studentTradeOtherWrap',prof.trade||'');
-  syncProfileCombo('studentBatchSelect','studentBatch','studentBatchOtherWrap',prof.batch||'');
+  if($('studentBatchSelect'))$('studentBatchSelect').value=prof.batch||'';if($('studentYearSelect'))$('studentYearSelect').value=prof.year||'';
   editCard?.scrollIntoView({behavior:'smooth',block:'nearest'});
  }
 };
@@ -3445,7 +3418,7 @@ window.renderProfileDashboard=()=>{
  const name=(prof.name||currentUser?.displayName||'Student Name').trim()||'Student Name';
  const institute=(prof.institute||'').trim();
  const trade=(prof.trade||'').trim();
- const batch=(prof.batch||'').trim();
+ const batch=[prof.batch,prof.year].filter(Boolean).join(' · ').trim();
  const roll=(prof.roll||'').trim();
  const phone=(prof.phone||'').trim();
  const email=currentUser?.email||$('authEmail')?.value||'Not available';
@@ -3469,7 +3442,7 @@ window.renderProfileDashboard=()=>{
  if($('studentRoll'))$('studentRoll').value=roll;
  if($('studentPhone'))$('studentPhone').value=phone;
  syncProfileCombo('studentTradeSelect','studentTrade','studentTradeOtherWrap',trade);
- syncProfileCombo('studentBatchSelect','studentBatch','studentBatchOtherWrap',batch);
+ if($('studentBatchSelect'))$('studentBatchSelect').value=prof.batch||'';if($('studentYearSelect'))$('studentYearSelect').value=prof.year||'';
  if($('profileTotalTests'))$('profileTotalTests').textContent=h.length;
  if($('profileBestScore'))$('profileBestScore').textContent=best.toFixed(0)+'%';
  if($('profileAccuracy'))$('profileAccuracy').textContent=avg.toFixed(0)+'%';
@@ -3634,24 +3607,25 @@ window.saveStudentProfile=async()=>{
  const name=($('studentName')?.value||'').trim().slice(0,60);
  const rawTrade=($('studentTradeSelect')?.value||'').trim();
  const trade=(rawTrade==='__other__'?($('studentTrade')?.value||'').trim():(rawTrade||($('studentTrade')?.value||'').trim())).slice(0,40);
- const rawBatch=($('studentBatchSelect')?.value||'').trim();
- const batch=(rawBatch==='__other__'?($('studentBatch')?.value||'').trim():(rawBatch||($('studentBatch')?.value||'').trim())).slice(0,30);
+ const batch=($('studentBatchSelect')?.value||'').trim().slice(0,30);
+ const year=($('studentYearSelect')?.value||'').trim();
  const institute=($('studentInstitute')?.value||'').trim().slice(0,80);
  const roll=($('studentRoll')?.value||'').trim().slice(0,30);
  const phone=normalizePhone10($('studentPhone')?.value||'');
  if(!name){if(msg)msg.textContent='अपना पूरा नाम लिखें।';$('studentName')?.focus();return;}
  if(!trade){if(msg)msg.textContent='अपना Trade / Course चुनें या लिखें।';$('studentTradeSelect')?.focus();return;}
- if(!batch){if(msg)msg.textContent='अपना Batch / Year चुनें या लिखें।';$('studentBatchSelect')?.focus();return;}
+ if(!batch){if(msg)msg.textContent='Batch चुनें।';$('studentBatchSelect')?.focus();return;}
+ if(!year){if(msg)msg.textContent='Year चुनें।';$('studentYearSelect')?.focus();return;}
  if(!institute){if(msg)msg.textContent='अपना ITI / Institute Name लिखें।';$('studentInstitute')?.focus();return;}
  if(!roll){if(msg)msg.textContent='अपना Roll / Reg. No. लिखें।';$('studentRoll')?.focus();return;}
  if(!/^\d{10}$/.test(phone)){if(msg)msg.textContent='सही 10 अंकों का Mobile Number लिखें।';$('studentPhone')?.focus();return;}
- setAccountProfile({name,institute,trade,batch,roll,phone});
+ setAccountProfile({name,institute,trade,batch,year,roll,phone});
  renderHomePersonalization();
  let notice='✅ Profile इस डिवाइस में सेव हो गई।';
  if(currentUser&&db&&cloudFns){
   try{
    if(name&&currentUser.displayName!==name){await cloudFns.updateProfile(currentUser,{displayName:name}).catch(()=>{});}
-   await cloudFns.setDoc(cloudFns.doc(db,'users',currentUser.uid),{name,institute,trade,batch,roll,phone,email:currentUser.email,updatedAt:cloudFns.serverTimestamp()},{merge:true});
+   await cloudFns.setDoc(cloudFns.doc(db,'users',currentUser.uid),{name,institute,trade,batch,year,roll,phone,email:currentUser.email,updatedAt:cloudFns.serverTimestamp()},{merge:true});
    notice='✅ Student Details सुरक्षित रूप से Cloud पर सेव हो गईं।';
   }catch(e){
    notice=(e.code==='permission-denied'||String(e.message||'').includes('permission'))
@@ -4213,8 +4187,9 @@ h3{font-size:calc(16.5px * var(--fs-scale,1))}
 /* 3-Dot Designer Menu */
 .more-menu{
  width:min(316px,calc(100vw - 20px))!important;
- max-height:calc(100vh - 82px)!important;
- padding:10px!important;
+ max-height:calc(100dvh - 92px - env(safe-area-inset-bottom))!important;
+ overflow-y:auto!important;overscroll-behavior:contain!important;
+ padding:10px 10px calc(18px + env(safe-area-inset-bottom))!important;
  border-radius:20px!important;
  background:var(--surface)!important;
  border:1px solid var(--border)!important;
@@ -4267,7 +4242,7 @@ h3{font-size:calc(16.5px * var(--fs-scale,1))}
 .menu-sep{height:1px;background:var(--border);margin:6px 4px}
 .more-menu button.menu-item{
  display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;
- min-height:42px!important;padding:9px 11px!important;margin:1px 0!important;border-radius:11px!important;
+ min-height:46px!important;flex-shrink:0!important;padding:9px 11px!important;margin:1px 0!important;border-radius:11px!important;
  font-size:13.5px!important;font-weight:700!important;color:var(--ink)!important;background:transparent!important;text-align:left!important;box-shadow:none!important;
 }
 .more-menu button.menu-item:hover,.more-menu button.menu-item:active{background:#edf2ff!important}
