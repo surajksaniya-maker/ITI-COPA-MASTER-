@@ -12,7 +12,13 @@ service cloud.firestore {
     match /users/{uid} {
       allow read: if signed() && (request.auth.uid == uid || mainAdmin() || (activeSub() && resource.data.scopeId in myRole().assignedScopeIds));
       allow create: if signed() && request.auth.uid == uid && request.resource.data.approvalStatus == "pending" && request.resource.data.groupScopeId == "";
-      allow update: if mainAdmin() || (signed() && request.auth.uid == uid && !resource.data.keys().hasAny(["approvalStatus"]) && request.resource.data.approvalStatus == "pending" && request.resource.data.groupScopeId == "") || (signed() && request.auth.uid == uid && !request.resource.data.diff(resource.data).affectedKeys().hasAny(["approvalStatus", "groupScopeId", "approvedBy", "approvedAt", "scopeId", "institute", "trade", "batch", "year"])) || (hasScope(resource.data.scopeId) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["approvalStatus", "groupScopeId", "approvedBy", "approvedAt", "updatedAt"]) && request.resource.data.approvalStatus in ["approved", "rejected"] && (request.resource.data.approvalStatus != "approved" || request.resource.data.groupScopeId == resource.data.scopeId));
+      allow update: if mainAdmin()
+        || (signed() && request.auth.uid == uid
+            && (!resource.data.keys().hasAny(["approvalStatus"]) || resource.data.approvalStatus == "pending")
+            && (!resource.data.keys().hasAny(["groupScopeId"]) || request.resource.data.groupScopeId == resource.data.groupScopeId)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["name", "institute", "trade", "batch", "year", "roll", "phone", "email", "updatedAt"]))
+        || (signed() && request.auth.uid == uid && !request.resource.data.diff(resource.data).affectedKeys().hasAny(["approvalStatus", "groupScopeId", "approvedBy", "approvedAt", "scopeId", "institute", "trade", "batch", "year"]))
+        || (hasScope(resource.data.scopeId) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["approvalStatus", "groupScopeId", "approvedBy", "approvedAt", "updatedAt"]) && request.resource.data.approvalStatus in ["approved", "rejected"] && (request.resource.data.approvalStatus != "approved" || request.resource.data.groupScopeId == resource.data.scopeId));
       allow delete: if mainAdmin();
       match /testHistory/{id} { allow read, write: if signed() && request.auth.uid == uid; }
     }

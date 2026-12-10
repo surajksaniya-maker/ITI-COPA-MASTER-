@@ -2157,7 +2157,13 @@ service cloud.firestore {
     match /users/{uid} {
       allow read: if signed() && (request.auth.uid == uid || mainAdmin() || (activeSub() && resource.data.scopeId in myRole().assignedScopeIds));
       allow create: if signed() && request.auth.uid == uid && request.resource.data.approvalStatus == "pending" && request.resource.data.groupScopeId == "";
-      allow update: if mainAdmin() || (signed() && request.auth.uid == uid && !resource.data.keys().hasAny(["approvalStatus"]) && request.resource.data.approvalStatus == "pending" && request.resource.data.groupScopeId == "") || (signed() && request.auth.uid == uid && !request.resource.data.diff(resource.data).affectedKeys().hasAny(["approvalStatus", "groupScopeId", "approvedBy", "approvedAt", "scopeId", "institute", "trade", "batch", "year"])) || (hasScope(resource.data.scopeId) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["approvalStatus", "groupScopeId", "approvedBy", "approvedAt", "updatedAt"]) && request.resource.data.approvalStatus in ["approved", "rejected"] && (request.resource.data.approvalStatus != "approved" || request.resource.data.groupScopeId == resource.data.scopeId));
+      allow update: if mainAdmin()
+        || (signed() && request.auth.uid == uid
+            && (!resource.data.keys().hasAny(["approvalStatus"]) || resource.data.approvalStatus == "pending")
+            && (!resource.data.keys().hasAny(["groupScopeId"]) || request.resource.data.groupScopeId == resource.data.groupScopeId)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["name", "institute", "trade", "batch", "year", "roll", "phone", "email", "updatedAt"]))
+        || (signed() && request.auth.uid == uid && !request.resource.data.diff(resource.data).affectedKeys().hasAny(["approvalStatus", "groupScopeId", "approvedBy", "approvedAt", "scopeId", "institute", "trade", "batch", "year"]))
+        || (hasScope(resource.data.scopeId) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["approvalStatus", "groupScopeId", "approvedBy", "approvedAt", "updatedAt"]) && request.resource.data.approvalStatus in ["approved", "rejected"] && (request.resource.data.approvalStatus != "approved" || request.resource.data.groupScopeId == resource.data.scopeId));
       allow delete: if mainAdmin();
       match /testHistory/{id} { allow read, write: if signed() && request.auth.uid == uid; }
     }
@@ -3136,7 +3142,6 @@ window.admTab=(name,silent)=>{
  const ids=["dash","subadmin","groups","live","locks","ques","results","support","settings"];if(!ids.includes(name))name="dash";
  ids.forEach(k=>{const p=$("admPane-"+k),b=$("admTab-"+k);if(p)p.classList.toggle("on",k===name);if(b){b.setAttribute("aria-selected",k===name?"true":"false");b.tabIndex=k===name?0:-1;if(k===name)b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}});
  try{sessionStorage.setItem("adm_tab",name)}catch(e){}
- if(name==="groups"&&typeof igPopulateAssignmentDropdowns==="function")igPopulateAssignmentDropdowns();
  if(!silent&&db&&cloudFns&&onlineAdmin&&currentUser){if((name==="live"||name==="results")&&(hasAdminPermission("live")||hasAdminPermission("results")))loadAdminLiveTests();if(name==="locks")loadTestLockManager();if(name==="subadmin"&&isMainAdmin())loadSubAdminManagement();if(name==="groups")igInit();if(name==="support"&&isMainAdmin())loadAdminSupportTickets();}
  if(!silent)window.scrollTo({top:0,behavior:"smooth"});
 };
@@ -3940,19 +3945,22 @@ window.saveStudentProfile=async()=>{
  setAccountProfile({name,institute,trade,batch,year,roll,phone});
  renderHomePersonalization();
  let notice='✅ Profile इस डिवाइस में सेव हो गई।';
+ let cloudSaved=!(currentUser&&db&&cloudFns);
  if(currentUser&&db&&cloudFns){
   try{
    if(name&&currentUser.displayName!==name){await cloudFns.updateProfile(currentUser,{displayName:name}).catch(()=>{});}
    await cloudFns.setDoc(cloudFns.doc(db,'users',currentUser.uid),{name,institute,trade,batch,year,roll,phone,email:currentUser.email,updatedAt:cloudFns.serverTimestamp()},{merge:true});
    notice='✅ Student Details सुरक्षित रूप से Cloud पर सेव हो गईं।';
+   cloudSaved=true;
   }catch(e){
+   cloudSaved=false;
    notice=(e.code==='permission-denied'||String(e.message||'').includes('permission'))
     ?'⚠️ Local में सेव हुई, Cloud सेव के लिए Admin को Firebase Console में updated Firestore Rules पब्लिश करनी होंगी (Permission denied)।'
     :'Local में सेव हुई, Cloud सेव नहीं हुई: '+e.message;
   }
  }
  renderProfileDashboard();
- openProfileEdit(false);
+ if(cloudSaved)openProfileEdit(false);
  if(savedMsg)savedMsg.textContent=notice;
 };
 function applyFontSize(px){
@@ -4019,9 +4027,8 @@ function igPopulateAssignmentDropdowns(){
  fill('igYear','Year चुनें…',PROFILE_YEAR_OPTIONS);
 }
 window.igInit=async()=>{
- // Always populate static option lists, even before Firebase session readiness.
- igPopulateAssignmentDropdowns();
  if(!currentUser||!db||!cloudFns)return;
+ igPopulateAssignmentDropdowns();
  const adminCard=$('igAssignCard'),instCard=$('igInstructorCard'),stuPanel=$('igStudentPanel');
  if(adminCard)adminCard.hidden=!isMainAdmin();
  if(instCard)instCard.hidden=!igCanManage();
