@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<link rel="manifest" href="./manifest.json?v=5">
+<link rel="manifest" href="./manifest.json?v=6">
 <link rel="icon" type="image/svg+xml" href="./iti-copa-icon.svg">
 <meta name="description" content="ITI MASTER — छह ITI Trades के Theory, Employability Skills, Workshop Calculation & Science और Engineering Drawing MCQ अभ्यास।">
 <meta name="application-name" content="ITI MASTER">
@@ -820,8 +820,8 @@ body.dark-theme .res-dist-head{color:#edf2ff}
  <div class="menu-sep"></div>
  <button type="button" class="menu-item" id="accountLoginMenuItem" onclick="menuAction('account')">👤 Account / Login</button>
  <button type="button" class="menu-item" id="adminLoginMenuItem" onclick="menuAction('admin')" data-i18n="adminLogin">🔐 Admin Login</button>
- <button type="button" class="menu-item hidden" id="adminDashboardMenuItem" onclick="menuAction('adminDashboard')">🛠️ Admin Dashboard</button>
- <button type="button" class="menu-item danger-item hidden" id="adminLogoutMenuItem" onclick="adminSignOut();toggleMoreMenu(event)">↪ Admin Logout</button>
+ <button type="button" class="menu-item hidden" id="adminDashboardMenuItem" hidden aria-hidden="true" onclick="menuAction('adminDashboard')">🛠️ Admin Dashboard</button>
+ <button type="button" class="menu-item danger-item hidden" id="adminLogoutMenuItem" hidden aria-hidden="true" onclick="adminSignOut();toggleMoreMenu(event)">↪ Admin Logout</button>
  <button type="button" class="menu-item danger-item hidden" id="studentLogoutMenuItem" onclick="studentSignOut();toggleMoreMenu(event)">↪ Logout</button>
 </div></div></header>
 <main>
@@ -2128,7 +2128,7 @@ window.copySecurityTemplate=async kind=>{
 function paintScreen(id){if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){id="home";}currentScreen=id;document.body.classList.toggle("topics-active",id==="topics");document.body.classList.toggle("auth-locked",id==="authGate");document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));$(id).classList.remove("hidden");document.body.classList.toggle("quiz-mode",id==="quiz");document.body.classList.toggle("result-mode",id==="result");const back=$("globalBackBtn");if(back)back.classList.toggle("hidden",id==="home"||id==="quiz");const navKey=(id==="home")?"home":(["subjectPicker","topics","testSettings","quiz","liveTests"].includes(id)?"tests":(["result","history","historyReview"].includes(id)?"results":(id==="notesPanel"?"notes":(id==="profilePanel"?"profile":""))));document.querySelectorAll(".bottom-nav [data-nav]").forEach(btn=>{const active=!!navKey&&btn.dataset.nav===navKey;btn.classList.toggle("active",active);if(active)btn.setAttribute("aria-current","page");else btn.removeAttribute("aria-current");});if(id==="home")renderHomePersonalization();window.scrollTo({top:0,behavior:"instant"});}
 function show(id){if(!$(id))return;if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){alert("Admin Dashboard केवल अधिकृत Admin Account से खुलेगा।");id="home";}if(id==="home"){screenHistory=[];}else if(id!==currentScreen){screenHistory.push(currentScreen);}paintScreen(id);if(id==="topics")prefetchTopicLocks()}
 window.togglePasswordVisibility=(id,btn)=>{const el=$(id);if(!el)return;const visible=el.type==='password';el.type=visible?'text':'password';btn.textContent=visible?'Hide':'Show';btn.setAttribute('aria-pressed',String(visible));};
-window.updateAdminMenu=()=>{const active=!!(currentUser&&onlineAdmin&&getAdminSessionUid()===currentUser.uid&&(currentAdminRole==='main_admin'||currentAdminRole==='sub_admin'));$('adminLoginMenuItem')?.classList.toggle('hidden',active);$('adminDashboardMenuItem')?.classList.toggle('hidden',!active);$('adminLogoutMenuItem')?.classList.toggle('hidden',!active);[$('adminLoginMenuItem'),$('adminDashboardMenuItem'),$('adminLogoutMenuItem')].forEach(el=>{if(el)el.setAttribute('aria-hidden',String(el.classList.contains('hidden')))});};window.updateAdminMenu();
+window.updateAdminMenu=()=>{const active=!!(currentUser&&onlineAdmin&&getAdminSessionUid()===currentUser.uid&&(currentAdminRole==='main_admin'||currentAdminRole==='sub_admin'));[[ $('adminLoginMenuItem'),active ],[ $('adminDashboardMenuItem'),!active ],[ $('adminLogoutMenuItem'),!active ]].forEach(([el,hidden])=>{if(!el)return;el.classList.toggle('hidden',hidden);el.hidden=hidden;el.setAttribute('aria-hidden',String(hidden));});};window.updateAdminMenu();
 window.show=show;
 const BOTTOM_TAB_ORDER=["home","tests","results","notes","profile"];
 function bottomTabIndexForScreen(screen){
@@ -4758,6 +4758,9 @@ body.dark-theme .multi-choice-clear{background:#223149!important;color:#dbe6ff!i
 .bottom-nav button{letter-spacing:.12px}
 .bottom-nav button.active{box-shadow:inset 0 1px 0 #ffffffb8,0 3px 10px #3157d510!important}
 body.dark-theme .bottom-nav button.active{box-shadow:inset 0 1px 0 #ffffff12,0 3px 12px #0003!important}
+/* Keep hidden menu actions hidden: this outranks the menu-item display:flex rule. */
+.more-menu button.menu-item.hidden,.more-menu button.menu-item[hidden]{display:none!important}
+
 </style>
 
 </body>
