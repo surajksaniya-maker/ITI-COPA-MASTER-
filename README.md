@@ -1,12 +1,18 @@
 # ITI MASTER
 
-ITI MASTER is an online and offline MCQ test app for COPA Trade Theory and Employability Skills.
+ITI MASTER is an online and offline MCQ test app for COPA, Stenographer (English), Electrician, Fitter, Welder, and Mechanic Electric Vehicle (MEV). It offers trade-specific Theory, Employability Skills, Workshop Calculation & Science, and Engineering Drawing practice.
 
 ## Main files
 - `index.html` — app interface and application logic
 - `manifest.json` — installable app name and PWA settings
 - `sw.js` — offline cache and service worker
 - `assetlinks.json` — Android Digital Asset Links configuration
+
+## This update
+- `index.html` contains the Trade-first practice flow, profile/signup selection controls, separate Batch and Year details, admin-menu state handling, active-status indicators, Live Test history accordion, trade-aware test filtering, swipe navigation, and refreshed bottom-tab styling.
+- `manifest.json` has an updated description for the six supported trades.
+- `sw.js` uses cache version `v4` so installed copies can receive the refreshed app shell.
+- `README.md` reflects the expanded Trade coverage.
 
 ## Branding
 The visible app name, page title, install name, share text, About screen, and footer use **ITI MASTER**.

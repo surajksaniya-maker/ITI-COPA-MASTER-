@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<link rel="manifest" href="./manifest.json?v=3">
+<link rel="manifest" href="./manifest.json?v=4">
 <link rel="icon" type="image/svg+xml" href="./iti-copa-icon.svg">
-<meta name="description" content="ITI MASTER — COPA Trade Theory और Employability Skills की तैयारी, अभ्यास और MCQ टेस्ट।">
+<meta name="description" content="ITI MASTER — छह ITI Trades के Theory, Employability Skills, Workshop Calculation & Science और Engineering Drawing MCQ अभ्यास।">
 <meta name="application-name" content="ITI MASTER">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -160,7 +160,9 @@ body.quiz-mode .app-header,body.result-mode .app-header{display:none}body.quiz-m
 .profile-hero{background:linear-gradient(135deg,#14275f,#294b9b 62%,#6788e6);border-radius:25px;padding:20px;color:#fff;box-shadow:0 14px 28px #192f7028;overflow:hidden;position:relative}
 .profile-hero:after{content:"";position:absolute;width:180px;height:180px;border:25px solid #ffffff12;border-radius:50%;right:-80px;top:30px;pointer-events:none}
 .profile-hero-top,.profile-hero-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:10px;letter-spacing:1.2px;font-weight:850;color:#dce6ff;position:relative;z-index:1}
-.profile-account-pill{background:#ffffff20;border:1px solid #ffffff30;border-radius:30px;padding:6px 9px;letter-spacing:0;color:#e7fff3}
+.profile-account-pill{display:inline-flex;align-items:center;gap:7px;background:#ffffff20;border:1px solid #ffffff30;border-radius:30px;padding:6px 9px;letter-spacing:0;color:#e7fff3}
+.account-status-dot{display:inline-block;width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px #22c55e2b,0 0 10px #22c55e70;vertical-align:middle}
+#admin #adminPanelRole .account-status-dot{width:8px;height:8px;flex-basis:8px}
 .profile-identity{display:flex;align-items:center;gap:13px;margin:24px 0 20px;position:relative;z-index:1;min-width:0}
 .profile-avatar{width:64px;height:64px;flex:0 0 64px;border-radius:21px;background:#edf1ff;color:#1d3478;display:grid;place-items:center;font-size:31px;border:2px solid #ffffff55}
 .profile-identity-text{min-width:0;flex:1}.profile-identity-text h2{color:#fff;font-size:21px;margin:0 0 4px;overflow-wrap:anywhere}.profile-identity-text p{color:#e3eaff;font-size:12px;margin:0 0 4px;overflow-wrap:anywhere}.profile-identity-text small{color:#cbd8ff;font-size:10px}.profile-edit-icon{border:1px solid #ffffff55!important;background:#ffffff20!important;color:#fff!important;border-radius:12px!important;min-width:38px!important;width:38px;height:38px;min-height:38px;padding:0!important;box-shadow:none!important;font-size:19px!important}
@@ -831,40 +833,37 @@ body.dark-theme .res-dist-head{color:#edf2ff}
    <div class="auth-sec-label">Student Details (सभी जानकारी भरना ज़रूरी है)</div>
    <label for="signupName">पूरा नाम / Full Name <span class="req">*</span></label>
    <input id="signupName" autocomplete="name" maxlength="60" placeholder="अपना पूरा नाम लिखें">
-   <div class="row" style="gap:10px">
-    <div>
+   <div class="signup-course-grid">
+    <div class="signup-field trade-field">
      <label for="signupTrade">Trade / Course <span class="req">*</span></label>
-     <select id="signupTrade" onchange="toggleOtherInput('signupTrade','signupTradeOtherWrap')">
-      <option value="">Trade चुनें…</option>
+     <select id="signupTrade" required>
+      <option value="">अपनी Trade चुनें…</option>
       <option value="COPA">COPA</option>
+      <option value="Stenographer (English)">Stenographer (English)</option>
       <option value="Electrician">Electrician</option>
       <option value="Fitter">Fitter</option>
       <option value="Welder">Welder</option>
-      <option value="Mechanic Motor Vehicle (MMV)">Mechanic Motor Vehicle (MMV)</option>
       <option value="Mechanic Electric Vehicle (MEV)">Mechanic Electric Vehicle (MEV)</option>
-      <option value="Stenographer (English)">Stenographer (English)</option>
-      <option value="__other__">Other (अन्य Trade)</option>
      </select>
     </div>
-    <div>
+    <div class="signup-field">
      <label for="signupBatch">Batch <span class="req">*</span></label>
      <select id="signupBatch" required><option value="">Batch चुनें…</option><option value="Batch 1">Batch 1</option><option value="Batch 2">Batch 2</option></select>
     </div>
-    <div>
+    <div class="signup-field">
      <label for="signupYear">Year <span class="req">*</span></label>
      <select id="signupYear" required><option value="">Year चुनें…</option><option value="1st Year">1st Year</option><option value="2nd Year">2nd Year</option></select>
     </div>
    </div>
-   <div id="signupTradeOtherWrap" class="hidden"><label for="signupTradeOther">अपना Trade लिखें <span class="req">*</span></label><input id="signupTradeOther" maxlength="40" placeholder="जैसे Electronics Mechanic"></div>
-   <div class="row" style="gap:10px">
-    <div><label for="signupInstitute">ITI / Institute Name <span class="req">*</span></label><input id="signupInstitute" list="itiInstituteList" autocomplete="off" maxlength="80" placeholder="ITI का नाम खोजें या चुनें…"></div>
-    <div><label for="signupRoll">Roll / Reg. No. <span class="req">*</span></label><input id="signupRoll" maxlength="30" placeholder="जैसे 25010042"></div>
+   <div class="signup-info-grid">
+    <div class="signup-field"><label for="signupInstitute">ITI / Institute Name <span class="req">*</span></label><select id="signupInstitute" required onchange="toggleInstituteOther('signupInstitute','signupInstituteOtherWrap','signupInstituteOther')"><option value="">Institute चुनें…</option></select></div>
+    <div class="signup-field"><label for="signupRoll">Roll / Reg. No. <span class="req">*</span></label><input id="signupRoll" maxlength="30" placeholder="जैसे 25010042"></div>
+    <div id="signupInstituteOtherWrap" class="signup-field full hidden"><label for="signupInstituteOther">अपना Institute Name लिखें <span class="req">*</span></label><input id="signupInstituteOther" maxlength="80" placeholder="ITI का पूरा नाम लिखें"></div>
    </div>
    <label for="signupPhone">Mobile Number <span class="req">*</span></label>
    <input id="signupPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10 अंकों का Mobile Number (जैसे 9876543210)">
   </div>
-  <datalist id="itiTradeList"><option value="COPA"></option><option value="Electrician"></option><option value="Fitter"></option><option value="Welder"></option><option value="Mechanic Motor Vehicle (MMV)"></option><option value="Mechanic Electric Vehicle (MEV)"></option><option value="Stenographer (English)"></option></datalist><datalist id="itiBatchList"><option value="Batch 1"></option><option value="Batch 2"></option><option value="1st Year"></option><option value="2nd Year"></option></datalist><datalist id="itiInstituteList"><option value="Govt. Industrial Training Institute, Mandsaur"></option><option value="Govt. Industrial Training Institute, Sitamau"></option><option value="Govt. Industrial Training Institute, Malhargarh"></option><option value="Govt. Mini Industrial Training Institute, Bhanpura"></option><option value="Govt. Industrial Training Institute, Shamgarh"></option><option value="Govt. Industrial Training Institute, Garoth"></option><option value="Sunrise Private ITI"></option><option value="Shri Sai Nath Private ITI"></option><option value="Elite Private ITI"></option><option value="Kalptaru Private ITI"></option><option value="Shradha Private ITI"></option><option value="Shri Kanhaiya Private ITI"></option><option value="Smt. Sohan Devi Private ITI"></option><option value="Shri Kanta Technical Private ITI"></option><option value="Vinayak Private ITI"></option><option value="College of Vocational Private ITI"></option><option value="New Sohan Devi Private ITI"></option><option value="Dr. B. R. Ambedkar Private ITI"></option><option value="Sanskar ITI"></option><option value="Vaishno Technical Private ITI"></option><option value="Dashpur Private ITI, Sitamau"></option><option value="Dashpur Private ITI, Daloda"></option><option value="Safal Private ITI"></option><option value="Eklavya Private ITI"></option><option value="Sankalp Private ITI"></option><option value="Shree Nand Kewer Baa Private ITI"></option><option value="Shri Ram Private ITI"></option><option value="Vishwakarma Private ITI"></option><option value="Vasudev Private ITI"></option><option value="APJ Private ITI"></option><option value="Excel Private ITI"></option></datalist>
-  <label for="authEmail">Email <span class="req">*</span></label><input id="authEmail" type="email" autocomplete="email" placeholder="आपका Email" required>
+<label for="authEmail">Email <span class="req">*</span></label><input id="authEmail" type="email" autocomplete="email" placeholder="आपका Email" required>
   <label for="authPassword">Password <span class="req">*</span></label><div class="password-field"><input id="authPassword" type="password" autocomplete="current-password" placeholder="कम-से-कम 6 अक्षर" required><button class="secondary" type="button" onclick="togglePasswordVisibility('authPassword',this)">Show</button></div>
   <div id="authConfirmWrap" class="hidden"><label for="authConfirm">Password दोबारा लिखें <span class="req">*</span></label><div class="password-field"><input id="authConfirm" type="password" autocomplete="new-password" placeholder="Password Confirm करें"><button class="secondary" type="button" onclick="togglePasswordVisibility('authConfirm',this)">Show</button></div></div>
   <button id="authSubmit" class="success" style="width:100%;margin-top:4px" type="button" onclick="submitStudentAuth()">Login</button>
@@ -877,12 +876,11 @@ body.dark-theme .res-dist-head{color:#edf2ff}
  <div class="welcome-line"><div><div class="welcome-title">ITI MASTER</div><div class="welcome-sub" data-i18n="tagline">Upgrade your level &amp; learn from your mistakes</div></div><span class="streak-pill" data-i18n="streak">Streak: 5 days</span></div>
  <div class="daily-card"><div><h2 data-i18n="dailyQuiz">Daily Quiz</h2><p data-i18n="dailyMeta">10 questions · 10 minutes</p></div><button onclick="startDailyQuiz()" class="daily-start" data-i18n="start">Start</button></div>
  <button type="button" class="live-banner" onclick="openLiveTests()" aria-label="Live Test"><span class="lb-icon" aria-hidden="true"></span><span class="lb-text"><b>Live Test</b><small>Scheduled test में भाग लें और Rank देखें</small></span><span class="lb-go" aria-hidden="true">›</span></button>
- <h2 class="section-heading" data-i18n="chooseSubject">Choose Your Subject</h2>
- <div class="subject-grid">
-  <button class="subject-card" onclick="openSubject('COPA Trade Theory')"><span class="subject-icon copa-subject-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2.2"></rect><path d="M8 21h8M12 17v4M7.5 8.5h9M7.5 12h5"></path><path d="m16.5 11 1.5 1.5-1.5 1.5"></path></svg></span><b>COPA THEORY</b><small>Computer basics, MS Office, networking</small></button>
-  <button class="subject-card" onclick="openSubject('Employability Skills')"><span class="subject-icon employ-subject-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.2"></rect><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12h18M10 12v2h4v-2"></path><circle cx="18" cy="5" r="2.2"></circle></svg></span><b>EMPLOYABILITY<br>SKILLS</b><small>Communication, safety, entrepreneurship</small></button>
-
+ <div class="trade-heading-row">
+  <div><h2 class="section-heading" data-i18n="chooseTrade">अपनी Trade चुनें</h2><p class="trade-heading-help">पहले अपनी ITI Trade चुनें, फिर उसी से जुड़े Subjects में अभ्यास करें।</p></div>
+  <span class="trade-heading-badge">6 Trades</span>
  </div>
+ <div class="trade-grid" id="homeTradeGrid" aria-label="Choose your ITI trade"></div>
  <h2 class="section-heading practice-heading" data-i18n="practice">Practice</h2>
  <div class="practice-grid">
   <button onclick="startMockTest()" data-i18n="mockTest">Mock Test</button><button onclick="openSubjectChooser('chapter')" data-i18n="chapterWise">Chapter Wise</button>
@@ -891,13 +889,11 @@ body.dark-theme .res-dist-head{color:#edf2ff}
  </div>
 </section>
 <section id="subjectPicker" class="screen hidden">
- <div class="card">
-  <h2 id="subjectPickerTitle">Select Subject</h2>
-  <p class="muted">अपना Subject चुनें। Chapter Wise में अध्यायों की सूची दिखाई देगी।</p>
-  <div class="subject-grid">
-   <button class="subject-card" onclick="openSubject('COPA Trade Theory')"><span class="subject-icon copa-subject-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2.2"></rect><path d="M8 21h8M12 17v4M7.5 8.5h9M7.5 12h5"></path><path d="m16.5 11 1.5 1.5-1.5 1.5"></path></svg></span><b>COPA THEORY</b><small>Computer basics, MS Office, networking</small></button>
-   <button class="subject-card" onclick="openSubject('Employability Skills')"><span class="subject-icon employ-subject-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.2"></rect><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12h18M10 12v2h4v-2"></path><circle cx="18" cy="5" r="2.2"></circle></svg></span><b>EMPLOYABILITY SKILLS</b><small>Communication, safety, entrepreneurship</small></button>
-  </div>
+ <div class="card" id="subjectPickerCard">
+  <button type="button" id="subjectPickerBack" class="secondary picker-back-btn hidden" onclick="openSubjectChooser(window.subjectChooserKind||'all')">← सभी Trades</button>
+  <h2 id="subjectPickerTitle">अपनी Trade चुनें</h2>
+  <p id="subjectPickerDescription" class="muted">अपनी Trade चुनकर उससे जुड़े Subjects खोलें।</p>
+  <div id="subjectCards" class="trade-grid" aria-live="polite"></div>
   <div class="picker-quick-row">
    <button type="button" class="secondary" onclick="openLiveTests()">🔴 Live Scheduled Tests</button>
    <button type="button" class="secondary" onclick="startMockTest()">⚡ Quick Mock Test</button>
@@ -952,10 +948,9 @@ body.dark-theme .res-dist-head{color:#edf2ff}
   </div>
   <div class="notes-toolbar">
    <input id="notesSearch" type="search" placeholder="Chapter, Topic या प्रश्न खोजें..." oninput="renderNotesTab()">
-   <div class="res-chips" id="notesSubjectChips">
-    <button type="button" class="res-chip on" onclick="setNotesSubject('all',this)">All Subjects</button>
-    <button type="button" class="res-chip" onclick="setNotesSubject('COPA Trade Theory',this)">COPA Theory</button>
-    <button type="button" class="res-chip" onclick="setNotesSubject('Employability Skills',this)">Employability Skills</button>
+   <div class="notes-filter-row">
+    <div><label for="notesTradeSelect">Trade</label><select id="notesTradeSelect" onchange="setNotesTradeFilter(this.value)"><option value="all">सभी Trades</option></select></div>
+    <div><label for="notesSubjectSelect">Subject</label><select id="notesSubjectSelect" onchange="setNotesSubjectFilter(this.value)"><option value="all">सभी Subjects</option></select></div>
    </div>
   </div>
   <div id="notesChapterList" class="notes-list"></div>
@@ -965,7 +960,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
 
 <section id="admin" class="screen hidden">
  <div class="card">
-  <div class="admin-hero"><div class="topline"><div><h2>⚙️ ITI MASTER</h2><p id="adminPanelSub">ADMIN CONTROL PANEL</p></div></div><span id="adminPanelRole" hidden>● MAIN ADMIN</span></div>
+  <div class="admin-hero"><div class="topline"><div><h2>⚙️ ITI MASTER</h2><p id="adminPanelSub">ADMIN CONTROL PANEL</p></div></div><span id="adminPanelRole" hidden><i class="account-status-dot" aria-hidden="true"></i><span>MAIN ADMIN</span></span></div>
   <div class="adm-tabs" id="admTabs" role="tablist" aria-label="Admin sections"><button type="button" class="adm-tab" role="tab" id="admTab-dash" aria-selected="true" onclick="admTab('dash')">📊 Dashboard</button><button type="button" class="adm-tab hidden" role="tab" id="admTab-subadmin" aria-selected="false" onclick="admTab('subadmin')">👥 Sub Admin</button><button type="button" class="adm-tab" role="tab" id="admTab-live" aria-selected="false" onclick="admTab('live')">🔴 Live Tests</button><button type="button" class="adm-tab" role="tab" id="admTab-locks" aria-selected="false" onclick="admTab('locks')">🔒 Locks</button><button type="button" class="adm-tab" role="tab" id="admTab-ques" aria-selected="false" onclick="admTab('ques')">📚 Questions</button><button type="button" class="adm-tab" role="tab" id="admTab-results" aria-selected="false" onclick="admTab('results')">🏆 Results</button><button type="button" class="adm-tab hidden" role="tab" id="admTab-support" aria-selected="false" onclick="admTab('support')">🛟 Support</button><button type="button" class="adm-tab" role="tab" id="admTab-settings" aria-selected="false" onclick="admTab('settings')">🛡️ Settings</button></div>
   <p id="adminMsg" class="muted adm-status" role="status"></p>
   <div class="adm-pane on" id="admPane-dash" role="tabpanel">
@@ -1035,7 +1030,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
   <div class="adm-pane" id="admPane-live" role="tabpanel">
  <details class="adm-acc" id="admCreateAcc" open><summary>＋ Create New Live Test</summary><div class="adm-acc-body"><div id="liveTestAdminPanel">    <p class="admin-hint">Question Bank में मौजूद प्रश्न चुनकर Scheduled या Instant Live Test बनाएँ।</p>
     <label>Test Title / टेस्ट का नाम</label><input id="liveAdminTitle" placeholder="जैसे COPA Computer Fundamentals Live Test">
-    <label>Subject / विषय</label><select id="liveAdminSubject"><option value="COPA Trade Theory">COPA Theory</option><option value="Employability Skills">Employability Skills</option></select>
+    <label for="liveAdminSubject">Trade / Subject</label><select id="liveAdminSubject"><option value="COPA Trade Theory">COPA — Theory</option></select>
     <label>Topic / Chapter</label><select id="liveAdminTopic"><option value="">पहले Subject चुनें</option></select>
     <div class="row" style="gap:10px;flex-wrap:wrap">
      <div style="flex:1;min-width:130px"><label>Test Mode</label><select id="liveAdminMode"><option value="scheduled">Scheduled</option><option value="instant">Instant</option></select></div>
@@ -1048,11 +1043,9 @@ body.dark-theme .res-dist-head{color:#edf2ff}
     <label>Questions</label><select id="liveAdminCount"><option value="10">10 Questions</option><option value="20">20 Questions</option><option value="25">25 Questions</option><option value="50">50 Questions</option><option value="all">All available questions</option></select>
     <label for="liveAdminPasscode">Test Password / Passcode (Optional)</label>
     <div class="row" style="gap:8px;align-items:stretch"><input id="liveAdminPasscode" type="text" maxlength="32" autocomplete="off" placeholder="खाली छोड़ें = बिना Password (सभी के लिए खुला)" style="margin:5px 0 12px"><button type="button" class="secondary" style="flex:0 0 auto;margin:5px 0 12px;padding:0 14px" onclick="generateLivePasscode('liveAdminPasscode')">🎲 Auto</button></div>
-    <div class="row" style="gap:10px;flex-wrap:wrap">
-     <div style="flex:1;min-width:140px"><label for="liveAdminAllowedTrade">Allowed Trade (Optional)</label><input id="liveAdminAllowedTrade" list="itiTradeList" type="text" maxlength="80" autocomplete="off" placeholder="खाली = सभी Trades · जैसे COPA"></div>
-     <div style="flex:1;min-width:140px"><label for="liveAdminAllowedBatch">Allowed Batch / Year (Optional)</label><input id="liveAdminAllowedBatch" list="itiBatchList" type="text" maxlength="80" autocomplete="off" placeholder="खाली = सभी Batch/Year · जैसे 2025-26"></div>
+    <div class="live-target-grid">
+     <div id="liveTargetPickers" class="live-target-pickers"></div>
     </div>
-    <div class="batch-chips"><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedTrade','COPA')">+ COPA</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedTrade','Electrician')">+ Electrician</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedTrade','Fitter')">+ Fitter</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedBatch','Batch 1')">+ Batch 1</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedBatch','Batch 2')">+ Batch 2</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedBatch','1st Year')">+ 1st Year</button><button type="button" class="batch-chip" onclick="appendBatchTag('liveAdminAllowedBatch','2nd Year')">+ 2nd Year</button></div>
     <div style="margin:6px 0 12px;padding:11px 12px;border:1px solid rgba(148,163,184,0.35);border-radius:12px;background:rgba(148,163,184,0.08)">
      <div style="font-size:12px;font-weight:800;margin-bottom:6px">🛡️ Exam Security &amp; Anti-Cheat Options</div>
      <label class="adm-check-row"><input type="checkbox" id="liveAdminShuffle" checked> 🔀 Questions और Options (A/B/C/D) Shuffle करें</label>
@@ -1063,8 +1056,13 @@ body.dark-theme .res-dist-head{color:#edf2ff}
     <label>Instructions (Optional)</label><textarea id="liveAdminInstructions" rows="3" placeholder="टेस्ट शुरू करने से पहले निर्देश..."></textarea>
     <p class="muted small">Settings: 1 attempt · 2 marks per correct answer · Result &amp; Live Rank after submission · Leaderboard ON.</p>
     <button class="success" onclick="createLiveTest()">＋ Create &amp; Publish Live Test</button><p id="liveAdminMsg" class="muted small" role="status"></p></div></div></details>
- <div class="adm-sec-head" style="margin-top:18px"><h3 class="adm-h">🕘 Live Test History</h3><button type="button" class="secondary" onclick="loadAdminLiveTests()">↻ Refresh</button></div>
- <div id="adminLiveTestList"><div class="adm-empty">Live Test History लोड करने के लिए Refresh दबाएँ।</div></div>
+ <details class="adm-acc live-history-accordion" id="admLiveHistoryAcc" open>
+  <summary><span>🕘 Live Test History</span><span class="history-accordion-note">Hide / Show</span></summary>
+  <div class="adm-acc-body">
+   <div class="adm-sec-head" style="margin:0 0 12px"><p class="admin-hint" style="margin:0">सभी बनाए गए Live Tests, उनकी स्थिति और actions</p><button type="button" class="secondary" onclick="loadAdminLiveTests()">↻ Refresh</button></div>
+   <div id="adminLiveTestList"><div class="adm-empty">Live Test History लोड करने के लिए Refresh दबाएँ।</div></div>
+  </div>
+ </details>
 </div>
   <div class="adm-pane" id="admPane-locks" role="tabpanel"><div class="admin-subcard" id="testLockPanel"><div id="lkRoot"><p class="muted">लोड हो रहा है...</p></div><p id="testLockMsg" class="muted small" role="status"></p></div></div>
   <div class="adm-pane" id="admPane-ques" role="tabpanel">
@@ -1075,7 +1073,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
   </div></div></details>
  <details class="adm-acc" id="admChapUp"><summary>📥 Chapter-wise Question Upload</summary><div class="adm-acc-body">  <div class="admin-subcard" id="chapterQuestionPanel">
    <h3 class="admin-section-title">📚 Chapter-wise Question Upload</h3><p class="admin-hint">पहले Subject और Chapter चुनें। CSV के सभी प्रश्न इसी Chapter में सेव होंगे।</p>
-   <label>Subject / विषय</label><select id="chapterSubject"><option value="COPA Trade Theory">COPA Trade Theory</option><option value="Employability Skills">Employability Skills</option></select>
+   <label for="chapterSubject">Trade / Subject</label><select id="chapterSubject"><option value="COPA Trade Theory">COPA — Theory</option></select>
    <label>Chapter Name / अध्याय</label><input id="chapterName" placeholder="जैसे Chapter 1 - Computer Fundamentals">
    <p id="chapterSelectedCount" class="muted small">Chapter के 0 प्रश्न चुने गए।</p>
    <hr><h3>📥 Chapter CSV Upload</h3><p class="admin-hint">CSV columns: subject,topic,question,A,B,C,D,correct,explanation (और optional: imageUrl). correct में A/B/C/D लिखें।</p>
@@ -1084,7 +1082,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
    <button class="success" id="saveImportedBtn" onclick="saveImportedCSV()" disabled>इस Chapter में प्रश्न Save करें</button>
   </div></div></details>
  <details class="adm-acc" id="admTopicUp"><summary>🗂️ Topic-wise Question Upload</summary><div class="adm-acc-body">  <div class="admin-subcard" id="topicCSVPanel"><h3 class="admin-section-title">🗂️ Topic-wise Question Upload</h3><p class="admin-hint">इस विकल्प से प्रश्न चुने हुए Subject और Topic में सेव होंगे। (Optional 10th column: imageUrl) Monthly Test के लिए Topic Name में: Monthly Test: October 2026 · Previous Paper के लिए: Previous Paper: 2024 COPA Theory</p><div class="adm-chips"><button type="button" class="secondary" onclick="topicPrefix('Monthly Test: ')">＋ Monthly Test</button><button type="button" class="secondary" onclick="topicPrefix('Previous Paper: ')">＋ Previous Paper</button></div>
-   <label>Subject / विषय</label><select id="topicCSVSubject"><option value="COPA Trade Theory">COPA Trade Theory</option><option value="Employability Skills">Employability Skills</option></select>
+   <label for="topicCSVSubject">Trade / Subject</label><select id="topicCSVSubject"><option value="COPA Trade Theory">COPA — Theory</option></select>
    <label>Topic Name / टॉपिक</label><input id="topicCSVName" placeholder="जैसे Computer Fundamentals"><label>Topic CSV File</label><input type="file" id="topicCSVFile" accept=".csv,text/csv" onchange="topicCSVFileChanged()" style="font-size:14px">
    <p id="topicCSVFileStatus" class="muted small">अभी कोई CSV फाइल नहीं चुनी गई है।</p><button onclick="importTopicCSV()">Load / Preview Topic CSV</button><p id="topicCSVPreview" class="muted small">अभी CSV लोड नहीं हुई है।</p>
    <button class="success" id="saveTopicCSVBtn" onclick="saveTopicCSV()" disabled>इस Topic में प्रश्न Save करें</button>
@@ -1141,7 +1139,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
 </section>
 <section id="profilePanel" class="screen hidden"><div class="profile-page">
  <div class="profile-hero">
-  <div class="profile-hero-top"><span>STUDENT ID CARD</span><span class="profile-account-pill">● Active</span></div>
+  <div class="profile-hero-top"><span>STUDENT ID CARD</span><span class="profile-account-pill"><i class="account-status-dot" aria-hidden="true"></i><span>Active</span></span></div>
   <div class="profile-identity">
    <div class="profile-avatar" id="profileAvatar">S</div>
    <div class="profile-identity-text">
@@ -1171,7 +1169,8 @@ body.dark-theme .res-dist-head{color:#edf2ff}
    <div class="profile-detail-box"><small>Mobile Number</small><b id="profValPhone">-</b></div>
    <div class="profile-detail-box"><small>Roll / Reg. No.</small><b id="profValRoll">-</b></div>
    <div class="profile-detail-box"><small>Trade / Course</small><b id="profValTrade">-</b></div>
-   <div class="profile-detail-box"><small>Batch / Year</small><b id="profValBatch">-</b></div>
+   <div class="profile-detail-box"><small>Batch</small><b id="profValBatch">-</b></div>
+   <div class="profile-detail-box"><small>Year</small><b id="profValYear">-</b></div>
    <div class="profile-detail-box full"><small>ITI / Institute Name</small><b id="profValInstitute">-</b></div>
    <div class="profile-detail-box full"><small>Email Address</small><b id="profValEmail">-</b></div>
   </div>
@@ -1190,20 +1189,20 @@ body.dark-theme .res-dist-head{color:#edf2ff}
    </div>
    <div class="pf-field">
     <label for="studentTradeSelect">Trade / Course <span class="req">*</span></label>
-    <select id="studentTradeSelect" onchange="onProfileComboChange('studentTradeSelect','studentTrade','studentTradeOtherWrap')">
-     <option value="">Trade चुनें…</option>
-<option value="COPA">COPA</option><option value="Electrician">Electrician</option><option value="Fitter">Fitter</option><option value="Welder">Welder</option><option value="Mechanic Motor Vehicle (MMV)">Mechanic Motor Vehicle (MMV)</option><option value="Mechanic Electric Vehicle (MEV)">Mechanic Electric Vehicle (MEV)</option><option value="Stenographer (English)">Stenographer (English)</option><option value="__other__">Other (अन्य Trade)</option>
+    <select id="studentTradeSelect" required>
+     <option value="">अपनी Trade चुनें…</option>
+     <option value="COPA">COPA</option><option value="Stenographer (English)">Stenographer (English)</option><option value="Electrician">Electrician</option><option value="Fitter">Fitter</option><option value="Welder">Welder</option><option value="Mechanic Electric Vehicle (MEV)">Mechanic Electric Vehicle (MEV)</option>
     </select>
    </div>
    <div class="pf-field"><label for="studentBatchSelect">Batch <span class="req">*</span></label><select id="studentBatchSelect"><option value="">Batch चुनें…</option><option value="Batch 1">Batch 1</option><option value="Batch 2">Batch 2</option></select></div>
    <div class="pf-field"><label for="studentYearSelect">Year <span class="req">*</span></label><select id="studentYearSelect"><option value="">Year चुनें…</option><option value="1st Year">1st Year</option><option value="2nd Year">2nd Year</option></select></div>
-   <div id="studentTradeOtherWrap" class="pf-field full hidden">
-    <label for="studentTrade">अपना Trade लिखें <span class="req">*</span></label>
-    <input id="studentTrade" list="itiTradeList" maxlength="40" placeholder="जैसे Electronics Mechanic">
-   </div>
    <div class="pf-field full">
     <label for="studentInstitute">ITI / Institute Name <span class="req">*</span></label>
-    <input id="studentInstitute" list="itiInstituteList" autocomplete="off" maxlength="80" placeholder="ITI का नाम खोजें या चुनें…">
+    <select id="studentInstitute" required onchange="toggleInstituteOther('studentInstitute','studentInstituteOtherWrap','studentInstituteOther')"><option value="">Institute चुनें…</option></select>
+   </div>
+   <div id="studentInstituteOtherWrap" class="pf-field full hidden">
+    <label for="studentInstituteOther">अपना Institute Name लिखें <span class="req">*</span></label>
+    <input id="studentInstituteOther" maxlength="80" placeholder="ITI का पूरा नाम लिखें">
    </div>
    <div class="pf-field">
     <label for="studentRoll">Roll / Reg. No. <span class="req">*</span></label>
@@ -1632,6 +1631,134 @@ try{
  if(typeof show==="function")show("authGate");
 }
 const $=id=>document.getElementById(id);
+
+// One shared catalogue powers the student Trade → Subject flow, notes,
+// question-upload selectors and Live Test targeting controls.
+const TRADE_CATALOG=[
+ {id:"copa",name:"COPA",icon:"🖥️",subjects:[
+  {key:"COPA Trade Theory",label:"Theory",icon:"📘",hint:"Computer, MS Office, networking"},
+  {key:"Employability Skills",label:"Employability Skills",icon:"💼",hint:"Communication, safety, workplace skills"}
+ ]},
+ {id:"stenographer",name:"Stenographer (English)",icon:"⌨️",subjects:[
+  {key:"Stenographer (English) Theory",label:"Theory",icon:"📘",hint:"Stenography and trade theory"},
+  {key:"Stenographer (English) Employability Skills",label:"Employability Skills",icon:"💼",hint:"Communication and workplace skills"}
+ ]},
+ {id:"electrician",name:"Electrician",icon:"⚡",subjects:[
+  {key:"Electrician Theory",label:"Theory",icon:"📘",hint:"Electrician trade theory"},
+  {key:"Electrician Workshop Calculation & Science",label:"Workshop Calculation & Science",icon:"🧮",hint:"Calculations, measurements and science"},
+  {key:"Electrician Engineering Drawing",label:"Engineering Drawing",icon:"📐",hint:"Electrical drawings and symbols"},
+  {key:"Electrician Employability Skills",label:"Employability Skills",icon:"💼",hint:"Communication and workplace skills"}
+ ]},
+ {id:"fitter",name:"Fitter",icon:"🔧",subjects:[
+  {key:"Fitter Theory",label:"Theory",icon:"📘",hint:"Fitter trade theory"},
+  {key:"Fitter Workshop Calculation & Science",label:"Workshop Calculation & Science",icon:"🧮",hint:"Calculations, measurements and science"},
+  {key:"Fitter Engineering Drawing",label:"Engineering Drawing",icon:"📐",hint:"Workshop drawings and symbols"},
+  {key:"Fitter Employability Skills",label:"Employability Skills",icon:"💼",hint:"Communication and workplace skills"}
+ ]},
+ {id:"welder",name:"Welder",icon:"🔥",subjects:[
+  {key:"Welder Theory",label:"Theory",icon:"📘",hint:"Welder trade theory"},
+  {key:"Welder Workshop Calculation & Science",label:"Workshop Calculation & Science",icon:"🧮",hint:"Calculations, measurements and science"},
+  {key:"Welder Engineering Drawing",label:"Engineering Drawing",icon:"📐",hint:"Welding drawings and symbols"},
+  {key:"Welder Employability Skills",label:"Employability Skills",icon:"💼",hint:"Communication and workplace skills"}
+ ]},
+ {id:"mev",name:"Mechanic Electric Vehicle (MEV)",icon:"🔋",subjects:[
+  {key:"Mechanic Electric Vehicle (MEV) Theory",label:"Theory",icon:"📘",hint:"Electric vehicle trade theory"},
+  {key:"Mechanic Electric Vehicle (MEV) Workshop Calculation & Science",label:"Workshop Calculation & Science",icon:"🧮",hint:"Calculations, measurements and science"},
+  {key:"Mechanic Electric Vehicle (MEV) Engineering Drawing",label:"Engineering Drawing",icon:"📐",hint:"EV drawings and symbols"},
+  {key:"Mechanic Electric Vehicle (MEV) Employability Skills",label:"Employability Skills",icon:"💼",hint:"Communication and workplace skills"}
+ ]}
+];
+const TRADE_SUBJECT_DEFS=TRADE_CATALOG.flatMap(t=>t.subjects.map(s=>({...s,tradeId:t.id,trade:t.name})));
+const ITI_INSTITUTE_OPTIONS=[
+ "Govt. Industrial Training Institute, Mandsaur","Govt. Industrial Training Institute, Sitamau",
+ "Govt. Industrial Training Institute, Malhargarh","Govt. Mini Industrial Training Institute, Bhanpura",
+ "Govt. Industrial Training Institute, Shamgarh","Govt. Industrial Training Institute, Garoth",
+ "Sunrise Private ITI","Shri Sai Nath Private ITI","Elite Private ITI","Kalptaru Private ITI","Shradha Private ITI",
+ "Shri Kanhaiya Private ITI","Smt. Sohan Devi Private ITI","Shri Kanta Technical Private ITI","Vinayak Private ITI",
+ "College of Vocational Private ITI","New Sohan Devi Private ITI","Dr. B. R. Ambedkar Private ITI","Sanskar ITI",
+ "Vaishno Technical Private ITI","Dashpur Private ITI, Sitamau","Dashpur Private ITI, Daloda","Safal Private ITI",
+ "Eklavya Private ITI","Sankalp Private ITI","Shree Nand Kewer Baa Private ITI","Shri Ram Private ITI",
+ "Vishwakarma Private ITI","Vasudev Private ITI","APJ Private ITI","Excel Private ITI"
+];
+const PROFILE_BATCH_OPTIONS=["Batch 1","Batch 2"];
+const PROFILE_YEAR_OPTIONS=["1st Year","2nd Year"];
+function tradeById(id){return TRADE_CATALOG.find(t=>t.id===id)||null}
+function tradeByName(name){const n=String(name||"").trim().toLowerCase();return TRADE_CATALOG.find(t=>t.name.toLowerCase()===n)||null}
+function subjectDefinition(key){const value=String(key||"").trim();return TRADE_SUBJECT_DEFS.find(s=>s.key===value)||((value==="COPA Theory")?TRADE_SUBJECT_DEFS.find(s=>s.key==="COPA Trade Theory"):null)}
+function tradeForSubjectKey(key){const def=subjectDefinition(key);if(def)return def.trade;return String(key||"")==="Employability Skills"?"COPA":""}
+function tradeIdForSubjectKey(key){const def=subjectDefinition(key);if(def)return def.tradeId;return String(key||"")==="Employability Skills"?"copa":""}
+function questionMatchesSubjectKey(q,key){
+ const raw=String(q?.subject||"").trim(),wanted=String(key||"").trim();
+ if(!raw||!wanted)return false;
+ if(raw===wanted)return true;
+ const wantDef=subjectDefinition(wanted),rawDef=subjectDefinition(raw);
+ if(wantDef&&rawDef)return wantDef.tradeId===rawDef.tradeId&&wantDef.label===rawDef.label;
+ if(wantDef?.tradeId==="copa"&&wantDef.label==="Theory"&&["COPA Theory","COPA Trade Theory"].includes(raw))return true;
+ if(wantDef?.tradeId==="copa"&&wantDef.label==="Employability Skills"&&raw==="COPA Employability Skills")return true;
+ return false;
+}
+function questionMatchesTrade(q,tradeRef){
+ const trade=typeof tradeRef==="string"?tradeByName(tradeRef):tradeRef;if(!trade)return false;
+ const explicit=tradeByName(q?.trade||q?.course||q?.tradeName)||tradeById(q?.tradeId);
+ if(explicit)return explicit.id===trade.id;
+ return trade.subjects.some(sub=>questionMatchesSubjectKey(q,sub.key));
+}
+function tradeIdForQuestion(q){
+ const explicit=tradeByName(q?.trade||q?.course||q?.tradeName)||tradeById(q?.tradeId);
+ return explicit?.id||tradeIdForSubjectKey(q?.subject);
+}
+function subjectDisplayName(key){const value=String(key||"").trim(),def=subjectDefinition(value);if(def){if(def.tradeId==="copa")return def.label==="Theory"?"COPA Theory":def.label;return `${def.trade} · ${def.label}`}if(value==="COPA Theory")return "COPA Theory";return value||"Subject"}
+function splitChoiceTokens(value){return String(value||"").split(/[,;|\n]+/).map(x=>x.trim()).filter(Boolean)}
+function populateTradeSelects(){
+ ["signupTrade","studentTradeSelect"].forEach(id=>{const sel=$(id);if(!sel)return;const current=sel.value;const hint=id==="signupTrade"?"अपनी Trade चुनें…":"अपनी Trade चुनें…";sel.innerHTML=`<option value="">${hint}</option>`+TRADE_CATALOG.map(t=>`<option value="${esc(t.name)}">${esc(t.name)}</option>`).join("");if(current&&!tradeByName(current)){const o=document.createElement("option");o.value=current;o.textContent=current+" (मौजूदा प्रोफाइल)";sel.append(o)}if(current)sel.value=current;});
+}
+function populateInstituteSelects(){
+ ["signupInstitute","studentInstitute"].forEach(id=>{const sel=$(id);if(!sel)return;const current=sel.value;sel.innerHTML='<option value="">Institute चुनें…</option>'+ITI_INSTITUTE_OPTIONS.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')+'<option value="__other__">सूची में नहीं है — अपना नाम लिखें</option>';if(current)sel.value=current;});
+}
+function subjectOptionsHTML(selected=""){
+ const known=new Set(TRADE_SUBJECT_DEFS.map(s=>s.key));
+ const extra=[...new Set((Array.isArray(questions)?questions:[]).map(q=>String(q.subject||"").trim()).filter(x=>x&&!known.has(x)))];
+ if(selected&&!known.has(selected)&&!extra.includes(selected))extra.push(selected);
+ return '<option value="">Subject चुनें…</option>'+TRADE_CATALOG.map(t=>`<optgroup label="${esc(t.name)}">${t.subjects.map(sub=>`<option value="${esc(sub.key)}" ${selected===sub.key?"selected":""}>${esc(sub.label)}</option>`).join("")}</optgroup>`).join("")+(extra.length?`<optgroup label="Existing / Other Subjects">${extra.sort().map(x=>`<option value="${esc(x)}" ${selected===x?"selected":""}>${esc(x)} (Existing)</option>`).join("")}</optgroup>`:"");
+}
+function populateSubjectSelects(){
+ ["liveAdminSubject","chapterSubject","topicCSVSubject"].forEach(id=>{const sel=$(id);if(!sel)return;const current=sel.value||"COPA Trade Theory";sel.innerHTML=subjectOptionsHTML(current);if([...sel.options].some(o=>o.value===current))sel.value=current;else sel.value="COPA Trade Theory";});
+}
+function buildMultiChoicePicker(id,label,options,selectedRaw="",emptyLabel="All"){
+ const selected=splitChoiceTokens(selectedRaw),selectedSet=new Set(selected.map(normBatchVal));
+ const known=new Set(options.map(o=>normBatchVal(o.value)));
+ const extras=selected.filter(v=>!known.has(normBatchVal(v))).map(v=>({value:v,label:`${v} · saved`}));
+ const all=[...options,...extras];
+ const display=selected.length?selected.map(v=>(all.find(o=>normBatchVal(o.value)===normBatchVal(v))||{}).label||v).join(", "):emptyLabel;
+ const checks=all.map(o=>`<label class="multi-choice-option"><input type="checkbox" value="${esc(o.value)}" data-label="${esc(o.label)}" ${selectedSet.has(normBatchVal(o.value))?"checked":""}><span>${esc(o.label)}</span></label>`).join("");
+ return `<div class="multi-choice-field"><label for="${esc(id)}Picker">${esc(label)} <span class="optional-label">Optional</span></label><details id="${esc(id)}Picker" class="multi-choice-picker" data-picker-id="${esc(id)}" data-empty-label="${esc(emptyLabel)}"><summary><span class="multi-choice-summary">${esc(display)}</span><i class="multi-choice-chevron" aria-hidden="true">⌄</i></summary><div class="multi-choice-options">${checks}<button type="button" class="multi-choice-clear" data-clear-picker="${esc(id)}">Clear selection</button></div></details><input type="hidden" id="${esc(id)}" value="${esc(selected.join(", "))}"></div>`;
+}
+function syncMultiChoicePicker(picker){
+ if(!picker)return;const id=picker.dataset.pickerId||"",target=$(id);if(!target)return;
+ const checked=[...picker.querySelectorAll('input[type="checkbox"]:checked')];
+ const values=checked.map(x=>x.value),labels=checked.map(x=>x.dataset.label||x.value);
+ target.value=values.join(", ");const summary=picker.querySelector(".multi-choice-summary");
+ if(summary)summary.textContent=labels.length?labels.join(", "):picker.dataset.emptyLabel||"All";
+}
+window.clearMultiChoicePicker=id=>{const picker=$(id+"Picker");if(!picker)return;picker.querySelectorAll('input[type="checkbox"]').forEach(x=>x.checked=false);syncMultiChoicePicker(picker)};
+document.addEventListener("change",e=>{const picker=e.target.closest?.(".multi-choice-picker");if(picker)syncMultiChoicePicker(picker)});
+document.addEventListener("click",e=>{
+ const clear=e.target.closest?.("[data-clear-picker]");if(clear){e.preventDefault();e.stopPropagation();window.clearMultiChoicePicker(clear.dataset.clearPicker);return;}
+ if(!e.target.closest?.(".multi-choice-field"))document.querySelectorAll(".multi-choice-picker[open]").forEach(x=>x.open=false);
+});
+function populateTargetPickers(){
+ const host=$("liveTargetPickers");if(!host)return;
+ const current=id=>$(id)?.value||"";
+ host.innerHTML=[
+  buildMultiChoicePicker("liveAdminAllowedTrade","Allowed Trade",TRADE_CATALOG.map(t=>({value:t.name,label:t.name})),current("liveAdminAllowedTrade"),"All Trades"),
+  buildMultiChoicePicker("liveAdminAllowedBatch","Allowed Batch",PROFILE_BATCH_OPTIONS.map(x=>({value:x,label:x})),current("liveAdminAllowedBatch"),"All Batches"),
+  buildMultiChoicePicker("liveAdminAllowedYear","Allowed Year",PROFILE_YEAR_OPTIONS.map(x=>({value:x,label:x})),current("liveAdminAllowedYear"),"All Years")
+ ].join("");
+}
+let notesTradeFilter="all",notesSubjectFilter="all";
+function refreshTradeCatalogUI(){populateSubjectSelects();populateTargetPickers();if(typeof renderHomeTradeCards==="function")renderHomeTradeCards();if(typeof renderNotesFilterOptions==="function")renderNotesFilterOptions();}
+populateTradeSelects();
+populateInstituteSelects();
 const KEY="iticopamaster_questions_v1", HIST="iticopamaster_history_v1", STREAK_KEY="iticopamaster_streak_v1";
 let lastAuthUid=null;
 function activeUid(){return currentUser?.uid||""}
@@ -1641,14 +1768,22 @@ function clearSharedLegacyAccountKeys(){
   ["iticopamaster_history_v1","iticopamaster_streak_v1","iticopa_xp_v1","iticopamaster_last_result_v1","iticopa_student_name","iticopa_student_institute","iticopa_student_trade","iticopa_student_batch","iticopamaster_bookmarks_v1"].forEach(k=>localStorage.removeItem(k));
  }catch(e){}
 }
+function normalizeProfileBatchYear(batchValue,yearValue){
+ let batch=String(batchValue||"").trim(),year=String(yearValue||"").trim();
+ const yearPattern=/\b(?:1st|2nd)\s*year\b|\byear\s*[12]\b/i;
+ const match=batch.match(yearPattern);
+ if(!year&&match){const token=match[0].toLowerCase();year=/2nd|year\s*2/.test(token)?"2nd Year":"1st Year";}
+ if(match)batch=batch.replace(yearPattern,"").replace(/^[\s,;|·/–—-]+|[\s,;|·/–—-]+$/g,"").replace(/[\s,;|·/–—-]{2,}/g," ").trim();
+ return{batch,year};
+}
 function getAccountProfile(uid=activeUid()){
  if(!uid)return{name:"",institute:"",trade:"",batch:"",year:"",roll:"",phone:""};
- try{const v=JSON.parse(localStorage.getItem(scopedKey("iticopa_profile_v1",uid))||"null");return v&&typeof v==="object"?{name:String(v.name||""),institute:String(v.institute||""),trade:String(v.trade||""),batch:String(v.batch||""),year:String(v.year||""),roll:String(v.roll||""),phone:String(v.phone||"")}:{name:"",institute:"",trade:"",batch:"",year:"",roll:"",phone:""}}catch(e){return{name:"",institute:"",trade:"",batch:"",year:"",roll:"",phone:""}}
+ try{const v=JSON.parse(localStorage.getItem(scopedKey("iticopa_profile_v1",uid))||"null");if(!v||typeof v!=="object")return{name:"",institute:"",trade:"",batch:"",year:"",roll:"",phone:""};const by=normalizeProfileBatchYear(v.batch,v.year);return{name:String(v.name||""),institute:String(v.institute||""),trade:String(v.trade||""),batch:by.batch,year:by.year,roll:String(v.roll||""),phone:String(v.phone||"")}}catch(e){return{name:"",institute:"",trade:"",batch:"",year:"",roll:"",phone:""}}
 }
 function setAccountProfile(patch,uid=activeUid()){
  if(!uid)return;
- const cur=getAccountProfile(uid);
- const next={...cur,...patch};
+ const cur=getAccountProfile(uid),next={...cur,...patch};
+ Object.assign(next,normalizeProfileBatchYear(next.batch,next.year));
  try{localStorage.setItem(scopedKey("iticopa_profile_v1",uid),JSON.stringify(next))}catch(e){}
  return next;
 }
@@ -1702,7 +1837,8 @@ function resetAccountScopedUI(){
  clearInterval(timerId);timerId=null;
  activeLiveTest=null;liveResultCache=[];activeAnswerVault.clear();
  quiz=[];answers={};index=0;finished=false;finalResult=null;
- ["studentName","studentInstitute","studentTrade","studentBatch","studentRoll","studentPhone"].forEach(id=>{const el=$(id);if(el)el.value=""});
+ ["studentName","studentInstitute","studentInstituteOther","studentTradeSelect","studentBatchSelect","studentYearSelect","studentRoll","studentPhone"].forEach(id=>{const el=$(id);if(el)el.value=""});
+ if($("studentInstituteOtherWrap"))$("studentInstituteOtherWrap").classList.add("hidden");
  ["profileMsg","authMessage","loginMsg","adminMsg"].forEach(id=>{const el=$(id);if(el)el.textContent=""});
  if($("historyList"))$("historyList").innerHTML="";
  if($("historySummary"))$("historySummary").innerHTML="";
@@ -1747,6 +1883,7 @@ const demo=[
  {id:"demo3",subject:"Employability Skills",topic:"Communication Skills",question:"सक्रिय सुनने (Active Listening) का अर्थ क्या है?",options:["बीच में बोलना","ध्यान से सुनकर समझना","विषय बदलना","तेजी से बोलना"],correct:1,explanation:"Active Listening में वक्ता की बात पर पूरा ध्यान दिया जाता है।"}
 ];
 if(!questions.length){questions=demo;saveLocal()}
+refreshTradeCatalogUI();
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(questions))}catch(e){console.warn("Local storage full",e);alert("फ़ोन की Storage भर गई है, प्रश्न local में सेव नहीं हो सके। Cloud Sync का उपयोग करें या पुराने प्रश्न हटाएँ।")}}
 function localDayKey(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");return `${y}-${m}-${d}`}
 function shiftDayKey(key,days){const d=new Date(key+"T12:00:00");d.setDate(d.getDate()+days);return localDayKey(d)}
@@ -1825,10 +1962,10 @@ function tokenMatchesOne(stuRaw,allowedTokens){
 }
 function studentBatchTokens(){
  const prof=getAccountProfile();
- const tr=String(prof.trade||$("studentTrade")?.value||"").trim();
+ const tr=String(prof.trade||$("studentTradeSelect")?.value||"").trim();
  const bt=String(prof.batch||$("studentBatchSelect")?.value||"").trim();
  const yr=String(prof.year||$("studentYearSelect")?.value||"").trim();
- return{trade:tr,batch:[bt,yr].filter(Boolean).join(", "),tokens:[...new Set([...splitBatchTokens(tr),...splitBatchTokens(bt),...splitBatchTokens(yr)])]};
+ return{trade:tr,batch:bt,year:yr,batchYear:[bt,yr].filter(Boolean).join(", "),tokens:[...new Set([...splitBatchTokens(tr),...splitBatchTokens(bt),...splitBatchTokens(yr)])]};
 }
 function classifyLegacyBatches(raw){
  const all=splitBatchTokens(raw),trades=[],batches=[];
@@ -1838,18 +1975,33 @@ function classifyLegacyBatches(raw){
 function matchesAllowedBatches(t){
  let reqTrades=splitBatchTokens(t?.allowedTrade||"");
  let reqBatches=splitBatchTokens(t?.allowedBatch||"");
- if(!reqTrades.length&&!reqBatches.length&&t?.allowedBatches){
+ let reqYears=splitBatchTokens(t?.allowedYear||"");
+ const splitYearTokens=tokens=>{
+  const batches=[],years=[];
+  tokens.forEach(token=>((PROFILE_YEAR_OPTIONS.some(x=>normBatchVal(x)===token)||/\byear\b/i.test(token))?years:batches).push(token));
+  return{batches,years};
+ };
+ const fromBatch=splitYearTokens(reqBatches);reqBatches=fromBatch.batches;reqYears=[...reqYears,...fromBatch.years];
+ if(t?.allowedBatches){
   const leg=classifyLegacyBatches(t.allowedBatches);
-  reqTrades=leg.trades;reqBatches=leg.batches;
+  if(!reqTrades.length)reqTrades=leg.trades;
+  const legacy=splitYearTokens(leg.batches);
+  if(!reqBatches.length)reqBatches=legacy.batches;
+  if(!reqYears.length)reqYears=legacy.years;
  }
- if(!reqTrades.length&&!reqBatches.length)return true;
+ if(!reqTrades.length&&!reqBatches.length&&!reqYears.length)return true;
  const stu=studentBatchTokens();
  const tradeOk=!reqTrades.length||tokenMatchesOne(stu.trade,reqTrades);
  const batchOk=!reqBatches.length||tokenMatchesOne(stu.batch,reqBatches);
- return tradeOk&&batchOk;
+ const yearOk=!reqYears.length||tokenMatchesOne(stu.year,reqYears);
+ return tradeOk&&batchOk&&yearOk;
 }
 function formatTestTargetLabel(t){
- return [t?.allowedTrade,t?.allowedBatch].filter(Boolean).join(" · ")||String(t?.allowedBatches||"").trim();
+ const labels=[];
+ if(t?.allowedTrade)labels.push("Trade: "+t.allowedTrade);
+ if(t?.allowedBatch)labels.push("Batch: "+t.allowedBatch);
+ if(t?.allowedYear)labels.push("Year: "+t.allowedYear);
+ return labels.join(" · ")||String(t?.allowedBatches||"").trim();
 }
 window.appendBatchTag=(id,tag)=>{
  const el=$(id);if(!el)return;
@@ -1924,7 +2076,7 @@ async function renderLiveLeaderboard(testId,container){
   const top=rows.slice(0,15);
   container.innerHTML=`<div class="lb-head"><h3>🏆 Live Rank &amp; Leaderboard</h3><button type="button" class="secondary" style="flex:0 0 auto;min-height:34px;padding:5px 11px;font-size:12px" onclick="refreshVisibleLeaderboard('${esc(testId)}',this)">↻ Refresh</button></div>
    ${myRank?`<div class="lb-rank-hero"><div class="lb-rank-stat"><b>#${myRank} / ${total}</b><span>Your Rank</span></div><div class="lb-rank-stat"><b>${Number(myRow.score)||0}/${Number(myRow.maxScore)||0}</b><span>Score</span></div><div class="lb-rank-stat"><b>${formatDurShort(myRow.durationSeconds)}</b><span>Top ${100-percentile+1}%</span></div></div>`:`<p class="muted small" style="margin:0 0 10px">Total Participants: <b>${total}</b></p>`}
-   <div class="lb-list">${top.map((r,i)=>{const isMe=currentUser&&(r.uid===currentUser.uid||r.id===currentUser.uid);return `<div class="lb-row ${i<3?"top":""} ${isMe?"me":""}"><div class="lb-pos">${["🥇","🥈","🥉"][i]||(i+1)}</div><div class="lb-user"><b>${esc(r.name||r.email||"Student")}${isMe?'<span class="lb-me-tag">YOU</span>':''}</b><small>${esc([r.trade,r.batch].filter(Boolean).join(" · ")||r.accuracy+"% accuracy")} · ${formatDurShort(r.durationSeconds)}</small></div><div class="lb-score"><b>${Number(r.score)||0}/${Number(r.maxScore)||0}</b><small>${Number(r.accuracy)||0}%</small></div></div>`}).join("")}</div>`;
+   <div class="lb-list">${top.map((r,i)=>{const isMe=currentUser&&(r.uid===currentUser.uid||r.id===currentUser.uid);return `<div class="lb-row ${i<3?"top":""} ${isMe?"me":""}"><div class="lb-pos">${["🥇","🥈","🥉"][i]||(i+1)}</div><div class="lb-user"><b>${esc(r.name||r.email||"Student")}${isMe?'<span class="lb-me-tag">YOU</span>':''}</b><small>${esc([r.trade,r.batch?"Batch: "+r.batch:"",r.year?"Year: "+r.year:""].filter(Boolean).join(" · ")||r.accuracy+"% accuracy")} · ${formatDurShort(r.durationSeconds)}</small></div><div class="lb-score"><b>${Number(r.score)||0}/${Number(r.maxScore)||0}</b><small>${Number(r.accuracy)||0}%</small></div></div>`}).join("")}</div>`;
  }catch(e){
   console.warn("Leaderboard read failed",e);
   container.innerHTML='<div class="lb-head"><h3>🏆 Live Leaderboard</h3></div><p class="muted small">Leaderboard उपलब्ध नहीं हो सका ('+esc(e.code||"Firestore Rules")+')। आपका Result सुरक्षित सेव है।</p>';
@@ -1976,8 +2128,24 @@ window.copySecurityTemplate=async kind=>{
 function paintScreen(id){if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){id="home";}currentScreen=id;document.body.classList.toggle("topics-active",id==="topics");document.body.classList.toggle("auth-locked",id==="authGate");document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));$(id).classList.remove("hidden");document.body.classList.toggle("quiz-mode",id==="quiz");document.body.classList.toggle("result-mode",id==="result");const back=$("globalBackBtn");if(back)back.classList.toggle("hidden",id==="home"||id==="quiz");const navKey=(id==="home")?"home":(["subjectPicker","topics","testSettings","quiz","liveTests"].includes(id)?"tests":(["result","history","historyReview"].includes(id)?"results":(id==="notesPanel"?"notes":(id==="profilePanel"?"profile":""))));document.querySelectorAll(".bottom-nav [data-nav]").forEach(btn=>{const active=!!navKey&&btn.dataset.nav===navKey;btn.classList.toggle("active",active);if(active)btn.setAttribute("aria-current","page");else btn.removeAttribute("aria-current");});if(id==="home")renderHomePersonalization();window.scrollTo({top:0,behavior:"instant"});}
 function show(id){if(!$(id))return;if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){alert("Admin Dashboard केवल अधिकृत Admin Account से खुलेगा।");id="home";}if(id==="home"){screenHistory=[];}else if(id!==currentScreen){screenHistory.push(currentScreen);}paintScreen(id);if(id==="topics")prefetchTopicLocks()}
 window.togglePasswordVisibility=(id,btn)=>{const el=$(id);if(!el)return;const visible=el.type==='password';el.type=visible?'text':'password';btn.textContent=visible?'Hide':'Show';btn.setAttribute('aria-pressed',String(visible));};
-window.updateAdminMenu=()=>{const active=!!(currentUser&&onlineAdmin&&getAdminSessionUid()===currentUser.uid);$('adminLoginMenuItem')?.classList.toggle('hidden',active);$('adminDashboardMenuItem')?.classList.toggle('hidden',!active);$('adminLogoutMenuItem')?.classList.toggle('hidden',!active);};window.updateAdminMenu();
+window.updateAdminMenu=()=>{const active=!!(currentUser&&onlineAdmin&&getAdminSessionUid()===currentUser.uid&&(currentAdminRole==='main_admin'||currentAdminRole==='sub_admin'));$('adminLoginMenuItem')?.classList.toggle('hidden',active);$('adminDashboardMenuItem')?.classList.toggle('hidden',!active);$('adminLogoutMenuItem')?.classList.toggle('hidden',!active);[$('adminLoginMenuItem'),$('adminDashboardMenuItem'),$('adminLogoutMenuItem')].forEach(el=>{if(el)el.setAttribute('aria-hidden',String(el.classList.contains('hidden')))});};window.updateAdminMenu();
 window.show=show;
+(function installHomeResultsSwipe(){
+ let start=null;
+ const ignored=target=>target?.closest?.('input,select,textarea,[contenteditable="true"],.bottom-nav,.app-header,.more-menu,.no-tab-swipe');
+ document.addEventListener("touchstart",e=>{
+  if(e.touches.length!==1||!(["home","history"].includes(currentScreen))||ignored(e.target)){start=null;return;}
+  const t=e.touches[0];start={x:t.clientX,y:t.clientY,screen:currentScreen};
+ },{passive:true});
+ document.addEventListener("touchend",e=>{
+  if(!start||!e.changedTouches.length){start=null;return;}
+  const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y,screen=start.screen;start=null;
+  if(Math.abs(dx)<72||Math.abs(dx)<Math.abs(dy)*1.25)return;
+  if(screen==="home"&&dx<0){if(typeof window.showHistory==="function")window.showHistory();else show("history");}
+  else if(screen==="history"&&dx>0)show("home");
+ },{passive:true});
+ document.addEventListener("touchcancel",()=>{start=null;},{passive:true});
+})();
 // Safety fallback: if Firebase cannot initialize on this device, reveal Login
 // instead of leaving the startup screen stuck forever.
 setTimeout(()=>{
@@ -2058,24 +2226,18 @@ window.globalGoBack=()=>{
     }
   }, false);
 })();
-window.startDailyQuiz=()=>{subject="Daily Quiz";topic="Daily Quiz";let pool=questions;if(!pool.length){alert("अभी प्रश्न उपलब्ध नहीं हैं।");return}let oldTime=$("testTime").value;$("testTime").value="10";begin(pool,10);$("testTime").value=oldTime};
-window.startMockTest=()=>{subject="Mock Test";topic="Mock Test";let pool=questions;if(!pool.length){alert("अभी प्रश्न उपलब्ध नहीं हैं।");return}begin(pool,MOCK_TEST_LIMIT)};
+window.startDailyQuiz=()=>{const pool=questionsForProfileTrade();if(!pool)return;if(!pool.length){alert("आपकी Trade के लिए अभी Question Bank में प्रश्न नहीं हैं। Admin से प्रश्न जोड़वाएँ।");return}subject="Daily Quiz";topic="Daily Quiz";let oldTime=$("testTime").value;$("testTime").value="10";begin(pool,10);$("testTime").value=oldTime};
+window.startMockTest=()=>{const pool=questionsForProfileTrade();if(!pool)return;if(!pool.length){alert("आपकी Trade के लिए अभी Question Bank में प्रश्न नहीं हैं। Admin से प्रश्न जोड़वाएँ।");return}subject="Mock Test";topic="Mock Test";begin(pool,MOCK_TEST_LIMIT)};
 window.renderHomePersonalization=()=>{
  const prof=getAccountProfile();
  const tEl=document.querySelector("#home .welcome-title"),sEl=document.querySelector("#home .welcome-sub");
  if(sEl&&!sEl.dataset.defaultTag)sEl.dataset.defaultTag=sEl.textContent||"Upgrade your level & learn from your mistakes";
  const first=(prof.name||currentUser?.displayName||"").trim().split(/\s+/).filter(Boolean)[0]||"";
  if(tEl)tEl.textContent=first?`नमस्ते, ${first} 👋`:"ITI MASTER";
- const meta=[prof.trade,prof.batch,prof.institute].map(x=>String(x||"").trim()).filter(Boolean).join(" · ");
+ const meta=[prof.trade,prof.batch?"Batch: "+prof.batch:"",prof.year?"Year: "+prof.year:"",prof.institute].map(x=>String(x||"").trim()).filter(Boolean).join(" · ");
  if(sEl)sEl.textContent=meta||(sEl.dataset.defaultTag||"Upgrade your level & learn from your mistakes");
 };
-let notesSubjectFilter="all";
-window.setNotesSubject=(sub,btn)=>{
- notesSubjectFilter=sub||"all";
- document.querySelectorAll("#notesSubjectChips .res-chip").forEach(b=>b.classList.remove("on"));
- if(btn)btn.classList.add("on");
- renderNotesTab();
-};
+window.setNotesSubject=(sub)=>{notesSubjectFilter=sub||"all";renderNotesTab()};
 window.startNotesChapterTest=async encoded=>{
  if(!currentUser){show("authGate");alert("टेस्ट शुरू करने से पहले Login करें।");return}
  const parts=decodeURIComponent(String(encoded||"")).split("|||");
@@ -2097,7 +2259,8 @@ window.renderNotesTab=()=>{
   const sub=String(q.subject||"").trim(),chap=String(q.chapter||q.topic||"").trim();
   if(!sub||!chap)return;
   if(/^Previous Paper\s*:/i.test(chap)||/^Monthly Test\s*:/i.test(chap))return;
-  if(notesSubjectFilter!=="all"&&sub!==notesSubjectFilter)return;
+  if(notesTradeFilter!=="all"&&tradeIdForQuestion(q)!==notesTradeFilter)return;
+  if(notesSubjectFilter!=="all"&&!questionMatchesSubjectKey(q,notesSubjectFilter))return;
   const key=sub+"|||"+chap;
   if(!map.has(key))map.set(key,{sub,chap,items:[]});
   map.get(key).items.push(q);
@@ -2113,14 +2276,14 @@ window.renderNotesTab=()=>{
   }):g.items);
   if(term&&!headMatch&&!shown.length)return;
   if(isLocked){
-   cards.push(`<details class="notes-acc"><summary><div class="notes-acc-title"><b>🔒 ${esc(g.chap)}</b><small>${esc(g.sub)} · Locked by Admin</small></div><span class="notes-acc-chev">▼</span></summary><div class="notes-acc-body"><p class="muted small" style="margin:0">यह Chapter अभी Admin द्वारा Lock है। Unlock होने पर इसके Notes और Practice Test खुल जाएँगे।</p></div></details>`);
+   cards.push(`<details class="notes-acc"><summary><div class="notes-acc-title"><b>🔒 ${esc(g.chap)}</b><small>${esc(subjectDisplayName(g.sub))} · Locked by Admin</small></div><span class="notes-acc-chev">▼</span></summary><div class="notes-acc-body"><p class="muted small" style="margin:0">यह Chapter अभी Admin द्वारा Lock है। Unlock होने पर इसके Notes और Practice Test खुल जाएँगे।</p></div></details>`);
    return;
   }
   const itemsHtml=shown.map((q,idx)=>{
    const ans=String((q.options||[])[Number(q.correct)]||""),img=safeImageUrl(q.imageUrl);
    return `<div class="note-item"><p class="note-item-q">${idx+1}. ${esc(q.question||"")}</p>${img?`<img class="rev-img" src="${esc(img)}" alt="Question diagram" onclick="openImageZoom(this.src)">`:""}<span class="note-item-a">✓ ${esc(ans)}</span>${q.explanation?`<p class="note-item-exp">💡 ${esc(q.explanation)}</p>`:""}</div>`;
   }).join("");
-  cards.push(`<details class="notes-acc"${term?" open":""}><summary><div class="notes-acc-title"><b>${esc(g.chap)}</b><small>${esc(g.sub)} · ${shown.length} प्रश्न</small></div><span class="notes-acc-chev">▼</span></summary><div class="notes-acc-body">${itemsHtml}<button type="button" class="notes-test-cta" onclick="startNotesChapterTest('${encodeURIComponent(g.sub+"|||"+g.chap)}')">📝 इस Chapter का Practice Test दें →</button></div></details>`);
+  cards.push(`<details class="notes-acc"${term?" open":""}><summary><div class="notes-acc-title"><b>${esc(g.chap)}</b><small>${esc(subjectDisplayName(g.sub))} · ${shown.length} प्रश्न</small></div><span class="notes-acc-chev">▼</span></summary><div class="notes-acc-body">${itemsHtml}<button type="button" class="notes-test-cta" onclick="startNotesChapterTest('${encodeURIComponent(g.sub+"|||"+g.chap)}')">📝 इस Chapter का Practice Test दें →</button></div></details>`);
  });
  list.innerHTML=cards.length?cards.join(""):`<div class="history-empty"><div>📘</div><h3>कोई Study Note नहीं मिला</h3><p>${questions.length?"दूसरा Subject या Keyword लिखकर खोजें।":"Question Bank लोड होते ही यहाँ Chapter-wise Notes दिखाई देंगे।"}</p></div>`;
 };
@@ -2139,20 +2302,20 @@ async function getTopicLock(sub,top){if(!db||!cloudFns)return {locked:false,read
 // ---- Admin Locks tab: Subject -> Chapter/Topic ----
 const lk={sec:null,filter:"all",term:"",locks:new Map(),live:[],view:[],loaded:false,busy:false};
 const LK_SECS=[
- {id:"copa",title:"COPA Theory",icon:"🖥️",tone:"#e6f0ff",unit:"chapters / topics"},
- {id:"emp",title:"Employability Skills",icon:"💼",tone:"#e3f6ee",unit:"chapters / topics"},
+ ...TRADE_CATALOG.map(t=>({id:t.id,title:t.name,icon:t.icon,tone:"#e8f1ff",unit:"chapters / topics"})),
  {id:"monthly",title:"Monthly Tests",icon:"📅",tone:"#fff3da",unit:"tests"},
  {id:"paper",title:"Previous Papers",icon:"📄",tone:"#f0e8ff",unit:"papers"},
+ {id:"other",title:"Other / Legacy Subjects",icon:"📚",tone:"#edf1f7",unit:"chapters / topics"},
  {id:"live",title:"Live Tests",icon:"🔴",tone:"#ffe6ea",unit:"tests"}
 ];
 const lkName=n=>String(n||"").replace(/^(Previous Paper|Monthly Test)\s*:\s*/i,"");
 function lkGroups(){
- const secs={copa:new Map(),emp:new Map(),monthly:new Map(),paper:new Map()};
+ const secs=Object.fromEntries(LK_SECS.filter(s=>s.id!=="live").map(s=>[s.id,new Map()]));
  questions.forEach(q=>{
   const sub=String(q.subject||""),t=String(q.topic||q.chapter||""),c=String(q.chapter||q.topic||"");
   [...new Set([t,c].filter(Boolean))].forEach(name=>{
-   const id=/^Previous Paper\s*:/i.test(name)?"paper":/^Monthly Test\s*:/i.test(name)?"monthly":sub==="Employability Skills"?"emp":"copa";
-   const m=secs[id];if(!m.has(name))m.set(name,{name,count:0,keys:new Map()});
+   const id=/^Previous Paper\s*:/i.test(name)?"paper":/^Monthly Test\s*:/i.test(name)?"monthly":(tradeIdForSubjectKey(sub)||"other");
+   const m=secs[id]||(secs[id]=new Map());if(!m.has(name))m.set(name,{name,count:0,keys:new Map()});
    const g=m.get(name);g.count++;g.keys.set(topicLockKey(sub,name),[sub,name]);
   });
  });
@@ -2268,35 +2431,92 @@ window.setLiveTestLock=async(id,locked,button)=>{
  }catch(e){if(button){button.disabled=false;button.textContent=locked?"Lock Test":"Unlock Test"}const msg=$("testLockMsg");if(msg)msg.textContent="बदलाव सेव नहीं हुआ: "+e.message;console.error(e)}
 };
 window.renderTopicList=()=>{
- const list=$("topicList"); if(!list)return;
+ const list=$("topicList");if(!list)return;
  const search=($("topicSearch")?.value||"").trim().toLocaleLowerCase();
  const selected=document.querySelector('input[name="topic"]:checked')?.value||"";
  const visible=activeTopicNames.filter(t=>t.toLocaleLowerCase().includes(search));
  if(!activeTopicNames.length){list.innerHTML="<p class='topic-empty'>अभी इस विषय में प्रश्न उपलब्ध नहीं हैं।<br><small>जल्द ही नए प्रश्न जोड़े जाएँगे।</small></p>";return}
  if(!visible.length){list.innerHTML=`<p class='topic-empty'>कोई ${window.subjectChooserKind==="chapter"?"Chapter":"Topic"} नहीं मिला। दूसरा नाम लिखकर खोजें।</p>`;return}
- list.innerHTML=visible.map((t,i)=>{const chapterMode=window.subjectChooserKind==="chapter";const count=questions.filter(q=>admSubj(subject,q)&&(chapterMode?(q.chapter||q.topic): (q.topic||q.chapter))===t).length;return `<label class="topic-list-item"><input type="radio" name="topic" value="${esc(t)}" ${selected===t?"checked":""}><span class="topic-number">${i+1}</span><span class="topic-title">${esc(/^(Previous Paper|Monthly Test)$/.test(subject)?t.replace(/^(Previous Paper|Monthly Test)\s*:\s*/i,""):t)}</span><span class="topic-count">${count} प्रश्न</span></label>`}).join("");
+ const chapterMode=window.subjectChooserKind==="chapter";
+ list.innerHTML=visible.map((t,i)=>{
+  const count=questions.filter(q=>admSubj(subject,q)&&topicTradeMatch(q)&&(chapterMode?(q.chapter||q.topic):(q.topic||q.chapter))===t).length;
+  const label=/^(Previous Paper|Monthly Test)$/.test(subject)?t.replace(/^(Previous Paper|Monthly Test)\s*:\s*/i,""):t;
+  return `<label class="topic-list-item"><input type="radio" name="topic" value="${esc(t)}" ${selected===t?"checked":""}><span class="topic-number">${i+1}</span><span class="topic-title">${esc(label)}</span><span class="topic-count">${count} प्रश्न</span></label>`;
+ }).join("");
 };
-window.openSubject=s=>{subject=s;$("subjectName").textContent=s;const chapterMode=window.subjectChooserKind==="chapter";$("chapterTopicHeading").textContent=chapterMode?"Choose Chapter":"Choose Topic";$("topicSearch").placeholder=chapterMode?"Search chapters...":"Search topics...";$("topicSearch").setAttribute("aria-label",chapterMode?"Search chapters":"Search topics");activeTopicNames=[...new Set(questions.filter(q=>q.subject===s&&!/^Previous Paper\s*:/i.test(q.topic||"")).map(q=>chapterMode?(q.chapter||q.topic):(q.topic||q.chapter)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));$("topicSearch").value="";renderTopicList();show("topics")};
-window.openSubjectChooser=kind=>{window.subjectChooserKind=kind;$("subjectPickerTitle").textContent=kind==="all"?"All Subjects":"Chapter Wise Practice";show("subjectPicker")};
+function tradeQuestionPool(tradeName){
+ const trade=tradeByName(tradeName);if(!trade)return[];
+ return questions.filter(q=>questionMatchesTrade(q,trade));
+}
+function questionsForProfileTrade(){
+ const prof=getAccountProfile(),name=String(prof.trade||$("studentTradeSelect")?.value||"").trim();
+ if(!name){alert("पहले Student Profile में अपनी Trade चुनें।");showProfile(true);return null;}
+ const trade=tradeByName(name);
+ if(!trade){alert("आपकी पुरानी Trade अब सूची में उपलब्ध नहीं है। Profile में दी गई छह Trades में से सही Trade चुनें।");showProfile(true);return null;}
+ return tradeQuestionPool(trade.name);
+}
+function catalogSubjectCount(key){return questions.filter(q=>questionMatchesSubjectKey(q,key)).length}
+function tradeCardMarkup(trade,forSubjectPicker=false){
+ const count=trade.subjects.reduce((n,sub)=>n+catalogSubjectCount(sub.key),0);
+ const click=forSubjectPicker?`openTradeSubjects(this.dataset.trade,window.subjectChooserKind||'all')`:`openTradeSubjects(this.dataset.trade,'all')`;
+ return `<button type="button" class="trade-card" data-trade="${esc(trade.id)}" onclick="${click}" aria-label="${esc(trade.name)} चुनें"><span class="trade-card-icon" aria-hidden="true">${trade.icon}</span><span class="trade-card-copy"><b>${esc(trade.name)}</b><small>${trade.subjects.length} Subjects <i>·</i> ${count} Questions</small></span><span class="trade-card-arrow" aria-hidden="true">›</span></button>`;
+}
+function renderTradeCardsInto(target,forSubjectPicker=false){const host=typeof target==="string"?$(target):target;if(!host)return;host.innerHTML=TRADE_CATALOG.map(t=>tradeCardMarkup(t,forSubjectPicker)).join("")}
+function renderHomeTradeCards(){renderTradeCardsInto("homeTradeGrid",false)}
+function catalogSubjectCardMarkup(trade,sub){
+ const count=catalogSubjectCount(sub.key),status=count?`${count} प्रश्न उपलब्ध`:`Question Bank में जल्द उपलब्ध होगा`;
+ return `<button type="button" class="subject-card catalog-subject-card" data-subject="${esc(sub.key)}" onclick="openCatalogSubject(this.dataset.subject)" aria-label="${esc(trade.name)} — ${esc(sub.label)} खोलें"><span class="subject-icon catalog-subject-icon" aria-hidden="true">${sub.icon}</span><span class="catalog-subject-copy"><b>${esc(sub.label)}</b><small>${esc(sub.hint)}</small><small class="catalog-subject-count">${status}</small></span><span class="catalog-subject-arrow" aria-hidden="true">›</span></button>`;
+}
+window.openCatalogSubject=key=>openSubject(String(key||""));
+window.openTradeSubjects=(tradeRef,kind)=>{
+ const trade=tradeById(tradeRef)||tradeByName(tradeRef);if(!trade)return;
+ if(kind)window.subjectChooserKind=kind;else if(!window.subjectChooserKind)window.subjectChooserKind="all";
+ window.selectedTradeId=trade.id;
+ const title=$("subjectPickerTitle"),desc=$("subjectPickerDescription"),cards=$("subjectCards"),back=$("subjectPickerBack");
+ if(title)title.textContent=`${trade.name} — Subjects`;
+ if(desc)desc.textContent=window.subjectChooserKind==="chapter"?`${trade.name} की Trade चुनें और फिर उसका Chapter खोलें।`:`${trade.name} के नीचे दिए गए Subject में Practice Test शुरू करें।`;
+ if(back)back.classList.remove("hidden");
+ if(cards){cards.className="subject-grid catalog-subject-grid";cards.innerHTML=trade.subjects.map(sub=>catalogSubjectCardMarkup(trade,sub)).join("")}
+ show("subjectPicker");
+};
+window.openSubject=s=>{subject=s;const tradeId=tradeIdForSubjectKey(s);if(tradeId)window.selectedTradeId=tradeId;$("subjectName").textContent=subjectDisplayName(s);const chapterMode=window.subjectChooserKind==="chapter";$("chapterTopicHeading").textContent=chapterMode?"Choose Chapter":"Choose Topic";$("topicSearch").placeholder=chapterMode?"Search chapters...":"Search topics...";$("topicSearch").setAttribute("aria-label",chapterMode?"Search chapters":"Search topics");activeTopicNames=[...new Set(questions.filter(q=>questionMatchesSubjectKey(q,s)&&!/^Previous Paper\s*:/i.test(q.topic||"")).map(q=>chapterMode?(q.chapter||q.topic):(q.topic||q.chapter)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));$("topicSearch").value="";renderTopicList();show("topics")};
+window.openSubjectChooser=kind=>{window.subjectChooserKind=kind==="chapter"?"chapter":"all";window.selectedTradeId="";const title=$("subjectPickerTitle"),desc=$("subjectPickerDescription"),cards=$("subjectCards"),back=$("subjectPickerBack");if(title)title.textContent=kind==="chapter"?"Choose a Trade · Chapter Wise":"Choose Your Trade";if(desc)desc.textContent=kind==="chapter"?"पहले Trade चुनें, फिर Subject और Chapter की सूची खुलेगी।":"अपनी Trade चुनें; इसके Subjects के आधार पर अभ्यास करें।";if(back)back.classList.add("hidden");if(cards){cards.className="trade-grid";renderTradeCardsInto(cards,true)}show("subjectPicker")};
+function renderNotesFilterOptions(){
+ const tradeSel=$("notesTradeSelect"),subjectSel=$("notesSubjectSelect");if(!tradeSel||!subjectSel)return;
+ const keepTrade=tradeSel.value||"all",keepSubject=subjectSel.value||"all";
+ tradeSel.innerHTML='<option value="all">सभी Trades</option>'+TRADE_CATALOG.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("");
+ tradeSel.value=TRADE_CATALOG.some(t=>t.id===keepTrade)?keepTrade:"all";
+ const visible=tradeSel.value==="all"?TRADE_SUBJECT_DEFS:((tradeById(tradeSel.value)?.subjects||[]).map(sub=>({...sub,tradeId:tradeSel.value,trade:tradeById(tradeSel.value)?.name||""})));
+ subjectSel.innerHTML='<option value="all">सभी Subjects</option>'+visible.map(sub=>`<option value="${esc(sub.key)}">${esc(tradeSel.value==="all"?`${sub.trade} — ${sub.label}`:sub.label)}</option>`).join("");
+ subjectSel.value=visible.some(sub=>sub.key===keepSubject)?keepSubject:"all";
+ notesTradeFilter=tradeSel.value;notesSubjectFilter=subjectSel.value;
+}
+window.setNotesTradeFilter=tradeId=>{notesTradeFilter=tradeId||"all";notesSubjectFilter="all";if($("notesSubjectSelect"))$("notesSubjectSelect").value="all";renderNotesFilterOptions();renderNotesTab()};
+window.setNotesSubjectFilter=key=>{notesSubjectFilter=key||"all";renderNotesTab()};
 
 // ---------------- PREVIOUS PAPERS + FAST TOPIC LOCKS ----------------
 const lockMap=new Map();let lockMapAt=0;
 async function prefetchTopicLocks(){if(!db||!cloudFns||Date.now()-lockMapAt<30000)return;try{const sn=await cloudFns.getDocs(cloudFns.collection(db,"topicLocks"));lockMap.clear();sn.docs.forEach(d=>lockMap.set(d.id,d.data()||{}));lockMapAt=Date.now()}catch(e){console.warn("Lock prefetch failed",e)}}
-function admSubj(sub,q){if(sub==="Monthly Test")return /^Monthly Test\s*:/i.test(q.topic||"");if(sub==="Previous Paper")return /^Previous Paper\s*:/i.test(q.topic||"");return q.subject===sub}
+function admSubj(sub,q){if(sub==="Monthly Test")return /^Monthly Test\s*:/i.test(q.topic||"");if(sub==="Previous Paper")return /^Previous Paper\s*:/i.test(q.topic||"");return questionMatchesSubjectKey(q,sub)}
+function topicTradeMatch(q){
+ if(subject!=="Monthly Test"&&subject!=="Previous Paper")return true;
+ const trade=tradeByName(getAccountProfile().trade);return !trade||questionMatchesTrade(q,trade);
+}
 window.openPreviousPapers=()=>{
  subject="Previous Paper";window.subjectChooserKind="topic";
- activeTopicNames=[...new Set(questions.filter(q=>/^Previous Paper\s*:/i.test(q.topic||"")).map(q=>q.topic))].sort((a,b)=>b.localeCompare(a,undefined,{numeric:true,sensitivity:"base"}));
+ const trade=tradeByName(getAccountProfile().trade);
+ activeTopicNames=[...new Set(questions.filter(q=>(!trade||questionMatchesTrade(q,trade))&&/^Previous Paper\s*:/i.test(q.topic||"")).map(q=>q.topic))].sort((a,b)=>b.localeCompare(a,undefined,{numeric:true,sensitivity:"base"}));
  $("subjectName").textContent="Previous Papers";$("chapterTopicHeading").textContent="Choose Paper";$("topicSearch").placeholder="Search papers...";$("topicSearch").value="";
  renderTopicList();
  if(!activeTopicNames.length)$("topicList").innerHTML='<div class="topic-empty">📄<br><b>अभी कोई Previous Paper उपलब्ध नहीं है</b><br><small>Paper upload होते ही यहाँ दिखाई देंगे।</small></div>';
  show("topics");
 };
 window.topicPrefix=p=>{const i=$("topicCSVName");if(i){i.value=p;i.focus()}};
-window.openMonthlyTests=()=>{subject="Monthly Test";activeTopicNames=[...new Set(questions.filter(q=>/^Monthly Test\s*:/i.test(q.topic||"")).map(q=>q.topic))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));$("subjectName").textContent="Monthly Tests";$("topicSearch").value="";renderTopicList();show("topics")};
-window.startTopic=async()=>{if(!currentUser){show("authGate");alert("टेस्ट शुरू करने से पहले Login करें।");return}let r=document.querySelector('input[name="topic"]:checked');if(!r){alert("कृपया Topic/Chapter चुनें");return}topic=r.value;if(!db||!cloudFns||!online()){alert("Test Lock की स्थिति जाँचने के लिए Internet जरूरी है। कृपया Online होकर दोबारा कोशिश करें।");return}const chapterMode=window.subjectChooserKind==="chapter";const lock=await getTopicLock(subject,topic);if(lock.readError){alert("Test की स्थिति जाँची नहीं जा सकी। कृपया बाद में कोशिश करें।");return}if(lock.locked){alert("यह "+(chapterMode?"Chapter":"Topic")+" Admin द्वारा Lock किया गया है। कृपया Admin की अनुमति की प्रतीक्षा करें।");return}let pool=questions.filter(q=>admSubj(subject,q)&&(chapterMode?(q.chapter||q.topic):(q.topic||q.chapter))===topic);begin(pool)};
-window.startQuick=()=>{if(!currentUser){show("authGate");alert("टेस्ट शुरू करने से पहले Login करें।");return}subject="All Subjects";topic="Quick Test";begin(questions,MOCK_TEST_LIMIT)};
+window.openMonthlyTests=()=>{subject="Monthly Test";const trade=tradeByName(getAccountProfile().trade);activeTopicNames=[...new Set(questions.filter(q=>(!trade||questionMatchesTrade(q,trade))&&/^Monthly Test\s*:/i.test(q.topic||"")).map(q=>q.topic))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));$("subjectName").textContent="Monthly Tests";$("topicSearch").value="";renderTopicList();show("topics")};
+window.startTopic=async()=>{if(!currentUser){show("authGate");alert("टेस्ट शुरू करने से पहले Login करें।");return}let r=document.querySelector('input[name="topic"]:checked');if(!r){alert("कृपया Topic/Chapter चुनें");return}topic=r.value;if(!db||!cloudFns||!online()){alert("Test Lock की स्थिति जाँचने के लिए Internet जरूरी है। कृपया Online होकर दोबारा कोशिश करें।");return}const chapterMode=window.subjectChooserKind==="chapter";const lock=await getTopicLock(subject,topic);if(lock.readError){alert("Test की स्थिति जाँची नहीं जा सकी। कृपया बाद में कोशिश करें।");return}if(lock.locked){alert("यह "+(chapterMode?"Chapter":"Topic")+" Admin द्वारा Lock किया गया है। कृपया Admin की अनुमति की प्रतीक्षा करें।");return}let pool=questions.filter(q=>admSubj(subject,q)&&topicTradeMatch(q)&&(chapterMode?(q.chapter||q.topic):(q.topic||q.chapter))===topic);begin(pool)};
+window.startQuick=()=>{if(!currentUser){show("authGate");alert("टेस्ट शुरू करने से पहले Login करें।");return}const pool=questionsForProfileTrade();if(!pool)return;subject="Quick Test";topic="Quick Test";begin(pool,MOCK_TEST_LIMIT)};
 function begin(pool,limit=null){if(!currentUser){show("authGate");alert("टेस्ट शुरू करने से पहले Login करें।");return}stopLiveProctor();activeLiveTest=null;activeAnswerVault.clear();const lbBox=$("liveLeaderboardBox");if(lbBox){lbBox.classList.add("hidden");lbBox.innerHTML=""}if(!pool.length){alert("इस Topic में प्रश्न उपलब्ध नहीं हैं।");return}testOriginScreen=currentScreen;quiz=shuffle([...pool]).slice(0,limit===null?pool.length:Math.min(limit,pool.length));answers={};index=0;finished=false;finalResult=null;mode="exam";seconds=Math.max(1,Number($("testTime")?.value||20))*60;renderQuestion();show("quiz");clearInterval(timerId);if(seconds>0){timerId=setInterval(()=>{seconds--; $("timer").textContent=formatTime(seconds);if(seconds<=0)finishTest()},1000)}else $("timer").textContent="No timer"}
-function renderQuestion(){let q=quiz[index];if(!q)return;if($("prevQuestionBtn"))$("prevQuestionBtn").disabled=index===0;$("quizTopSubject").textContent=subject==="COPA Trade Theory"?"COPA Theory":subject;$("qNo").textContent=`Question ${index+1} of ${quiz.length}`;$("percentDone").textContent=Math.round((index+1)/quiz.length*100)+"%";$("qText").textContent=q.question;const imgWrap=$("qImageWrap"),imgUrl=safeImageUrl(q.imageUrl);if(imgWrap){if(imgUrl){imgWrap.classList.remove("hidden");imgWrap.innerHTML=`<img src="${esc(imgUrl)}" alt="Question diagram" onclick="openImageZoom(this.src)"><span class="q-img-hint">🔍 Image बड़ा देखने के लिए टैप करें</span>`}else{imgWrap.classList.add("hidden");imgWrap.innerHTML=""}}$("progress").style.width=((index+1)/quiz.length*100)+"%";$("options").innerHTML=q.options.map((o,i)=>`<button data-letter="${"ABCD"[i]}" class="option ${answers[index]===i?"selected":""}" onclick="choose(${i})" ${finished?"disabled":""}>${esc(o)}</button>`).join("");$("feedback").textContent="";$("timer").textContent=mode==="exam"&&seconds>0?formatTime(seconds):"Practice"}
+function renderQuestion(){let q=quiz[index];if(!q)return;if($("prevQuestionBtn"))$("prevQuestionBtn").disabled=index===0;$("quizTopSubject").textContent=subjectDisplayName(subject);$("qNo").textContent=`Question ${index+1} of ${quiz.length}`;$("percentDone").textContent=Math.round((index+1)/quiz.length*100)+"%";$("qText").textContent=q.question;const imgWrap=$("qImageWrap"),imgUrl=safeImageUrl(q.imageUrl);if(imgWrap){if(imgUrl){imgWrap.classList.remove("hidden");imgWrap.innerHTML=`<img src="${esc(imgUrl)}" alt="Question diagram" onclick="openImageZoom(this.src)"><span class="q-img-hint">🔍 Image बड़ा देखने के लिए टैप करें</span>`}else{imgWrap.classList.add("hidden");imgWrap.innerHTML=""}}$("progress").style.width=((index+1)/quiz.length*100)+"%";$("options").innerHTML=q.options.map((o,i)=>`<button data-letter="${"ABCD"[i]}" class="option ${answers[index]===i?"selected":""}" onclick="choose(${i})" ${finished?"disabled":""}>${esc(o)}</button>`).join("");$("feedback").textContent="";$("timer").textContent=mode==="exam"&&seconds>0?formatTime(seconds):"Practice"}
 // परीक्षा या अभ्यास—किसी भी मोड में सही/गलत उत्तर Submit Test के बाद ही दिखेंगे।
 window.choose=i=>{if(finished)return;answers[index]=i;renderQuestion()};
 window.nextQuestion=()=>{if(index<quiz.length-1){index++;renderQuestion()}else alert("यह अंतिम प्रश्न है। Submit Test दबाएँ।")};
@@ -2306,7 +2526,7 @@ window.finishTest=async()=>{if(finished||!quiz.length)return;finished=true;clear
 // अंतिम परिणाम एक बार तैयार होता है; इसके बाद इसी टेस्ट के उत्तर/स्कोर नहीं बदले जा सकते।
 const historyId=(crypto.randomUUID?crypto.randomUUID():"h_"+Date.now()+"_"+Math.random().toString(36).slice(2));
 finalResult=Object.freeze({id:historyId,correct,wrong,unanswered,score,total,maxScore,pct,accuracy,subject,topic,isLive:!!liveToSave,liveTestId:liveToSave?.id||"",weakTopic:weakest?weakest[0]:"No weak topic found",date:new Date().toLocaleString(),timestamp:Date.now(),reviewItems});
-$("finalScore").textContent=`${score}/${maxScore}`;$("correctCount").textContent=correct;$("wrongCount").textContent=wrong;$("accuracyPct").textContent=accuracy+"%";if($("unansweredCount"))$("unansweredCount").textContent=unanswered;if($("obtainedMarks"))$("obtainedMarks").textContent=score;if($("totalMarks"))$("totalMarks").textContent=maxScore;$("resultHeading").textContent=accuracy>=80?"Great job!":accuracy>=50?"Good effort!":"Keep practicing!";$("resultText").textContent=`${subject==="COPA Trade Theory"?"COPA Theory":subject} · ${topic}`;$("weakTopic").textContent=finalResult.weakTopic==="No weak topic found"?finalResult.weakTopic:`${finalResult.weakTopic} needs more practice`;
+$("finalScore").textContent=`${score}/${maxScore}`;$("correctCount").textContent=correct;$("wrongCount").textContent=wrong;$("accuracyPct").textContent=accuracy+"%";if($("unansweredCount"))$("unansweredCount").textContent=unanswered;if($("obtainedMarks"))$("obtainedMarks").textContent=score;if($("totalMarks"))$("totalMarks").textContent=maxScore;$("resultHeading").textContent=accuracy>=80?"Great job!":accuracy>=50?"Good effort!":"Keep practicing!";$("resultText").textContent=`${subjectDisplayName(subject)} · ${topic}`;$("weakTopic").textContent=finalResult.weakTopic==="No weak topic found"?finalResult.weakTopic:`${finalResult.weakTopic} needs more practice`;
 const distEl=$("resultDistBar");if(distEl){const tQ=Math.max(1,total),cW=(correct/tQ*100).toFixed(1),wW=(wrong/tQ*100).toFixed(1),sW=(unanswered/tQ*100).toFixed(1),grade=pct>=90?"A+ Outstanding":pct>=80?"A Excellent":pct>=65?"B+ Very Good":pct>=50?"B Good":"C Needs Practice";distEl.classList.remove("hidden");distEl.innerHTML=`<div class="res-dist-head"><span>Grade: <b>${grade}</b></span><span>${pct.toFixed(1)}% Score</span></div><div class="res-seg-bar" style="height:10px;margin:0 0 6px"><span class="res-seg-c" style="width:${cW}%"></span><span class="res-seg-w" style="width:${wW}%"></span><span class="res-seg-s" style="width:${sW}%"></span></div><div class="history-card-foot"><span>✓ ${correct} Correct</span><span>✕ ${wrong} Wrong</span><span>○ ${unanswered} Skipped</span></div>`;}
 $("review").innerHTML="<h3>Answer Review</h3>"+reviewItems.map((q,i)=>{const img=safeImageUrl(q.imageUrl);return `<div><b>${i+1}. ${esc(q.question)}</b>${img?`<img class="rev-img" src="${esc(img)}" alt="Question diagram" onclick="openImageZoom(this.src)">`:""}<p class='small'>Your answer: ${q.selected===null||q.selected===undefined?"Not answered":esc((q.options||[])[q.selected]||"")}</p><p class='small' style='color:green'>Correct: ${esc((q.options||[])[q.correct]||"")}</p><p class='muted small'>${esc(q.explanation||"")}</p></div>`}).join("");
 const lbBox=$("liveLeaderboardBox");if(lbBox){if(liveToSave){lbBox.classList.remove("hidden");lbBox.innerHTML='<p class="muted small" style="margin:0">🏆 Live Rank और Leaderboard लोड हो रहा है...</p>';}else{lbBox.classList.add("hidden");lbBox.innerHTML="";}}
@@ -2331,7 +2551,7 @@ window.selectChartPoint=idx=>{
  const pt=historyChartPoints[idx];if(!pt)return;
  document.querySelectorAll("#historyAnalytics .res-dot-ring").forEach((el,k)=>el.classList.toggle("on",k===idx));
  const ins=$("resChartInspector");if(!ins)return;
- ins.innerHTML=`<div class="res-inspector-tx"><b>${esc((pt.item.subject||"Test")+(pt.item.topic?" · "+pt.item.topic:""))}</b><small>${esc(pt.item.date||"")} · Score ${resSafeNum(pt.item.score)}/${resSafeNum(pt.item.maxScore||pt.item.total)} (${pt.pct.toFixed(1)}%)</small></div><button type="button" onclick="openHistoryTest(${pt.realIdx})">Review →</button>`;
+ ins.innerHTML=`<div class="res-inspector-tx"><b>${esc((subjectDisplayName(pt.item.subject||"Test"))+(pt.item.topic?" · "+pt.item.topic:""))}</b><small>${esc(pt.item.date||"")} · Score ${resSafeNum(pt.item.score)}/${resSafeNum(pt.item.maxScore||pt.item.total)} (${pt.pct.toFixed(1)}%)</small></div><button type="button" onclick="openHistoryTest(${pt.realIdx})">Review →</button>`;
 };
 window.renderHistoryList=()=>{
  const raw=getAccountHistory(),listEl=$("historyList"),cntEl=$("historyCount");
@@ -2361,7 +2581,7 @@ window.renderHistoryList=()=>{
   const [grade,gLabel]=resGradeOf(pct);
   const isLive=!!x.isLive;
   const modePill=isLive?'<span class="res-mode-pill live">🔴 LIVE TEST</span>':/^Monthly/i.test(String(x.subject||"")||String(x.topic||""))?'<span class="res-mode-pill">📅 MONTHLY</span>':/^Previous/i.test(String(x.subject||"")||String(x.topic||""))?'<span class="res-mode-pill">📄 PAPER</span>':/Mock|Daily/i.test(String(x.subject||""))?'<span class="res-mode-pill">⚡ PRACTICE</span>':'<span class="res-mode-pill">📘 TOPIC TEST</span>';
-  return `<article class="history-test-card" role="button" tabindex="0" onclick="openHistoryTest(${realIdx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openHistoryTest(${realIdx})}"><div class="history-card-top"><div style="display:flex;align-items:center;gap:6px"><span class="history-test-index">${String(i+1).padStart(2,"0")}</span>${modePill}</div><span class="history-result-tag ${tone}">${grade} · ${gLabel}</span></div><h3>${esc((x.subject||"Test")+(x.topic?" – "+x.topic:""))}</h3><div class="history-date">◷ &nbsp;${esc(x.date||"Date not available")}</div><div class="history-score-row"><div><strong>${score}/${max||x.total||0}</strong><small>Marks Obtained</small></div><div class="history-percent ${tone}">${pct.toFixed(1)}<small>%</small></div></div><div class="res-seg-bar"><span class="res-seg-c" style="width:${(c/tot*100).toFixed(1)}%"></span><span class="res-seg-w" style="width:${(w/tot*100).toFixed(1)}%"></span><span class="res-seg-s" style="width:${(u/tot*100).toFixed(1)}%"></span></div><div class="history-card-foot"><span>✓ ${c} Correct</span><span>✕ ${w} Wrong</span><span>○ ${u} Skipped</span></div><div class="history-open-hint"><span>📖 ${Array.isArray(x.reviewItems)?x.reviewItems.length:(x.total||0)} प्रश्न देखें</span><span>View Detailed Review →</span></div></article>`;
+  return `<article class="history-test-card" role="button" tabindex="0" onclick="openHistoryTest(${realIdx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openHistoryTest(${realIdx})}"><div class="history-card-top"><div style="display:flex;align-items:center;gap:6px"><span class="history-test-index">${String(i+1).padStart(2,"0")}</span>${modePill}</div><span class="history-result-tag ${tone}">${grade} · ${gLabel}</span></div><h3>${esc((subjectDisplayName(x.subject||"Test"))+(x.topic?" – "+x.topic:""))}</h3><div class="history-date">◷ &nbsp;${esc(x.date||"Date not available")}</div><div class="history-score-row"><div><strong>${score}/${max||x.total||0}</strong><small>Marks Obtained</small></div><div class="history-percent ${tone}">${pct.toFixed(1)}<small>%</small></div></div><div class="res-seg-bar"><span class="res-seg-c" style="width:${(c/tot*100).toFixed(1)}%"></span><span class="res-seg-w" style="width:${(w/tot*100).toFixed(1)}%"></span><span class="res-seg-s" style="width:${(u/tot*100).toFixed(1)}%"></span></div><div class="history-card-foot"><span>✓ ${c} Correct</span><span>✕ ${w} Wrong</span><span>○ ${u} Skipped</span></div><div class="history-open-hint"><span>📖 ${Array.isArray(x.reviewItems)?x.reviewItems.length:(x.total||0)} प्रश्न देखें</span><span>View Detailed Review →</span></div></article>`;
  }).join("");
 };
 window.showHistory=()=>{
@@ -2379,7 +2599,7 @@ window.showHistory=()=>{
  const circ=2*Math.PI*35,dashOffset=circ-(circ*Math.min(100,avg)/100);
  if(heroEl){
   const uLabel=prof.name||currentUser?.displayName||currentUser?.email||"Student";
-  heroEl.innerHTML=`<div class="res-hero-card"><div class="res-hero-top"><div><div class="res-kicker">PERFORMANCE DASHBOARD</div><h2>${esc(uLabel)}</h2><p class="res-hero-sub">${esc([prof.trade,prof.batch].filter(Boolean).join(" · ")||currentUser?.email||"अपनी तैयारी का विश्लेषण देखें")}</p><span class="res-grade-pill">${h.length?`🏅 Grade ${grade} · ${gradeLabel}`:"🎯 Ready for First Test"}</span></div><div class="res-ring-box"><svg viewBox="0 0 88 88"><circle cx="44" cy="44" r="35" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="8"/><circle cx="44" cy="44" r="35" fill="none" stroke="${avg>=80?"#34d399":avg>=50?"#fbbf24":"#fb7185"}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}"/></svg><div class="res-ring-center"><b>${avg.toFixed(0)}%</b><small>Avg Score</small></div></div></div><div class="res-hero-strip"><div><b>${totalC}</b><span>✓ Total Correct</span></div><div><b>${totalW}</b><span>✕ Total Wrong</span></div><div><b>🔥 ${st.count||0}d</b><span>Study Streak</span></div></div></div>`;
+  heroEl.innerHTML=`<div class="res-hero-card"><div class="res-hero-top"><div><div class="res-kicker">PERFORMANCE DASHBOARD</div><h2>${esc(uLabel)}</h2><p class="res-hero-sub">${esc([prof.trade,prof.batch?"Batch: "+prof.batch:"",prof.year?"Year: "+prof.year:""].filter(Boolean).join(" · ")||currentUser?.email||"अपनी तैयारी का विश्लेषण देखें")}</p><span class="res-grade-pill">${h.length?`🏅 Grade ${grade} · ${gradeLabel}`:"🎯 Ready for First Test"}</span></div><div class="res-ring-box"><svg viewBox="0 0 88 88"><circle cx="44" cy="44" r="35" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="8"/><circle cx="44" cy="44" r="35" fill="none" stroke="${avg>=80?"#34d399":avg>=50?"#fbbf24":"#fb7185"}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}"/></svg><div class="res-ring-center"><b>${avg.toFixed(0)}%</b><small>Avg Score</small></div></div></div><div class="res-hero-strip"><div><b>${totalC}</b><span>✓ Total Correct</span></div><div><b>${totalW}</b><span>✕ Total Wrong</span></div><div><b>🔥 ${st.count||0}d</b><span>Study Streak</span></div></div></div>`;
  }
  if(sumEl){
   sumEl.className="res-kpi-grid";
@@ -2416,14 +2636,14 @@ window.showHistory=()=>{
    // Subject breakdown
    const subjMap=new Map(),weakMap=new Map();
    h.forEach(x=>{
-    const s=String(x.subject||"General").replace("COPA Trade Theory","COPA Theory"),p=resPctOf(x);
+    const s=subjectDisplayName(String(x.subject||"General")),p=resPctOf(x);
     if(!subjMap.has(s))subjMap.set(s,{name:s,sum:0,best:0,cnt:0});
     const g=subjMap.get(s);g.sum+=p;g.cnt++;g.best=Math.max(g.best,p);
     if(x.weakTopic&&x.weakTopic!=="No weak topic found")weakMap.set(x.weakTopic,(weakMap.get(x.weakTopic)||0)+1);
    });
    const subjs=[...subjMap.values()].sort((a,b)=>(b.sum/b.cnt)-(a.sum/a.cnt));
    const topWeak=[...weakMap.entries()].sort((a,b)=>b[1]-a[1])[0]?.[0]||"";
-   anaEl.innerHTML=`<div class="res-card"><div class="res-card-head"><div><h3>📈 Performance Trend</h3><small>पिछले ${recent.length} टेस्ट का स्कोर ग्राफ (टैप करके देखें)</small></div>${trendHtml}</div><div class="res-chart-wrap"><svg class="res-chart-svg" viewBox="0 0 ${W} ${H}" aria-label="Score trend chart"><defs><linearGradient id="resAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3157d5" stop-opacity="0.30"/><stop offset="100%" stop-color="#3157d5" stop-opacity="0.01"/></linearGradient></defs>${[0,50,80,100].map(v=>{const y=(PT+ch-(v/100)*ch).toFixed(1);return `<line x1="${PL}" y1="${y}" x2="${W-PR}" y2="${y}" stroke="${v===80?"#10b98166":"#94a3b838"}" stroke-dasharray="${v===0?"0":"4 3"}" stroke-width="1"/><text x="${PL-5}" y="${Number(y)+3}" text-anchor="end" font-size="9" fill="#8492a6">${v}%</text>`}).join("")}${areaD?`<path d="${areaD}" fill="url(#resAreaGrad)"/>`:""}${coords.length>1?`<polyline fill="none" stroke="#3157d5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${linePts}"/>`:""}${coords.map((c,i)=>`<g onclick="selectChartPoint(${i})"><circle class="res-dot-ring ${i===coords.length-1?"on":""}" cx="${c.x}" cy="${c.y}" r="8"/><circle class="res-dot" cx="${c.x}" cy="${c.y}" r="4.5" fill="${c.pct>=80?"#13845b":c.pct>=50?"#d97706":"#dc2626"}" stroke="#fff" stroke-width="1.5"/><circle cx="${c.x}" cy="${c.y}" r="14" fill="transparent" style="cursor:pointer"/><text x="${c.x}" y="${H-5}" text-anchor="middle" font-size="8.5" fill="#8492a6">#${i+1}</text></g>`).join("")}</svg></div><div id="resChartInspector" class="res-inspector"><div class="res-inspector-tx"><b>${esc((lastPt.item.subject||"Test")+(lastPt.item.topic?" · "+lastPt.item.topic:""))}</b><small>${esc(lastPt.item.date||"")} · Score ${resSafeNum(lastPt.item.score)}/${resSafeNum(lastPt.item.maxScore||lastPt.item.total)} (${lastPt.pct.toFixed(1)}%)</small></div><button type="button" onclick="openHistoryTest(${lastPt.realIdx})">Review →</button></div></div>
+   anaEl.innerHTML=`<div class="res-card"><div class="res-card-head"><div><h3>📈 Performance Trend</h3><small>पिछले ${recent.length} टेस्ट का स्कोर ग्राफ (टैप करके देखें)</small></div>${trendHtml}</div><div class="res-chart-wrap"><svg class="res-chart-svg" viewBox="0 0 ${W} ${H}" aria-label="Score trend chart"><defs><linearGradient id="resAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3157d5" stop-opacity="0.30"/><stop offset="100%" stop-color="#3157d5" stop-opacity="0.01"/></linearGradient></defs>${[0,50,80,100].map(v=>{const y=(PT+ch-(v/100)*ch).toFixed(1);return `<line x1="${PL}" y1="${y}" x2="${W-PR}" y2="${y}" stroke="${v===80?"#10b98166":"#94a3b838"}" stroke-dasharray="${v===0?"0":"4 3"}" stroke-width="1"/><text x="${PL-5}" y="${Number(y)+3}" text-anchor="end" font-size="9" fill="#8492a6">${v}%</text>`}).join("")}${areaD?`<path d="${areaD}" fill="url(#resAreaGrad)"/>`:""}${coords.length>1?`<polyline fill="none" stroke="#3157d5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${linePts}"/>`:""}${coords.map((c,i)=>`<g onclick="selectChartPoint(${i})"><circle class="res-dot-ring ${i===coords.length-1?"on":""}" cx="${c.x}" cy="${c.y}" r="8"/><circle class="res-dot" cx="${c.x}" cy="${c.y}" r="4.5" fill="${c.pct>=80?"#13845b":c.pct>=50?"#d97706":"#dc2626"}" stroke="#fff" stroke-width="1.5"/><circle cx="${c.x}" cy="${c.y}" r="14" fill="transparent" style="cursor:pointer"/><text x="${c.x}" y="${H-5}" text-anchor="middle" font-size="8.5" fill="#8492a6">#${i+1}</text></g>`).join("")}</svg></div><div id="resChartInspector" class="res-inspector"><div class="res-inspector-tx"><b>${esc((subjectDisplayName(lastPt.item.subject||"Test"))+(lastPt.item.topic?" · "+lastPt.item.topic:""))}</b><small>${esc(lastPt.item.date||"")} · Score ${resSafeNum(lastPt.item.score)}/${resSafeNum(lastPt.item.maxScore||lastPt.item.total)} (${lastPt.pct.toFixed(1)}%)</small></div><button type="button" onclick="openHistoryTest(${lastPt.realIdx})">Review →</button></div></div>
    <div class="res-card"><div class="res-card-head"><div><h3>📚 Subject-wise Mastery</h3><small>विषय के अनुसार औसत और सर्वश्रेष्ठ प्रदर्शन</small></div></div><div class="res-subj-list">${subjs.slice(0,5).map(s=>{const av=s.sum/s.cnt,cls=av>=80?"high":av<50?"low":"";return `<div class="res-subj-row"><b><span>${esc(s.name)}</span><span>${av.toFixed(0)}%</span></b><div class="res-subj-track"><i class="${cls}" style="width:${Math.max(4,av).toFixed(0)}%"></i></div><div class="res-subj-meta"><span>${s.cnt} ${s.cnt===1?"Test":"Tests"}</span><span>Best: ${s.best.toFixed(0)}%</span></div></div>`}).join("")}</div>${topWeak?`<div class="res-focus-box"><span>🎯 <b>Focus Area:</b> ${esc(topWeak)}</span><button type="button" onclick="show('home')">Practice →</button></div>`:""}</div>`;
   }
  }
@@ -2435,14 +2655,14 @@ window.openHistoryTest=(historyIndex)=>{
  const x=h[historyIndex];if(!x)return;
  const items=Array.isArray(x.reviewItems)?x.reviewItems:[];
  const pct=Math.max(0,Math.min(100,Number(x.pct)||0));
- let html=`<div class="history-review-hero"><div style="font-size:11px;font-weight:850;letter-spacing:1.3px;color:#d8e3ff">READ ONLY · TEST REVIEW</div><h2>${esc((x.subject||"Test")+(x.topic?" – "+x.topic:""))}</h2><p>${esc(x.date||"Date not available")} · ${items.length||Number(x.total)||0} प्रश्न</p></div><div class="history-review-summary"><div class="history-review-stat"><b>${Number(x.score)||0}/${Number(x.maxScore)||Number(x.total)*2||0}</b><small>Score</small></div><div class="history-review-stat"><b>${pct.toFixed(1)}%</b><small>Percentage</small></div><div class="history-review-stat"><b>${items.length||Number(x.total)||0}</b><small>Total Questions</small></div></div>`;
+ let html=`<div class="history-review-hero"><div style="font-size:11px;font-weight:850;letter-spacing:1.3px;color:#d8e3ff">READ ONLY · TEST REVIEW</div><h2>${esc((subjectDisplayName(x.subject||"Test"))+(x.topic?" – "+x.topic:""))}</h2><p>${esc(x.date||"Date not available")} · ${items.length||Number(x.total)||0} प्रश्न</p></div><div class="history-review-summary"><div class="history-review-stat"><b>${Number(x.score)||0}/${Number(x.maxScore)||Number(x.total)*2||0}</b><small>Score</small></div><div class="history-review-stat"><b>${pct.toFixed(1)}%</b><small>Percentage</small></div><div class="history-review-stat"><b>${items.length||Number(x.total)||0}</b><small>Total Questions</small></div></div>`;
  if(!items.length){html+=`<div class="history-review-note">इस पुराने टेस्ट का स्कोर और तारीख सेव है, लेकिन उस समय प्रश्नों के उत्तरों की कॉपी सेव नहीं हुई थी। इसलिए इसके प्रश्न यहाँ नहीं दिखाए जा सकते। नए टेस्ट के प्रश्न आगे से सुरक्षित रहेंगे।</div>`;}
  else {html+=`<h3 class="history-review-subhead">सभी प्रश्न और दिए गए उत्तर</h3>`+items.map((q,i)=>{const chosen=q.selected===null||q.selected===undefined?null:Number(q.selected),correct=Number(q.correct),status=chosen===null?"छोड़ा गया":(chosen===correct?"सही उत्तर":"गलत उत्तर"),statusColor=chosen===null?"#9a6b13":(chosen===correct?"#16845b":"#c03945"),img=safeImageUrl(q.imageUrl);return `<article class="history-review-question"><h3>${i+1}. ${esc(q.question||"")}</h3>${img?`<img class="rev-img" src="${esc(img)}" alt="Question diagram" onclick="openImageZoom(this.src)">`:""}<div class="history-review-status" style="color:${statusColor}">${status}</div>${(q.options||[]).map((o,j)=>`<div class="history-review-option ${j===correct?"correct":(j===chosen?"chosen-wrong":"")}">${"ABCD"[j]||j+1}. ${esc(o)}${j===correct?" ✓ सही उत्तर":(j===chosen?" ✕ आपका उत्तर":"")}</div>`).join("")}<p class="muted small" style="margin:8px 0 0">आपका उत्तर: ${chosen===null?"उत्तर नहीं दिया":esc((q.options||[])[chosen]||"")}</p>${q.explanation?`<p class="muted small">व्याख्या: ${esc(q.explanation)}</p>`:""}</article>`}).join("")}
  $("historyReviewContent").innerHTML=html;show("historyReview");
 };
 let studentAuthMode="login";
 window.toggleOtherInput=(selId,wrapId)=>{const s=$(selId),w=$(wrapId);if(w&&s)w.classList.toggle("hidden",s.value!=="__other__");};
-window.setAuthMode=(mode)=>{studentAuthMode=mode==="signup"?"signup":"login";$('loginTab').classList.toggle('active',studentAuthMode==='login');$('signupTab').classList.toggle('active',studentAuthMode==='signup');$('signupNameWrap').classList.toggle('hidden',studentAuthMode!=='signup');$('authConfirmWrap').classList.toggle('hidden',studentAuthMode!=='signup');toggleOtherInput('signupTrade','signupTradeOtherWrap');$('authSubmit').textContent=studentAuthMode==='signup'?'Create Account':'Login';$('authPassword').autocomplete=studentAuthMode==='signup'?'new-password':'current-password';$('authMessage').textContent='';};
+window.setAuthMode=(mode)=>{studentAuthMode=mode==="signup"?"signup":"login";$('loginTab').classList.toggle('active',studentAuthMode==='login');$('signupTab').classList.toggle('active',studentAuthMode==='signup');$('signupNameWrap').classList.toggle('hidden',studentAuthMode!=='signup');$('authConfirmWrap').classList.toggle('hidden',studentAuthMode!=='signup');$('authSubmit').textContent=studentAuthMode==='signup'?'Create Account':'Login';$('authPassword').autocomplete=studentAuthMode==='signup'?'new-password':'current-password';$('authMessage').textContent='';};
 function normalizePhone10(raw){
  let d=String(raw||"").replace(/\D/g,"");
  if(d.length===12&&d.startsWith("91"))d=d.slice(2);
@@ -2460,18 +2680,19 @@ window.submitStudentAuth=async()=>{
   if(studentAuthMode==='signup'){
    const name=$('signupName').value.trim();
    const rawTrade=($('signupTrade')?.value||'').trim();
-   const trade=(rawTrade==='__other__'?($('signupTradeOther')?.value||'').trim():rawTrade).slice(0,40);
+   const trade=rawTrade.slice(0,40);
    const rawBatch=($('signupBatch')?.value||'').trim();
    const batch=rawBatch.slice(0,30);
    const year=($('signupYear')?.value||'').trim();
-   const institute=($('signupInstitute')?.value||'').trim().slice(0,80);
+   const instituteChoice=($('signupInstitute')?.value||'').trim();
+   const institute=(instituteChoice==='__other__'?($('signupInstituteOther')?.value||'').trim():instituteChoice).slice(0,80);
    const roll=($('signupRoll')?.value||'').trim().slice(0,30);
    const phone=normalizePhone10($('signupPhone')?.value||'');
    if(!name){msg.textContent='अपना पूरा नाम लिखें।';$('signupName')?.focus();return;}
-   if(!trade){msg.textContent='अपना Trade / Course चुनें या लिखें।';$('signupTrade')?.focus();return;}
-   if(!batch){msg.textContent='Batch चुनें।';$('signupBatch')?.focus();return;}
-   if(!year){msg.textContent='Year चुनें।';$('signupYear')?.focus();return;}
-   if(!institute){msg.textContent='अपना ITI / Institute Name लिखें।';$('signupInstitute')?.focus();return;}
+   if(!tradeByName(trade)){msg.textContent='अपनी Trade / Course सूची में से एक विकल्प चुनें।';$('signupTrade')?.focus();return;}
+   if(!PROFILE_BATCH_OPTIONS.includes(batch)){msg.textContent='Batch सूची में से चुनें।';$('signupBatch')?.focus();return;}
+   if(!PROFILE_YEAR_OPTIONS.includes(year)){msg.textContent='Year सूची में से चुनें।';$('signupYear')?.focus();return;}
+   if(!institute){msg.textContent=instituteChoice==='__other__'?'अपना ITI / Institute Name लिखें।':'सूची में से अपना ITI / Institute Name चुनें।';$(instituteChoice==='__other__'?'signupInstituteOther':'signupInstitute')?.focus();return;}
    if(!roll){msg.textContent='अपना Roll / Registration Number लिखें।';$('signupRoll')?.focus();return;}
    if(!/^\d{10}$/.test(phone)){msg.textContent='सही 10 अंकों का Mobile Number लिखें।';$('signupPhone')?.focus();return;}
    if(password!==$('authConfirm').value){msg.textContent='दोनों Password एक जैसे नहीं हैं।';$('authConfirm')?.focus();return;}
@@ -2539,7 +2760,7 @@ window.completeCustomEmailAction=async()=>{
  }
 };
 window.studentSignOut=async()=>{clearAdminSession();updateAdminMenu();await clearAuthSessionGuard();if(auth&&currentUser){await cloudFns.signOut(auth);}else{currentUser=null;resetAccountScopedUI();updateStudentMenu();show("authGate");}};
-async function loadStudentCloudProfile(){if(!currentUser||!db)return;const uid=currentUser.uid;try{const snap=await cloudFns.getDoc(cloudFns.doc(db,'users',uid));if(snap.exists()){const d=snap.data()||{};if(d.name&&!currentAdminName)currentAdminName=String(d.name).trim();const phone=String(d.phone||d.mobile||'').trim();setAccountProfile({name:d.name||currentUser.displayName||'',institute:d.institute||'',trade:d.trade||'',batch:d.batch||'',roll:d.roll||'',phone},uid);if(d.streakCount!==undefined||d.streakLastDay!==undefined){const curSt=getAccountStreak(uid);if((Number(d.streakCount)||0)>=(curSt.count||0)||d.streakLastDay)setAccountStreak({count:Number(d.streakCount)||0,lastDay:String(d.streakLastDay||'')},uid);}if(d.xp!==undefined){const curXp=getAccountXP(uid);if((Number(d.xp)||0)>=(curXp.xp||0))setAccountXP({xp:Number(d.xp)||0,tests:Number(d.xpTests)||0,best:Number(d.xpBest)||0,maxStreak:Number(d.xpMaxStreak)||0,last:String(d.xpLast||'')},uid);}if($('studentName'))$('studentName').value=d.name||currentUser.displayName||'';if($('studentInstitute'))$('studentInstitute').value=d.institute||'';if($('studentRoll'))$('studentRoll').value=d.roll||'';if($('studentPhone'))$('studentPhone').value=phone;if(window.syncProfileCombo){syncProfileCombo('studentTradeSelect','studentTrade','studentTradeOtherWrap',d.trade||'');if($('studentBatchSelect'))$('studentBatchSelect').value=d.batch||'';if($('studentYearSelect'))$('studentYearSelect').value=d.year||'';}else{if($('studentTrade'))$('studentTrade').value=d.trade||'';if($('studentBatchSelect'))$('studentBatchSelect').value=d.batch||'';if($('studentYearSelect'))$('studentYearSelect').value=d.year||'';}}else{setAccountProfile({name:currentUser.displayName||'',institute:'',trade:'',batch:'',year:'',roll:'',phone:''},uid);if($('studentName'))$('studentName').value=currentUser.displayName||'';if($('studentPhone'))$('studentPhone').value='';if(window.syncProfileCombo){syncProfileCombo('studentTradeSelect','studentTrade','studentTradeOtherWrap','');if($('studentBatchSelect'))$('studentBatchSelect').value='';if($('studentYearSelect'))$('studentYearSelect').value='';}}renderHomePersonalization();}catch(e){console.warn('Profile read failed',e);}}
+async function loadStudentCloudProfile(){if(!currentUser||!db)return;const uid=currentUser.uid;try{const snap=await cloudFns.getDoc(cloudFns.doc(db,'users',uid));if(snap.exists()){const d=snap.data()||{};if(d.name&&!currentAdminName)currentAdminName=String(d.name).trim();const phone=String(d.phone||d.mobile||'').trim();setAccountProfile({name:d.name||currentUser.displayName||'',institute:d.institute||'',trade:d.trade||'',batch:d.batch||'',year:d.year||'',roll:d.roll||'',phone},uid);if(d.streakCount!==undefined||d.streakLastDay!==undefined){const curSt=getAccountStreak(uid);if((Number(d.streakCount)||0)>=(curSt.count||0)||d.streakLastDay)setAccountStreak({count:Number(d.streakCount)||0,lastDay:String(d.streakLastDay||'')},uid);}if(d.xp!==undefined){const curXp=getAccountXP(uid);if((Number(d.xp)||0)>=(curXp.xp||0))setAccountXP({xp:Number(d.xp)||0,tests:Number(d.xpTests)||0,best:Number(d.xpBest)||0,maxStreak:Number(d.xpMaxStreak)||0,last:String(d.xpLast||'')},uid);}if($('studentName'))$('studentName').value=d.name||currentUser.displayName||'';if(window.syncInstituteCombo)syncInstituteCombo('studentInstitute','studentInstituteOther','studentInstituteOtherWrap',d.institute||'');if($('studentRoll'))$('studentRoll').value=d.roll||'';if($('studentPhone'))$('studentPhone').value=phone;if(window.syncProfileCombo){syncProfileCombo('studentTradeSelect','studentTrade','studentTradeOtherWrap',d.trade||'');if($('studentBatchSelect'))$('studentBatchSelect').value=d.batch||'';if($('studentYearSelect'))$('studentYearSelect').value=d.year||'';}else{if($('studentTrade'))$('studentTrade').value=d.trade||'';if($('studentBatchSelect'))$('studentBatchSelect').value=d.batch||'';if($('studentYearSelect'))$('studentYearSelect').value=d.year||'';}}else{setAccountProfile({name:currentUser.displayName||'',institute:'',trade:'',batch:'',year:'',roll:'',phone:''},uid);if($('studentName'))$('studentName').value=currentUser.displayName||'';if($('studentPhone'))$('studentPhone').value='';if(window.syncProfileCombo){syncProfileCombo('studentTradeSelect','studentTrade','studentTradeOtherWrap','');if($('studentBatchSelect'))$('studentBatchSelect').value='';if($('studentYearSelect'))$('studentYearSelect').value='';}}renderHomePersonalization();}catch(e){console.warn('Profile read failed',e);}}
 function openOfflineAdmin(){const msg=$("loginMsg");if(msg)msg.textContent="Offline Admin Login बंद है। सुरक्षा के लिए Admin को Firebase Email और Password से Login करना होगा।";return false;}
 function adminLoginErrorMessage(e){
  const map={
@@ -2632,8 +2853,8 @@ $("liveAdminSubject")?.addEventListener("change",refreshLiveTopicOptions);
 function setLiveTestDateDefaults(){const n=new Date();if($("liveAdminStart")&&!$("liveAdminStart").value)$("liveAdminStart").value=localDateTimeValue(new Date(n.getTime()+5*60000));if($("liveAdminEnd")&&!$("liveAdminEnd").value)$("liveAdminEnd").value=localDateTimeValue(new Date(n.getTime()+24*60000));}
 $("liveAdminMode")?.addEventListener("change",()=>{const n=new Date();if($("liveAdminMode").value==="instant"){$("liveAdminStart").value=localDateTimeValue(n);$("liveAdminEnd").value=localDateTimeValue(new Date(n.getTime()+86400000))}else setLiveTestDateDefaults()});
 setLiveTestDateDefaults();
-function liveTestCard(t,id,attempted=false){const n=Date.now(),st=Number(t.startAt||t.createdAt||n),en=Number(t.endAt||n+86400000),state=n<st?"UPCOMING":n>en?"COMPLETED":"LIVE NOW",targetLbl=formatTestTargetLabel(t),batchOk=matchesAllowedBatches(t),can=n>=st&&n<=en&&!attempted&&batchOk;return `<article class="admin-question-card" style="margin:10px 0"><div class="row" style="justify-content:space-between;align-items:flex-start"><b>${esc(t.title||"Live Test")}</b><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${t.passcodeProtected?'<span class="adm-badge lock">🔑 Passcode</span>':''}${targetLbl?`<span class="adm-badge pub">🎓 ${esc(targetLbl)}</span>`:''}${state==="LIVE NOW"?'<span class="adm-badge live pulse">🟢 LIVE NOW</span>':state==="UPCOMING"?'<span class="adm-badge up">🟡 UPCOMING</span>':'<span class="adm-badge done">⚫ COMPLETED</span>'}</div></div><p class="muted small">${esc(t.subject||"")} · ${esc(t.topic||"")} · ${Number(t.questionCount||0)} प्रश्न · ${Number(t.duration||0)} मिनट${t.proctorGuard!==false?" · 🛡️ Anti-Cheat ON":""}</p><p class="muted small">Start: ${esc(new Date(st).toLocaleString())} · End: ${esc(new Date(en).toLocaleString())}</p>${state==="UPCOMING"?`<p class="live-cd small" data-start="${st}"></p>`:""}${t.instructions?`<p class="small">${esc(t.instructions)}</p>`:""}${t.locked?'<p class="muted small">🔒 Admin ने यह Test Lock किया है।</p>':attempted?`<p class="muted small">✅ आप यह टेस्ट पहले दे चुके हैं।</p>${t.leaderboard!==false?`<button type="button" class="secondary" onclick="openLiveLeaderboardModal('${id}','${esc(String(t.title||"Live Test").replace(/'/g,""))}')">🏆 Rank &amp; Leaderboard देखें</button>`:""}`:can?`<button onclick="startLiveTest('${id}')">${t.passcodeProtected?"🔑 Start Live Test":"Start Live Test"}</button>`:state==="UPCOMING"?'<button disabled class="secondary">अभी शुरू नहीं हुआ</button>':`<button disabled class="secondary">समय समाप्त</button>${t.leaderboard!==false?` <button type="button" class="secondary" style="margin-top:6px" onclick="openLiveLeaderboardModal('${id}','${esc(String(t.title||"Live Test").replace(/'/g,""))}')">🏆 Leaderboard देखें</button>`:""}`}</article>`}
-window.loadLiveTests=async()=>{const list=$("liveTestList"),status=$("liveTestStatus"),bar=$("liveStudentBatchBar");if(!list)return;if(!currentUser||!db||!cloudFns){if(bar)bar.classList.add("hidden");list.innerHTML="<p class='muted'>Live Test के लिए Login और Internet जरूरी है।</p>";return}status.textContent="Loading...";try{const curProf=getAccountProfile();if(!curProf.trade&&!curProf.batch)await loadStudentCloudProfile();const stu=studentBatchTokens();if(bar){const hasInfo=Boolean(stu.trade||stu.batch);bar.classList.remove("hidden");bar.innerHTML=hasInfo?`<span>🎓 आपकी Profile: <b>${esc([stu.trade,stu.batch].filter(Boolean).join(" · "))}</b> (सिर्फ़ आपके Trade/Batch के Tests दिख रहे हैं)</span><button type="button" class="secondary" onclick="showProfile(true)">बदलें</button>`:`<span>⚠️ Profile में Trade और Batch/Year सेट नहीं है — Batch-specific Live Tests तभी दिखेंगे जब Profile अपडेट होगी।</span><button type="button" class="secondary" onclick="showProfile(true)">Set Trade/Batch</button>`;}const nowMs=Date.now();const sn=await cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,"liveTests"),cloudFns.where("published","==",true)));const sortLive=(items)=>{const meta=t=>{const st=Number(t.startAt||t.createdAt||nowMs),en=Number(t.endAt||nowMs+864e5),bucket=nowMs<st?0:(nowMs<=en?1:2);return{st,en,cr:Number(t.createdAt||0),bucket};};return[...items].sort((a,b)=>{const ma=meta(a),mb=meta(b);if(ma.bucket!==mb.bucket)return ma.bucket-mb.bucket;if(ma.bucket===0)return(ma.st-mb.st)||(mb.cr-ma.cr);return(mb.st-ma.st)||(mb.cr-ma.cr);});};const allTs=sortLive(sn.docs.map(d=>({id:d.id,...d.data()})).filter(t=>(Number(t.endAt)||0)>nowMs-7*864e5)),ts=allTs.filter(t=>matchesAllowedBatches(t)).slice(0,15);if(!ts.length){list.innerHTML=`<p class='muted'>${allTs.length?"आपके Trade / Batch के लिए अभी कोई Live Test उपलब्ध नहीं है।":"अभी कोई Live Test उपलब्ध नहीं है।"}</p>`;status.textContent="0 tests";return}const doneFlags=await Promise.all(ts.map(async t=>{try{return (await cloudFns.getDoc(cloudFns.doc(db,"liveTests",t.id,"results",currentUser.uid))).exists()}catch(e){return false}}));const cards=ts.map((t,i)=>liveTestCard(t,t.id,doneFlags[i]));list.innerHTML=cards.join("");status.textContent=ts.length+" tests"}catch(e){list.innerHTML="<p class='muted'>Live Tests लोड नहीं हुए। Firestore Rules जाँचें।</p>";status.textContent=e.message||"Error"}};
+function liveTestCard(t,id,attempted=false){const n=Date.now(),st=Number(t.startAt||t.createdAt||n),en=Number(t.endAt||n+86400000),state=n<st?"UPCOMING":n>en?"COMPLETED":"LIVE NOW",targetLbl=formatTestTargetLabel(t),batchOk=matchesAllowedBatches(t),can=n>=st&&n<=en&&!attempted&&batchOk;return `<article class="admin-question-card" style="margin:10px 0"><div class="row" style="justify-content:space-between;align-items:flex-start"><b>${esc(t.title||"Live Test")}</b><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${t.passcodeProtected?'<span class="adm-badge lock">🔑 Passcode</span>':''}${targetLbl?`<span class="adm-badge pub">🎓 ${esc(targetLbl)}</span>`:''}${state==="LIVE NOW"?'<span class="adm-badge live pulse">🟢 LIVE NOW</span>':state==="UPCOMING"?'<span class="adm-badge up">🟡 UPCOMING</span>':'<span class="adm-badge done">⚫ COMPLETED</span>'}</div></div><p class="muted small">${esc(subjectDisplayName(t.subject||""))} · ${esc(t.topic||"")} · ${Number(t.questionCount||0)} प्रश्न · ${Number(t.duration||0)} मिनट${t.proctorGuard!==false?" · 🛡️ Anti-Cheat ON":""}</p><p class="muted small">Start: ${esc(new Date(st).toLocaleString())} · End: ${esc(new Date(en).toLocaleString())}</p>${state==="UPCOMING"?`<p class="live-cd small" data-start="${st}"></p>`:""}${t.instructions?`<p class="small">${esc(t.instructions)}</p>`:""}${t.locked?'<p class="muted small">🔒 Admin ने यह Test Lock किया है।</p>':attempted?`<p class="muted small">✅ आप यह टेस्ट पहले दे चुके हैं।</p>${t.leaderboard!==false?`<button type="button" class="secondary" onclick="openLiveLeaderboardModal('${id}','${esc(String(t.title||"Live Test").replace(/'/g,""))}')">🏆 Rank &amp; Leaderboard देखें</button>`:""}`:can?`<button onclick="startLiveTest('${id}')">${t.passcodeProtected?"🔑 Start Live Test":"Start Live Test"}</button>`:state==="UPCOMING"?'<button disabled class="secondary">अभी शुरू नहीं हुआ</button>':`<button disabled class="secondary">समय समाप्त</button>${t.leaderboard!==false?` <button type="button" class="secondary" style="margin-top:6px" onclick="openLiveLeaderboardModal('${id}','${esc(String(t.title||"Live Test").replace(/'/g,""))}')">🏆 Leaderboard देखें</button>`:""}`}</article>`}
+window.loadLiveTests=async()=>{const list=$("liveTestList"),status=$("liveTestStatus"),bar=$("liveStudentBatchBar");if(!list)return;if(!currentUser||!db||!cloudFns){if(bar)bar.classList.add("hidden");list.innerHTML="<p class='muted'>Live Test के लिए Login और Internet जरूरी है।</p>";return}status.textContent="Loading...";try{const curProf=getAccountProfile();if(!curProf.trade&&!curProf.batch&&!curProf.year)await loadStudentCloudProfile();const stu=studentBatchTokens();if(bar){const hasInfo=Boolean(stu.trade||stu.batch||stu.year);bar.classList.remove("hidden");bar.innerHTML=hasInfo?`<span>🎓 आपकी Profile: <b>${esc([stu.trade,stu.batch?"Batch: "+stu.batch:"",stu.year?"Year: "+stu.year:""].filter(Boolean).join(" · "))}</b> (सिर्फ़ आपके Trade/Batch के Tests दिख रहे हैं)</span><button type="button" class="secondary" onclick="showProfile(true)">बदलें</button>`:`<span>⚠️ Profile में Trade और Batch/Year सेट नहीं है — Batch-specific Live Tests तभी दिखेंगे जब Profile अपडेट होगी।</span><button type="button" class="secondary" onclick="showProfile(true)">Set Trade/Batch</button>`;}const nowMs=Date.now();const sn=await cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,"liveTests"),cloudFns.where("published","==",true)));const sortLive=(items)=>{const meta=t=>{const st=Number(t.startAt||t.createdAt||nowMs),en=Number(t.endAt||nowMs+864e5),bucket=nowMs<st?0:(nowMs<=en?1:2);return{st,en,cr:Number(t.createdAt||0),bucket};};return[...items].sort((a,b)=>{const ma=meta(a),mb=meta(b);if(ma.bucket!==mb.bucket)return ma.bucket-mb.bucket;if(ma.bucket===0)return(ma.st-mb.st)||(mb.cr-ma.cr);return(mb.st-ma.st)||(mb.cr-ma.cr);});};const allTs=sortLive(sn.docs.map(d=>({id:d.id,...d.data()})).filter(t=>(Number(t.endAt)||0)>nowMs-7*864e5)),ts=allTs.filter(t=>matchesAllowedBatches(t)).slice(0,15);if(!ts.length){list.innerHTML=`<p class='muted'>${allTs.length?"आपके Trade / Batch के लिए अभी कोई Live Test उपलब्ध नहीं है।":"अभी कोई Live Test उपलब्ध नहीं है।"}</p>`;status.textContent="0 tests";return}const doneFlags=await Promise.all(ts.map(async t=>{try{return (await cloudFns.getDoc(cloudFns.doc(db,"liveTests",t.id,"results",currentUser.uid))).exists()}catch(e){return false}}));const cards=ts.map((t,i)=>liveTestCard(t,t.id,doneFlags[i]));list.innerHTML=cards.join("");status.textContent=ts.length+" tests"}catch(e){list.innerHTML="<p class='muted'>Live Tests लोड नहीं हुए। Firestore Rules जाँचें।</p>";status.textContent=e.message||"Error"}};
 window.createLiveTest=async()=>{
  if(!requireAdmin("live"))return;const msg=$("liveAdminMsg"),btn=document.querySelector('#liveTestAdminPanel button.success[onclick="createLiveTest()"]');
  if(!db||!cloudFns){msg.textContent="Firebase connection उपलब्ध नहीं है। Admin को Online Login करना होगा।";return}
@@ -2650,22 +2871,23 @@ window.createLiveTest=async()=>{
  const passcodeHash=rawPasscode?await hashLivePasscode(passcodeSalt,rawPasscode):"";
  const allowedTrade=($("liveAdminAllowedTrade")?.value||"").trim();
  const allowedBatch=($("liveAdminAllowedBatch")?.value||"").trim();
- const allowedBatches=[allowedTrade,allowedBatch].filter(Boolean).join(", ");
+ const allowedYear=($("liveAdminAllowedYear")?.value||"").trim();
+ const allowedBatches=[allowedTrade,allowedBatch,allowedYear].filter(Boolean).join(", ");
  const shuffleOptions=$("liveAdminShuffle")?$("liveAdminShuffle").checked:true;
  const proctorGuard=$("liveAdminProctor")?$("liveAdminProctor").checked:true;
  const fullscreenMode=$("liveAdminFullscreen")?$("liveAdminFullscreen").checked:true;
  const serverProtected=!!($("liveAdminServerMode")?.checked&&isServerSecurityEnabled());
  const creatorName=String(currentAdminName||currentUser.displayName||getAccountProfile().name||"").trim();
- const data={title,subject:sub,topic:top,duration:dur,mode:modeVal,startAt:start.getTime(),endAt:end.getTime(),questionCount:pool.length,instructions:$("liveAdminInstructions").value.trim(),attempts:1,marksPerQuestion:2,negativeMarking:0,resultMode:"after",leaderboard:true,lateEntry:true,published:true,locked:false,passcodeProtected:!!rawPasscode,passcodeSalt,passcodeHash,allowedTrade,allowedBatch,allowedBatches,shuffleOptions,proctorGuard,fullscreenMode,serverProtected,questionStorage:"subcollection",createdBy:currentUser.uid,createdByEmail:currentUser.email||"",createdByName:creatorName,createdByRole:currentAdminRole,createdAt:Date.now()};
+ const data={title,trade:tradeForSubjectKey(sub),subject:sub,topic:top,duration:dur,mode:modeVal,startAt:start.getTime(),endAt:end.getTime(),questionCount:pool.length,instructions:$("liveAdminInstructions").value.trim(),attempts:1,marksPerQuestion:2,negativeMarking:0,resultMode:"after",leaderboard:true,lateEntry:true,published:true,locked:false,passcodeProtected:!!rawPasscode,passcodeSalt,passcodeHash,allowedTrade,allowedBatch,allowedYear,allowedBatches,shuffleOptions,proctorGuard,fullscreenMode,serverProtected,questionStorage:"subcollection",createdBy:currentUser.uid,createdByEmail:currentUser.email||"",createdByName:creatorName,createdByRole:currentAdminRole,createdAt:Date.now()};
  if(btn){btn.disabled=true;btn.textContent="Saving Test..."}msg.textContent=`${pool.length} प्रश्नों वाला Live Test बनाया जा रहा है...`;
  let createdRef=null;try{createdRef=await cloudFns.addDoc(cloudFns.collection(db,"liveTests"),data);
   for(let i=0;i<pool.length;i+=400){const batch=cloudFns.writeBatch(db);pool.slice(i,i+400).forEach(q=>{const qref=cloudFns.doc(cloudFns.collection(db,"liveTests",createdRef.id,"questions"));batch.set(qref,{id:qref.id,question:q.question,options:q.options,correct:Number(q.correct),explanation:q.explanation||"",imageUrl:q.imageUrl||"",topic:q.topic||q.chapter||top,subject:q.subject||sub,serverOnly:serverProtected})});await batch.commit()}
-  msg.textContent=`Live Test सफलतापूर्वक Publish हुआ${rawPasscode?" (🔑 Passcode)":""}${allowedBatches?" ("+allowedBatches+")":""}। ${pool.length} प्रश्न सेव हुए। ID: ${createdRef.id}`;$("liveAdminTitle").value="";$("liveAdminInstructions").value="";if($("liveAdminPasscode"))$("liveAdminPasscode").value="";if($("liveAdminAllowedTrade"))$("liveAdminAllowedTrade").value="";if($("liveAdminAllowedBatch"))$("liveAdminAllowedBatch").value="";await loadAdminLiveTests();if(hasAdminPermission("locks"))loadTestLockManager();
+  msg.textContent=`Live Test सफलतापूर्वक Publish हुआ${rawPasscode?" (🔑 Passcode)":""}${allowedBatches?" ("+allowedBatches+")":""}। ${pool.length} प्रश्न सेव हुए। ID: ${createdRef.id}`;$("liveAdminTitle").value="";$("liveAdminInstructions").value="";if($("liveAdminPasscode"))$("liveAdminPasscode").value="";["liveAdminAllowedTrade","liveAdminAllowedBatch","liveAdminAllowedYear"].forEach(clearMultiChoicePicker);await loadAdminLiveTests();if(hasAdminPermission("locks"))loadTestLockManager();
  }catch(e){console.error("Create Live Test failed",e);msg.textContent="Live Test सेव नहीं हुआ: "+(e.code?e.code+" — ":"")+e.message+(createdRef?" (Test ID: "+createdRef.id+"; Questions save अधूरा हो सकता है।)":"")}finally{if(btn){btn.disabled=false;btn.textContent="＋ Create & Publish Live Test"}}
 };
 window.startLiveTest=async id=>{if(!currentUser||!db||!cloudFns){alert("पहले Login करें।");return}try{const sn=await cloudFns.getDoc(cloudFns.doc(db,"liveTests",id));if(!sn.exists()){alert("Test उपलब्ध नहीं है।");return}const t=sn.data(),n=Date.now();if(!t.published||t.locked||n<t.startAt||n>t.endAt){alert(t.locked?"यह Live Test Admin द्वारा Lock किया गया है।":"यह टेस्ट अभी उपलब्ध नहीं है।");return}if(!matchesAllowedBatches(t)){alert(`यह Live Test केवल "${formatTestTargetLabel(t)}" के विद्यार्थियों के लिए है। कृपया Student Profile में अपना Trade और Batch अपडेट करें।`);return}const rr=cloudFns.doc(db,"liveTests",id,"results",currentUser.uid);const old=await cloudFns.getDoc(rr);if(old.exists()){alert("आप यह टेस्ट पहले दे चुके हैं।");return}let enteredPass="";if(t.passcodeProtected&&(t.passcodeHash||t.serverProtected)){if(t.serverProtected){enteredPass=prompt("Admin द्वारा दिया गया Test Password लिखें:")||"";if(!enteredPass.trim())return;}else{const verified=await promptLivePasscode(t);if(!verified)return;}}let testQuestions=[];if(t.serverProtected){try{const fn=await getCloudCallable("startLiveTestSecure");const out=await fn({testId:id,passcode:enteredPass});testQuestions=Array.isArray(out?.data?.questions)?out.data.questions:[];}catch(err){alert("Server test start failed: "+(err.message||"Cloud Function उपलब्ध नहीं है।"));return;}}else{testQuestions=Array.isArray(t.questions)?t.questions:[];if(!testQuestions.length&&t.questionStorage==="subcollection"){const qs=await cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"questions"));testQuestions=qs.docs.map(d=>d.data());}}if(!testQuestions.length){alert("प्रश्न उपलब्ध नहीं हैं।");return}const rulesMsg=(t.instructions?t.instructions+"\n\n":"")+(t.proctorGuard!==false?"🛡️ ध्यान दें: टेस्ट के दौरान App/Tab न बदलें (3 बार बदलने पर Auto-Submit हो जाएगा)।\n\n":"")+"टेस्ट शुरू करें?";if(!confirm(rulesMsg))return;if(t.fullscreenMode&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{});}const nowStart=Date.now();const safeTestMeta={...t};delete safeTestMeta.passcodeHash;delete safeTestMeta.passcodeSalt;activeLiveTest={id,...safeTestMeta,startedAt:nowStart,tabSwitchCount:0,autoSubmittedReason:""};subject=t.subject;topic=t.topic;const doShuffle=t.shuffleOptions!==false;let prepared=doShuffle?shuffle([...testQuestions]):[...testQuestions];activeAnswerVault.clear();if(doShuffle){prepared=prepared.map(q=>shuffleQuestionWithOptions(q));}quiz=prepared.map((q,idx)=>{if(!t.serverProtected){activeAnswerVault.set(idx,{correct:Number(q.correct),explanation:q.explanation||""});}const clean={...q};delete clean.correct;delete clean.explanation;return clean;});answers={};index=0;finished=false;finalResult=null;seconds=Math.max(1,Math.floor(Math.min(Number(t.duration)*60000,Number(t.endAt)-nowStart)/1000));const lbBox=$("liveLeaderboardBox");if(lbBox){lbBox.classList.add("hidden");lbBox.innerHTML=""}testOriginScreen="liveTests";renderQuestion();show("quiz");startLiveProctor({enabled:t.proctorGuard!==false});clearInterval(timerId);timerId=setInterval(()=>{seconds--;if($("timer"))$("timer").textContent=formatTime(seconds);if(seconds<=0)finishTest()},1000)}catch(e){alert("Test start error: "+e.message)}};
-async function saveLiveTestResult(r,serverRes=null){if(!activeLiveTest||!currentUser||!db||!cloudFns)return;const t=activeLiveTest,stu=studentBatchTokens(),prof=getAccountProfile(),data={uid:currentUser.uid,email:currentUser.email||"",name:($("studentName")?.value||prof.name||currentUser.displayName||currentUser.email||"Student").trim(),trade:stu.trade,batch:stu.batch,roll:prof.roll||"",subject:t.subject,topic:t.topic,title:t.title,score:r.score,maxScore:r.maxScore,correct:r.correct,wrong:r.wrong,unanswered:r.unanswered,pct:r.pct,accuracy:r.accuracy,date:new Date().toISOString(),startedAt:t.startedAt,submittedAt:Date.now(),durationSeconds:Math.floor((Date.now()-t.startedAt)/1000),tabSwitchCount:Number(t.tabSwitchCount)||0,autoSubmittedReason:String(t.autoSubmittedReason||""),serverGraded:!!serverRes,reviewItems:r.reviewItems};activeLiveTest=null;try{await cloudFns.setDoc(cloudFns.doc(db,"liveTests",t.id,"results",currentUser.uid),data);$("resultHeading").textContent=data.autoSubmittedReason?"Auto-Submitted (Proctor Limit)":"Live Test Submitted";$("resultText").textContent=t.title+" · Result Saved";const lbBox=$("liveLeaderboardBox");if(lbBox&&t.leaderboard!==false){await renderLiveLeaderboard(t.id,lbBox);}}catch(e){console.error(e);if($("resultText"))$("resultText").textContent=t.title+" · Result local में दिखाया गया; Cloud save असफल";const lbBox=$("liveLeaderboardBox");if(lbBox)lbBox.innerHTML='<p class="muted small">Result Cloud पर सेव नहीं हुआ, इसलिए Rank लोड नहीं हो सकी।</p>';}}
-window.loadAdminLiveTests=async()=>{if(!(hasAdminPermission("live")||hasAdminPermission("results"))||!db||!cloudFns){alert("Live Tests या Results Permission जरूरी है।");return;}const box=$("adminLiveTestList"),sel=$("adminResultTestSelect");try{box.innerHTML='<div class="adm-empty"><span class="adm-spin"></span> लोड हो रहा है...</div>';const sn=await cloudFns.getDocs(cloudFns.collection(db,"liveTests"));let ts=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));if(!isMainAdmin()&&currentAdminRole==="sub_admin"&&currentUser)ts=ts.filter(t=>t.createdBy===currentUser.uid);if(isMainAdmin())await hydrateLiveOwners(ts);window.__liveStats&&window.__liveStats(ts);box.innerHTML=ts.length?ts.map(t=>{const tgt=formatTestTargetLabel(t);return `<div class="admin-question-card adm-test"><div class="adm-test-head"><b>${esc(t.title)}</b>${admStateBadge(t)}</div><div class="adm-badges">${t.published?'<span class="adm-badge pub">Published</span>':'<span class="adm-badge unpub">Unpublished</span>'}${t.locked?'<span class="adm-badge lock">🔒 Locked</span>':''}${t.passcodeProtected?'<span class="adm-badge lock">🔑 Passcode</span>':''}${tgt?`<span class="adm-badge pub">🎓 ${esc(tgt)}</span>`:''}${t.proctorGuard!==false?'<span class="adm-badge live">🛡️ Anti-Cheat</span>':''}${liveOwnerChip(t)}</div><p class="muted small">${esc(t.subject)} · ${esc(t.topic)} · ${t.questionCount} प्रश्न · ${Number(t.duration)||0} मिनट</p><p class="muted small">🕒 ${esc(new Date(Number(t.startAt)).toLocaleString())} → ${esc(new Date(Number(t.endAt)).toLocaleString())}</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="secondary" onclick="toggleLivePublish('${t.id}',${!t.published})">${t.published?"Unpublish":"Publish"}</button>${hasAdminPermission("locks")?`<button data-live-lock-id="${esc(t.id)}" class="secondary" onclick="setLiveTestLock('${t.id}',${!t.locked},this)">${t.locked?"Unlock":"Lock"}</button>`:""}<button onclick="openLiveEdit('${t.id}')">✏️ Edit</button><button class="secondary" onclick="duplicateLiveTest('${t.id}')">📄 Duplicate</button>${hasAdminPermission("results")?`<button class="secondary" onclick="selectLiveResults('${t.id}')">View Results</button>`:""}<button class="danger" onclick="deleteLiveTest('${t.id}')">Delete</button></div></div>`;}).join(""):'<div class="adm-empty">📭<br>अभी कोई Live Test नहीं है।<br><small>नीचे "＋ नया Live Test बनाएँ" से बनाएँ।</small></div>';sel.innerHTML='<option value="">Select Live Test</option>'+ts.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join("")}catch(e){box.innerHTML="<p class='muted'>Load error: "+esc(e.message)+"</p>"}};
+async function saveLiveTestResult(r,serverRes=null){if(!activeLiveTest||!currentUser||!db||!cloudFns)return;const t=activeLiveTest,stu=studentBatchTokens(),prof=getAccountProfile(),data={uid:currentUser.uid,email:currentUser.email||"",name:($("studentName")?.value||prof.name||currentUser.displayName||currentUser.email||"Student").trim(),trade:stu.trade,batch:stu.batch,year:stu.year,roll:prof.roll||"",subject:t.subject,topic:t.topic,title:t.title,score:r.score,maxScore:r.maxScore,correct:r.correct,wrong:r.wrong,unanswered:r.unanswered,pct:r.pct,accuracy:r.accuracy,date:new Date().toISOString(),startedAt:t.startedAt,submittedAt:Date.now(),durationSeconds:Math.floor((Date.now()-t.startedAt)/1000),tabSwitchCount:Number(t.tabSwitchCount)||0,autoSubmittedReason:String(t.autoSubmittedReason||""),serverGraded:!!serverRes,reviewItems:r.reviewItems};activeLiveTest=null;try{await cloudFns.setDoc(cloudFns.doc(db,"liveTests",t.id,"results",currentUser.uid),data);$("resultHeading").textContent=data.autoSubmittedReason?"Auto-Submitted (Proctor Limit)":"Live Test Submitted";$("resultText").textContent=t.title+" · Result Saved";const lbBox=$("liveLeaderboardBox");if(lbBox&&t.leaderboard!==false){await renderLiveLeaderboard(t.id,lbBox);}}catch(e){console.error(e);if($("resultText"))$("resultText").textContent=t.title+" · Result local में दिखाया गया; Cloud save असफल";const lbBox=$("liveLeaderboardBox");if(lbBox)lbBox.innerHTML='<p class="muted small">Result Cloud पर सेव नहीं हुआ, इसलिए Rank लोड नहीं हो सकी।</p>';}}
+window.loadAdminLiveTests=async()=>{if(!(hasAdminPermission("live")||hasAdminPermission("results"))||!db||!cloudFns){alert("Live Tests या Results Permission जरूरी है।");return;}const box=$("adminLiveTestList"),sel=$("adminResultTestSelect");try{box.innerHTML='<div class="adm-empty"><span class="adm-spin"></span> लोड हो रहा है...</div>';const sn=await cloudFns.getDocs(cloudFns.collection(db,"liveTests"));let ts=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));if(!isMainAdmin()&&currentAdminRole==="sub_admin"&&currentUser)ts=ts.filter(t=>t.createdBy===currentUser.uid);if(isMainAdmin())await hydrateLiveOwners(ts);window.__liveStats&&window.__liveStats(ts);box.innerHTML=ts.length?ts.map(t=>{const tgt=formatTestTargetLabel(t);return `<div class="admin-question-card adm-test"><div class="adm-test-head"><b>${esc(t.title)}</b>${admStateBadge(t)}</div><div class="adm-badges">${t.published?'<span class="adm-badge pub">Published</span>':'<span class="adm-badge unpub">Unpublished</span>'}${t.locked?'<span class="adm-badge lock">🔒 Locked</span>':''}${t.passcodeProtected?'<span class="adm-badge lock">🔑 Passcode</span>':''}${tgt?`<span class="adm-badge pub">🎓 ${esc(tgt)}</span>`:''}${t.proctorGuard!==false?'<span class="adm-badge live">🛡️ Anti-Cheat</span>':''}${liveOwnerChip(t)}</div><p class="muted small">${esc(subjectDisplayName(t.subject))} · ${esc(t.topic)} · ${t.questionCount} प्रश्न · ${Number(t.duration)||0} मिनट</p><p class="muted small">🕒 ${esc(new Date(Number(t.startAt)).toLocaleString())} → ${esc(new Date(Number(t.endAt)).toLocaleString())}</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="secondary" onclick="toggleLivePublish('${t.id}',${!t.published})">${t.published?"Unpublish":"Publish"}</button>${hasAdminPermission("locks")?`<button data-live-lock-id="${esc(t.id)}" class="secondary" onclick="setLiveTestLock('${t.id}',${!t.locked},this)">${t.locked?"Unlock":"Lock"}</button>`:""}<button onclick="openLiveEdit('${t.id}')">✏️ Edit</button><button class="secondary" onclick="duplicateLiveTest('${t.id}')">📄 Duplicate</button>${hasAdminPermission("results")?`<button class="secondary" onclick="selectLiveResults('${t.id}')">View Results</button>`:""}<button class="danger" onclick="deleteLiveTest('${t.id}')">Delete</button></div></div>`;}).join(""):'<div class="adm-empty">📭<br>अभी कोई Live Test नहीं है।<br><small>नीचे "＋ नया Live Test बनाएँ" से बनाएँ।</small></div>';sel.innerHTML='<option value="">Select Live Test</option>'+ts.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join("")}catch(e){box.innerHTML="<p class='muted'>Load error: "+esc(e.message)+"</p>"}};
 window.toggleLivePublish=async(id,p)=>{if(!requireAdmin("live"))return;if(!(await assertLiveTestOwnership(id))){denyOtherOwnerTest();await loadAdminLiveTests();return}try{await cloudFns.updateDoc(cloudFns.doc(db,"liveTests",id),{published:p});await loadAdminLiveTests()}catch(e){alert(e.message)}};
 window.deleteLiveTest=async id=>{if(!requireAdmin("live"))return;if(!(await assertLiveTestOwnership(id))){denyOtherOwnerTest();await loadAdminLiveTests();return}if(!confirm("इस Live Test को हटाएँ?"))return;try{await cloudFns.deleteDoc(cloudFns.doc(db,"liveTests",id));await loadAdminLiveTests()}catch(e){alert(e.message)}};
 window.selectLiveResults=async id=>{
@@ -2676,8 +2898,8 @@ window.selectLiveResults=async id=>{
  await loadLiveTestResults();
  const pane=$("admPane-results");if(pane){const h=(document.querySelector("header.app-header")?.offsetHeight||0)+(($("admTabs")?.offsetHeight)||0);window.scrollTo({top:Math.max(0,pane.getBoundingClientRect().top+window.scrollY-h-8),behavior:"auto"})}
 };
-window.loadLiveTestResults=async()=>{if(!requireAdmin("results"))return;const id=$("adminResultTestSelect").value,box=$("adminLiveResults");if(!id){box.innerHTML="<p class='muted'>पहले टेस्ट चुनें।</p>";return}if(!(await assertLiveTestOwnership(id))){box.innerHTML="<p class='muted'>⛔ Access Denied: यह Test आपके द्वारा नहीं बनाया गया है।</p>";return}try{const sn=await cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"results"));liveResultCache=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(Number(b.score)||0)-(Number(a.score)||0)||(Number(a.durationSeconds)||0)-(Number(b.durationSeconds)||0));box.innerHTML=liveResultCache.length?`<p><b>Participants: ${liveResultCache.length}</b></p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th>Rank</th><th>Student</th><th>Marks</th><th>Time</th><th>Proctor</th></tr></thead><tbody>${liveResultCache.map((r,i)=>`<tr><td>${["🥇","🥈","🥉"][i]||i+1}</td><td>${esc(r.name||r.email||"Student")}<br><small>${esc([r.trade,r.batch,r.roll?"Roll: "+r.roll:""].filter(Boolean).join(" · ")||r.email||"")}</small></td><td><b>${Number(r.score)||0}/${Number(r.maxScore)||0}</b><br><small>✓${Number(r.correct)||0} ✕${Number(r.wrong)||0}</small></td><td>${formatDurShort(r.durationSeconds)}</td><td>${r.autoSubmittedReason?`<span style="color:#dc2626;font-weight:700">🚨 Auto (${Number(r.tabSwitchCount)||0})</span>`:Number(r.tabSwitchCount)?`<span style="color:#b45309;font-weight:700">⚠️ ${Number(r.tabSwitchCount)} switch</span>`:'<span style="color:#13845b">Clean ✓</span>'}</td></tr>`).join("")}</tbody></table></div>`:'<div class="adm-empty">📭<br>अभी किसी विद्यार्थी ने यह टेस्ट submit नहीं किया है।</div>'}catch(e){box.innerHTML="<p class='muted'>Results load error: "+esc(e.message)+"</p>"}};
-window.exportLiveResultsCSV=()=>{if(!requireAdmin("results"))return;if(!liveResultCache.length){alert("पहले Results लोड करें।");return}const rows=[["Rank","Name","Email","Trade","Batch","Roll No","Score","Max Score","Correct","Wrong","Unanswered","Accuracy","Time (sec)","Tab Switches","Auto Submit Reason","Submitted At"],...liveResultCache.map((r,i)=>[i+1,r.name,r.email,r.trade||"",r.batch||"",r.roll||"",r.score,r.maxScore,r.correct,r.wrong,r.unanswered,r.accuracy,r.durationSeconds||0,r.tabSwitchCount||0,r.autoSubmittedReason||"",r.date])],csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n"),blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ITI_MASTER_Live_Test_Results.csv";a.click();URL.revokeObjectURL(url)};
+window.loadLiveTestResults=async()=>{if(!requireAdmin("results"))return;const id=$("adminResultTestSelect").value,box=$("adminLiveResults");if(!id){box.innerHTML="<p class='muted'>पहले टेस्ट चुनें।</p>";return}if(!(await assertLiveTestOwnership(id))){box.innerHTML="<p class='muted'>⛔ Access Denied: यह Test आपके द्वारा नहीं बनाया गया है।</p>";return}try{const sn=await cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"results"));liveResultCache=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(Number(b.score)||0)-(Number(a.score)||0)||(Number(a.durationSeconds)||0)-(Number(b.durationSeconds)||0));box.innerHTML=liveResultCache.length?`<p><b>Participants: ${liveResultCache.length}</b></p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th>Rank</th><th>Student</th><th>Marks</th><th>Time</th><th>Proctor</th></tr></thead><tbody>${liveResultCache.map((r,i)=>`<tr><td>${["🥇","🥈","🥉"][i]||i+1}</td><td>${esc(r.name||r.email||"Student")}<br><small>${esc([r.trade,r.batch?"Batch: "+r.batch:"",r.year?"Year: "+r.year:"",r.roll?"Roll: "+r.roll:""].filter(Boolean).join(" · ")||r.email||"")}</small></td><td><b>${Number(r.score)||0}/${Number(r.maxScore)||0}</b><br><small>✓${Number(r.correct)||0} ✕${Number(r.wrong)||0}</small></td><td>${formatDurShort(r.durationSeconds)}</td><td>${r.autoSubmittedReason?`<span style="color:#dc2626;font-weight:700">🚨 Auto (${Number(r.tabSwitchCount)||0})</span>`:Number(r.tabSwitchCount)?`<span style="color:#b45309;font-weight:700">⚠️ ${Number(r.tabSwitchCount)} switch</span>`:'<span style="color:#13845b">Clean ✓</span>'}</td></tr>`).join("")}</tbody></table></div>`:'<div class="adm-empty">📭<br>अभी किसी विद्यार्थी ने यह टेस्ट submit नहीं किया है।</div>'}catch(e){box.innerHTML="<p class='muted'>Results load error: "+esc(e.message)+"</p>"}};
+window.exportLiveResultsCSV=()=>{if(!requireAdmin("results"))return;if(!liveResultCache.length){alert("पहले Results लोड करें।");return}const rows=[["Rank","Name","Email","Trade","Batch","Year","Roll No","Score","Max Score","Correct","Wrong","Unanswered","Accuracy","Time (sec)","Tab Switches","Auto Submit Reason","Submitted At"],...liveResultCache.map((r,i)=>[i+1,r.name,r.email,r.trade||"",r.batch||"",r.year||"",r.roll||"",r.score,r.maxScore,r.correct,r.wrong,r.unanswered,r.accuracy,r.durationSeconds||0,r.tabSwitchCount||0,r.autoSubmittedReason||"",r.date])],csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n"),blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ITI_MASTER_Live_Test_Results.csv";a.click();URL.revokeObjectURL(url)};
 
 // ---------------- LIVE TEST EDIT / DUPLICATE (Admin) ----------------
 let liveEdit=null;
@@ -2699,7 +2921,7 @@ window.openLiveEdit=async id=>{
    <label>Instructions</label><textarea id="leInstr" rows="3">${esc(t.instructions||"")}</textarea>
    <label>Duration (Minutes)</label><input id="leDur" type="number" min="1" max="240" value="${Number(t.duration)||30}">
    <div class="row"><div><label>Start Date & Time</label><input id="leStart" type="datetime-local" value="${localDateTimeValue(n(t.startAt))}"></div><div><label>End Date & Time</label><input id="leEnd" type="datetime-local" value="${localDateTimeValue(n(t.endAt))}"></div></div>
-   ${(()=>{const leg=classifyLegacyBatches(t.allowedBatches||"");const initTr=t.allowedTrade!==undefined?t.allowedTrade:leg.trades.join(", ");const initBt=t.allowedBatch!==undefined?t.allowedBatch:leg.batches.join(", ");return `<div class="row"><div><label for="leAllowedTrade">Allowed Trade (Optional)</label><input id="leAllowedTrade" list="itiTradeList" type="text" maxlength="80" value="${esc(initTr)}" placeholder="खाली = सभी Trades"></div><div><label for="leAllowedBatch">Allowed Batch / Year (Optional)</label><input id="leAllowedBatch" list="itiBatchList" type="text" maxlength="80" value="${esc(initBt)}" placeholder="खाली = सभी Batch/Year"></div></div>`;})()}
+   ${(()=>{const leg=classifyLegacyBatches(t.allowedBatches||"");const initTr=t.allowedTrade!==undefined?t.allowedTrade:leg.trades.join(", ");const rawBatch=t.allowedBatch!==undefined?t.allowedBatch:leg.batches.join(", ");const rawYear=t.allowedYear||"";const years=new Set(PROFILE_YEAR_OPTIONS.map(normBatchVal));const initBatch=[],initYear=splitChoiceTokens(rawYear);splitChoiceTokens(rawBatch).forEach(v=>{if(years.has(normBatchVal(v))||/\byear\b/i.test(v))initYear.push(v);else initBatch.push(v)});return `<div class="live-target-pickers">${buildMultiChoicePicker("leAllowedTrade","Allowed Trade",TRADE_CATALOG.map(x=>({value:x.name,label:x.name})),initTr,"All Trades")}${buildMultiChoicePicker("leAllowedBatch","Allowed Batch",PROFILE_BATCH_OPTIONS.map(x=>({value:x,label:x})),initBatch.join(", "),"All Batches")}${buildMultiChoicePicker("leAllowedYear","Allowed Year",PROFILE_YEAR_OPTIONS.map(x=>({value:x,label:x})),initYear.join(", "),"All Years")}</div>`;})()}
    <div style="margin:8px 0 12px;padding:12px;border:1px solid rgba(148,163,184,0.35);border-radius:12px;background:rgba(148,163,184,0.1)">
     <div id="lePassStatus" style="font-size:13px;font-weight:750;margin-bottom:6px">${t.passcodeProtected?"🔑 Password Status: Protected (Password सेट है)":"🔓 Password Status: Open (कोई Password नहीं)"}</div>
     <label for="lePasscode">${t.passcodeProtected?"नया Password लिखें (न बदलना हो तो खाली छोड़ें)":"Test Password सेट करें (Optional)"}</label>
@@ -2730,8 +2952,8 @@ window.saveLiveEditDetails=async()=>{
  const title=$("leTitle").value.trim(),dur=Math.max(1,Math.min(240,Number($("leDur").value)||30)),st=new Date($("leStart").value),en=new Date($("leEnd").value);
  if(!title){msg.textContent="Title खाली नहीं हो सकता।";return}
  if(!Number.isFinite(st.getTime())||!Number.isFinite(en.getTime())||en<=st){msg.textContent="Start और End Date/Time सही भरें। End, Start के बाद होना चाहिए।";return}
- try{const allowedTrade=($("leAllowedTrade")?.value||"").trim(),allowedBatch=($("leAllowedBatch")?.value||"").trim(),allowedBatches=[allowedTrade,allowedBatch].filter(Boolean).join(", ");
-  const upd={title,instructions:$("leInstr").value.trim(),duration:dur,startAt:st.getTime(),endAt:en.getTime(),allowedTrade,allowedBatch,allowedBatches,shuffleOptions:!!$("leShuffle")?.checked,proctorGuard:!!$("leProctor")?.checked,fullscreenMode:!!$("leFullscreen")?.checked,editedAt:Date.now(),editedBy:currentUser.uid};
+ try{const allowedTrade=($("leAllowedTrade")?.value||"").trim(),allowedBatch=($("leAllowedBatch")?.value||"").trim(),allowedYear=($("leAllowedYear")?.value||"").trim(),allowedBatches=[allowedTrade,allowedBatch,allowedYear].filter(Boolean).join(", ");
+  const upd={title,instructions:$("leInstr").value.trim(),duration:dur,startAt:st.getTime(),endAt:en.getTime(),allowedTrade,allowedBatch,allowedYear,allowedBatches,shuffleOptions:!!$("leShuffle")?.checked,proctorGuard:!!$("leProctor")?.checked,fullscreenMode:!!$("leFullscreen")?.checked,editedAt:Date.now(),editedBy:currentUser.uid};
   const newPass=($("lePasscode")?.value||"").trim(),removePass=!!$("leRemovePass")?.checked;
   if(removePass){upd.passcodeProtected=false;upd.passcodeSalt="";upd.passcodeHash=""}
   else if(newPass){const s=makeLiveSalt();upd.passcodeProtected=true;upd.passcodeSalt=s;upd.passcodeHash=await hashLivePasscode(s,newPass)}
@@ -2869,7 +3091,7 @@ function requireAdmin(permission){
 const SUBADMIN_PERMISSION_LABELS={dash:"Dashboard / Overview",live:"Live Tests और Test Creation / Edit / Publish",locks:"Locks / Lock-Unlock Tests और Topics",ques:"Questions / CSV Upload / Topic व Chapter Management",results:"Results / Leaderboard / CSV Export",settings:"Settings / Backup / Restore / History / Cloud Sync"};
 function applyAdminPermissions(){
  const apSub=$("adminPanelSub");if(apSub)apSub.textContent=currentAdminRole==="sub_admin"?"SUB ADMIN CONTROL PANEL":"ADMIN CONTROL PANEL";
- const apRole=$("adminPanelRole");if(apRole){apRole.hidden=false;apRole.textContent=currentAdminRole==="sub_admin"?"● SUB ADMIN":"● MAIN ADMIN";apRole.style.background=currentAdminRole==="sub_admin"?"#e0930f33":"#ffffff1c";apRole.style.borderColor=currentAdminRole==="sub_admin"?"#ffca6a7a":"#ffffff30"}
+ const apRole=$("adminPanelRole");if(apRole){apRole.hidden=false;apRole.innerHTML='<i class="account-status-dot" aria-hidden="true"></i><span>'+(currentAdminRole==="sub_admin"?"SUB ADMIN":"MAIN ADMIN")+'</span>';apRole.style.background=currentAdminRole==="sub_admin"?"#e0930f33":"#ffffff1c";apRole.style.borderColor=currentAdminRole==="sub_admin"?"#ffca6a7a":"#ffffff30"}
  const keys=["dash","subadmin","live","locks","ques","results","support","settings"];
  keys.forEach(k=>{
   const allowed=hasAdminPermission(k);
@@ -3046,7 +3268,7 @@ window.deleteSelectedQuestions=async()=>{if(!requireAdmin("ques"))return;const i
 window.duplicateQuestion=async id=>{if(!requireAdmin("ques"))return;const q=questions.find(x=>x.id===id);if(!q)return;saveAdminSnapshot("Before duplicate question");const copy={...JSON.parse(JSON.stringify(q)),id:(crypto.randomUUID?crypto.randomUUID():"q_"+Date.now()+"_"+Math.random().toString(36).slice(2)),question:q.question+" (Copy)"};questions.push(copy);saveLocal();await syncNow(false);renderAdminQuestions();$("adminMsg").textContent="प्रश्न की Copy बना दी गई है।"};
 let adminQLimit=50,adminQTerm=null;window.adminQMore=()=>{adminQLimit+=50;renderAdminQuestions()};
 const MOCK_TEST_LIMIT=50;
-window.renderAdminQuestions=()=>{if(!$("adminQuestionList"))return;$("totalQ").textContent=questions.length;$("adminSubjectCount").textContent=new Set(questions.map(q=>q.subject).filter(Boolean)).size;$("adminTopicCount").textContent=new Set(questions.map(q=>(q.subject||"")+"::"+(q.topic||""))).size;const ch=$("chapterName")?.value.trim().toLowerCase(),sub=$("chapterSubject")?.value;const chapterMatches=ch?questions.filter(q=>String(q.subject||"")===sub&&String(q.topic||"").trim().toLowerCase()===ch):[];if($("chapterSelectedCount"))$("chapterSelectedCount").textContent=`Chapter के ${chapterMatches.filter(q=>selectedQuestionIds.has(q.id)).length} / ${chapterMatches.length} प्रश्न चुने गए।`;const term=($("adminQuestionSearch")?.value||"").trim().toLowerCase();const list=questions.filter(q=>(q.question+" "+q.topic+" "+q.subject).toLowerCase().includes(term));if(term!==adminQTerm){adminQTerm=term;adminQLimit=50}const shown=list.slice(0,adminQLimit);$("adminQuestionList").innerHTML=(shown.map(q=>`<div class="admin-question-card"><div class="row" style="align-items:flex-start;gap:10px"><input type="checkbox" aria-label="प्रश्न चुनें" ${selectedQuestionIds.has(q.id)?"checked":""} onchange="setQuestionSelected('${q.id}',this.checked)" style="width:20px;height:20px;flex:0 0 auto;margin-top:3px"><div style="flex:1;min-width:0"><b>${esc(q.question)}</b><p class="muted small">${esc(q.subject)} • ${esc(q.topic)}${safeImageUrl(q.imageUrl)?" • 🖼️ Image":""}</p><div class="q-actions"><button class="secondary" onclick="editQuestion('${q.id}')">✏️ Edit</button><button class="secondary" onclick="duplicateQuestion('${q.id}')">⧉ Duplicate</button><button class="danger" onclick="deleteQuestion('${q.id}')">Delete</button></div></div></div></div>`).join("")||"<p class='muted'>कोई प्रश्न नहीं मिला।</p>")+(list.length>shown.length?`<p class="muted small" style="text-align:center;margin:12px 0 6px">${shown.length} / ${list.length} प्रश्न दिखा रहे हैं</p><button type="button" class="secondary" style="width:100%;margin-bottom:10px" onclick="adminQMore()">⬇ और 50 प्रश्न दिखाएँ</button>`:"");updateQuestionSelectionUI();renderTopicManager();renderChapterManager()};
+window.renderAdminQuestions=()=>{if(!$("adminQuestionList"))return;$("totalQ").textContent=questions.length;$("adminSubjectCount").textContent=new Set(questions.map(q=>q.subject).filter(Boolean)).size;$("adminTopicCount").textContent=new Set(questions.map(q=>(q.subject||"")+"::"+(q.topic||""))).size;const ch=$("chapterName")?.value.trim().toLowerCase(),sub=$("chapterSubject")?.value;const chapterMatches=ch?questions.filter(q=>String(q.subject||"")===sub&&String(q.topic||"").trim().toLowerCase()===ch):[];if($("chapterSelectedCount"))$("chapterSelectedCount").textContent=`Chapter के ${chapterMatches.filter(q=>selectedQuestionIds.has(q.id)).length} / ${chapterMatches.length} प्रश्न चुने गए।`;const term=($("adminQuestionSearch")?.value||"").trim().toLowerCase();const list=questions.filter(q=>(q.question+" "+q.topic+" "+q.subject).toLowerCase().includes(term));if(term!==adminQTerm){adminQTerm=term;adminQLimit=50}const shown=list.slice(0,adminQLimit);$("adminQuestionList").innerHTML=(shown.map(q=>`<div class="admin-question-card"><div class="row" style="align-items:flex-start;gap:10px"><input type="checkbox" aria-label="प्रश्न चुनें" ${selectedQuestionIds.has(q.id)?"checked":""} onchange="setQuestionSelected('${q.id}',this.checked)" style="width:20px;height:20px;flex:0 0 auto;margin-top:3px"><div style="flex:1;min-width:0"><b>${esc(q.question)}</b><p class="muted small">${esc(subjectDisplayName(q.subject))} • ${esc(q.topic)}${safeImageUrl(q.imageUrl)?" • 🖼️ Image":""}</p><div class="q-actions"><button class="secondary" onclick="editQuestion('${q.id}')">✏️ Edit</button><button class="secondary" onclick="duplicateQuestion('${q.id}')">⧉ Duplicate</button><button class="danger" onclick="deleteQuestion('${q.id}')">Delete</button></div></div></div></div>`).join("")||"<p class='muted'>कोई प्रश्न नहीं मिला।</p>")+(list.length>shown.length?`<p class="muted small" style="text-align:center;margin:12px 0 6px">${shown.length} / ${list.length} प्रश्न दिखा रहे हैं</p><button type="button" class="secondary" style="width:100%;margin-bottom:10px" onclick="adminQMore()">⬇ और 50 प्रश्न दिखाएँ</button>`:"");updateQuestionSelectionUI();renderTopicManager();renderChapterManager()};
 window.editQuestion=id=>{
  if(!requireAdmin("ques"))return;
  const q=questions.find(x=>x.id===id);if(!q)return;
@@ -3054,7 +3276,7 @@ window.editQuestion=id=>{
  let modal=$("questionEditModal");
  if(!modal){modal=document.createElement("div");modal.id="questionEditModal";modal.style.cssText="position:fixed;inset:0;z-index:9999;background:#10182899;display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto";document.body.appendChild(modal);}
  modal.innerHTML=`<div style="background:var(--card,#fff);color:var(--text,inherit);width:min(100%,560px);max-height:92vh;overflow:auto;border-radius:16px;padding:18px;box-shadow:0 16px 50px #0004"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">✏️ Edit Question</h3><button class="secondary" onclick="closeQuestionEditor()">✕</button></div>
- <label>Subject / विषय</label><input id="qeSubject" value="${esc(q.subject||"")}" />
+ <label>Trade / Subject</label><select id="qeSubject">${subjectOptionsHTML(String(q.subject||""))}</select>
  <label>Topic / टॉपिक</label><input id="qeTopic" value="${esc(q.topic||"")}" />
  <label>Question / प्रश्न</label><textarea id="qeQuestion" rows="3" style="width:100%">${esc(q.question||"")}</textarea>
  <div class="q-img-editor">
@@ -3300,8 +3522,8 @@ function formatTime(s){return Math.floor(s/60).toString().padStart(2,"0")+":"+Ma
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 // Hindi / English interface language (question-bank text remains as entered by Admin)
 const APP_TEXT={
- hi:{dailyQuiz:'दैनिक क्विज़',start:'शुरू करें',dailyMeta:'10 प्रश्न · 10 मिनट',streak:'लगातार 5 दिन',practice:'अभ्यास',mockTest:'मॉक टेस्ट',chapterWise:'अध्याय अनुसार',previousPapers:'पिछले पेपर',homeNav:'होम',testsNav:'टेस्ट',resultsNav:'परिणाम',notesNav:'नोट्स',profileNav:'प्रोफाइल',markReview:'पुनरावलोकन के लिए चिह्नित करें',reviewWrong:'सभी प्रश्नों का रिव्यू देखें',backHome:'होम पर वापस जाएँ',correctLabel:'सही',wrongLabel:'गलत',accuracyLabel:'सटीकता',weakTopicLabel:'कमज़ोर टॉपिक',adminLogin:'🔐 Admin Login',studentProfile:'👤 Student Profile',history:'📊 My Test History',settings:'⚙️ Settings & Appearance',backup:'💾 Backup Questions',share:'📤 Share App',about:'ℹ️ About App',help:'❓ Help & Support',tagline:'Upgrade your level & learn from your mistakes',chooseSubject:'अपना विषय चुनें',chooseSubjectHelp:'नीचे दिए गए विषय पर टैप करके Topic चुनें और अपना टेस्ट शुरू करें।',computerIt:'Computer एवं IT विषय',workSkills:'कार्यस्थल कौशल',chooseTopic:'टॉपिक चुनें',testSettings:'टेस्ट सेटिंग',questions:'प्रश्नों की संख्या',startTest:'चुना हुआ टेस्ट शुरू करें',backTopics:'← टॉपिक पर वापस जाएँ',previous:'पिछला',next:'अगला',submitTest:'टेस्ट जमा करें',testResult:'🏆 टेस्ट परिणाम',testHistory:'टेस्ट हिस्ट्री',adminLoginTitle:'Admin Login',studentProfileTitle:'👤 विद्यार्थी प्रोफाइल',settingsTitle:'⚙️ सेटिंग और दिखावट',fontSize:'फॉन्ट का आकार',appTheme:'ऐप थीम'},
- en:{dailyQuiz:'Daily Quiz',start:'Start',dailyMeta:'10 questions · 10 minutes',streak:'Streak: 5 days',practice:'Practice',mockTest:'Mock Test',chapterWise:'Chapter-wise',previousPapers:'Previous Papers',homeNav:'Home',testsNav:'Tests',resultsNav:'Results',notesNav:'Notes',profileNav:'Profile',markReview:'Mark for review',reviewWrong:'Review all questions',backHome:'Back to Home',correctLabel:'Correct',wrongLabel:'Wrong',accuracyLabel:'Accuracy',weakTopicLabel:'Weak topic',adminLogin:'🔐 Admin Login',studentProfile:'👤 Student Profile',history:'📊 My Test History',settings:'⚙️ Settings & Appearance',backup:'💾 Backup Questions',share:'📤 Share App',about:'ℹ️ About App',help:'❓ Help & Support',tagline:'Upgrade your level & learn from your mistakes',chooseSubject:'Choose Your Subject',chooseSubjectHelp:'Tap a subject below, choose a topic and start your test.',computerIt:'Computer & IT Subjects',workSkills:'Workplace Skills',chooseTopic:'Choose Topic',testSettings:'Test Settings',questions:'Number of Questions',startTest:'Start Selected Test',backTopics:'← Back to Topics',previous:'Previous',next:'Next',submitTest:'Submit Test',testResult:'🏆 Test Result',testHistory:'Test History',adminLoginTitle:'Admin Login',studentProfileTitle:'👤 Student Profile',settingsTitle:'⚙️ Settings & Appearance',fontSize:'Font Size',appTheme:'App Theme'}
+ hi:{dailyQuiz:'दैनिक क्विज़',start:'शुरू करें',dailyMeta:'10 प्रश्न · 10 मिनट',streak:'लगातार 5 दिन',practice:'अभ्यास',mockTest:'मॉक टेस्ट',chapterWise:'अध्याय अनुसार',previousPapers:'पिछले पेपर',homeNav:'होम',testsNav:'टेस्ट',resultsNav:'परिणाम',notesNav:'नोट्स',profileNav:'प्रोफाइल',markReview:'पुनरावलोकन के लिए चिह्नित करें',reviewWrong:'सभी प्रश्नों का रिव्यू देखें',backHome:'होम पर वापस जाएँ',correctLabel:'सही',wrongLabel:'गलत',accuracyLabel:'सटीकता',weakTopicLabel:'कमज़ोर टॉपिक',adminLogin:'🔐 Admin Login',studentProfile:'👤 Student Profile',history:'📊 My Test History',settings:'⚙️ Settings & Appearance',backup:'💾 Backup Questions',share:'📤 Share App',about:'ℹ️ About App',help:'❓ Help & Support',tagline:'Upgrade your level & learn from your mistakes',chooseTrade:'अपनी Trade चुनें',chooseSubject:'अपनी Trade चुनें',chooseSubjectHelp:'अपनी Trade चुनकर उससे जुड़े विषय पर अभ्यास करें।',computerIt:'Computer एवं IT विषय',workSkills:'कार्यस्थल कौशल',chooseTopic:'टॉपिक चुनें',testSettings:'टेस्ट सेटिंग',questions:'प्रश्नों की संख्या',startTest:'चुना हुआ टेस्ट शुरू करें',backTopics:'← टॉपिक पर वापस जाएँ',previous:'पिछला',next:'अगला',submitTest:'टेस्ट जमा करें',testResult:'🏆 टेस्ट परिणाम',testHistory:'टेस्ट हिस्ट्री',adminLoginTitle:'Admin Login',studentProfileTitle:'👤 विद्यार्थी प्रोफाइल',settingsTitle:'⚙️ सेटिंग और दिखावट',fontSize:'फॉन्ट का आकार',appTheme:'ऐप थीम'},
+ en:{dailyQuiz:'Daily Quiz',start:'Start',dailyMeta:'10 questions · 10 minutes',streak:'Streak: 5 days',practice:'Practice',mockTest:'Mock Test',chapterWise:'Chapter-wise',previousPapers:'Previous Papers',homeNav:'Home',testsNav:'Tests',resultsNav:'Results',notesNav:'Notes',profileNav:'Profile',markReview:'Mark for review',reviewWrong:'Review all questions',backHome:'Back to Home',correctLabel:'Correct',wrongLabel:'Wrong',accuracyLabel:'Accuracy',weakTopicLabel:'Weak topic',adminLogin:'🔐 Admin Login',studentProfile:'👤 Student Profile',history:'📊 My Test History',settings:'⚙️ Settings & Appearance',backup:'💾 Backup Questions',share:'📤 Share App',about:'ℹ️ About App',help:'❓ Help & Support',tagline:'Upgrade your level & learn from your mistakes',chooseTrade:'Choose Your Trade',chooseSubject:'Choose Your Trade',chooseSubjectHelp:'Choose a trade to see its subjects and start practicing.',computerIt:'Computer & IT Subjects',workSkills:'Workplace Skills',chooseTopic:'Choose Topic',testSettings:'Test Settings',questions:'Number of Questions',startTest:'Start Selected Test',backTopics:'← Back to Topics',previous:'Previous',next:'Next',submitTest:'Submit Test',testResult:'🏆 Test Result',testHistory:'Test History',adminLoginTitle:'Admin Login',studentProfileTitle:'👤 Student Profile',settingsTitle:'⚙️ Settings & Appearance',fontSize:'Font Size',appTheme:'App Theme'}
 };
 window.setAppLanguage=(lang)=>{lang=lang==='en'?'en':'hi';localStorage.setItem('iticopa_language',lang);document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(APP_TEXT[lang][k])el.innerHTML=APP_TEXT[lang][k]});const search=$('topicSearch');if(search)search.placeholder=lang==='en'?'Search topics...':'टॉपिक खोजें...';const sel=$('languageSelect');if(sel)sel.value=lang;renderStreak();};
 (function loadAppLanguage(){const lang=localStorage.getItem('iticopa_language')||'hi';window.setAppLanguage(lang)})();
@@ -3321,15 +3543,16 @@ window.updateMenuAppearanceControls=()=>{
 };
 window.toggleMoreMenu=(e)=>{
  if(e)e.stopPropagation();
+ if(typeof window.updateAdminMenu==='function')window.updateAdminMenu();
  const u=$('menuUser');
  if(u){
   if(currentUser){
    const prof=getAccountProfile();
    const name=(prof.name||currentUser.displayName||'Student').trim()||'Student';
-   const sub=[prof.trade,prof.batch].filter(Boolean).join(' · ');
+   const sub=[prof.trade,prof.batch?`Batch: ${prof.batch}`:'',prof.year?`Year: ${prof.year}`:''].filter(Boolean).join(' · ');
    const email=currentUser.email||'';
    const init=(name.charAt(0)||'S').toUpperCase();
-   u.innerHTML=`<span class="menu-avatar-badge">${esc(init)}</span><span class="menu-user-meta"><b>${esc(name)}</b>${sub?`<small>${esc(sub)}</small>`:''}<span>${esc(email)}</span></span><i class="menu-user-go" aria-hidden="true">Edit ›</i>`;
+   u.innerHTML=`<span class="menu-avatar-badge online">${esc(init)}</span><span class="menu-user-meta"><b>${esc(name)}</b>${sub?`<small>${esc(sub)}</small>`:''}<span>${esc(email)}</span></span><i class="menu-user-go" aria-hidden="true">Edit ›</i>`;
   }else{
    u.innerHTML=`<span class="menu-avatar-badge">G</span><span class="menu-user-meta"><b>Guest</b><span>Login नहीं है</span></span><i class="menu-user-go" aria-hidden="true">Login ›</i>`;
   }
@@ -3358,41 +3581,29 @@ window.menuAction=async action=>{const m=$("moreMenu");m.classList.add('hidden')
  else if(action==='settings'){show('settingsPanel');updateFontStatus();updateMenuAppearanceControls();}
  else if(action==='backup')exportBackup();
  else if(action==='share'){const data={title:'ITI MASTER',text:'ITI MASTER - Online + Offline Learning & MCQ Test App',url:location.href};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText(data.text+' '+data.url);alert('App share text copied.')}else alert(data.text)}catch(err){if(err.name!=='AbortError')alert('Share सुविधा उपलब्ध नहीं है।')}}
- else if(action==='about')alert('ITI MASTER\nVersion 1.0\nOnline + Offline Learning & MCQ Test App\nITI Trade Theory और Employability Skills की तैयारी के लिए।');
+ else if(action==='about')alert('ITI MASTER\nVersion 1.0\nOnline + Offline Learning & MCQ Test App\nछह ITI Trades के Theory, Employability Skills, Workshop Calculation & Science और Engineering Drawing की तैयारी के लिए।');
  else if(action==='help')openSupportModal();
 };
 window.syncProfileCombo=(selId,inpId,wrapId,val)=>{
- const sel=$(selId),inp=$(inpId),wrap=$(wrapId);
- const v=String(val||'').trim();
- if(!sel||!inp){if(inp)inp.value=v;return;}
- const opts=Array.from(sel.options).filter(o=>o.value&&o.value!=='__other__');
- const match=opts.find(o=>o.value.toLowerCase()===v.toLowerCase());
- if(match){
-  sel.value=match.value;
-  inp.value=match.value;
-  if(wrap)wrap.classList.add('hidden');
- }else if(v){
-  sel.value='__other__';
-  inp.value=v;
-  if(wrap)wrap.classList.remove('hidden');
- }else{
-  sel.value='';
-  inp.value='';
-  if(wrap)wrap.classList.add('hidden');
- }
+ const sel=$(selId),inp=$(inpId),wrap=$(wrapId),v=String(val||'').trim();
+ if(!sel){if(inp)inp.value=v;return;}
+ let opt=Array.from(sel.options).find(o=>o.value.toLowerCase()===v.toLowerCase());
+ if(v&&!opt){opt=document.createElement('option');opt.value=v;opt.textContent=v+' · existing profile';opt.dataset.legacy='true';sel.append(opt);}
+ sel.value=opt?v:'';
+ if(inp)inp.value='';
+ if(wrap)wrap.classList.add('hidden');
 };
-window.onProfileComboChange=(selId,inpId,wrapId)=>{
- const sel=$(selId),inp=$(inpId),wrap=$(wrapId);
- if(!sel||!inp)return;
- if(sel.value==='__other__'){
-  if(wrap)wrap.classList.remove('hidden');
-  const isPreset=Array.from(sel.options).some(o=>o.value&&o.value!=='__other__'&&o.value===inp.value);
-  if(isPreset)inp.value='';
-  setTimeout(()=>inp.focus(),40);
- }else{
-  if(wrap)wrap.classList.add('hidden');
-  inp.value=sel.value;
- }
+window.onProfileComboChange=(selId,inpId,wrapId)=>{};
+window.toggleInstituteOther=(selectId,wrapId,inputId)=>{
+ const sel=$(selectId),wrap=$(wrapId),input=$(inputId),isOther=sel?.value==='__other__';
+ if(wrap)wrap.classList.toggle('hidden',!isOther);
+ if(input)input.required=!!isOther;
+};
+window.syncInstituteCombo=(selectId,inputId,wrapId,value)=>{
+ const sel=$(selectId),input=$(inputId),v=String(value||'').trim();if(!sel)return;
+ const listed=Array.from(sel.options).some(o=>o.value===v&&o.value!=='__other__');
+ sel.value=listed?v:(v?'__other__':'');if(input)input.value=listed?'':v;
+ window.toggleInstituteOther(selectId,wrapId,inputId);
 };
 window.openProfileEdit=(open=true)=>{
  const editCard=$('profileEditCard'),detCard=$('profileDetailsCard');
@@ -3402,7 +3613,8 @@ window.openProfileEdit=(open=true)=>{
  if(open){
   const prof=getAccountProfile();
   if($('studentName'))$('studentName').value=prof.name||currentUser?.displayName||'';
-  if($('studentInstitute'))$('studentInstitute').value=prof.institute||'';
+  if(typeof window.syncInstituteCombo==='function')syncInstituteCombo('studentInstitute','studentInstituteOther','studentInstituteOtherWrap',prof.institute||'');
+  else if($('studentInstitute'))$('studentInstitute').value=prof.institute||'';
   if($('studentRoll'))$('studentRoll').value=prof.roll||'';
   if($('studentPhone'))$('studentPhone').value=prof.phone||'';
   syncProfileCombo('studentTradeSelect','studentTrade','studentTradeOtherWrap',prof.trade||'');
@@ -3418,27 +3630,29 @@ window.renderProfileDashboard=()=>{
  const name=(prof.name||currentUser?.displayName||'Student Name').trim()||'Student Name';
  const institute=(prof.institute||'').trim();
  const trade=(prof.trade||'').trim();
- const batch=[prof.batch,prof.year].filter(Boolean).join(' · ').trim();
+ const batch=String(prof.batch||'').trim();
+ const year=String(prof.year||'').trim();
  const roll=(prof.roll||'').trim();
  const phone=(prof.phone||'').trim();
  const email=currentUser?.email||$('authEmail')?.value||'Not available';
  const init=(name.charAt(0)||'S').toUpperCase();
- const subMeta=[institute||'ITI MASTER Student',trade,batch,roll?'Roll: '+roll:''].filter(Boolean).join(' · ');
+ const subMeta=[institute||'ITI MASTER Student',trade,batch?'Batch: '+batch:'',year?'Year: '+year:'',roll?'Roll: '+roll:''].filter(Boolean).join(' · ');
  if($('profileAvatar'))$('profileAvatar').textContent=init;
  if($('profileDisplayName'))$('profileDisplayName').textContent=name;
  if($('profileDisplayEmail'))$('profileDisplayEmail').textContent=email;
  if($('profileDisplayInstitute'))$('profileDisplayInstitute').textContent=subMeta;
- if($('profileHeroMeta'))$('profileHeroMeta').textContent=trade&&batch?(trade+' · '+batch):(trade||batch||'ITI Student Account');
+ if($('profileHeroMeta'))$('profileHeroMeta').textContent=[trade,batch?'Batch: '+batch:'',year?'Year: '+year:''].filter(Boolean).join(' · ')||'ITI Student Account';
  if($('profValName'))$('profValName').textContent=name||'—';
  if($('profValPhone'))$('profValPhone').textContent=phone||'Not set';
  if($('profValRoll'))$('profValRoll').textContent=roll||'Not set';
  if($('profValTrade'))$('profValTrade').textContent=trade||'Not set';
  if($('profValBatch'))$('profValBatch').textContent=batch||'Not set';
+ if($('profValYear'))$('profValYear').textContent=year||'Not set';
  if($('profValInstitute'))$('profValInstitute').textContent=institute||'Not set';
  if($('profValEmail'))$('profValEmail').textContent=email;
  if($('profileEmailField'))$('profileEmailField').value=email;
  if($('studentName'))$('studentName').value=prof.name||currentUser?.displayName||'';
- if($('studentInstitute'))$('studentInstitute').value=institute;
+ if(typeof window.syncInstituteCombo==='function')syncInstituteCombo('studentInstitute','studentInstituteOther','studentInstituteOtherWrap',institute);
  if($('studentRoll'))$('studentRoll').value=roll;
  if($('studentPhone'))$('studentPhone').value=phone;
  syncProfileCombo('studentTradeSelect','studentTrade','studentTradeOtherWrap',trade);
@@ -3499,7 +3713,7 @@ window.openSupportModal=()=>{
  if(meta){
   const nm=prof.name||currentUser?.displayName||'Guest Student';
   const em=currentUser?.email||'No Email';
-  const tb=[prof.trade,prof.batch].filter(Boolean).join(' / ')||'No Trade/Batch';
+  const tb=[prof.trade,prof.batch?`Batch: ${prof.batch}`:'',prof.year?`Year: ${prof.year}`:''].filter(Boolean).join(' / ')||'No Trade/Batch';
   meta.textContent=`Sender: ${nm} · ${em} · ${tb}`;
  }
  m.style.display='flex';
@@ -3517,7 +3731,7 @@ window.submitSupportTicket=async()=>{
  const prof=getAccountProfile();
  const name=(prof.name||currentUser?.displayName||'Student').trim();
  const email=(currentUser?.email||'Not logged in').trim();
- const tradeBatch=[prof.trade,prof.batch].filter(Boolean).join(' / ')||'Not set';
+ const tradeBatch=[prof.trade,prof.batch?`Batch: ${prof.batch}`:'',prof.year?`Year: ${prof.year}`:''].filter(Boolean).join(' / ')||'Not set';
  const adminEmails=Array.from(ADMIN_EMAILS);
  const bodyTxt=`Category: ${type}\nStudent: ${name}\nEmail: ${email}\nMobile: ${phone||prof.phone||'Not provided'}\nTrade / Batch: ${tradeBatch}\nInstitute: ${prof.institute||'Not set'}\nRoll No: ${prof.roll||'Not set'}\nScreen: ${currentScreen||'unknown'}\n\nMessage:\n${message}`;
  const mailHref=`mailto:${encodeURIComponent(adminEmails.join(','))}?subject=${encodeURIComponent(`[ITI MASTER ${type}] ${subject}`)}&body=${encodeURIComponent(bodyTxt)}`;
@@ -3527,7 +3741,7 @@ window.submitSupportTicket=async()=>{
  if(currentUser&&db&&cloudFns){
   try{
    await cloudFns.addDoc(cloudFns.collection(db,'supportTickets'),{
-    uid:currentUser.uid,name,email,phone:phone||prof.phone||'',trade:prof.trade||'',batch:prof.batch||'',institute:prof.institute||'',roll:prof.roll||'',
+    uid:currentUser.uid,name,email,phone:phone||prof.phone||'',trade:prof.trade||'',batch:prof.batch||'',year:prof.year||'',institute:prof.institute||'',roll:prof.roll||'', 
     type,subject,message,screen:currentScreen||'',status:'open',createdAtMs:Date.now(),createdAt:cloudFns.serverTimestamp()
    });
    savedCloud=true;
@@ -3584,7 +3798,7 @@ window.loadAdminSupportTickets=async()=>{
     </div>
     <p class="muted small" style="margin:4px 0">📌 ${esc(t.type||'Issue')} · ${esc(dt)}</p>
     <p class="small" style="margin:6px 0">${esc(t.message||'')}</p>
-    <p class="muted small" style="margin:4px 0">👤 ${esc(t.name||'Student')} · 📞 ${esc(t.phone||'N/A')} · ✉️ ${esc(t.email||'N/A')}<br>🎓 ${esc([t.trade,t.batch,t.roll?'Roll: '+t.roll:'',t.institute].filter(Boolean).join(' · ')||'Details N/A')}</p>
+    <p class="muted small" style="margin:4px 0">👤 ${esc(t.name||'Student')} · 📞 ${esc(t.phone||'N/A')} · ✉️ ${esc(t.email||'N/A')}<br>🎓 ${esc([t.trade,t.batch?'Batch: '+t.batch:'',t.year?'Year: '+t.year:'',t.roll?'Roll: '+t.roll:'',t.institute].filter(Boolean).join(' · ')||'Details N/A')}</p>
     <div class="q-actions">
      <button type="button" class="${done?'secondary':'success'}" onclick="resolveSupportTicket('${esc(t.id)}','${done?'open':'resolved'}')">${done?'↺ Reopen':'✓ Mark Resolved'}</button>
      ${t.email?`<a class="btn secondary" href="${replyHref}" style="text-decoration:none;display:inline-flex;align-items:center">✉️ Reply Email</a>`:''}
@@ -3606,17 +3820,18 @@ window.saveStudentProfile=async()=>{
  const msg=$('profileMsg'),savedMsg=$('profileSavedMsg');
  const name=($('studentName')?.value||'').trim().slice(0,60);
  const rawTrade=($('studentTradeSelect')?.value||'').trim();
- const trade=(rawTrade==='__other__'?($('studentTrade')?.value||'').trim():(rawTrade||($('studentTrade')?.value||'').trim())).slice(0,40);
+ const trade=rawTrade.slice(0,40);
  const batch=($('studentBatchSelect')?.value||'').trim().slice(0,30);
  const year=($('studentYearSelect')?.value||'').trim();
- const institute=($('studentInstitute')?.value||'').trim().slice(0,80);
+ const instituteChoice=($('studentInstitute')?.value||'').trim();
+ const institute=(instituteChoice==='__other__'?($('studentInstituteOther')?.value||'').trim():instituteChoice).slice(0,80);
  const roll=($('studentRoll')?.value||'').trim().slice(0,30);
  const phone=normalizePhone10($('studentPhone')?.value||'');
  if(!name){if(msg)msg.textContent='अपना पूरा नाम लिखें।';$('studentName')?.focus();return;}
- if(!trade){if(msg)msg.textContent='अपना Trade / Course चुनें या लिखें।';$('studentTradeSelect')?.focus();return;}
- if(!batch){if(msg)msg.textContent='Batch चुनें।';$('studentBatchSelect')?.focus();return;}
- if(!year){if(msg)msg.textContent='Year चुनें।';$('studentYearSelect')?.focus();return;}
- if(!institute){if(msg)msg.textContent='अपना ITI / Institute Name लिखें।';$('studentInstitute')?.focus();return;}
+ if(!tradeByName(trade)){if(msg)msg.textContent='अपनी Trade / Course सूची में से एक विकल्प चुनें।';$('studentTradeSelect')?.focus();return;}
+ if(!PROFILE_BATCH_OPTIONS.includes(batch)){if(msg)msg.textContent='Batch सूची में से चुनें।';$('studentBatchSelect')?.focus();return;}
+ if(!PROFILE_YEAR_OPTIONS.includes(year)){if(msg)msg.textContent='Year सूची में से चुनें।';$('studentYearSelect')?.focus();return;}
+ if(!institute){if(msg)msg.textContent=instituteChoice==='__other__'?'अपना ITI / Institute Name लिखें।':'सूची में से अपना ITI / Institute Name चुनें।';$(instituteChoice==='__other__'?'studentInstituteOther':'studentInstitute')?.focus();return;}
  if(!roll){if(msg)msg.textContent='अपना Roll / Reg. No. लिखें।';$('studentRoll')?.focus();return;}
  if(!/^\d{10}$/.test(phone)){if(msg)msg.textContent='सही 10 अंकों का Mobile Number लिखें।';$('studentPhone')?.focus();return;}
  setAccountProfile({name,institute,trade,batch,year,roll,phone});
@@ -3742,6 +3957,7 @@ body.dark-theme .topic-start-bar{background:rgba(17,29,46,.98);border-color:#354
 
 <style id="step5-global-bottom-navigation">
 /* Step 5: one persistent bottom navigation bar across the app */
+#home,#history{touch-action:pan-y}
 .bottom-nav{
   position:fixed!important;z-index:999!important;bottom:0!important;left:50%!important;
   transform:translateX(-50%)!important;width:min(100%,520px)!important;
@@ -4195,6 +4411,9 @@ h3{font-size:calc(16.5px * var(--fs-scale,1))}
  border:1px solid var(--border)!important;
  box-shadow:0 20px 48px #0f1f4d36!important;
 }
+
+.menu-avatar-badge{position:relative}
+.menu-avatar-badge.online:after{content:"";position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:50%;background:#22c55e;border:2px solid var(--surface,#fff);box-shadow:0 0 0 2px #22c55e30}
 .more-menu button.menu-user-card{
  display:flex!important;align-items:center!important;gap:11px!important;width:100%!important;
  padding:11px 12px!important;margin:0 0 8px!important;min-height:0!important;
@@ -4428,5 +4647,94 @@ body.dark-theme .sup-faq ul{color:#e2e8f0!important}
 body.dark-theme .sup-status.ok{background:#13382b;color:#86efac;border-color:#23674f}
 body.dark-theme .sup-status.err{background:#3d1b22;color:#fda4af;border-color:#74313c}
 </style>
+<style id="polished-trade-signup-and-pickers">
+/* Signup hierarchy: make the Trade prominent and keep Batch / Year paired. */
+#authGate .signup-course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;margin:6px 0 2px}
+#authGate .signup-course-grid .trade-field{grid-column:1/-1}
+#authGate .signup-info-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(110px,.85fr);gap:2px 12px;margin:2px 0 0}
+#authGate .signup-field{min-width:0}
+#authGate .signup-field.full{grid-column:1/-1}
+#authGate .signup-field label{display:block;margin:4px 0 4px;color:#435273;font-size:12px;font-weight:800;letter-spacing:.15px}
+#authGate .signup-field select,#authGate .signup-field input{display:block;width:100%;min-width:0;min-height:47px;margin:0 0 10px;padding:10px 12px;border-radius:12px}
+#authGate .signup-course-grid select,#authGate .signup-info-grid select,#profileEditCard select{cursor:pointer;-webkit-appearance:auto;appearance:auto}
+@media(max-width:390px){#authGate .signup-info-grid{grid-template-columns:1fr}#authGate .signup-info-grid .signup-field.full{grid-column:1}}
+body.dark-theme #authGate .signup-field label{color:#cbd7ee}
+body.dark-theme #authGate .signup-field select,body.dark-theme #authGate .signup-field input{background:#111d2e!important;color:#edf2ff!important;border-color:#42516a!important}
+
+/* Trade-first home and subject picker cards. */
+.trade-heading-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:18px 2px 10px}
+.trade-heading-row .section-heading{margin:0 0 3px}
+.trade-heading-help{margin:0;color:#68758d;font-size:12px;line-height:1.45}
+.trade-heading-badge{flex:0 0 auto;padding:6px 10px;border-radius:999px;background:#eaf0ff;color:#3152bd;border:1px solid #dbe4ff;font-size:10px;font-weight:850;letter-spacing:.45px;white-space:nowrap}
+.trade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.trade-card{display:flex;align-items:center;gap:10px;width:100%;min-width:0;min-height:78px;padding:12px!important;text-align:left!important;border:1px solid #e0e7f5!important;border-radius:17px!important;background:linear-gradient(145deg,#fff,#f6f8ff)!important;color:#1b2c56!important;box-shadow:0 5px 15px #1d34720d!important}
+.trade-card:active{transform:scale(.99)!important}
+.trade-card-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:13px;background:#eaf0ff;font-size:20px}
+.trade-card-copy{display:grid;gap:3px;min-width:0;flex:1}
+.trade-card-copy b{font-size:13px;line-height:1.25;font-weight:850;overflow-wrap:anywhere}
+.trade-card-copy small{font-size:10px;line-height:1.3;color:#78849b;font-weight:700}
+.trade-card-copy small i{font-style:normal;color:#b0b9ca;margin:0 2px}
+.trade-card-arrow,.catalog-subject-arrow{flex:0 0 auto;color:#6076bd;font-size:23px;line-height:1;font-weight:500}
+.picker-back-btn{margin:0 0 10px}
+#subjectPickerCard>.trade-grid{margin-top:12px}
+#subjectPickerCard>.subject-grid.catalog-subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+#subjectPickerCard .catalog-subject-card{display:flex!important;flex-direction:row!important;align-items:center!important;gap:11px;min-height:96px!important;padding:13px!important;text-align:left!important;border-radius:17px!important;background:linear-gradient(145deg,#fff,#f7f9ff)!important}
+#subjectPickerCard .catalog-subject-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;margin:0!important;border-radius:13px;font-size:20px}
+.catalog-subject-copy{display:grid;gap:3px;min-width:0;flex:1}
+.catalog-subject-copy b{font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.catalog-subject-copy small{font-size:10px;line-height:1.3;color:#77839a;font-weight:650}
+.catalog-subject-copy .catalog-subject-count{color:#3157b9;font-weight:800}
+.catalog-subject-arrow{font-size:21px}
+.picker-quick-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.picker-quick-row button{flex:1 1 180px}
+@media(max-width:440px){
+ .trade-heading-row{align-items:center}
+ .trade-grid{gap:8px}
+ .trade-card{gap:8px;min-height:74px;padding:10px!important;border-radius:15px!important}
+ .trade-card-icon{flex-basis:33px;width:33px;height:33px;font-size:18px;border-radius:11px}
+ .trade-card-copy b{font-size:12px}
+ .trade-card-copy small{font-size:9px}
+ #subjectPickerCard>.subject-grid.catalog-subject-grid{grid-template-columns:1fr}
+ #subjectPickerCard .catalog-subject-card{min-height:78px!important}
+}
+body.dark-theme .trade-heading-help{color:#aab6ca}
+body.dark-theme .trade-heading-badge{background:#233654;color:#b9ceff;border-color:#38527d}
+body.dark-theme .trade-card,body.dark-theme #subjectPickerCard .catalog-subject-card{background:linear-gradient(145deg,#18263b,#1d2e49)!important;color:#edf3ff!important;border-color:#344663!important}
+body.dark-theme .trade-card-icon,body.dark-theme #subjectPickerCard .catalog-subject-icon{background:#273b5a;color:#c7d6ff}
+body.dark-theme .trade-card-copy small,body.dark-theme .catalog-subject-copy small{color:#a6b3c8}
+body.dark-theme .catalog-subject-copy .catalog-subject-count{color:#9fc6ff}
+
+/* Compact multi-select accordions for Live Test Trade / Batch / Year targeting. */
+.live-target-pickers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 12px}
+.multi-choice-field{position:relative;min-width:0}
+.multi-choice-field>label{display:block;margin:4px 0 5px;font-size:11.5px;font-weight:800;color:#435273}
+.optional-label{margin-left:4px;color:#98a3b7;font-size:9px;font-weight:700}
+.multi-choice-picker{position:relative;width:100%;border:1px solid #d6deeb;border-radius:12px;background:#fff}
+.multi-choice-picker>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:9px 11px;list-style:none;cursor:pointer;color:#24365e;font-size:12px;font-weight:750}
+.multi-choice-picker>summary::-webkit-details-marker{display:none}
+.multi-choice-summary{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.multi-choice-chevron{flex:0 0 auto;color:#526bb5;font-style:normal;font-size:17px;line-height:1}
+.multi-choice-picker[open]{z-index:100;box-shadow:0 0 0 3px #3157d51a}
+.multi-choice-options{position:absolute;top:calc(100% + 5px);left:0;z-index:110;width:max(100%,210px);max-height:250px;overflow:auto;padding:7px;background:var(--surface,#fff);border:1px solid var(--border,#dbe2ee);border-radius:13px;box-shadow:0 12px 28px #0f1f4d24}
+.multi-choice-option{display:flex;align-items:center;gap:9px;padding:8px 7px;margin:0;border-radius:8px;color:var(--ink,#24365e);font-size:12px;font-weight:700;cursor:pointer}
+.multi-choice-option:hover{background:#f2f5ff}
+.multi-choice-option input[type="checkbox"]{appearance:auto!important;width:17px!important;height:17px!important;min-width:17px!important;min-height:17px!important;flex:0 0 17px;margin:0!important;padding:0!important;accent-color:#3157d5}
+.multi-choice-clear{width:100%;min-height:34px;margin:5px 0 0;padding:6px 8px!important;border-radius:8px!important;background:#f1f4fb!important;color:#455571!important;font-size:11px!important;box-shadow:none!important}
+body.dark-theme .multi-choice-field>label{color:#cbd7ee}
+body.dark-theme .multi-choice-picker{background:#111d2e;border-color:#42516a}
+body.dark-theme .multi-choice-picker>summary{color:#edf2ff}
+body.dark-theme .multi-choice-options{background:#162235;border-color:#344663}
+body.dark-theme .multi-choice-option{color:#edf2ff}
+body.dark-theme .multi-choice-option:hover{background:#20334f}
+body.dark-theme .multi-choice-clear{background:#223149!important;color:#dbe6ff!important}
+@media(max-width:540px){.live-target-pickers{grid-template-columns:1fr;gap:5px}.multi-choice-options{width:100%}}
+
+/* A clear, compact active-tab indicator and safe-area aware app navigation. */
+.bottom-nav{backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;border-top:1px solid #dbe3f1!important}
+.bottom-nav button{letter-spacing:.12px}
+.bottom-nav button.active{box-shadow:inset 0 1px 0 #ffffffb8,0 3px 10px #3157d510!important}
+body.dark-theme .bottom-nav button.active{box-shadow:inset 0 1px 0 #ffffff12,0 3px 12px #0003!important}
+</style>
+
 </body>
 </html>
