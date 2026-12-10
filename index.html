@@ -3136,6 +3136,7 @@ window.admTab=(name,silent)=>{
  const ids=["dash","subadmin","groups","live","locks","ques","results","support","settings"];if(!ids.includes(name))name="dash";
  ids.forEach(k=>{const p=$("admPane-"+k),b=$("admTab-"+k);if(p)p.classList.toggle("on",k===name);if(b){b.setAttribute("aria-selected",k===name?"true":"false");b.tabIndex=k===name?0:-1;if(k===name)b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}});
  try{sessionStorage.setItem("adm_tab",name)}catch(e){}
+ if(name==="groups"&&typeof igPopulateAssignmentDropdowns==="function")igPopulateAssignmentDropdowns();
  if(!silent&&db&&cloudFns&&onlineAdmin&&currentUser){if((name==="live"||name==="results")&&(hasAdminPermission("live")||hasAdminPermission("results")))loadAdminLiveTests();if(name==="locks")loadTestLockManager();if(name==="subadmin"&&isMainAdmin())loadSubAdminManagement();if(name==="groups")igInit();if(name==="support"&&isMainAdmin())loadAdminSupportTickets();}
  if(!silent)window.scrollTo({top:0,behavior:"smooth"});
 };
@@ -4018,8 +4019,9 @@ function igPopulateAssignmentDropdowns(){
  fill('igYear','Year चुनें…',PROFILE_YEAR_OPTIONS);
 }
 window.igInit=async()=>{
- if(!currentUser||!db||!cloudFns)return;
+ // Always populate static option lists, even before Firebase session readiness.
  igPopulateAssignmentDropdowns();
+ if(!currentUser||!db||!cloudFns)return;
  const adminCard=$('igAssignCard'),instCard=$('igInstructorCard'),stuPanel=$('igStudentPanel');
  if(adminCard)adminCard.hidden=!isMainAdmin();
  if(instCard)instCard.hidden=!igCanManage();
