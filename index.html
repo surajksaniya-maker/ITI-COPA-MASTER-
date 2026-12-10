@@ -1401,6 +1401,130 @@ function liveOwnerChip(t){if(!isMainAdmin())return "";const info=resolveLiveOwne
 
 let auth=null, db=null, cloudFns=null, currentUser=null, offlineAdmin=false, onlineAdmin=false, adminLoginPending=false, activePasswordResetCode=null, activeEmailActionCode=null, activeEmailActionMode=null;
 let currentAdminRole="student", currentAdminPermissions={}, currentAdminName="";
+const AUTH_GUARD_LS_KEY="iti_master_auth_guard_v1";
+const AUTH_GUARD_DB_NAME="iti_master_guard_db";
+const AUTH_GUARD_STORE="session";
+let explicitAuthInProgress=false;
+let earlyInstallEventSeen=false;
+let earlyAppInstalledSeen=false;
+function isStandaloneApp(){
+ try{
+  return Boolean(
+   (window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||
+   (window.matchMedia&&window.matchMedia("(display-mode: fullscreen)").matches)||
+   window.navigator.standalone===true
+  );
+ }catch(e){return false}
+}
+function readAuthGuardLS(){
+ try{
+  const raw=localStorage.getItem(AUTH_GUARD_LS_KEY);
+  if(!raw)return null;
+  const parsed=JSON.parse(raw);
+  return parsed&&typeof parsed==="object"?parsed:null;
+ }catch(e){return null}
+}
+function openAuthGuardDB(){
+ return new Promise((resolve,reject)=>{
+  try{
+   if(!window.indexedDB){resolve(null);return}
+   const req=window.indexedDB.open(AUTH_GUARD_DB_NAME,1);
+   req.onupgradeneeded=()=>{
+    const d=req.result;
+    if(!d.objectStoreNames.contains(AUTH_GUARD_STORE))d.createObjectStore(AUTH_GUARD_STORE);
+   };
+   req.onsuccess=()=>resolve(req.result);
+   req.onerror=()=>reject(req.error||new Error("guard idb open failed"));
+  }catch(e){reject(e)}
+ });
+}
+async function readAuthGuardIDB(){
+ try{
+  const gdb=await openAuthGuardDB();
+  if(!gdb)return null;
+  return await new Promise(resolve=>{
+   try{
+    const tx=gdb.transaction(AUTH_GUARD_STORE,"readonly");
+    const req=tx.objectStore(AUTH_GUARD_STORE).get("active");
+    req.onsuccess=()=>{gdb.close();resolve(req.result&&typeof req.result==="object"?req.result:null)};
+    req.onerror=()=>{gdb.close();resolve(null)};
+   }catch(e){try{gdb.close()}catch(_){}resolve(null)}
+  });
+ }catch(e){return null}
+}
+async function writeAuthGuardIDB(record){
+ try{
+  const gdb=await openAuthGuardDB();
+  if(!gdb)return false;
+  return await new Promise(resolve=>{
+   try{
+    const tx=gdb.transaction(AUTH_GUARD_STORE,"readwrite");
+    tx.objectStore(AUTH_GUARD_STORE).put(record,"active");
+    tx.oncomplete=()=>{gdb.close();resolve(true)};
+    tx.onerror=()=>{gdb.close();resolve(false)};
+    tx.onabort=()=>{gdb.close();resolve(false)};
+   }catch(e){try{gdb.close()}catch(_){}resolve(false)}
+  });
+ }catch(e){return false}
+}
+async function clearAuthSessionGuard(){
+ try{localStorage.removeItem(AUTH_GUARD_LS_KEY)}catch(e){}
+ try{
+  const gdb=await openAuthGuardDB();
+  if(!gdb)return;
+  await new Promise(resolve=>{
+   try{
+    const tx=gdb.transaction(AUTH_GUARD_STORE,"readwrite");
+    tx.objectStore(AUTH_GUARD_STORE).delete("active");
+    tx.oncomplete=()=>{gdb.close();resolve()};
+    tx.onerror=()=>{gdb.close();resolve()};
+    tx.onabort=()=>{gdb.close();resolve()};
+   }catch(e){try{gdb.close()}catch(_){}resolve()}
+  });
+ }catch(e){}
+}
+async function stampAuthSessionGuard(uid){
+ if(!uid)return;
+ const token=(window.crypto?.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36));
+ const record={uid:String(uid),mode:isStandaloneApp()?"standalone":"browser",token,ts:Date.now(),idbSaved:false};
+ try{localStorage.setItem(AUTH_GUARD_LS_KEY,JSON.stringify(record))}catch(e){}
+ const idbOk=await writeAuthGuardIDB(record);
+ if(idbOk){
+  record.idbSaved=true;
+  try{localStorage.setItem(AUTH_GUARD_LS_KEY,JSON.stringify(record))}catch(e){}
+ }
+}
+async function verifyAuthGuardOnBoot(uid){
+ if(!uid)return false;
+ if(earlyAppInstalledSeen)return false;
+ const ls=readAuthGuardLS();
+ if(!ls||ls.uid!==uid||!ls.token)return false;
+ if(isStandaloneApp()&&ls.mode!=="standalone")return false;
+ if(earlyInstallEventSeen&&ls.mode==="standalone")return false;
+ if(ls.idbSaved){
+  const idb=await readAuthGuardIDB();
+  if(!idb||idb.uid!==uid||idb.token!==ls.token)return false;
+  if(isStandaloneApp()&&idb.mode!=="standalone")return false;
+ }
+ return true;
+}
+window.addEventListener("beforeinstallprompt",async()=>{
+ earlyInstallEventSeen=true;
+ const ls=readAuthGuardLS();
+ if(ls&&ls.mode==="standalone"){
+  await clearAuthSessionGuard();
+  if(auth&&auth.currentUser&&cloudFns?.signOut){
+   try{await cloudFns.signOut(auth)}catch(e){}
+  }
+ }
+});
+window.addEventListener("appinstalled",async()=>{
+ earlyAppInstalledSeen=true;
+ await clearAuthSessionGuard();
+ if(auth&&auth.currentUser&&cloudFns?.signOut){
+  try{await cloudFns.signOut(auth)}catch(e){}
+ }
+});
 function updateStudentMenu(){
  const loggedIn=!!currentUser;
  const accountItem=document.getElementById("accountLoginMenuItem");
@@ -1474,8 +1598,28 @@ try{
  authMod.onAuthStateChanged(auth,async user=>{
   const prevUid=lastAuthUid;
   const nextUid=user?.uid||"";
-  currentUser=user;
   const boot=document.getElementById("authBootScreen");
+  if(user){
+   if(explicitAuthInProgress){
+    await stampAuthSessionGuard(user.uid);
+   }else{
+    const guardOk=await verifyAuthGuardOnBoot(user.uid);
+    if(!guardOk){
+     await clearAuthSessionGuard();
+     try{await authMod.signOut(auth)}catch(e){}
+     currentUser=null;
+     onlineAdmin=false;
+     lastAuthUid="";
+     resetAccountScopedUI();
+     updateStudentMenu();
+     if(typeof updateAdminMenu==="function")updateAdminMenu();
+     if(boot)boot.style.display="none";
+     if(typeof show==="function")show("authGate");
+     return;
+    }
+   }
+  }
+  currentUser=user;
   if(boot)boot.style.display="none";
   if(prevUid!==null&&prevUid!==nextUid){
    resetAccountScopedUI();
@@ -2353,14 +2497,26 @@ window.submitStudentAuth=async()=>{
    if(!roll){msg.textContent='अपना Roll / Registration Number लिखें।';$('signupRoll')?.focus();return;}
    if(!/^\d{10}$/.test(phone)){msg.textContent='सही 10 अंकों का Mobile Number लिखें।';$('signupPhone')?.focus();return;}
    if(password!==$('authConfirm').value){msg.textContent='दोनों Password एक जैसे नहीं हैं।';$('authConfirm')?.focus();return;}
+   explicitAuthInProgress=true;
+   earlyAppInstalledSeen=false;
+   earlyInstallEventSeen=false;
    const cred=await cloudFns.createUserWithEmailAndPassword(auth,email,password);
+   await stampAuthSessionGuard(cred.user.uid);
    await cloudFns.updateProfile(cred.user,{displayName:name});
    setAccountProfile({name,institute,trade,batch,roll,phone},cred.user.uid);
    await cloudFns.setDoc(cloudFns.doc(db,'users',cred.user.uid),{name,email,phone,institute,trade,batch,roll,createdAt:cloudFns.serverTimestamp(),updatedAt:cloudFns.serverTimestamp()},{merge:true}).catch(e=>console.warn('Cloud profile init failed',e));
    renderHomePersonalization();
    msg.textContent='Account बन गया।';
-  }else{await cloudFns.signInWithEmailAndPassword(auth,email,password);msg.textContent='Login सफल।';}
+  }else{
+   explicitAuthInProgress=true;
+   earlyAppInstalledSeen=false;
+   earlyInstallEventSeen=false;
+   const cred=await cloudFns.signInWithEmailAndPassword(auth,email,password);
+   await stampAuthSessionGuard(cred.user.uid);
+   msg.textContent='Login सफल।';
+  }
  }catch(e){console.error(e);const map={"auth/email-already-in-use":"यह Email पहले से Registered है।","auth/invalid-email":"Email सही नहीं है।","auth/weak-password":"Password मजबूत रखें (कम-से-कम 6 अक्षर)।","auth/invalid-credential":"Email या Password गलत है।","auth/network-request-failed":"Internet connection जाँचें।"};msg.textContent=map[e.code]||('Login/Signup नहीं हो पाया: '+e.message);}
+ finally{explicitAuthInProgress=false;}
 };
 window.resetStudentPassword=async()=>{const email=$('authEmail').value.trim().toLowerCase(),msg=$('authMessage');if(!email){msg.textContent='पहले Registered Email लिखें।';$('authEmail').focus();return;}if(!auth||!cloudFns){msg.textContent='Firebase कनेक्ट नहीं है। Internet और Firebase configuration जाँचें।';return;}try{const appReturnUrl=window.location.origin+window.location.pathname;const actionCodeSettings={url:appReturnUrl,handleCodeInApp:false};await cloudFns.sendPasswordResetEmail(auth,email,actionCodeSettings);msg.textContent='Password reset link भेज दिया गया है। Email खोलें; लिंक से ITI MASTER के Reset Password पेज पर नया Password सेट करें। Inbox और Spam/Junk folder भी जाँचें।';}catch(e){console.error('Password reset email failed',e);const map={'auth/invalid-email':'Email address सही नहीं है।','auth/user-not-found':'इस Email से कोई अकाउंट नहीं मिला।','auth/too-many-requests':'बहुत अधिक प्रयास हुए हैं। कुछ देर बाद दोबारा कोशिश करें।','auth/network-request-failed':'Internet connection जाँचें।','auth/unauthorized-continue-uri':'Firebase Authentication → Settings → Authorized domains में surajksaniya-maker.github.io जोड़ें।'};msg.textContent=map[e.code]||('Reset Email नहीं भेजा गया: '+(e.message||'Unknown error'));}};
 window.submitCustomPasswordReset=async()=>{
@@ -2404,7 +2560,7 @@ window.completeCustomEmailAction=async()=>{
   button.disabled=false;button.textContent="फिर कोशिश करें";
  }
 };
-window.studentSignOut=async()=>{if(auth&&currentUser){await cloudFns.signOut(auth);}else{currentUser=null;resetAccountScopedUI();updateStudentMenu();show("authGate");}};
+window.studentSignOut=async()=>{await clearAuthSessionGuard();if(auth&&currentUser){await cloudFns.signOut(auth);}else{currentUser=null;resetAccountScopedUI();updateStudentMenu();show("authGate");}};
 async function loadStudentCloudProfile(){if(!currentUser||!db)return;const uid=currentUser.uid;try{const snap=await cloudFns.getDoc(cloudFns.doc(db,'users',uid));if(snap.exists()){const d=snap.data()||{};if(d.name&&!currentAdminName)currentAdminName=String(d.name).trim();const phone=String(d.phone||d.mobile||'').trim();setAccountProfile({name:d.name||currentUser.displayName||'',institute:d.institute||'',trade:d.trade||'',batch:d.batch||'',roll:d.roll||'',phone},uid);if(d.streakCount!==undefined||d.streakLastDay!==undefined){const curSt=getAccountStreak(uid);if((Number(d.streakCount)||0)>=(curSt.count||0)||d.streakLastDay)setAccountStreak({count:Number(d.streakCount)||0,lastDay:String(d.streakLastDay||'')},uid);}if(d.xp!==undefined){const curXp=getAccountXP(uid);if((Number(d.xp)||0)>=(curXp.xp||0))setAccountXP({xp:Number(d.xp)||0,tests:Number(d.xpTests)||0,best:Number(d.xpBest)||0,maxStreak:Number(d.xpMaxStreak)||0,last:String(d.xpLast||'')},uid);}if($('studentName'))$('studentName').value=d.name||currentUser.displayName||'';if($('studentInstitute'))$('studentInstitute').value=d.institute||'';if($('studentRoll'))$('studentRoll').value=d.roll||'';if($('studentPhone'))$('studentPhone').value=phone;if(window.syncProfileCombo){syncProfileCombo('studentTradeSelect','studentTrade','studentTradeOtherWrap',d.trade||'');syncProfileCombo('studentBatchSelect','studentBatch','studentBatchOtherWrap',d.batch||'');}else{if($('studentTrade'))$('studentTrade').value=d.trade||'';if($('studentBatch'))$('studentBatch').value=d.batch||'';}}else{setAccountProfile({name:currentUser.displayName||'',institute:'',trade:'',batch:'',roll:'',phone:''},uid);if($('studentName'))$('studentName').value=currentUser.displayName||'';if($('studentPhone'))$('studentPhone').value='';if(window.syncProfileCombo){syncProfileCombo('studentTradeSelect','studentTrade','studentTradeOtherWrap','');syncProfileCombo('studentBatchSelect','studentBatch','studentBatchOtherWrap','');}}renderHomePersonalization();}catch(e){console.warn('Profile read failed',e);}}
 function openOfflineAdmin(){const msg=$("loginMsg");if(msg)msg.textContent="Offline Admin Login बंद है। सुरक्षा के लिए Admin को Firebase Email और Password से Login करना होगा।";return false;}
 function adminLoginErrorMessage(e){
@@ -2698,21 +2854,22 @@ window.adminSignIn=async()=>{
  if(!email){msg.textContent="Admin Email भरें।";return;}
  if(!password){msg.textContent="Firebase Password भरें।";return;}
  if(!auth||!cloudFns||!online()){msg.textContent="Admin Login के लिए Internet और Firebase connection जरूरी है।";return;}
- adminLoginPending=true;msg.textContent="Firebase Login हो रहा है…";
+ adminLoginPending=true;explicitAuthInProgress=true;earlyAppInstalledSeen=false;earlyInstallEventSeen=false;msg.textContent="Firebase Login हो रहा है…";
  try{
   const cred=await cloudFns.signInWithEmailAndPassword(auth,email,password);
   currentUser=cred.user;
   onlineAdmin=await resolveAdminAccess(cred.user);
-  if(!onlineAdmin){await cloudFns.signOut(auth);currentUser=null;currentAdminRole="student";currentAdminPermissions={};msg.textContent="इस Email को Admin या Sub Admin की अनुमति नहीं है। Main Admin से संपर्क करें।";return;}
+  if(!onlineAdmin){await clearAuthSessionGuard();await cloudFns.signOut(auth);currentUser=null;currentAdminRole="student";currentAdminPermissions={};msg.textContent="इस Email को Admin या Sub Admin की अनुमति नहीं है। Main Admin से संपर्क करें।";return;}
+  await stampAuthSessionGuard(cred.user.uid);
   offlineAdmin=false;updateAdminMenu();$("adminWho").textContent=(cred.user.email||"Admin")+(currentAdminRole==="sub_admin"?" · Sub Admin":" · Main Admin");
   show("admin");applyAdminPermissions();renderAdminQuestions();refreshLiveTopicOptions();await pullCloud();
   const jobs=[];if(hasAdminPermission("live")||hasAdminPermission("results"))jobs.push(loadAdminLiveTests());if(hasAdminPermission("locks"))jobs.push(loadTestLockManager());await Promise.all(jobs);
   if(isMainAdmin())loadSubAdminManagement();
   msg.textContent=(currentAdminRole==="sub_admin"?"Sub Admin":"Main Admin")+" Login सफल। Dashboard खुल गया है।";
  }catch(e){onlineAdmin=false;currentAdminRole="student";currentAdminPermissions={};msg.textContent=adminLoginErrorMessage(e);}
- finally{adminLoginPending=false;}
+ finally{adminLoginPending=false;explicitAuthInProgress=false;}
 };
-window.adminSignOut=async()=>{offlineAdmin=false;onlineAdmin=false;currentAdminRole="student";currentAdminPermissions={};updateAdminMenu();if(auth&&currentUser&&cloudFns){try{await cloudFns.signOut(auth)}catch(e){console.warn(e)}}show("home");};
+window.adminSignOut=async()=>{offlineAdmin=false;onlineAdmin=false;currentAdminRole="student";currentAdminPermissions={};updateAdminMenu();await clearAuthSessionGuard();if(auth&&currentUser&&cloudFns){try{await cloudFns.signOut(auth)}catch(e){console.warn(e)}}show("home");};
 function requireAdmin(permission){
  if(!(currentUser&&onlineAdmin)){alert("Admin Login जरूरी है।");return false;}
  const needed=permission||activeAdminPermission();
