@@ -1,205 +1,48 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function mainAdmin() { return signed() && request.auth.token.email in ["surajksaniya@gmail.com", "pmaheshwari148@gmail.com"]; }
+    function activeSub() { return signed() && exists(/databases/$(database)/documents/admin_roles/$(request.auth.uid)) && get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.role == "sub_admin" && get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.status == "active"; }
+    function myRole() { return get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data; }
+    function hasScope(scopeId) { return activeSub() && myRole().permissions.groups == true && scopeId in myRole().assignedScopeIds; }
+    function approved() { return signed() && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.approvalStatus == "approved"; }
+    function myProfile() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
 
-    function signedIn() {
-      return request.auth != null;
-    }
-
-    function mainAdminEmails() {
-      return [
-        'surajksaniya@gmail.com',
-        'pmaheshwari148@gmail.com'
-      ];
-    }
-
-    function isMainAdmin() {
-      return signedIn()
-        && request.auth.token.email_verified == true
-        && request.auth.token.email in mainAdminEmails();
-    }
-
-    function rolePath() {
-      return /databases/$(database)/documents/admin_roles/$(request.auth.uid);
-    }
-
-    function roleData() {
-      return get(rolePath()).data;
-    }
-
-    // NEW: Sub Admin access auto-expiry (expiresAt = milliseconds, or null/missing = no expiry)
-    function roleNotExpired() {
-      let exp = roleData().get('expiresAt', null);
-      return exp == null || request.time.toMillis() < exp;
-    }
-
-    function isActiveSubAdmin() {
-      return signedIn()
-        && request.auth.token.email_verified == true
-        && exists(rolePath())
-        && roleData().role == 'sub_admin'
-        && roleData().status == 'active'
-        && roleData().email == request.auth.token.email
-        && roleNotExpired();
-    }
-
-    function hasPermission(permission) {
-      return isMainAdmin()
-        || (isActiveSubAdmin()
-          && roleData().permissions.get(permission, false) == true);
-    }
-
-    // NEW: shape check for documents written to admin_roles
-    function validRoleDoc() {
-      let d = request.resource.data;
-      return d.keys().hasOnly([
-          'role', 'email', 'status', 'permissions', 'displayName',
-          'expiresAt', 'createdAt', 'createdBy', 'updatedAt', 'updatedBy'
-        ])
-        && d.keys().hasAll(['role', 'email', 'status', 'permissions'])
-        && d.role == 'sub_admin'
-        && d.status in ['active', 'suspended']
-        && d.email is string
-        && !(d.email in mainAdminEmails())
-        && d.permissions is map
-        && d.permissions.keys().hasOnly(['dash', 'live', 'locks', 'ques', 'results', 'settings'])
-        && (!('displayName' in d) || (d.displayName is string && d.displayName.size() <= 60))
-        && (!('expiresAt' in d) || d.expiresAt == null || d.expiresAt is number);
-    }
-
-    function canManageLiveTests() {
-      return hasPermission('live');
-    }
-
-    // Student profiles
     match /users/{uid} {
-      allow read: if signedIn() && (request.auth.uid == uid || isMainAdmin());
-
-      allow create: if signedIn()
-        && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly([
-          'name', 'email', 'phone', 'institute', 'trade', 'batch', 'year',
-          'roll', 'createdAt', 'updatedAt'
-        ])
-        && request.resource.data.email == request.auth.token.email;
-
-      allow update: if signedIn()
-        && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly([
-          'name', 'email', 'phone', 'institute', 'trade', 'batch', 'year',
-          'roll', 'createdAt', 'updatedAt'
-        ])
-        && request.resource.data.email == request.auth.token.email
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'name', 'email', 'phone', 'institute', 'trade', 'batch', 'year',
-          'roll', 'updatedAt'
-        ]);
-
-      allow delete: if isMainAdmin();
-
-      match /testHistory/{historyId} {
-        allow read: if signedIn()
-          && (request.auth.uid == uid || isMainAdmin() || hasPermission('results'));
-
-        allow create: if signedIn()
-          && request.auth.uid == uid
-          && request.resource.data.keys().hasOnly([
-            'correct', 'wrong', 'unanswered', 'score', 'total', 'maxScore',
-            'pct', 'accuracy', 'subject', 'topic', 'weakTopic', 'date',
-            'reviewItems', 'createdAt'
-          ]);
-
-        allow update, delete: if isMainAdmin();
-      }
+      allow read: if signed() && (request.auth.uid == uid || mainAdmin() || (activeSub() && resource.data.scopeId in myRole().assignedScopeIds));
+      allow create: if signed() && request.auth.uid == uid && request.resource.data.approvalStatus == "pending" && request.resource.data.groupScopeId == "";
+      allow update: if mainAdmin() || (signed() && request.auth.uid == uid && !resource.data.keys().hasAny(["approvalStatus"]) && request.resource.data.approvalStatus == "pending" && request.resource.data.groupScopeId == "") || (signed() && request.auth.uid == uid && !request.resource.data.diff(resource.data).affectedKeys().hasAny(["approvalStatus", "groupScopeId", "approvedBy", "approvedAt", "scopeId", "institute", "trade", "batch", "year"])) || (hasScope(resource.data.scopeId) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["approvalStatus", "groupScopeId", "approvedBy", "approvedAt", "updatedAt"]) && request.resource.data.approvalStatus in ["approved", "rejected"] && (request.resource.data.approvalStatus != "approved" || request.resource.data.groupScopeId == resource.data.scopeId));
+      allow delete: if mainAdmin();
+      match /testHistory/{id} { allow read, write: if signed() && request.auth.uid == uid; }
     }
-
-    // Main question bank
-    match /questions/{questionId} {
-      allow read: if signedIn();
-      allow create, update, delete: if hasPermission('ques') || hasPermission('settings');
+    match /student_requests/{uid} {
+      allow create: if signed() && request.auth.uid == uid && request.resource.data.status == "pending";
+      allow read: if mainAdmin() || (signed() && request.auth.uid == uid) || hasScope(resource.data.scopeId);
+      allow update: if mainAdmin() || (hasScope(resource.data.scopeId) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "approvedBy", "approvedAt", "rejectedBy", "rejectedAt", "updatedAt"]) && request.resource.data.status in ["approved", "rejected"] && request.resource.data.approvedBy == request.auth.uid);
+      allow delete: if mainAdmin();
     }
-
-    // Live tests
+    match /group_members/{id} {
+      allow read: if mainAdmin() || (approved() && resource.data.uid == request.auth.uid) || hasScope(resource.data.scopeId);
+      allow create, update: if mainAdmin() || (hasScope(request.resource.data.scopeId) && request.resource.data.uid is string);
+      allow delete: if mainAdmin() || hasScope(resource.data.scopeId);
+    }
+    match /announcements/{id} {
+      allow read: if mainAdmin() || (approved() && resource.data.scopeId == myProfile().groupScopeId) || hasScope(resource.data.scopeId);
+      allow create: if mainAdmin() || (hasScope(request.resource.data.scopeId) && request.resource.data.createdBy == request.auth.uid);
+      allow update, delete: if mainAdmin();
+    }
+    match /admin_roles/{uid} { allow read: if signed() && (request.auth.uid == uid || mainAdmin()); allow write: if mainAdmin(); }
+    match /admin_activity/{id} { allow read, write: if mainAdmin(); }
+    match /supportTickets/{id} { allow create: if signed() && request.resource.data.uid == request.auth.uid; allow read: if signed() && (resource.data.uid == request.auth.uid || mainAdmin()); allow update, delete: if mainAdmin(); }
+    match /questions/{id} { allow read: if signed(); allow write: if mainAdmin() || (activeSub() && myRole().permissions.ques == true); }
+    match /topicLocks/{id} { allow read: if signed(); allow write: if mainAdmin() || (activeSub() && myRole().permissions.locks == true); }
     match /liveTests/{testId} {
-      allow read: if isMainAdmin()
-        || hasPermission('live')
-        || hasPermission('results')
-        || hasPermission('locks')
-        || (signedIn() && resource.data.published == true);
-
-      allow create, delete: if canManageLiveTests();
-      allow update: if canManageLiveTests()
-        || (hasPermission('locks')
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['locked', 'lockUpdatedAt', 'lockUpdatedBy']));
-
-      match /questions/{questionId} {
-        allow read: if isMainAdmin()
-          || hasPermission('live')
-          || (
-            signedIn()
-            && get(/databases/$(database)/documents/liveTests/$(testId)).data.published == true
-            && get(/databases/$(database)/documents/liveTests/$(testId)).data.locked == false
-            && request.time.toMillis() >= get(/databases/$(database)/documents/liveTests/$(testId)).data.startAt
-            && request.time.toMillis() <= get(/databases/$(database)/documents/liveTests/$(testId)).data.endAt
-          );
-
-        allow write: if canManageLiveTests();
-      }
-
-      match /results/{uid} {
-        allow read: if signedIn()
-          && (request.auth.uid == uid || isMainAdmin() || hasPermission('results'));
-
-        allow create: if signedIn()
-          && request.auth.uid == uid
-          && request.resource.data.uid == request.auth.uid
-          && request.resource.data.keys().hasOnly([
-            'uid', 'email', 'name', 'subject', 'topic', 'title', 'score',
-            'maxScore', 'correct', 'wrong', 'unanswered', 'pct', 'accuracy',
-            'date', 'startedAt', 'submittedAt', 'durationSeconds', 'reviewItems'
-          ])
-          && request.resource.data.keys().hasAll([
-            'uid', 'score', 'maxScore', 'correct', 'wrong', 'unanswered',
-            'startedAt', 'submittedAt'
-          ])
-          && !exists(/databases/$(database)/documents/liveTests/$(testId)/results/$(uid))
-          && get(/databases/$(database)/documents/liveTests/$(testId)).data.published == true
-          && get(/databases/$(database)/documents/liveTests/$(testId)).data.locked == false;
-
-        allow update: if isMainAdmin() || (hasPermission('live') && hasPermission('results'));
-        allow delete: if isMainAdmin();
-      }
-    }
-
-    // Topic and test lock management
-    match /topicLocks/{lockId} {
-      allow read: if signedIn();
-      allow create, update, delete: if hasPermission('locks');
-    }
-
-    // Main Admin-controlled Sub Admin roles
-    match /admin_roles/{uid} {
-      allow read: if isMainAdmin() || (signedIn() && request.auth.uid == uid);
-      allow create, update: if isMainAdmin() && validRoleDoc();
-      allow delete: if isMainAdmin();
-    }
-
-    // Audit trail: Main Admin can view; logged-in admins can append their own activity.
-    match /admin_activity/{activityId} {
-      allow read: if isMainAdmin();
-      allow create: if signedIn()
-        && (isMainAdmin() || isActiveSubAdmin())
-        && request.resource.data.keys().hasOnly([
-          'action', 'targetEmail', 'targetUid', 'actorEmail', 'createdAt'
-        ])
-        && request.resource.data.keys().hasAll(['action', 'actorEmail', 'createdAt'])
-        && request.resource.data.actorEmail == request.auth.token.email;
-      allow update, delete: if isMainAdmin();
-    }
-
-    // Deny all other paths
-    match /{document=**} {
-      allow read, write: if false;
+      allow read: if mainAdmin() || (signed() && resource.data.scopeId == myProfile().groupScopeId && approved()) || (activeSub() && resource.data.createdBy == request.auth.uid && hasScope(resource.data.scopeId));
+      allow create: if mainAdmin() || (hasScope(request.resource.data.scopeId) && request.resource.data.createdBy == request.auth.uid);
+      allow update, delete: if mainAdmin() || (hasScope(resource.data.scopeId) && resource.data.createdBy == request.auth.uid);
+      match /questions/{qId} { allow read: if mainAdmin() || (approved() && get(/databases/$(database)/documents/liveTests/$(testId)).data.scopeId == myProfile().groupScopeId && resource.data.serverOnly != true) || (activeSub() && get(/databases/$(database)/documents/liveTests/$(testId)).data.createdBy == request.auth.uid); allow write: if mainAdmin() || (activeSub() && get(/databases/$(database)/documents/liveTests/$(testId)).data.createdBy == request.auth.uid && hasScope(get(/databases/$(database)/documents/liveTests/$(testId)).data.scopeId)); }
+      match /results/{uid} { allow read: if mainAdmin() || (signed() && request.auth.uid == uid) || (activeSub() && get(/databases/$(database)/documents/liveTests/$(testId)).data.createdBy == request.auth.uid); allow create, update: if signed() && request.auth.uid == uid && approved() && get(/databases/$(database)/documents/liveTests/$(testId)).data.scopeId == myProfile().groupScopeId; allow delete: if mainAdmin(); }
     }
   }
 }

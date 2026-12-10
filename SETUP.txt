@@ -1,0 +1,28 @@
+ITI MASTER — Instructor & Trade Group Update
+
+FILES
+- ITI-MASTER-instructor-groups.html: updated app page.
+- firestore.rules: Firestore security rules required for the new workflow.
+
+WHAT WAS ADDED
+1. Student signup creates a pending approval request using Institute + Trade + Batch + Year.
+2. Main Admin can assign one or more matching group scopes to an existing active Sub Admin/Instructor.
+3. Instructor can approve/reject pending requests for assigned groups.
+4. Instructor can manually add a student by registered email or roll number, only when the student's institute/trade/batch/year match the selected group.
+5. Instructor can post group announcements. Students only load announcements and group live tests for their approved group scope.
+6. Instructor live tests are tied to the selected assigned group.
+
+SETUP REQUIRED BEFORE USING
+A. Make a backup of your current index.html and current Firestore Rules.
+B. Replace the deployed site's index.html with ITI-MASTER-instructor-groups.html (rename it to index.html when uploading). Keep your existing Firebase project/config.
+C. In Firebase Console > Firestore Database > Rules, replace the rules with the contents of firestore.rules and Publish. The two Main Admin emails in the rules are preserved from the source app: surajksaniya@gmail.com and pmaheshwari148@gmail.com. Change them only if your actual Main Admin accounts differ.
+D. Existing Sub Admin/Instructor accounts must already exist as active Sub Admins. Main Admin opens Admin Dashboard > Instructor & Groups, enters the instructor email and exact Institute/Trade/Batch/Year, then clicks Assign Group Scope. Multiple scopes can be assigned by repeating this step. Assignment automatically enables Groups, Live Tests, and Results permissions.
+E. Student signup must use exactly the same Institute, Trade, Batch and Year values as the instructor assignment. The request will remain pending if no matching instructor scope exists.
+F. Instructors sign out and sign in again after their permissions are changed.
+
+IMPORTANT
+- The HTML and JavaScript were syntax-checked locally. This update has NOT been deployed to your GitHub site or Firebase project; I cannot access your Firebase Console or GitHub account from this chat.
+- Firestore Rules must be published before live use. Until then, requests/approval may fail or the old permissive rules may leave data exposed.
+- Firestore may ask you to create a composite index for some queries; follow the Firebase error link if shown.
+- The existing app's legacy live tests without a scopeId will not appear in the new group-scoped student Live Tests list. New live tests should be created after the instructor has selected an assigned group.
+- For a high-security production system, student approval and group membership writes should ultimately be moved to callable Cloud Functions; this version enforces role/scope checks in Firestore Rules for the new collections and protected profile fields.
