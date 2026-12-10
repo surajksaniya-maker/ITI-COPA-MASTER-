@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<link rel="manifest" href="./manifest.json?v=4">
+<link rel="manifest" href="./manifest.json?v=5">
 <link rel="icon" type="image/svg+xml" href="./iti-copa-icon.svg">
 <meta name="description" content="ITI MASTER — छह ITI Trades के Theory, Employability Skills, Workshop Calculation & Science और Engineering Drawing MCQ अभ्यास।">
 <meta name="application-name" content="ITI MASTER">
@@ -2130,19 +2130,43 @@ function show(id){if(!$(id))return;if(id!=="authGate"&&!currentUser){id="authGat
 window.togglePasswordVisibility=(id,btn)=>{const el=$(id);if(!el)return;const visible=el.type==='password';el.type=visible?'text':'password';btn.textContent=visible?'Hide':'Show';btn.setAttribute('aria-pressed',String(visible));};
 window.updateAdminMenu=()=>{const active=!!(currentUser&&onlineAdmin&&getAdminSessionUid()===currentUser.uid&&(currentAdminRole==='main_admin'||currentAdminRole==='sub_admin'));$('adminLoginMenuItem')?.classList.toggle('hidden',active);$('adminDashboardMenuItem')?.classList.toggle('hidden',!active);$('adminLogoutMenuItem')?.classList.toggle('hidden',!active);[$('adminLoginMenuItem'),$('adminDashboardMenuItem'),$('adminLogoutMenuItem')].forEach(el=>{if(el)el.setAttribute('aria-hidden',String(el.classList.contains('hidden')))});};window.updateAdminMenu();
 window.show=show;
-(function installHomeResultsSwipe(){
+const BOTTOM_TAB_ORDER=["home","tests","results","notes","profile"];
+function bottomTabIndexForScreen(screen){
+ if(screen==="home")return 0;
+ if(["subjectPicker","topics","testSettings","quiz","liveTests"].includes(screen))return 1;
+ if(["result","history","historyReview"].includes(screen))return 2;
+ if(screen==="notesPanel")return 3;
+ if(screen==="profilePanel")return 4;
+ return -1;
+}
+window.openBottomTabByIndex=(tabIndex,{resetHistory=false}={})=>{
+ const i=Number(tabIndex);if(!Number.isInteger(i)||i<0||i>=BOTTOM_TAB_ORDER.length)return;
+ if(resetHistory)screenHistory=[];
+ if(i===0)show("home");
+ else if(i===1){if(typeof window.openSubjectChooser==="function")window.openSubjectChooser("all");else show("subjectPicker");}
+ else if(i===2){if(typeof window.showHistory==="function")window.showHistory();else show("history");}
+ else if(i===3){if(typeof window.showNotes==="function")window.showNotes();else show("notesPanel");}
+ else if(i===4){if(typeof window.showProfile==="function")window.showProfile(false);else show("profilePanel");}
+ if(resetHistory)screenHistory=[];
+};
+(function installBottomTabSwipe(){
  let start=null;
  const ignored=target=>target?.closest?.('input,select,textarea,[contenteditable="true"],.bottom-nav,.app-header,.more-menu,.no-tab-swipe');
  document.addEventListener("touchstart",e=>{
-  if(e.touches.length!==1||!(["home","history"].includes(currentScreen))||ignored(e.target)){start=null;return;}
-  const t=e.touches[0];start={x:t.clientX,y:t.clientY,screen:currentScreen};
+  if(e.touches.length!==1||ignored(e.target)){start=null;return;}
+  const tab=bottomTabIndexForScreen(currentScreen);
+  if(tab<0){start=null;return;}
+  const t=e.touches[0];start={x:t.clientX,y:t.clientY,screen:currentScreen,tab};
  },{passive:true});
  document.addEventListener("touchend",e=>{
   if(!start||!e.changedTouches.length){start=null;return;}
-  const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y,screen=start.screen;start=null;
+  const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y,screen=start.screen,from=start.tab;start=null;
   if(Math.abs(dx)<72||Math.abs(dx)<Math.abs(dy)*1.25)return;
-  if(screen==="home"&&dx<0){if(typeof window.showHistory==="function")window.showHistory();else show("history");}
-  else if(screen==="history"&&dx>0)show("home");
+  const to=from+(dx<0?1:-1);
+  if(to<0||to>=BOTTOM_TAB_ORDER.length)return;
+  // Never abandon an active quiz silently: swipe navigation uses the same exit confirmation.
+  if(screen==="quiz")window.exitTest(to);
+  else window.openBottomTabByIndex(to);
  },{passive:true});
  document.addEventListener("touchcancel",()=>{start=null;},{passive:true});
 })();
@@ -2521,7 +2545,7 @@ function renderQuestion(){let q=quiz[index];if(!q)return;if($("prevQuestionBtn")
 window.choose=i=>{if(finished)return;answers[index]=i;renderQuestion()};
 window.nextQuestion=()=>{if(index<quiz.length-1){index++;renderQuestion()}else alert("यह अंतिम प्रश्न है। Submit Test दबाएँ।")};
 window.prevQuestion=()=>{if(index>0){index--;renderQuestion()}};
-window.exitTest=()=>{if(finished){globalGoBack();return}if(!confirm("क्या आप टेस्ट से बाहर जाना चाहते हैं? अभी तक के उत्तर और टेस्ट प्रगति सेव नहीं होंगे।"))return;stopLiveProctor();clearInterval(timerId);timerId=null;activeAnswerVault.clear();activeLiveTest=null;answers={};quiz=[];index=0;finished=false;finalResult=null;const origin=testOriginScreen&&$(testOriginScreen)?testOriginScreen:"topics";if(screenHistory[screenHistory.length-1]===origin)screenHistory.pop();paintScreen(origin)};
+window.exitTest=(targetTabIndex=null)=>{if(finished){if(targetTabIndex!==null){window.openBottomTabByIndex(targetTabIndex,{resetHistory:true});return}globalGoBack();return}if(!confirm("क्या आप टेस्ट से बाहर जाना चाहते हैं? अभी तक के उत्तर और टेस्ट प्रगति सेव नहीं होंगे।"))return;stopLiveProctor();clearInterval(timerId);timerId=null;activeAnswerVault.clear();activeLiveTest=null;answers={};quiz=[];index=0;finished=false;finalResult=null;if(targetTabIndex!==null){window.openBottomTabByIndex(targetTabIndex,{resetHistory:true});return}const origin=testOriginScreen&&$(testOriginScreen)?testOriginScreen:"topics";if(screenHistory[screenHistory.length-1]===origin)screenHistory.pop();paintScreen(origin)};
 window.finishTest=async()=>{if(finished||!quiz.length)return;finished=true;clearInterval(timerId);stopLiveProctor();const liveToSave=activeLiveTest;let serverRes=null;if(liveToSave&&liveToSave.serverProtected){try{const fn=await getCloudCallable("submitLiveTestSecure");const payload=quiz.map((q,i)=>({id:q.id,selected:answers[i]===undefined?null:answers[i],optionMap:q._optOrder||null}));const out=await fn({testId:liveToSave.id,answers:payload,tabSwitchCount:liveToSave.tabSwitchCount||0,autoSubmittedReason:liveToSave.autoSubmittedReason||""});serverRes=out?.data||null;}catch(e){console.warn("Server grading failed, falling back to local if available",e);}}let correct=0,wrong=0,unanswered=0,topicStats={};const reviewItems=[];if(serverRes&&Array.isArray(serverRes.reviewItems)){correct=Number(serverRes.correct)||0;wrong=Number(serverRes.wrong)||0;unanswered=Number(serverRes.unanswered)||0;serverRes.reviewItems.forEach(item=>{const tp=item.topic||topic||"General";topicStats[tp]=topicStats[tp]||{correct:0,total:0};topicStats[tp].total++;if(item.selected!==null&&item.selected!==undefined&&Number(item.selected)===Number(item.correct))topicStats[tp].correct++;reviewItems.push(item);});}else{quiz.forEach((q,i)=>{const vault=activeAnswerVault.get(i),corr=vault?vault.correct:Number(q.correct),expl=vault?vault.explanation:(q.explanation||"");const tp=q.topic||topic||"General";topicStats[tp]=topicStats[tp]||{correct:0,total:0};topicStats[tp].total++;if(answers[i]===undefined)unanswered++;else if(answers[i]===corr){correct++;topicStats[tp].correct++}else wrong++;reviewItems.push({question:q.question,options:[...(q.options||[])],correct:corr,selected:answers[i]===undefined?null:answers[i],explanation:expl,imageUrl:q.imageUrl||""});});}activeAnswerVault.clear();let score=serverRes?Number(serverRes.score):correct*2;let total=quiz.length;let maxScore=serverRes?Number(serverRes.maxScore):total*2;let pct=maxScore?score/maxScore*100:0;let accuracy=total?Math.round(correct/total*100):0;let weakest=Object.entries(topicStats).sort((a,b)=>(a[1].correct/a[1].total)-(b[1].correct/b[1].total))[0];
 // अंतिम परिणाम एक बार तैयार होता है; इसके बाद इसी टेस्ट के उत्तर/स्कोर नहीं बदले जा सकते।
 const historyId=(crypto.randomUUID?crypto.randomUUID():"h_"+Date.now()+"_"+Math.random().toString(36).slice(2));
@@ -3957,7 +3981,7 @@ body.dark-theme .topic-start-bar{background:rgba(17,29,46,.98);border-color:#354
 
 <style id="step5-global-bottom-navigation">
 /* Step 5: one persistent bottom navigation bar across the app */
-#home,#history{touch-action:pan-y}
+#home,#subjectPicker,#topics,#testSettings,#quiz,#liveTests,#result,#history,#historyReview,#notesPanel,#profilePanel{touch-action:pan-y}
 .bottom-nav{
   position:fixed!important;z-index:999!important;bottom:0!important;left:50%!important;
   transform:translateX(-50%)!important;width:min(100%,520px)!important;

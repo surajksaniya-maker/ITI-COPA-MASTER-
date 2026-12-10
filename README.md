@@ -9,9 +9,9 @@ ITI MASTER is an online and offline MCQ test app for COPA, Stenographer (English
 - `assetlinks.json` — Android Digital Asset Links configuration
 
 ## This update
-- `index.html` contains the Trade-first practice flow, profile/signup selection controls, separate Batch and Year details, admin-menu state handling, active-status indicators, Live Test history accordion, trade-aware test filtering, swipe navigation, and refreshed bottom-tab styling.
+- `index.html` contains the Trade-first practice flow, profile/signup selection controls, separate Batch and Year details, admin-menu state handling, active-status indicators, Live Test history accordion, trade-aware test filtering, and refreshed bottom-tab styling. Horizontal swipes move one tab at a time in the displayed order (right-to-left advances; left-to-right reverses).
 - `manifest.json` has an updated description for the six supported trades.
-- `sw.js` uses cache version `v4` so installed copies can receive the refreshed app shell.
+- `sw.js` uses cache version `v5` so installed copies can receive the refreshed app shell.
 - `README.md` reflects the expanded Trade coverage.
 
 ## Branding
