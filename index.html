@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<link rel="manifest" href="./manifest.json?v=11">
+<link rel="manifest" href="./manifest.json?v=12">
 <link rel="icon" type="image/svg+xml" href="./iti-copa-icon.svg">
 <meta name="description" content="ITI MASTER — छह ITI Trades के Theory, Employability Skills, Workshop Calculation & Science और Engineering Drawing MCQ अभ्यास।">
 <meta name="application-name" content="ITI MASTER">
@@ -974,7 +974,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
 
     <div class="sa-hero">
      <span class="sa-hero-ic" data-ic="users"></span>
-     <div><small>ACCESS CONTROL</small><h3>Team &amp; Access</h3><p>Sub Admin को सिर्फ वही Sections दें जिनकी ज़रूरत है। Access कभी भी Suspend, Renew या Remove करें।</p></div>
+     <div><small>ACCESS CONTROL</small><h3>Team &amp; Access</h3><p>Sub Admin roles, permissions, and access duration.</p></div>
     </div>
 
     <div class="sa-stats">
@@ -983,89 +983,101 @@ body.dark-theme .res-dist-head{color:#edf2ff}
      <div class="warn"><b id="saSuspended">0</b><small>Suspended</small></div>
      <div class="bad"><b id="saExpired">0</b><small>Expired</small></div>
     </div>
+    <p id="subAdminMsg" class="sa-msg sa-global-msg" role="status"></p>
 
-    <section class="sa-card" id="saFormCard">
-     <div class="sa-card-h">
-      <div><h4 id="saFormTitle">Add Sub Admin</h4><p id="saFormSub">नया team member जोड़ें और permissions तय करें</p></div>
-      <button type="button" id="saCancelEdit" class="sa-ghost hidden" onclick="resetSubAdminForm()">Cancel</button>
+    <details class="adm-acc sa-accordion" id="saFormAccordion">
+     <summary><span>＋ Add / Edit Sub Admin</span><small>Account · permissions · duration</small></summary>
+     <div class="adm-acc-body">
+      <section class="sa-card" id="saFormCard">
+       <div class="sa-card-h">
+        <div><h4 id="saFormTitle">Add Sub Admin</h4><p id="saFormSub">Add a team member and choose access.</p></div>
+        <button type="button" id="saCancelEdit" class="sa-ghost hidden" onclick="resetSubAdminForm()">Cancel</button>
+       </div>
+       <div class="sa-step"><i>1</i>Account</div>
+       <label for="saName">Full Name <em>(optional)</em></label>
+       <input id="saName" type="text" maxlength="60" placeholder="Full name" autocomplete="off">
+       <label for="subAdminEmail">Registered Email</label>
+       <input id="subAdminEmail" type="email" placeholder="student@example.com" autocomplete="off">
+       <div class="sa-step"><i>2</i>Role Preset</div>
+       <div class="sa-presets" id="saPresets"></div>
+       <div class="sa-step"><i>3</i>Permissions <span id="saPermCount" class="sa-count"></span></div>
+       <div id="subAdminPermissionChecks" onchange="saUpdateCount()"></div>
+       <div class="sa-step"><i>4</i>Access Duration</div>
+       <select id="saExpiry"></select>
+       <button type="button" class="sa-primary" onclick="saveSubAdminRole()"><span data-ic="check"></span>Save Sub Admin</button>
+      </section>
      </div>
-     <div class="sa-note"><span data-ic="info"></span><span>Sub Admin ने पहले Student Account बनाकर कम-से-कम एक बार Login किया होना चाहिए।</span></div>
+    </details>
 
-     <div class="sa-step"><i>1</i>Account</div>
-     <label for="saName">Full Name <em>(optional)</em></label>
-     <input id="saName" type="text" maxlength="60" placeholder="जैसे Rahul Sharma" autocomplete="off">
-     <label for="subAdminEmail">Registered Email</label>
-     <input id="subAdminEmail" type="email" placeholder="student@example.com" autocomplete="off">
-
-     <div class="sa-step"><i>2</i>Role Preset</div>
-     <div class="sa-presets" id="saPresets"></div>
-
-     <div class="sa-step"><i>3</i>Permissions <span id="saPermCount" class="sa-count"></span></div>
-     <div id="subAdminPermissionChecks" onchange="saUpdateCount()"></div>
-
-     <div class="sa-step"><i>4</i>Access Duration</div>
-     <select id="saExpiry"></select>
-     <p class="sa-hint">Duration पूरी होते ही Sub Admin का Panel Access अपने-आप बंद हो जाएगा।</p>
-
-     <button type="button" class="sa-primary" onclick="saveSubAdminRole()"><span data-ic="check"></span>Save Sub Admin</button>
-     <p id="subAdminMsg" class="sa-msg" role="status"></p>
-    </section>
-
-    <section class="sa-card">
-     <div class="sa-card-h"><div><h4>Team Members</h4><p>सभी Sub Admin और उनका Access</p></div></div>
-     <div class="sa-search"><span data-ic="search"></span><input id="saSearch" type="search" placeholder="Name या Email से खोजें" oninput="renderSubAdminList()"></div>
-     <div id="saFilters" class="sa-seg"></div>
-     <div id="subAdminList"><p class="muted">Loading…</p></div>
-    </section>
-
-    <section class="sa-card">
-     <div class="sa-card-h">
-      <div><h4>Activity Log</h4><p>पिछले 20 बदलाव</p></div>
-      <button type="button" class="sa-ghost" onclick="exportSubAdminActivityCSV()"><span data-ic="download"></span>CSV</button>
+    <details class="adm-acc sa-accordion" id="saTeamAccordion">
+     <summary><span>👥 Team Members</span><small>Manage role status and access</small></summary>
+     <div class="adm-acc-body">
+      <section class="sa-card">
+       <div class="sa-search"><span data-ic="search"></span><input id="saSearch" type="search" placeholder="Name or email" oninput="renderSubAdminList()"></div>
+       <div id="saFilters" class="sa-seg"></div>
+       <div id="subAdminList"><p class="muted">Loading…</p></div>
+      </section>
      </div>
-     <select id="saLogFilter" onchange="renderSubAdminActivity()"><option value="">सभी Actions</option><option>Added</option><option>Updated</option><option>Suspended</option><option>Activated</option><option>Removed</option></select>
-     <div id="subAdminActivity"><p class="muted">Activity लोड नहीं हुई।</p></div>
-    </section>
+    </details>
+
+    <details class="adm-acc sa-accordion" id="saActivityAccordion">
+     <summary><span>🕘 Activity Log</span><small>Recent changes</small></summary>
+     <div class="adm-acc-body">
+      <section class="sa-card">
+       <div class="sa-card-h">
+        <div><h4>Recent Activity</h4><p>Last 20 changes</p></div>
+        <button type="button" class="sa-ghost" onclick="exportSubAdminActivityCSV()"><span data-ic="download"></span>CSV</button>
+       </div>
+       <select id="saLogFilter" onchange="renderSubAdminActivity()"><option value="">All actions</option><option>Added</option><option>Updated</option><option>Suspended</option><option>Activated</option><option>Removed</option></select>
+       <div id="subAdminActivity"><p class="muted">Activity not loaded.</p></div>
+      </section>
+     </div>
+    </details>
    </div>
   </div>
   <div class="adm-pane" id="admPane-groups" role="tabpanel">
    <div class="ig-wrap sa-wrap">
     <div class="sa-hero ig-hero">
      <span class="sa-hero-ic ig-hero-icon" aria-hidden="true">🎓</span>
-     <div><small>INSTRUCTOR ACCESS &amp; ENROLLMENT</small><h3>Instructor &amp; Trade Groups</h3><p>Group assignments, automatic enrollment, complete student rosters, and announcements—all in one place.</p></div>
+     <div><small>INSTRUCTOR ACCESS</small><h3>Instructor &amp; Groups</h3><p>Assignments, student groups, and announcements.</p></div>
      <span id="igRoleBadge" class="ig-role-badge">ADMIN</span>
     </div>
     <div class="sa-stats ig-stats" aria-label="Group overview">
      <div><b id="igStatGroups">0</b><small>Assigned Groups</small></div>
      <div class="ok"><b id="igStatStudents">0</b><small>Students in Selected Group</small></div>
-     <div class="warn"><b>Auto</b><small>Profile-Based Enrollment</small></div>
-     <div><b>Scoped</b><small>Role-Based Access</small></div>
+     <div class="warn"><b>Auto</b><small>Enrollment</small></div>
+     <div><b>Scoped</b><small>Group Access</small></div>
     </div>
-    <section class="sa-card ig-card" id="igAssignCard" hidden>
-     <div class="sa-card-h"><div><h4>Assign an Instructor Group</h4><p>Main Admin के लिए · हर Group का scope अलग और सुरक्षित रहेगा।</p></div><span class="ig-access-pill">MAIN ADMIN</span></div>
-     <div class="sa-note"><span aria-hidden="true">ℹ️</span><span>Registered Sub Admin को Institute, Trade, Batch और Year से जोड़ें। विद्यार्थी अपनी पूर्ण Profile Save करते ही matching Group में अपने-आप जुड़ेंगे।</span></div>
-     <div class="ig-form-grid">
-      <div class="ig-field ig-full"><label for="igInstructorEmail">Instructor का Registered Email</label><input id="igInstructorEmail" type="email" placeholder="instructor@example.com" autocomplete="off"></div>
-      <div class="ig-field"><label for="igInstitute">Institute Name</label><select id="igInstitute" required onchange="toggleOtherInput('igInstitute','igInstituteOtherWrap')"><option value="">Institute चुनें…</option></select></div>
-      <div class="ig-field"><label for="igTrade">Trade / Course</label><select id="igTrade" required><option value="">Trade चुनें…</option></select></div>
-      <div id="igInstituteOtherWrap" class="ig-field ig-full hidden"><label for="igInstituteOther">Other Institute Name</label><input id="igInstituteOther" maxlength="80" placeholder="Institute का पूरा नाम लिखें"></div>
-      <div class="ig-field"><label for="igBatch">Batch</label><select id="igBatch" required><option value="">Batch चुनें…</option></select></div>
-      <div class="ig-field"><label for="igYear">Year</label><select id="igYear" required><option value="">Year चुनें…</option></select></div>
+    <p id="igAssignMsg" class="sa-msg ig-global-msg" role="status" aria-live="polite"></p>
+    <details class="adm-acc ig-accordion" id="igAssignCard" hidden>
+     <summary><span>＋ Assign Instructor Group</span><span class="ig-access-pill">MAIN ADMIN</span></summary>
+     <div class="adm-acc-body ig-accordion-body">
+      <div class="ig-form-grid">
+       <div class="ig-field ig-full"><label for="igInstructorEmail">Instructor Registered Email</label><input id="igInstructorEmail" type="email" placeholder="instructor@example.com" autocomplete="off"></div>
+       <div class="ig-field"><label for="igInstitute">Institute</label><select id="igInstitute" required onchange="toggleOtherInput('igInstitute','igInstituteOtherWrap')"><option value="">Choose Institute…</option></select></div>
+       <div class="ig-field"><label for="igTrade">Trade / Course</label><select id="igTrade" required><option value="">Choose Trade…</option></select></div>
+       <div id="igInstituteOtherWrap" class="ig-field ig-full hidden"><label for="igInstituteOther">Other Institute Name</label><input id="igInstituteOther" maxlength="80" placeholder="Institute name"></div>
+       <div class="ig-field"><label for="igBatch">Batch</label><select id="igBatch" required><option value="">Choose Batch…</option></select></div>
+       <div class="ig-field"><label for="igYear">Year</label><select id="igYear" required><option value="">Choose Year…</option></select></div>
+      </div>
+      <button type="button" class="sa-primary ig-primary" onclick="igAssignScope()">＋ Assign Group</button>
      </div>
-     <button type="button" class="sa-primary ig-primary" onclick="igAssignScope()">＋ Assign Group Scope</button><p id="igAssignMsg" class="sa-msg" role="status" aria-live="polite"></p>
-    </section>
-    <section class="sa-card ig-card" id="igInstructorCard" hidden>
-     <div class="sa-card-h"><div><h4>Your Assigned Groups</h4><p>Only your assigned Institute / Trade / Batch / Year groups are accessible.</p></div><span class="ig-access-pill">SECURE SCOPE</span></div>
-     <div id="igMyScopes" class="ig-scope-grid"><div class="sa-empty"><b>Groups will appear here</b><small>Login करके अपनी assignment list देखें।</small></div></div>
-     <div class="ig-section-rule"></div>
-     <div class="sa-card-h ig-roster-heading"><div><h4>👥 Student Roster</h4><p>Assignment के बाद पहले से enrolled students भी इस सूची में शामिल होते हैं।</p></div><span class="ig-count-chip" id="igRosterCountChip">0 Students</span></div>
-     <div class="ig-roster-controls"><div class="ig-field ig-group-select"><label for="igRosterScope">Assigned Group</label><select id="igRosterScope" onchange="igLoadRoster()"><option value="">पहले Group चुनें</option></select></div><button type="button" class="sa-ghost ig-refresh" onclick="igLoadRoster()">↻ Refresh Roster</button></div>
-     <div id="igRosterSummary" class="ig-roster-summary" aria-live="polite"></div>
-     <div class="ig-search"><span aria-hidden="true">⌕</span><input id="igRosterSearch" type="search" placeholder="Name, email या roll number से खोजें" oninput="filterIgRoster()" aria-label="Search student roster"></div>
-     <div id="igRoster" class="muted small"><div class="sa-empty"><b>Students load नहीं हुए</b><small>Group चुनें या Refresh दबाएँ।</small></div></div>
-     <details class="ig-tool-card"><summary><span><i>＋</i><b>Manually Add Student</b></span><small>केवल पहले से registered account</small></summary><div class="ig-tool-body"><p>Student का registered email या roll number डालें। उनका saved Profile चुने हुए Group से match होना चाहिए।</p><div class="ig-form-grid"><div class="ig-field"><label for="igManualStudent">Student Email या Roll Number</label><input id="igManualStudent" placeholder="student@email.com या Roll No."></div><div class="ig-field"><label for="igManualScope">Assigned Group</label><select id="igManualScope"><option value="">पहले Group चुनें</option></select></div></div><button type="button" class="sa-primary ig-primary" onclick="igManualAddStudent()">＋ Add Student to Group</button><p id="igManualMsg" class="sa-msg" role="status" aria-live="polite"></p></div></details>
-     <details class="ig-tool-card"><summary><span><i>📢</i><b>Group Announcement</b></span><small>Selected group के students तक ही पहुँचेगा</small></summary><div class="ig-tool-body"><div class="ig-form-grid"><div class="ig-field ig-full"><label for="igAnnouncementScope">Assigned Group</label><select id="igAnnouncementScope"><option value="">Group चुनें</option></select></div><div class="ig-field ig-full"><label for="igAnnouncementText">Announcement</label><textarea id="igAnnouncementText" rows="3" maxlength="1200" placeholder="विद्यार्थियों के लिए सूचना लिखें"></textarea></div></div><button type="button" class="sa-primary ig-primary" onclick="igPostAnnouncement()">📢 Send Announcement</button><p id="igAnnouncementMsg" class="sa-msg" role="status" aria-live="polite"></p></div></details>
-    </section>
+    </details>
+    <details class="adm-acc ig-accordion" id="igInstructorCard" hidden>
+     <summary><span>🎓 Assigned Groups &amp; Roster</span><span class="ig-access-pill">SECURE ACCESS</span></summary>
+     <div class="adm-acc-body ig-accordion-body">
+      <div class="sa-card-h"><div><h4>Your Assigned Groups</h4></div></div>
+      <div id="igMyScopes" class="ig-scope-grid"><div class="sa-empty"><b>No groups assigned</b><small>Assigned groups appear here.</small></div></div>
+      <div class="ig-section-rule"></div>
+      <div class="sa-card-h ig-roster-heading"><div><h4>👥 Student Roster</h4></div><span class="ig-count-chip" id="igRosterCountChip">0 Students</span></div>
+      <div class="ig-roster-controls"><div class="ig-field ig-group-select"><label for="igRosterScope">Assigned Group</label><select id="igRosterScope" onchange="igLoadRoster()"><option value="">Choose a group</option></select></div><button type="button" class="sa-ghost ig-refresh" onclick="igLoadRoster()">↻ Refresh</button></div>
+      <div id="igRosterSummary" class="ig-roster-summary" aria-live="polite"></div>
+      <div class="ig-search"><span aria-hidden="true">⌕</span><input id="igRosterSearch" type="search" placeholder="Search name, email, or roll number" oninput="filterIgRoster()" aria-label="Search student roster"></div>
+      <div id="igRoster" class="muted small"><div class="sa-empty"><b>Select a group</b><small>Choose a group to view its roster.</small></div></div>
+      <details class="ig-tool-card"><summary><span><i>＋</i><b>Manually Add Student</b></span></summary><div class="ig-tool-body"><div class="ig-form-grid"><div class="ig-field"><label for="igManualStudent">Student Email or Roll Number</label><input id="igManualStudent" placeholder="student@email.com or roll no."></div><div class="ig-field"><label for="igManualScope">Assigned Group</label><select id="igManualScope"><option value="">Choose a group</option></select></div></div><button type="button" class="sa-primary ig-primary" onclick="igManualAddStudent()">＋ Add Student</button><p id="igManualMsg" class="sa-msg" role="status" aria-live="polite"></p></div></details>
+      <details class="ig-tool-card"><summary><span><i>📢</i><b>Group Announcement</b></span></summary><div class="ig-tool-body"><div class="ig-form-grid"><div class="ig-field ig-full"><label for="igAnnouncementScope">Assigned Group</label><select id="igAnnouncementScope"><option value="">Choose a group</option></select></div><div class="ig-field ig-full"><label for="igAnnouncementText">Announcement</label><textarea id="igAnnouncementText" rows="3" maxlength="1200" placeholder="Write an announcement"></textarea></div></div><button type="button" class="sa-primary ig-primary" onclick="igPostAnnouncement()">📢 Send Announcement</button><p id="igAnnouncementMsg" class="sa-msg" role="status" aria-live="polite"></p></div></details>
+     </div>
+    </details>
     <section class="sa-card ig-card" id="igStudentPanelCard" hidden><div class="sa-card-h"><div><h4>Student Group Status</h4><p>Signed-in student की current group details.</p></div></div><div id="igStudentPanel" class="muted small" hidden></div></section>
    </div>
   </div>
@@ -1100,7 +1112,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
     <p class="muted small">Settings: 1 attempt · 2 marks per correct answer · Result &amp; Live Rank after submission · Leaderboard ON.</p>
     <button class="success" onclick="createLiveTest()">＋ Create &amp; Publish Live Test</button><p id="liveAdminMsg" class="muted small" role="status"></p></div></div></details>
  <details class="adm-acc live-history-accordion" id="admLiveHistoryAcc" open>
-  <summary><span>🕘 Live Test History</span><span class="history-accordion-note">Hide / Show</span></summary>
+  <summary><span>🕘 Live Test History</span></summary>
   <div class="adm-acc-body">
    <div class="adm-sec-head" style="margin:0 0 12px"><p class="admin-hint" style="margin:0">सभी बनाए गए Live Tests, उनकी स्थिति और actions</p><button type="button" class="secondary" onclick="loadAdminLiveTests()">↻ Refresh</button></div>
    <div id="adminLiveTestList"><div class="adm-empty">Live Test History लोड करने के लिए Refresh दबाएँ।</div></div>
@@ -3607,6 +3619,7 @@ function saRenderForm(sel,expiresAt){
  saRenderExpiry(expiresAt);saUpdateCount();
 }
 window.resetSubAdminForm=()=>{
+ const status=$("subAdminMsg");if(status)status.textContent="";
  const e=$("subAdminEmail");if(e){e.value="";e.readOnly=false}
  if($("saName"))$("saName").value="";
  saRenderForm({});
@@ -3684,7 +3697,7 @@ window.saveSubAdminRole=async()=>{
   await cloudFns.setDoc(cloudFns.doc(db,"admin_roles",uid),data,{merge:true});
   liveOwnerCache.set(uid,{name:data.displayName,email,role:"sub_admin"});
   await cloudFns.addDoc(cloudFns.collection(db,"admin_activity"),{action:existing.exists()?"Updated Sub Admin":"Added Sub Admin",targetEmail:email,actorEmail:currentUser.email,createdAt:Date.now()});
-  msg.textContent="✅ Sub Admin सेव हो गया। अगली बार Login पर बदलाव लागू होंगे।";resetSubAdminForm();await loadSubAdminManagement();
+  const savedMessage="✅ Sub Admin सेव हो गया। Assigned account में Login करें; 3-dot menu खोलने पर role refresh होगा।";resetSubAdminForm();msg.textContent=savedMessage;const formAcc=$("saFormAccordion"),teamAcc=$("saTeamAccordion");if(formAcc)formAcc.open=false;if(teamAcc)teamAcc.open=true;await loadSubAdminManagement();
  }catch(e){msg.textContent="Save नहीं हुआ: "+(e.message||e);}
 };
 window.editSubAdminRole=async uid=>{
@@ -3693,6 +3706,7 @@ window.editSubAdminRole=async uid=>{
   const e=$("subAdminEmail");e.value=r.email||"";e.readOnly=true;$("saName").value=r.displayName||"";saRenderForm(r.permissions||{},r.expiresAt);
   $("saFormTitle").textContent="Edit Sub Admin";$("saFormSub").textContent="Permissions या Access Duration बदलकर Save करें";$("saCancelEdit").classList.remove("hidden");
   $("subAdminMsg").textContent="";
+  const formAccordion=$("saFormAccordion"),teamAccordion=$("saTeamAccordion");if(formAccordion)formAccordion.open=true;if(teamAccordion)teamAccordion.open=false;
   $("saFormCard").scrollIntoView({behavior:"smooth",block:"start"});
  }catch(e){alert(e.message)}
 };
@@ -4003,8 +4017,13 @@ window.toggleMoreMenu=(e)=>{
  updateMenuAppearanceControls();
  const m=$('moreMenu'),b=document.querySelector('.menu-trigger');
  if(!m||!b)return;
+ const opening=m.classList.contains('hidden');
  m.classList.toggle('hidden');
  b.setAttribute('aria-expanded',String(!m.classList.contains('hidden')));
+ if(opening&&currentUser&&!onlineAdmin){
+  const uid=currentUser.uid;
+  refreshAccountAdminRole(currentUser).then(()=>{if(currentUser?.uid===uid&&!onlineAdmin)window.updateAdminMenu();}).catch(err=>console.warn('Admin menu role refresh failed',err));
+ }
 };
 document.addEventListener('click',e=>{const m=$("moreMenu");if(m&&!m.classList.contains('hidden')&&!e.target.closest('.menu-wrap')){m.classList.add('hidden');document.querySelector('.menu-trigger')?.setAttribute('aria-expanded','false')}});
 window.openRoleAdminLogin=async role=>{
@@ -4453,7 +4472,7 @@ window.igAssignScope=async()=>{
   const scopes=(Array.isArray(role.assignedScopes)?role.assignedScopes:[]).map(igNormalizeScope);
   const next=[...scopes.filter(x=>x.scopeId!==scope.scopeId),scope];
   await cloudFns.updateDoc(ref,{assignedScopes:next,assignedScopeIds:next.map(x=>x.scopeId),assignedGroupKeys:next.map(x=>x.groupKey),assignedGroupPairs:next.map(x=>({scopeId:x.scopeId,groupKey:x.groupKey})),permissions:{...(role.permissions||{}),groups:true,live:true,results:true},updatedAt:Date.now()});
-  msg.textContent='Instructor को Group Assignment दे दी गई।';$('igInstructorEmail').value='';await window.igInit();
+  msg.textContent='Instructor को Group Assignment दे दी गई।';$('igInstructorEmail').value='';await window.igInit();const assignAccordion=$('igAssignCard'),groupsAccordion=$('igInstructorCard');if(assignAccordion)assignAccordion.open=false;if(groupsAccordion)groupsAccordion.open=true;
  }catch(e){console.error(e);msg.textContent='Assignment सेव नहीं हुई: '+(e.message||e);}
 };
 function igPopulateAssignmentDropdowns(){
@@ -5568,6 +5587,38 @@ body.dark-theme #adminLogin .role-admin-auth-mark{background:#233757}
  #admin .ig-refresh{width:100%}
  #admin .ig-tool-card>summary{align-items:flex-start}
  #admin .ig-tool-card>summary small{max-width:42%}
+}
+
+/* Compact accordion navigation for Sub Admin and Instructor & Groups. */
+#admin .sa-global-msg,#admin .ig-global-msg{margin:0 0 8px;padding:0 2px}
+#admin .sa-global-msg:empty,#admin .ig-global-msg:empty{display:none}
+#admin .sa-accordion,#admin .ig-accordion{border:1px solid #dce5f0;border-radius:16px;background:var(--card);box-shadow:0 5px 14px #1d35570b}
+#admin .sa-accordion>summary,#admin .ig-accordion>summary{min-height:54px;padding:12px 15px;color:#1c2d59;font-size:13px}
+#admin .sa-accordion>summary>span:first-child,#admin .ig-accordion>summary>span:first-child{font-size:13px;font-weight:850}
+#admin .sa-accordion>summary small{margin-left:auto;color:var(--muted);font-size:10.5px;font-weight:650}
+#admin .sa-accordion[open]>summary{background:linear-gradient(90deg,#f2f5ff,#fbfcff)}
+#admin .sa-accordion .adm-acc-body{padding:8px 12px 12px}
+#admin .sa-accordion .sa-card{margin:0;padding:6px 4px 2px;border:0;border-radius:0;background:transparent;box-shadow:none}
+#admin .sa-accordion .sa-card-h{margin-bottom:10px;padding-bottom:9px}
+#admin .ig-accordion>summary{background:linear-gradient(100deg,#edf7f7,#f8fbfb)}
+#admin .ig-accordion>summary>span:first-child{flex:1;min-width:0}
+#admin .ig-accordion>summary .ig-access-pill{flex:0 0 auto}
+#admin .ig-accordion[open]>summary{background:linear-gradient(100deg,#e5f2f2,#f3f9f8);border-bottom-color:#d6e7e5}
+#admin .ig-accordion .adm-acc-body{padding:13px}
+#admin .ig-accordion .sa-card-h{align-items:center;margin-bottom:10px;padding-bottom:9px}
+#admin .ig-accordion .sa-card-h h4{font-size:14px}
+#admin .ig-accordion .ig-access-pill{margin-left:auto}
+#admin .ig-accordion .ig-section-rule{margin:13px 0}
+body.dark-theme #admin .sa-accordion,body.dark-theme #admin .ig-accordion{border-color:#344663;background:#162235}
+body.dark-theme #admin .sa-accordion>summary{color:#edf3ff}
+body.dark-theme #admin .sa-accordion>summary small{color:#aab7cc}
+body.dark-theme #admin .sa-accordion[open]>summary{background:linear-gradient(90deg,#1d2e49,#19273d)}
+body.dark-theme #admin .ig-accordion>summary,body.dark-theme #admin .ig-accordion[open]>summary{background:linear-gradient(100deg,#17333b,#1a2a3e);color:#e7f5f5;border-bottom-color:#344663}
+@media(max-width:560px){
+ #admin .sa-accordion>summary,#admin .ig-accordion>summary{min-height:50px;padding:11px 12px;font-size:12px}
+ #admin .sa-accordion>summary small{display:none}
+ #admin .sa-accordion .adm-acc-body,#admin .ig-accordion .adm-acc-body{padding:8px}
+ #admin .ig-accordion .ig-access-pill{font-size:8px;padding:4px 7px}
 }
 
 </style>

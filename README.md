@@ -14,14 +14,14 @@ ITI MASTER is an online and offline MCQ test app for COPA, Stenographer (English
 
 ## This update
 - The Home and Chapter-wise subject chooser now show all subjects belonging to the Trade selected in Student Profile; there is no separate subject multi-select.
-- Main Admin Login appears only for the signed-in Main Admin Gmail; Sub Admin Login appears only for an active, matching Sub Admin account. The Admin form is bound to that signed-in email, and role-check failures stay on the Admin screen instead of forcing a Student-login loop. Unverified accounts can request/resend Firebase's verification email from that screen.
+- Main Admin Login appears only for the signed-in Main Admin Gmail; Sub Admin Login appears only for an active, matching Sub Admin account. The 3-dot menu rechecks the signed-in account's Firestore role whenever it opens, so a newly assigned Sub Admin can see the option without a hardcoded email. The Admin form is bound to that signed-in email, and role-check failures stay on the Admin screen instead of forcing a Student-login loop. Unverified accounts can request/resend Firebase's verification email from that screen.
 - Complete student profiles automatically join the matching Institute + Trade + Batch + Year group, including before an Instructor is assigned. Existing signed-in students are synced on login or when they save their Profile.
 - When a Main Admin assigns an Instructor later, the Instructor's Sub Admin Panel can see the entire matching roster, including previously enrolled students. On Main Admin Group-panel initialization, legacy Instructor assignments are migrated to explicit scope/group pairs and existing records are backfilled. The panel also retains the optional manual-add tool and scoped announcements.
 - Student group status appears lower on Home and names the actual group, such as “COPA Group.” Main Admin/Instructor-only controls remain hidden until permissions are resolved.
 - `index.html` preserves the admin-menu login/logout behavior, role-based permissions, profile selectors, Trade-specific practice, swipe navigation, and active-quiz exit confirmation.
 - `firestore.rules` allows a signed-in student to write only their own validated profile and membership. Instructor access remains limited to exact assigned scope/group pairs; students cannot manage other members or assignments. **Publish these rules in Firebase Console → Firestore Database → Rules** for cloud enrollment to work. Deploy the included composite indexes if a Firestore query prompts for one. No live Firebase deployment was performed for this package.
-- The Instructor & Groups workspace now follows the responsive Sub Admin visual system, with group overview cards, clear assignment steps, polished roster/search, and collapsible manual-add and announcements tools.
-- `sw.js` uses cache version `v11` so installed copies can receive the refreshed app shell.
+- The Instructor & Groups workspace now follows the responsive Sub Admin visual system, with concise copy, compact group overview, collapsible assignment/roster sections, roster search, and nested manual-add/announcement tools. Sub Admin management sections also collapse independently to reduce screen clutter.
+- `sw.js` uses cache version `v12` so installed copies can receive the refreshed app shell.
 
 ## Branding
 The visible app name, page title, install name, share text, About screen, and footer use **ITI MASTER**.

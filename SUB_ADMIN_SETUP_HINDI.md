@@ -6,6 +6,7 @@
   - pmaheshwari148@gmail.com
 - Main Admin के **Sub Admin** टैब में अलग **Sub Admin Management** सेक्शन।
 - Sub Admin के लिए मौजूदा Admin Panel जैसा ही Dashboard और मुख्य सेक्शन, जिनमें **Instructor & Groups** शामिल है।
+- Sub Admin management और Instructor & Groups के मुख्य भाग accordion हैं; जरूरत के समय खोलें, ताकि मोबाइल स्क्रीन पर कम भीड़ रहे।
 - Main Admin इन सेक्शन की Permission अलग-अलग ON/OFF कर सकता है:
   - Dashboard / Overview
   - Instructor & Groups — Auto Enrollment, Student Roster और Announcements
@@ -29,8 +30,9 @@
 
 ## Admin Login Buttons
 - पहले सामान्य **Account / Login** में अपने Firebase Gmail से Login करें। 3-dot menu में `Admin Login` केवल Main Admin ईमेल को दिखेगा।
-- Active Sub Admin अपने Registered Gmail से Login करेगा; role verify होने के बाद उसी menu में `Sub Admin Login` button दिखेगा। Button email को account से बाँधता है—दूसरे Gmail से Admin प्रवेश नहीं होगा।
-- Role button न दिखे तो Main Admin से Sub Admin status/expiry/registered email जाँचें और Firebase में Email/Password sign-in व Email verification पूरा करें। Admin Login पर unverified account के लिए **Send / Resend Verification Email** button दिखेगा—इसे दबाएँ, उसी registered email के Inbox और Spam/Junk में link खोलें, फिर ITI MASTER पर वापस आकर Admin Login दोबारा करें। Firebase Console → Authentication → Templates में केवल email का template customize होता है; link भेजने के लिए app का resend button इस्तेमाल करें। Login failure पर app Sub Admin को Student Login पर force-sign-out नहीं करती; role/error संदेश Admin screen पर रहता है।
+- Active Sub Admin अपने Registered Gmail से Login करेगा; हर बार 3-dot menu खुलने पर role Firestore से refresh होता है और active role मिलने पर `Sub Admin Login` button दिखेगा। Button email को account से बाँधता है—दूसरे Gmail से Admin प्रवेश नहीं होगा।
+- Role button न दिखे तो target Gmail से Student Account बनाकर एक बार Login करें; फिर Main Admin से उस Registered Email को Active Sub Admin बनाएँ। उसी account में menu दोबारा खोलें। फिर भी न दिखे तो role status/expiry/email जाँचें और इस ZIP के updated `firestore.rules` Publish करें—signed-in user को अपना `admin_roles/{uid}` role पढ़ने की अनुमति चाहिए। Firebase Email/Password sign-in और Email verification भी पूरा करें।
+- Admin Login पर unverified account के लिए **Send / Resend Verification Email** button दिखेगा—इसे दबाएँ, उसी registered email के Inbox और Spam/Junk में link खोलें, फिर ITI MASTER पर वापस आकर Admin Login दोबारा करें। Firebase Console → Authentication → Templates में केवल email का template customize होता है; link भेजने के लिए app का resend button इस्तेमाल करें। Login failure पर app Sub Admin को Student Login पर force-sign-out नहीं करती; role/error संदेश Admin screen पर रहता है।
 
 ## Sub Admin जोड़ने का तरीका
 1. जिस व्यक्ति को Sub Admin बनाना है, वह पहले ITI MASTER में सामान्य Student Sign Up करे।
