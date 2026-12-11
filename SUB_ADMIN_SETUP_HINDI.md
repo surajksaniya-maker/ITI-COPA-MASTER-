@@ -4,7 +4,7 @@
 - दोनों Main Admin ईमेल को समान Full Access:
   - surajksaniya@gmail.com
   - pmaheshwari148@gmail.com
-- Main Admin के Settings टैब में अलग **Sub Admin Management** सेक्शन।
+- Main Admin के **Sub Admin** टैब में अलग **Sub Admin Management** सेक्शन।
 - Sub Admin के लिए मौजूदा Admin Panel जैसा ही Dashboard और मुख्य सेक्शन, जिनमें **Instructor & Groups** शामिल है।
 - Main Admin इन सेक्शन की Permission अलग-अलग ON/OFF कर सकता है:
   - Dashboard / Overview
@@ -27,12 +27,17 @@
 
 **ध्यान दें:** Rules Publish किए बिना Cloud पर Profile save और automatic group enrollment काम नहीं करेंगे। Rules publish होने के बाद Main Admin एक बार app में Login करे; Group-panel initialization पुराने Instructor assignments को exact scope/group pair में migrate और पुराने group records को backfill करेगा। केवल HTML में विकल्प छिपाना सुरक्षा नहीं है। विद्यार्थी केवल अपने ही User Profile और Group Membership को, अपने Profile के Institute/Trade/Batch/Year से मेल खाते हुए, लिख सकते हैं। Instructor roster, announcements और Live Tests पर अधिकार exact assigned scope/group pair से नियंत्रित हैं।
 
+## Admin Login Buttons
+- पहले सामान्य **Account / Login** में अपने Firebase Gmail से Login करें। 3-dot menu में `Admin Login` केवल Main Admin ईमेल को दिखेगा।
+- Active Sub Admin अपने Registered Gmail से Login करेगा; role verify होने के बाद उसी menu में `Sub Admin Login` button दिखेगा। Button email को account से बाँधता है—दूसरे Gmail से Admin प्रवेश नहीं होगा।
+- Role button न दिखे तो Main Admin से Sub Admin status/expiry/registered email जाँचें और Firebase में Email/Password sign-in व Email verification पूरा करें। Login failure पर अब app Sub Admin को Student Login पर force-sign-out नहीं करती; role/error संदेश Admin screen पर रहता है।
+
 ## Sub Admin जोड़ने का तरीका
 1. जिस व्यक्ति को Sub Admin बनाना है, वह पहले ITI MASTER में सामान्य Student Sign Up करे।
 2. वह कम-से-कम एक बार Login करे ताकि Firestore में `users/{uid}` प्रोफाइल बन जाए।
-3. Main Admin Login करके Admin Dashboard → Settings → Sub Admin Management खोले।
-4. Registered Student Email लिखे और Permissions चुनकर **Add / Update Sub Admin** दबाए।
-5. अगली बार उस व्यक्ति के Login पर Sub Admin Panel और चुनी हुई Permissions लागू होंगी।
+3. Main Admin account से Login करके Admin Dashboard → **Sub Admin** tab → Sub Admin Management खोले।
+4. Registered Student Email लिखे, Permissions चुनें और **Save Sub Admin** दबाएँ।
+5. Sub Admin अगली बार सामान्य **Account / Login** से अपने Registered Gmail में Login करे; सक्रिय role मिलने पर menu में **Sub Admin Login** दिखेगा। Password और Email verification सफल होने पर चुनी हुई Permissions के साथ Panel खुलेगा।
 
 ## Instructor Group और Automatic Student Enrollment
 1. Sub Admin बनाते समय **Instructor & Groups** Permission चालू रखें।
