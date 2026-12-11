@@ -6,13 +6,19 @@ ITI MASTER is an online and offline MCQ test app for COPA, Stenographer (English
 - `index.html` — app interface and application logic
 - `manifest.json` — installable app name and PWA settings
 - `sw.js` — offline cache and service worker
+- `firestore.rules` — Firebase Firestore rules for profile-based automatic group enrollment, assigned Instructor groups, announcements, and Live Tests
+- `firestore.rules.txt` — readable copy of the deployable rules
+- `firestore.indexes.json` — composite indexes for exact group-scoped roster, announcement, and Live Test queries
 - `assetlinks.json` — Android Digital Asset Links configuration
 
 ## This update
-- `index.html` contains the Trade-first practice flow, profile/signup selection controls, separate Batch and Year details, admin-menu visibility/state handling (including the logged-out menu fix), active-status indicators, Live Test history accordion, trade-aware test filtering, and refreshed bottom-tab styling. Horizontal swipes move one tab at a time in the displayed order (right-to-left advances; left-to-right reverses).
-- `manifest.json` has an updated description for the six supported trades.
-- `sw.js` uses cache version `v6` so installed copies can receive the refreshed app shell.
-- `README.md` reflects the expanded Trade coverage.
+- The Home and Chapter-wise subject chooser now show all subjects belonging to the Trade selected in Student Profile; there is no separate subject multi-select.
+- Complete student profiles automatically join the matching Institute + Trade + Batch + Year group, including before an Instructor is assigned. Existing signed-in students are synced on login or when they save their Profile.
+- When a Main Admin assigns an Instructor later, the Instructor's Sub Admin Panel can see the entire matching roster, including previously enrolled students. On Main Admin Group-panel initialization, legacy Instructor assignments are migrated to explicit scope/group pairs and existing records are backfilled. The panel also retains the optional manual-add tool and scoped announcements.
+- Student group status appears lower on Home and names the actual group, such as “COPA Group.” Main Admin/Instructor-only controls remain hidden until permissions are resolved.
+- `index.html` preserves the admin-menu login/logout behavior, role-based permissions, profile selectors, Trade-specific practice, swipe navigation, and active-quiz exit confirmation.
+- `firestore.rules` allows a signed-in student to write only their own validated profile and membership. Instructor access remains limited to exact assigned scope/group pairs; students cannot manage other members or assignments. **Publish these rules in Firebase Console → Firestore Database → Rules** for cloud enrollment to work. Deploy the included composite indexes if a Firestore query prompts for one. No live Firebase deployment was performed for this package.
+- `sw.js` uses cache version `v9` so installed copies can receive the refreshed app shell.
 
 ## Branding
 The visible app name, page title, install name, share text, About screen, and footer use **ITI MASTER**.

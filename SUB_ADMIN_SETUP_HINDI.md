@@ -1,13 +1,14 @@
-# ITI MASTER – Sub Admin Setup (Hindi)
+# ITI MASTER – Sub Admin / Instructor Setup (Hindi)
 
 ## इस अपडेट में क्या जोड़ा गया
 - दोनों Main Admin ईमेल को समान Full Access:
   - surajksaniya@gmail.com
   - pmaheshwari148@gmail.com
 - Main Admin के Settings टैब में अलग **Sub Admin Management** सेक्शन।
-- Sub Admin के लिए मौजूदा Admin Panel जैसा ही Dashboard और वही छह मुख्य सेक्शन।
+- Sub Admin के लिए मौजूदा Admin Panel जैसा ही Dashboard और मुख्य सेक्शन, जिनमें **Instructor & Groups** शामिल है।
 - Main Admin इन सेक्शन की Permission अलग-अलग ON/OFF कर सकता है:
   - Dashboard / Overview
+  - Instructor & Groups — Auto Enrollment, Student Roster और Announcements
   - Live Tests
   - Locks
   - Questions
@@ -22,8 +23,9 @@
 3. Firestore Database → Rules खोलें।
 4. इस ZIP में मौजूद `firestore.rules` की पूरी सामग्री Rules में कॉपी करें।
 5. Publish दबाएँ।
+6. Firebase CLI से deploy करने पर `firestore.indexes.json` को भी अपने Firebase project configuration में शामिल करके indexes deploy करें। Console में index error/link दिखे तो उसी index को बनवाएँ।
 
-**ध्यान दें:** Rules Publish किए बिना Sub Admin के लिए Firestore permission enforcement चालू नहीं होगा। केवल HTML में विकल्प छिपाना सुरक्षा नहीं है।
+**ध्यान दें:** Rules Publish किए बिना Cloud पर Profile save और automatic group enrollment काम नहीं करेंगे। Rules publish होने के बाद Main Admin एक बार app में Login करे; Group-panel initialization पुराने Instructor assignments को exact scope/group pair में migrate और पुराने group records को backfill करेगा। केवल HTML में विकल्प छिपाना सुरक्षा नहीं है। विद्यार्थी केवल अपने ही User Profile और Group Membership को, अपने Profile के Institute/Trade/Batch/Year से मेल खाते हुए, लिख सकते हैं। Instructor roster, announcements और Live Tests पर अधिकार exact assigned scope/group pair से नियंत्रित हैं।
 
 ## Sub Admin जोड़ने का तरीका
 1. जिस व्यक्ति को Sub Admin बनाना है, वह पहले ITI MASTER में सामान्य Student Sign Up करे।
@@ -32,9 +34,20 @@
 4. Registered Student Email लिखे और Permissions चुनकर **Add / Update Sub Admin** दबाए।
 5. अगली बार उस व्यक्ति के Login पर Sub Admin Panel और चुनी हुई Permissions लागू होंगी।
 
+## Instructor Group और Automatic Student Enrollment
+1. Sub Admin बनाते समय **Instructor & Groups** Permission चालू रखें।
+2. Main Admin → Admin Dashboard → **Instructor & Groups** में Instructor का Registered Email और Institute, Trade, Batch, Year चुनकर **Assign Group Scope** करें। नई Assignment में `assignedScopes`, `assignedScopeIds`, `assignedGroupKeys` और हर `scopeId`/`groupKey` का exact `assignedGroupPairs` जोड़ा सेव होता है।
+3. Student Sign Up पर या Student Profile में Institute, Trade, Batch और Year पूरा करके Save करने पर विद्यार्थी उसी Group में स्वतः जुड़ जाता है—Instructor के Assign होने से पहले भी। Login पर पूर्ण Profile वाले पुराने Student Accounts भी Cloud Group Membership से sync होते हैं।
+4. Instructor अपने Admin Dashboard → **Instructor & Groups** में Assigned Group चुनकर पूरी Student Roster देखता है। Instructor बाद में Assign हो, तो पहले से Group में जुड़े विद्यार्थी भी दिखाई देते हैं। Existing scoped records और पुराने group members को Main Admin की Group-panel initialization पर group metadata से sync किया जाता है; पुराने Instructor assignments भी उसी समय exact scope/group pair में migrate होते हैं।
+5. जरूरत पड़ने पर **Manually Add Student** विकल्प पहले से Registered/Login किए Student को सही matching group में जोड़ सकता है; इससे नया Firebase Auth account नहीं बनता। Instructor केवल अपने Assigned Group को नियंत्रित करता है।
+6. Student Home पर group status, जैसे **COPA Group**, Practice section के बाद दिखता है। Group के Announcements भी वहीं दिखते हैं।
+
+## Subjects
+Home और Chapter-wise **Choose Your Subject** में वही सभी Subjects दिखते हैं जो Student Profile में चुनी गई Trade से जुड़े हैं। Student Profile में अलग Subject multi-select नहीं है। COPA में COPA Theory और Employability Skills दोनों शामिल हैं।
+
 ## महत्वपूर्ण
 - Main Admin ईमेल को Sub Admin नहीं बनाया जा सकता।
 - Sub Admin का Student Account हटाया नहीं जाता; Remove केवल Admin Access हटाता है।
 - Suspend करने पर अगली बार Login / role verification पर Admin Access बंद होगा। पहले से खुला हुआ session अधिकतम अगली role-check या re-login पर निष्क्रिय होगा; तुरंत session revoke करने के लिए Firebase Authentication से उस user को disable/revoke भी करें।
 - `firestore.rules` में Main Admin ईमेल की सूची और `index.html` की `ADMIN_EMAILS` सूची एक जैसी रखें।
-- इस अपडेट में Permission छह मौजूदा Admin tabs/sections के स्तर पर है। उसी सेक्शन के भीतर मौजूद सभी मौजूदा actions उसी section permission के अधीन हैं।
+- Instructor access group-scoped रहता है; Groups को publicly manageable नहीं किया गया है।

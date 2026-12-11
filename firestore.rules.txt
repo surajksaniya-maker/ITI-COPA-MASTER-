@@ -23,8 +23,8 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data;
     }
 
-    // The app writes assignedScopeIds alongside assignedScopes. Rules use the
-    // scalar ID list so each Instructor can read/write only assigned groups.
+    // The app keeps assignedScopeIds for compatibility with existing assignments.
+    // Instructor data access also requires the exact stored scopeId/groupKey pair.
     function hasScope(scopeId) {
       return activeSub()
         && myRole().keys().hasAny(["permissions"])
@@ -36,47 +36,121 @@ service cloud.firestore {
         && scopeId in myRole().assignedScopeIds;
     }
 
+    function hasAssignedGroup(scopeId, groupKey) {
+      // Require an exact stored pair, not independent scope/key arrays whose
+      // cross-product could authorize a group the Instructor was never assigned.
+      return hasScope(scopeId)
+        && groupKey is string
+        && groupKey.size() > 0
+        && myRole().keys().hasAny(["assignedGroupPairs"])
+        && myRole().assignedGroupPairs is list
+        && ({"scopeId": scopeId, "groupKey": groupKey} in myRole().assignedGroupPairs);
+    }
+
+    function validGroupProfile(data) {
+      return data is map
+        && data.keys().hasAll([
+          "institute", "trade", "batch", "year", "scopeId", "groupScopeId", "groupKey"
+        ])
+        && data.institute is string
+        && data.institute.size() > 0
+        && data.institute.matches("^[^|]+$")
+        && data.trade is string
+        && data.trade.size() > 0
+        && data.trade.matches("^[^|]+$")
+        && data.batch is string
+        && data.batch.size() > 0
+        && data.batch.matches("^[^|]+$")
+        && data.year is string
+        && data.year.size() > 0
+        && data.year.matches("^[^|]+$")
+        && data.scopeId is string
+        && data.scopeId.size() > 0
+        && data.groupScopeId == data.scopeId
+        && data.groupKey is string
+        && data.groupKey == data.institute + "|" + data.trade + "|" + data.batch + "|" + data.year;
+    }
+
     function approved() {
       return signed()
         && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.approvalStatus == "approved";
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.approvalStatus == "approved"
+        && validGroupProfile(get(/databases/$(database)/documents/users/$(request.auth.uid)).data);
     }
 
     function myProfile() {
       return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
     }
 
+    function selfGroupMemberWrite(memberId, data) {
+      let userPath = /databases/$(database)/documents/users/$(request.auth.uid);
+      let profile = getAfter(userPath).data;
+      return signed()
+        && data is map
+        && data.keys().hasAll([
+          "uid", "scopeId", "groupKey", "name", "email", "roll",
+          "institute", "trade", "batch", "year"
+        ])
+        && data.keys().hasOnly([
+          "uid", "scopeId", "groupKey", "name", "email", "roll",
+          "institute", "trade", "batch", "year", "addedBy", "createdAt", "updatedAt"
+        ])
+        && data.uid == request.auth.uid
+        && memberId == data.scopeId + "_" + request.auth.uid
+        && validGroupProfile(profile)
+        && profile.approvalStatus == "approved"
+        && data.scopeId == profile.groupScopeId
+        && data.groupKey == profile.groupKey
+        && data.institute == profile.institute
+        && data.trade == profile.trade
+        && data.batch == profile.batch
+        && data.year == profile.year
+        && data.name == profile.name
+        && data.email == profile.email
+        && data.roll == profile.roll;
+    }
+
     match /users/{uid} {
       allow read: if signed()
-        && (request.auth.uid == uid || mainAdmin() || hasScope(resource.data.scopeId));
+        && (request.auth.uid == uid || mainAdmin() || hasAssignedGroup(resource.data.scopeId, resource.data.groupKey));
 
-      allow create: if signed()
-        && request.auth.uid == uid
-        && request.resource.data.approvalStatus == "pending"
-        && request.resource.data.groupScopeId == ""
-        && request.resource.data.scopeId is string;
+      // A student can create only their own complete profile. The exact groupKey
+      // is tied to their selected Institute/Trade/Batch/Year; no role or group
+      // assignment document can be written through this path.
+      allow create: if mainAdmin()
+        || (signed()
+            && request.auth.uid == uid
+            && request.resource.data.approvalStatus == "approved"
+            && validGroupProfile(request.resource.data)
+            && request.resource.data.keys().hasOnly([
+              "name", "email", "phone", "institute", "trade", "batch", "year", "roll",
+              "scopeId", "groupScopeId", "groupKey", "approvalStatus", "createdAt", "updatedAt",
+              "streakCount", "streakLastDay", "xp", "xpTests", "xpBest", "xpMaxStreak", "xpLast"
+            ]));
 
       allow update: if mainAdmin()
         || (signed()
             && request.auth.uid == uid
-            && (!resource.data.keys().hasAny(["approvalStatus"]) || resource.data.approvalStatus == "pending")
-            && (!resource.data.keys().hasAny(["groupScopeId"]) || request.resource.data.groupScopeId == resource.data.groupScopeId)
+            && request.resource.data.approvalStatus == "approved"
+            && validGroupProfile(request.resource.data)
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              "name", "institute", "trade", "batch", "year", "roll", "phone", "email", "updatedAt", "scopeId"
+              "name", "institute", "trade", "batch", "year", "roll", "phone", "email",
+              "updatedAt", "scopeId", "groupScopeId", "groupKey", "approvalStatus"
             ]))
         || (signed()
             && request.auth.uid == uid
             && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
-              "approvalStatus", "groupScopeId", "approvedBy", "approvedAt", "scopeId",
+              "approvalStatus", "groupScopeId", "approvedBy", "approvedAt", "scopeId", "groupKey",
               "institute", "trade", "batch", "year"
             ]))
-        || (hasScope(resource.data.scopeId)
+        || (hasAssignedGroup(resource.data.scopeId, resource.data.groupKey)
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              "approvalStatus", "groupScopeId", "approvedBy", "approvedAt", "updatedAt"
+              "approvalStatus", "groupScopeId", "groupKey", "approvedBy", "approvedAt", "updatedAt"
             ])
             && request.resource.data.approvalStatus in ["approved", "rejected"]
             && (request.resource.data.approvalStatus != "approved"
-                || request.resource.data.groupScopeId == resource.data.scopeId));
+                || (request.resource.data.groupScopeId == resource.data.scopeId
+                    && validGroupProfile(request.resource.data))));
 
       allow delete: if mainAdmin();
 
@@ -86,6 +160,8 @@ service cloud.firestore {
     }
 
     match /student_requests/{uid} {
+      // Kept for existing deployments; the updated app no longer requires a
+      // request or Instructor approval for automatic group enrollment.
       allow create: if signed()
         && request.auth.uid == uid
         && request.resource.data.status == "pending"
@@ -95,8 +171,6 @@ service cloud.firestore {
         || (signed() && request.auth.uid == uid)
         || hasScope(resource.data.scopeId);
 
-      // Students can correct their own pending request. Instructors can approve
-      // or reject a request only within an assigned scope.
       allow update: if mainAdmin()
         || (signed()
             && request.auth.uid == uid
@@ -118,19 +192,24 @@ service cloud.firestore {
 
     match /group_members/{id} {
       allow read: if mainAdmin()
-        || (approved() && resource.data.uid == request.auth.uid)
-        || hasScope(resource.data.scopeId);
+        || (signed() && resource.data.uid == request.auth.uid)
+        || hasAssignedGroup(resource.data.scopeId, resource.data.groupKey);
       allow create, update: if mainAdmin()
-        || (hasScope(request.resource.data.scopeId) && request.resource.data.uid is string);
-      allow delete: if mainAdmin() || hasScope(resource.data.scopeId);
+        || (hasAssignedGroup(request.resource.data.scopeId, request.resource.data.groupKey)
+            && request.resource.data.uid is string)
+        || selfGroupMemberWrite(id, request.resource.data);
+      allow delete: if mainAdmin()
+        || hasAssignedGroup(resource.data.scopeId, resource.data.groupKey)
+        || (signed() && resource.data.uid == request.auth.uid);
     }
 
     match /announcements/{id} {
       allow read: if mainAdmin()
-        || (approved() && resource.data.scopeId == myProfile().groupScopeId)
-        || hasScope(resource.data.scopeId);
+        || (approved() && resource.data.groupKey == myProfile().groupKey)
+        || hasAssignedGroup(resource.data.scopeId, resource.data.groupKey);
       allow create: if mainAdmin()
-        || (hasScope(request.resource.data.scopeId) && request.resource.data.createdBy == request.auth.uid);
+        || (hasAssignedGroup(request.resource.data.scopeId, request.resource.data.groupKey)
+            && request.resource.data.createdBy == request.auth.uid);
       allow update, delete: if mainAdmin();
     }
 
@@ -161,35 +240,39 @@ service cloud.firestore {
 
     match /liveTests/{testId} {
       allow read: if mainAdmin()
-        || (signed() && resource.data.scopeId == myProfile().groupScopeId && approved())
-        || (activeSub() && resource.data.createdBy == request.auth.uid && hasScope(resource.data.scopeId));
+        || (approved() && resource.data.groupKey == myProfile().groupKey)
+        || (activeSub() && resource.data.createdBy == request.auth.uid && hasAssignedGroup(resource.data.scopeId, resource.data.groupKey));
       allow create: if mainAdmin()
-        || (hasScope(request.resource.data.scopeId) && request.resource.data.createdBy == request.auth.uid);
+        || (hasAssignedGroup(request.resource.data.scopeId, request.resource.data.groupKey)
+            && request.resource.data.createdBy == request.auth.uid);
       allow update, delete: if mainAdmin()
-        || (hasScope(resource.data.scopeId) && resource.data.createdBy == request.auth.uid);
+        || (hasAssignedGroup(resource.data.scopeId, resource.data.groupKey)
+            && resource.data.createdBy == request.auth.uid);
 
       match /questions/{qId} {
         allow read: if mainAdmin()
           || (approved()
-              && get(/databases/$(database)/documents/liveTests/$(testId)).data.scopeId == myProfile().groupScopeId
+              && get(/databases/$(database)/documents/liveTests/$(testId)).data.groupKey == myProfile().groupKey
               && resource.data.serverOnly != true)
           || (activeSub()
-              && get(/databases/$(database)/documents/liveTests/$(testId)).data.createdBy == request.auth.uid);
+              && get(/databases/$(database)/documents/liveTests/$(testId)).data.createdBy == request.auth.uid
+              && hasAssignedGroup(get(/databases/$(database)/documents/liveTests/$(testId)).data.scopeId, get(/databases/$(database)/documents/liveTests/$(testId)).data.groupKey));
         allow write: if mainAdmin()
           || (activeSub()
               && get(/databases/$(database)/documents/liveTests/$(testId)).data.createdBy == request.auth.uid
-              && hasScope(get(/databases/$(database)/documents/liveTests/$(testId)).data.scopeId));
+              && hasAssignedGroup(get(/databases/$(database)/documents/liveTests/$(testId)).data.scopeId, get(/databases/$(database)/documents/liveTests/$(testId)).data.groupKey));
       }
 
       match /results/{uid} {
         allow read: if mainAdmin()
           || (signed() && request.auth.uid == uid)
           || (activeSub()
-              && get(/databases/$(database)/documents/liveTests/$(testId)).data.createdBy == request.auth.uid);
+              && get(/databases/$(database)/documents/liveTests/$(testId)).data.createdBy == request.auth.uid
+              && hasAssignedGroup(get(/databases/$(database)/documents/liveTests/$(testId)).data.scopeId, get(/databases/$(database)/documents/liveTests/$(testId)).data.groupKey));
         allow create, update: if signed()
           && request.auth.uid == uid
           && approved()
-          && get(/databases/$(database)/documents/liveTests/$(testId)).data.scopeId == myProfile().groupScopeId;
+          && get(/databases/$(database)/documents/liveTests/$(testId)).data.groupKey == myProfile().groupKey;
         allow delete: if mainAdmin();
       }
     }
