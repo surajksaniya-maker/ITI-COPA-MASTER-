@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<link rel="manifest" href="./manifest.json?v=6">
+<link rel="manifest" href="./manifest.json?v=7">
 <link rel="icon" type="image/svg+xml" href="./iti-copa-icon.svg">
 <meta name="description" content="ITI MASTER — छह ITI Trades के Theory, Employability Skills, Workshop Calculation & Science और Engineering Drawing MCQ अभ्यास।">
 <meta name="application-name" content="ITI MASTER">
@@ -2146,54 +2146,197 @@ const SECURITY_BLUEPRINTS={
  rules:`rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function signed() { return request.auth != null; }
-    function mainAdmin() { return signed() && request.auth.token.email in ["surajksaniya@gmail.com", "pmaheshwari148@gmail.com"]; }
-    function activeSub() { return signed() && exists(/databases/$(database)/documents/admin_roles/$(request.auth.uid)) && get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.role == "sub_admin" && get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.status == "active"; }
-    function myRole() { return get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data; }
-    function hasScope(scopeId) { return activeSub() && myRole().permissions.groups == true && scopeId in myRole().assignedScopeIds; }
-    function approved() { return signed() && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.approvalStatus == "approved"; }
-    function myProfile() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function signed() {
+      return request.auth != null;
+    }
+
+    function mainAdmin() {
+      return signed() && request.auth.token.email in [
+        "surajksaniya@gmail.com",
+        "pmaheshwari148@gmail.com"
+      ];
+    }
+
+    function activeSub() {
+      return signed()
+        && exists(/databases/$(database)/documents/admin_roles/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.role == "sub_admin"
+        && get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.status == "active";
+    }
+
+    function myRole() {
+      return get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data;
+    }
+
+    // The app writes assignedScopeIds alongside assignedScopes. Rules use the
+    // scalar ID list so each Instructor can read/write only assigned groups.
+    function hasScope(scopeId) {
+      return activeSub()
+        && myRole().keys().hasAny(["permissions"])
+        && myRole().permissions is map
+        && myRole().permissions.keys().hasAny(["groups"])
+        && myRole().permissions.groups == true
+        && myRole().keys().hasAny(["assignedScopeIds"])
+        && myRole().assignedScopeIds is list
+        && scopeId in myRole().assignedScopeIds;
+    }
+
+    function approved() {
+      return signed()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.approvalStatus == "approved";
+    }
+
+    function myProfile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
 
     match /users/{uid} {
-      allow read: if signed() && (request.auth.uid == uid || mainAdmin() || (activeSub() && resource.data.scopeId in myRole().assignedScopeIds));
-      allow create: if signed() && request.auth.uid == uid && request.resource.data.approvalStatus == "pending" && request.resource.data.groupScopeId == "";
+      allow read: if signed()
+        && (request.auth.uid == uid || mainAdmin() || hasScope(resource.data.scopeId));
+
+      allow create: if signed()
+        && request.auth.uid == uid
+        && request.resource.data.approvalStatus == "pending"
+        && request.resource.data.groupScopeId == ""
+        && request.resource.data.scopeId is string;
+
       allow update: if mainAdmin()
-        || (signed() && request.auth.uid == uid
+        || (signed()
+            && request.auth.uid == uid
             && (!resource.data.keys().hasAny(["approvalStatus"]) || resource.data.approvalStatus == "pending")
             && (!resource.data.keys().hasAny(["groupScopeId"]) || request.resource.data.groupScopeId == resource.data.groupScopeId)
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["name", "institute", "trade", "batch", "year", "roll", "phone", "email", "updatedAt"]))
-        || (signed() && request.auth.uid == uid && !request.resource.data.diff(resource.data).affectedKeys().hasAny(["approvalStatus", "groupScopeId", "approvedBy", "approvedAt", "scopeId", "institute", "trade", "batch", "year"]))
-        || (hasScope(resource.data.scopeId) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["approvalStatus", "groupScopeId", "approvedBy", "approvedAt", "updatedAt"]) && request.resource.data.approvalStatus in ["approved", "rejected"] && (request.resource.data.approvalStatus != "approved" || request.resource.data.groupScopeId == resource.data.scopeId));
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              "name", "institute", "trade", "batch", "year", "roll", "phone", "email", "updatedAt", "scopeId"
+            ]))
+        || (signed()
+            && request.auth.uid == uid
+            && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+              "approvalStatus", "groupScopeId", "approvedBy", "approvedAt", "scopeId",
+              "institute", "trade", "batch", "year"
+            ]))
+        || (hasScope(resource.data.scopeId)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              "approvalStatus", "groupScopeId", "approvedBy", "approvedAt", "updatedAt"
+            ])
+            && request.resource.data.approvalStatus in ["approved", "rejected"]
+            && (request.resource.data.approvalStatus != "approved"
+                || request.resource.data.groupScopeId == resource.data.scopeId));
+
       allow delete: if mainAdmin();
-      match /testHistory/{id} { allow read, write: if signed() && request.auth.uid == uid; }
+
+      match /testHistory/{id} {
+        allow read, write: if signed() && request.auth.uid == uid;
+      }
     }
+
     match /student_requests/{uid} {
-      allow create: if signed() && request.auth.uid == uid && request.resource.data.status == "pending";
-      allow read: if mainAdmin() || (signed() && request.auth.uid == uid) || hasScope(resource.data.scopeId);
-      allow update: if mainAdmin() || (hasScope(resource.data.scopeId) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "approvedBy", "approvedAt", "rejectedBy", "rejectedAt", "updatedAt"]) && request.resource.data.status in ["approved", "rejected"] && request.resource.data.approvedBy == request.auth.uid);
+      allow create: if signed()
+        && request.auth.uid == uid
+        && request.resource.data.status == "pending"
+        && request.resource.data.scopeId is string;
+
+      allow read: if mainAdmin()
+        || (signed() && request.auth.uid == uid)
+        || hasScope(resource.data.scopeId);
+
+      // Students can correct their own pending request. Instructors can approve
+      // or reject a request only within an assigned scope.
+      allow update: if mainAdmin()
+        || (signed()
+            && request.auth.uid == uid
+            && resource.data.status == "pending"
+            && request.resource.data.status == "pending"
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              "name", "email", "phone", "institute", "trade", "batch", "year", "roll", "scopeId", "updatedAt"
+            ]))
+        || (hasScope(resource.data.scopeId)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              "status", "approvedBy", "approvedAt", "rejectedBy", "rejectedAt", "updatedAt"
+            ])
+            && request.resource.data.status in ["approved", "rejected"]
+            && ((request.resource.data.status == "approved" && request.resource.data.approvedBy == request.auth.uid)
+                || (request.resource.data.status == "rejected" && request.resource.data.rejectedBy == request.auth.uid)));
+
       allow delete: if mainAdmin();
     }
+
     match /group_members/{id} {
-      allow read: if mainAdmin() || (approved() && resource.data.uid == request.auth.uid) || hasScope(resource.data.scopeId);
-      allow create, update: if mainAdmin() || (hasScope(request.resource.data.scopeId) && request.resource.data.uid is string);
+      allow read: if mainAdmin()
+        || (approved() && resource.data.uid == request.auth.uid)
+        || hasScope(resource.data.scopeId);
+      allow create, update: if mainAdmin()
+        || (hasScope(request.resource.data.scopeId) && request.resource.data.uid is string);
       allow delete: if mainAdmin() || hasScope(resource.data.scopeId);
     }
+
     match /announcements/{id} {
-      allow read: if mainAdmin() || (approved() && resource.data.scopeId == myProfile().groupScopeId) || hasScope(resource.data.scopeId);
-      allow create: if mainAdmin() || (hasScope(request.resource.data.scopeId) && request.resource.data.createdBy == request.auth.uid);
+      allow read: if mainAdmin()
+        || (approved() && resource.data.scopeId == myProfile().groupScopeId)
+        || hasScope(resource.data.scopeId);
+      allow create: if mainAdmin()
+        || (hasScope(request.resource.data.scopeId) && request.resource.data.createdBy == request.auth.uid);
       allow update, delete: if mainAdmin();
     }
-    match /admin_roles/{uid} { allow read: if signed() && (request.auth.uid == uid || mainAdmin()); allow write: if mainAdmin(); }
-    match /admin_activity/{id} { allow read, write: if mainAdmin(); }
-    match /supportTickets/{id} { allow create: if signed() && request.resource.data.uid == request.auth.uid; allow read: if signed() && (resource.data.uid == request.auth.uid || mainAdmin()); allow update, delete: if mainAdmin(); }
-    match /questions/{id} { allow read: if signed(); allow write: if mainAdmin() || (activeSub() && myRole().permissions.ques == true); }
-    match /topicLocks/{id} { allow read: if signed(); allow write: if mainAdmin() || (activeSub() && myRole().permissions.locks == true); }
+
+    match /admin_roles/{uid} {
+      allow read: if signed() && (request.auth.uid == uid || mainAdmin());
+      allow write: if mainAdmin();
+    }
+
+    match /admin_activity/{id} {
+      allow read, write: if mainAdmin();
+    }
+
+    match /supportTickets/{id} {
+      allow create: if signed() && request.resource.data.uid == request.auth.uid;
+      allow read: if signed() && (resource.data.uid == request.auth.uid || mainAdmin());
+      allow update, delete: if mainAdmin();
+    }
+
+    match /questions/{id} {
+      allow read: if signed();
+      allow write: if mainAdmin() || (activeSub() && myRole().permissions.ques == true);
+    }
+
+    match /topicLocks/{id} {
+      allow read: if signed();
+      allow write: if mainAdmin() || (activeSub() && myRole().permissions.locks == true);
+    }
+
     match /liveTests/{testId} {
-      allow read: if mainAdmin() || (signed() && resource.data.scopeId == myProfile().groupScopeId && approved()) || (activeSub() && resource.data.createdBy == request.auth.uid && hasScope(resource.data.scopeId));
-      allow create: if mainAdmin() || (hasScope(request.resource.data.scopeId) && request.resource.data.createdBy == request.auth.uid);
-      allow update, delete: if mainAdmin() || (hasScope(resource.data.scopeId) && resource.data.createdBy == request.auth.uid);
-      match /questions/{qId} { allow read: if mainAdmin() || (approved() && get(/databases/$(database)/documents/liveTests/$(testId)).data.scopeId == myProfile().groupScopeId && resource.data.serverOnly != true) || (activeSub() && get(/databases/$(database)/documents/liveTests/$(testId)).data.createdBy == request.auth.uid); allow write: if mainAdmin() || (activeSub() && get(/databases/$(database)/documents/liveTests/$(testId)).data.createdBy == request.auth.uid && hasScope(get(/databases/$(database)/documents/liveTests/$(testId)).data.scopeId)); }
-      match /results/{uid} { allow read: if mainAdmin() || (signed() && request.auth.uid == uid) || (activeSub() && get(/databases/$(database)/documents/liveTests/$(testId)).data.createdBy == request.auth.uid); allow create, update: if signed() && request.auth.uid == uid && approved() && get(/databases/$(database)/documents/liveTests/$(testId)).data.scopeId == myProfile().groupScopeId; allow delete: if mainAdmin(); }
+      allow read: if mainAdmin()
+        || (signed() && resource.data.scopeId == myProfile().groupScopeId && approved())
+        || (activeSub() && resource.data.createdBy == request.auth.uid && hasScope(resource.data.scopeId));
+      allow create: if mainAdmin()
+        || (hasScope(request.resource.data.scopeId) && request.resource.data.createdBy == request.auth.uid);
+      allow update, delete: if mainAdmin()
+        || (hasScope(resource.data.scopeId) && resource.data.createdBy == request.auth.uid);
+
+      match /questions/{qId} {
+        allow read: if mainAdmin()
+          || (approved()
+              && get(/databases/$(database)/documents/liveTests/$(testId)).data.scopeId == myProfile().groupScopeId
+              && resource.data.serverOnly != true)
+          || (activeSub()
+              && get(/databases/$(database)/documents/liveTests/$(testId)).data.createdBy == request.auth.uid);
+        allow write: if mainAdmin()
+          || (activeSub()
+              && get(/databases/$(database)/documents/liveTests/$(testId)).data.createdBy == request.auth.uid
+              && hasScope(get(/databases/$(database)/documents/liveTests/$(testId)).data.scopeId));
+      }
+
+      match /results/{uid} {
+        allow read: if mainAdmin()
+          || (signed() && request.auth.uid == uid)
+          || (activeSub()
+              && get(/databases/$(database)/documents/liveTests/$(testId)).data.createdBy == request.auth.uid);
+        allow create, update: if signed()
+          && request.auth.uid == uid
+          && approved()
+          && get(/databases/$(database)/documents/liveTests/$(testId)).data.scopeId == myProfile().groupScopeId;
+        allow delete: if mainAdmin();
+      }
     }
   }
 }`,
@@ -3142,7 +3285,7 @@ window.admTab=(name,silent)=>{
  const ids=["dash","subadmin","groups","live","locks","ques","results","support","settings"];if(!ids.includes(name))name="dash";
  ids.forEach(k=>{const p=$("admPane-"+k),b=$("admTab-"+k);if(p)p.classList.toggle("on",k===name);if(b){b.setAttribute("aria-selected",k===name?"true":"false");b.tabIndex=k===name?0:-1;if(k===name)b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}});
  try{sessionStorage.setItem("adm_tab",name)}catch(e){}
- if(!silent&&db&&cloudFns&&onlineAdmin&&currentUser){if((name==="live"||name==="results")&&(hasAdminPermission("live")||hasAdminPermission("results")))loadAdminLiveTests();if(name==="locks")loadTestLockManager();if(name==="subadmin"&&isMainAdmin())loadSubAdminManagement();if(name==="groups")igInit();if(name==="support"&&isMainAdmin())loadAdminSupportTickets();}
+ if(!silent&&db&&cloudFns&&onlineAdmin&&currentUser){if((name==="live"||name==="results")&&(hasAdminPermission("live")||hasAdminPermission("results")))loadAdminLiveTests();if(name==="locks")loadTestLockManager();if(name==="subadmin"&&isMainAdmin())loadSubAdminManagement();if(name==="groups")window.igInit();if(name==="support"&&isMainAdmin())loadAdminSupportTickets();}
  if(!silent)window.scrollTo({top:0,behavior:"smooth"});
 };
 window.admGo=(tab,accId)=>{admTab(tab);if(accId){const a=$(accId);if(a){a.open=true;setTimeout(()=>a.scrollIntoView({behavior:"smooth",block:"start"}),120)}}};
@@ -3949,8 +4092,22 @@ window.saveStudentProfile=async()=>{
  if(currentUser&&db&&cloudFns){
   try{
    if(name&&currentUser.displayName!==name){await cloudFns.updateProfile(currentUser,{displayName:name}).catch(()=>{});}
-   await cloudFns.setDoc(cloudFns.doc(db,'users',currentUser.uid),{name,institute,trade,batch,year,roll,phone,email:currentUser.email,updatedAt:cloudFns.serverTimestamp()},{merge:true});
+   const userRef=cloudFns.doc(db,'users',currentUser.uid),userSnap=await cloudFns.getDoc(userRef),userData=userSnap.exists()?(userSnap.data()||{}):{};
+   const profilePatch={name,institute,trade,batch,year,roll,phone,email:currentUser.email,updatedAt:cloudFns.serverTimestamp()};
+   const pendingApproval=userData.approvalStatus==='pending',scopeId=igScopeId(institute,trade,batch,year);
+   if(pendingApproval)profilePatch.scopeId=scopeId;
+   await cloudFns.setDoc(userRef,profilePatch,{merge:true});
    notice='✅ Student Details सुरक्षित रूप से Cloud पर सेव हो गईं।';
+   if(pendingApproval){
+    try{
+     const requestRef=cloudFns.doc(db,'student_requests',currentUser.uid),requestSnap=await cloudFns.getDoc(requestRef);
+     const requestPatch={uid:currentUser.uid,name,email:currentUser.email,phone,institute,trade,batch,year,roll,scopeId,status:'pending',updatedAt:cloudFns.serverTimestamp()};
+     if(requestSnap.exists()){
+      if(requestSnap.data()?.status==='pending')await cloudFns.updateDoc(requestRef,requestPatch);
+     }else await cloudFns.setDoc(requestRef,{...requestPatch,createdAt:cloudFns.serverTimestamp()});
+    }catch(requestError){console.warn('Pending approval request sync failed',requestError);notice+=' ⚠️ Profile सेव हुई, लेकिन Approval Request अपडेट नहीं हुई: '+requestError.message;}
+   }
+   if(typeof window.igLoadStudentHome==='function'&&!onlineAdmin)await window.igLoadStudentHome();
    cloudSaved=true;
   }catch(e){
    cloudSaved=false;
@@ -4016,7 +4173,7 @@ window.igAssignScope=async()=>{
   const scopes=Array.isArray(role.assignedScopes)?role.assignedScopes:[];
   const next=[...scopes.filter(x=>x.scopeId!==scope.scopeId),scope];
   await cloudFns.updateDoc(ref,{assignedScopes:next,assignedScopeIds:next.map(x=>x.scopeId),permissions:{...(role.permissions||{}),groups:true,live:true,results:true},updatedAt:Date.now()});
-  msg.textContent='Instructor को Group Assignment दे दी गई।';$('igInstructorEmail').value='';await igInit();
+  msg.textContent='Instructor को Group Assignment दे दी गई।';$('igInstructorEmail').value='';await window.igInit();
  }catch(e){console.error(e);msg.textContent='Assignment सेव नहीं हुई: '+(e.message||e);}
 };
 function igPopulateAssignmentDropdowns(){
@@ -4037,25 +4194,67 @@ window.igInit=async()=>{
   const scopes=await igGetScopes(),host=$('igMyScopes');
   if(host)host.innerHTML=scopes.length?scopes.map(x=>`<div class="sa-item"><b>${esc(igScopeLabel(x))}</b><small>${esc(x.scopeId)}</small></div>`).join(''):'<p>अभी कोई Group Assignment नहीं है। Main Admin से Assignment करवाएँ।</p>';
   ['igManualScope','igAnnouncementScope'].forEach(id=>{const el=$(id);if(el)el.innerHTML='<option value="">Group चुनें</option>'+scopes.map(x=>`<option value="${esc(x.scopeId)}">${esc(igScopeLabel(x))}</option>`).join('')});const liveSel=$('liveAdminScope');if(liveSel)liveSel.innerHTML='<option value="">Group चुनें</option>'+scopes.map(x=>`<option value="${esc(x.scopeId)}">${esc(igScopeLabel(x))}</option>`).join('');
-  await igLoadRequests();
+  await window.igLoadRequests();
  }
- if(!onlineAdmin)await igLoadStudentHome();
+ if(!onlineAdmin)await window.igLoadStudentHome();
 };
 window.igLoadRequests=async()=>{
- if(!igCanManage()||!db||!cloudFns)return;const box=$('igRequests');if(!box)return;
- try{const scopes=await igGetScopes();let rows=[];
-  for(const x of scopes){const sn=await cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,'student_requests'),cloudFns.where('scopeId','==',x.scopeId),cloudFns.where('status','==','pending')));sn.docs.forEach(d=>rows.push({id:d.id,...d.data()}));}
-  box.innerHTML=rows.length?rows.map(r=>`<article class="sa-item"><b>${esc(r.name||'Student')}</b><small>${esc(r.email||'')} · ${esc(r.roll||'')}</small><small>${esc(igScopeLabel(r))}</small><div class="sa-actions"><button type="button" class="sa-btn" onclick="igApprove('${esc(r.uid)}')">✓ Approve</button><button type="button" class="sa-btn danger" onclick="igReject('${esc(r.uid)}')">Reject</button></div></article>`).join(''):'<p>कोई Pending Approval Request नहीं है।</p>';
- }catch(e){box.textContent='Requests लोड नहीं हुईं: '+e.message;}
+ if(!igCanManage()||!db||!cloudFns)return;
+ const box=$("igRequests");if(!box)return;
+ box.textContent="Requests लोड हो रही हैं…";
+ try{
+  const scopes=await igGetScopes();
+  if(!scopes.length){box.innerHTML='<p>अभी कोई Group Assignment नहीं है। Main Admin से Assignment करवाएँ।</p>';return;}
+  const rows=[];
+  // Query each assigned scope with one equality filter. Filtering status locally avoids
+  // requiring a Firestore composite index on (scopeId, status).
+  for(const scope of scopes){
+   const snap=await cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,"student_requests"),cloudFns.where("scopeId","==",scope.scopeId)));
+   snap.docs.forEach(docSnap=>{const data=docSnap.data()||{};if(data.status==="pending")rows.push({id:docSnap.id,...data});});
+  }
+  rows.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+  box.innerHTML=rows.length?rows.map(r=>`<article class="sa-item"><b>${esc(r.name||"Student")}</b><small>${esc(r.email||"")} · ${esc(r.roll||"")}</small><small>${esc(igScopeLabel(r))}</small><div class="sa-actions"><button type="button" class="sa-btn" onclick="igApprove('${esc(r.uid||r.id)}')">✓ Approve</button><button type="button" class="sa-btn danger" onclick="igReject('${esc(r.uid||r.id)}')">Reject</button></div></article>`).join(""):'<p>कोई Pending Approval Request नहीं है।</p>';
+ }catch(e){console.error("Student approval requests load failed",e);box.textContent="Requests लोड नहीं हुईं: "+(e.message||e);}
 };
 window.igApprove=async uid=>{
  if(!igCanManage()||!db||!cloudFns)return;
  try{const ref=cloudFns.doc(db,'student_requests',uid),snap=await cloudFns.getDoc(ref);if(!snap.exists())throw Error('Request नहीं मिली');const r=snap.data(),scopes=await igGetScopes();if(!isMainAdmin()&&!scopes.some(x=>x.scopeId===r.scopeId))throw Error('इस Group की अनुमति नहीं है');
-  const b=cloudFns.writeBatch(db);b.update(ref,{status:'approved',approvedBy:currentUser.uid,approvedAt:cloudFns.serverTimestamp(),updatedAt:cloudFns.serverTimestamp()});b.set(cloudFns.doc(db,'users',uid),{approvalStatus:'approved',groupScopeId:r.scopeId,approvedBy:currentUser.uid,approvedAt:cloudFns.serverTimestamp(),updatedAt:cloudFns.serverTimestamp()},{merge:true});b.set(cloudFns.doc(db,'group_members',r.scopeId+'_'+uid),{uid,scopeId:r.scopeId,name:r.name||'',email:r.email||'',roll:r.roll||'',institute:r.institute,trade:r.trade,batch:r.batch,year:r.year,addedBy:currentUser.uid,createdAt:cloudFns.serverTimestamp()});await b.commit();await igLoadRequests();alert('Student Approved और Group में Add हो गया।');
+  const b=cloudFns.writeBatch(db);b.update(ref,{status:'approved',approvedBy:currentUser.uid,approvedAt:cloudFns.serverTimestamp(),updatedAt:cloudFns.serverTimestamp()});b.set(cloudFns.doc(db,'users',uid),{approvalStatus:'approved',groupScopeId:r.scopeId,approvedBy:currentUser.uid,approvedAt:cloudFns.serverTimestamp(),updatedAt:cloudFns.serverTimestamp()},{merge:true});b.set(cloudFns.doc(db,'group_members',r.scopeId+'_'+uid),{uid,scopeId:r.scopeId,name:r.name||'',email:r.email||'',roll:r.roll||'',institute:r.institute,trade:r.trade,batch:r.batch,year:r.year,addedBy:currentUser.uid,createdAt:cloudFns.serverTimestamp()});await b.commit();await window.igLoadRequests();alert('Student Approved और Group में Add हो गया।');
  }catch(e){alert('Approve नहीं हुआ: '+e.message);}
 };
-window.igReject=async uid=>{if(!igCanManage()||!db||!cloudFns)return;if(!confirm('इस Student Request को Reject करें?'))return;try{const ref=cloudFns.doc(db,'student_requests',uid),s=await cloudFns.getDoc(ref);if(!s.exists())return;const scopes=await igGetScopes();if(!isMainAdmin()&&!scopes.some(x=>x.scopeId===s.data().scopeId))throw Error('Access denied');await cloudFns.updateDoc(ref,{status:'rejected',rejectedBy:currentUser.uid,rejectedAt:cloudFns.serverTimestamp()});await cloudFns.setDoc(cloudFns.doc(db,'users',uid),{approvalStatus:'rejected',updatedAt:cloudFns.serverTimestamp()},{merge:true});await igLoadRequests();}catch(e){alert('Reject नहीं हुआ: '+e.message);}};
-window.igManualAddStudent=async()=>{if(!igCanManage()||!db||!cloudFns)return;const q=$('igManualStudent').value.trim(),scopeId=$('igManualScope').value,msg=$('igManualMsg');if(!q||!scopeId){msg.textContent='Student Email/Roll और Group चुनें।';return;}try{const scopes=await igGetScopes(),sc=scopes.find(x=>x.scopeId===scopeId);if(!sc)throw Error('Group access नहीं है');const candidates=await cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,'users'),cloudFns.where('scopeId','==',scopeId)));const found={empty:!candidates.docs.some(d=>String(d.data().email||'').toLowerCase()===q.toLowerCase()||String(d.data().roll||'')===q),docs:candidates.docs.filter(d=>String(d.data().email||'').toLowerCase()===q.toLowerCase()||String(d.data().roll||'')===q).slice(0,1)};if(found.empty)throw Error('Student नहीं मिला');const d=found.docs[0],u=d.data();if(igScopeId(u.institute,u.trade,u.batch,u.year)!==scopeId)throw Error('Student का Institute/Trade/Batch/Year इस Group से Match नहीं करता');const b=cloudFns.writeBatch(db);b.set(cloudFns.doc(db,'users',d.id),{approvalStatus:'approved',groupScopeId:scopeId,approvedBy:currentUser.uid,approvedAt:cloudFns.serverTimestamp()},{merge:true});b.set(cloudFns.doc(db,'group_members',scopeId+'_'+d.id),{uid:d.id,scopeId,name:u.name||'',email:u.email||'',roll:u.roll||'',institute:u.institute,trade:u.trade,batch:u.batch,year:u.year,addedBy:currentUser.uid,createdAt:cloudFns.serverTimestamp()});b.set(cloudFns.doc(db,'student_requests',d.id),{uid:d.id,name:u.name||'',email:u.email||'',institute:u.institute,trade:u.trade,batch:u.batch,year:u.year,roll:u.roll||'',scopeId,status:'approved',approvedBy:currentUser.uid,approvedAt:cloudFns.serverTimestamp()},{merge:true});await b.commit();msg.textContent='Student Group में Add हो गया।';$('igManualStudent').value='';}catch(e){msg.textContent='Add नहीं हुआ: '+e.message;}};
+window.igReject=async uid=>{if(!igCanManage()||!db||!cloudFns)return;if(!confirm('इस Student Request को Reject करें?'))return;try{const ref=cloudFns.doc(db,'student_requests',uid),s=await cloudFns.getDoc(ref);if(!s.exists())return;const scopes=await igGetScopes();if(!isMainAdmin()&&!scopes.some(x=>x.scopeId===s.data().scopeId))throw Error('Access denied');await cloudFns.updateDoc(ref,{status:'rejected',rejectedBy:currentUser.uid,rejectedAt:cloudFns.serverTimestamp()});await cloudFns.setDoc(cloudFns.doc(db,'users',uid),{approvalStatus:'rejected',updatedAt:cloudFns.serverTimestamp()},{merge:true});await window.igLoadRequests();}catch(e){alert('Reject नहीं हुआ: '+e.message);}};
+window.igManualAddStudent=async()=>{
+ const msg=$("igManualMsg");
+ if(!igCanManage()||!db||!cloudFns){if(msg)msg.textContent="Instructor/Admin login और Firebase connection जरूरी है।";return;}
+ const q=String($("igManualStudent")?.value||"").trim(),scopeId=$("igManualScope")?.value||"";
+ if(!q||!scopeId){if(msg)msg.textContent="Student Email/Roll और Group चुनें।";return;}
+ try{
+  const scopes=await igGetScopes(),sc=scopes.find(x=>x.scopeId===scopeId);
+  if(!sc)throw Error("यह Group इस Instructor को Assigned नहीं है।");
+  const candidates=await cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,"users"),cloudFns.where("scopeId","==",scopeId)));
+  const found=candidates.docs.find(docSnap=>{const u=docSnap.data()||{};return String(u.email||"").trim().toLowerCase()===q.toLowerCase()||String(u.roll||"").trim()===q;});
+  if(!found)throw Error("इस Group में यह Student नहीं मिला। Student पहले Registered/Login हो और Profile का Institute, Trade, Batch व Year चुने हुए Group से मेल खाना चाहिए।");
+  const u=found.data()||{};
+  if(igScopeId(u.institute,u.trade,u.batch,u.year)!==scopeId)throw Error("Student का Institute/Trade/Batch/Year इस Group से Match नहीं करता।");
+  const now=cloudFns.serverTimestamp(),uid=found.id;
+  const batch=cloudFns.writeBatch(db);
+  batch.set(cloudFns.doc(db,"users",uid),{approvalStatus:"approved",groupScopeId:scopeId,approvedBy:currentUser.uid,approvedAt:now,updatedAt:now},{merge:true});
+  batch.set(cloudFns.doc(db,"group_members",scopeId+"_"+uid),{uid,scopeId,name:u.name||"",email:u.email||"",roll:u.roll||"",institute:u.institute||sc.institute,trade:u.trade||sc.trade,batch:u.batch||sc.batch,year:u.year||sc.year,addedBy:currentUser.uid,createdAt:now});
+  // Creating an already-approved request is forbidden: a student creates their own pending request.
+  await batch.commit();
+  let syncWarning="";
+  try{
+   const reqs=await cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,"student_requests"),cloudFns.where("scopeId","==",scopeId)));
+   const requestDoc=reqs.docs.find(docSnap=>docSnap.id===uid);
+   if(requestDoc&&requestDoc.data()?.status!=="approved"){
+    await cloudFns.updateDoc(cloudFns.doc(db,"student_requests",uid),{status:"approved",approvedBy:currentUser.uid,approvedAt:cloudFns.serverTimestamp(),updatedAt:cloudFns.serverTimestamp()});
+   }
+  }catch(e){console.warn("Optional approval-request status sync failed",e);syncWarning=" Student Group में Add हो गया, लेकिन पुरानी Request का Status Refresh नहीं हो सका।";}
+  if(msg)msg.textContent="✅ Student Group में Add हो गया।"+syncWarning;
+  const input=$("igManualStudent");if(input)input.value="";
+  await window.igLoadRequests();
+ }catch(e){console.error("Manual student add failed",e);if(msg)msg.textContent="Add नहीं हुआ: "+(e.message||e);}
+};
 window.igPostAnnouncement=async()=>{if(!igCanManage()||!db||!cloudFns)return;const scopeId=$('igAnnouncementScope').value,text=$('igAnnouncementText').value.trim(),msg=$('igAnnouncementMsg');if(!scopeId||!text){msg.textContent='Group और Announcement लिखें।';return;}try{const scopes=await igGetScopes(),sc=scopes.find(x=>x.scopeId===scopeId);if(!sc)throw Error('Group access नहीं है');await cloudFns.addDoc(cloudFns.collection(db,'announcements'),{scopeId,institute:sc.institute,trade:sc.trade,batch:sc.batch,year:sc.year,text,createdBy:currentUser.uid,createdByName:currentAdminName||currentUser.email,createdAt:cloudFns.serverTimestamp(),active:true});$('igAnnouncementText').value='';msg.textContent='Announcement भेज दिया गया।';}catch(e){msg.textContent='Announcement नहीं भेजा गया: '+e.message;}};
 window.igLoadStudentHome=async()=>{
  const status=$('itiGroupStudentStatus'),ann=$('itiGroupStudentAnnouncements');if(!currentUser||!db||!cloudFns||!status)return;

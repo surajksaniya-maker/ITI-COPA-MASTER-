@@ -1,0 +1,197 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() {
+      return request.auth != null;
+    }
+
+    function mainAdmin() {
+      return signed() && request.auth.token.email in [
+        "surajksaniya@gmail.com",
+        "pmaheshwari148@gmail.com"
+      ];
+    }
+
+    function activeSub() {
+      return signed()
+        && exists(/databases/$(database)/documents/admin_roles/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.role == "sub_admin"
+        && get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.status == "active";
+    }
+
+    function myRole() {
+      return get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data;
+    }
+
+    // The app writes assignedScopeIds alongside assignedScopes. Rules use the
+    // scalar ID list so each Instructor can read/write only assigned groups.
+    function hasScope(scopeId) {
+      return activeSub()
+        && myRole().keys().hasAny(["permissions"])
+        && myRole().permissions is map
+        && myRole().permissions.keys().hasAny(["groups"])
+        && myRole().permissions.groups == true
+        && myRole().keys().hasAny(["assignedScopeIds"])
+        && myRole().assignedScopeIds is list
+        && scopeId in myRole().assignedScopeIds;
+    }
+
+    function approved() {
+      return signed()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.approvalStatus == "approved";
+    }
+
+    function myProfile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    match /users/{uid} {
+      allow read: if signed()
+        && (request.auth.uid == uid || mainAdmin() || hasScope(resource.data.scopeId));
+
+      allow create: if signed()
+        && request.auth.uid == uid
+        && request.resource.data.approvalStatus == "pending"
+        && request.resource.data.groupScopeId == ""
+        && request.resource.data.scopeId is string;
+
+      allow update: if mainAdmin()
+        || (signed()
+            && request.auth.uid == uid
+            && (!resource.data.keys().hasAny(["approvalStatus"]) || resource.data.approvalStatus == "pending")
+            && (!resource.data.keys().hasAny(["groupScopeId"]) || request.resource.data.groupScopeId == resource.data.groupScopeId)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              "name", "institute", "trade", "batch", "year", "roll", "phone", "email", "updatedAt", "scopeId"
+            ]))
+        || (signed()
+            && request.auth.uid == uid
+            && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+              "approvalStatus", "groupScopeId", "approvedBy", "approvedAt", "scopeId",
+              "institute", "trade", "batch", "year"
+            ]))
+        || (hasScope(resource.data.scopeId)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              "approvalStatus", "groupScopeId", "approvedBy", "approvedAt", "updatedAt"
+            ])
+            && request.resource.data.approvalStatus in ["approved", "rejected"]
+            && (request.resource.data.approvalStatus != "approved"
+                || request.resource.data.groupScopeId == resource.data.scopeId));
+
+      allow delete: if mainAdmin();
+
+      match /testHistory/{id} {
+        allow read, write: if signed() && request.auth.uid == uid;
+      }
+    }
+
+    match /student_requests/{uid} {
+      allow create: if signed()
+        && request.auth.uid == uid
+        && request.resource.data.status == "pending"
+        && request.resource.data.scopeId is string;
+
+      allow read: if mainAdmin()
+        || (signed() && request.auth.uid == uid)
+        || hasScope(resource.data.scopeId);
+
+      // Students can correct their own pending request. Instructors can approve
+      // or reject a request only within an assigned scope.
+      allow update: if mainAdmin()
+        || (signed()
+            && request.auth.uid == uid
+            && resource.data.status == "pending"
+            && request.resource.data.status == "pending"
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              "name", "email", "phone", "institute", "trade", "batch", "year", "roll", "scopeId", "updatedAt"
+            ]))
+        || (hasScope(resource.data.scopeId)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              "status", "approvedBy", "approvedAt", "rejectedBy", "rejectedAt", "updatedAt"
+            ])
+            && request.resource.data.status in ["approved", "rejected"]
+            && ((request.resource.data.status == "approved" && request.resource.data.approvedBy == request.auth.uid)
+                || (request.resource.data.status == "rejected" && request.resource.data.rejectedBy == request.auth.uid)));
+
+      allow delete: if mainAdmin();
+    }
+
+    match /group_members/{id} {
+      allow read: if mainAdmin()
+        || (approved() && resource.data.uid == request.auth.uid)
+        || hasScope(resource.data.scopeId);
+      allow create, update: if mainAdmin()
+        || (hasScope(request.resource.data.scopeId) && request.resource.data.uid is string);
+      allow delete: if mainAdmin() || hasScope(resource.data.scopeId);
+    }
+
+    match /announcements/{id} {
+      allow read: if mainAdmin()
+        || (approved() && resource.data.scopeId == myProfile().groupScopeId)
+        || hasScope(resource.data.scopeId);
+      allow create: if mainAdmin()
+        || (hasScope(request.resource.data.scopeId) && request.resource.data.createdBy == request.auth.uid);
+      allow update, delete: if mainAdmin();
+    }
+
+    match /admin_roles/{uid} {
+      allow read: if signed() && (request.auth.uid == uid || mainAdmin());
+      allow write: if mainAdmin();
+    }
+
+    match /admin_activity/{id} {
+      allow read, write: if mainAdmin();
+    }
+
+    match /supportTickets/{id} {
+      allow create: if signed() && request.resource.data.uid == request.auth.uid;
+      allow read: if signed() && (resource.data.uid == request.auth.uid || mainAdmin());
+      allow update, delete: if mainAdmin();
+    }
+
+    match /questions/{id} {
+      allow read: if signed();
+      allow write: if mainAdmin() || (activeSub() && myRole().permissions.ques == true);
+    }
+
+    match /topicLocks/{id} {
+      allow read: if signed();
+      allow write: if mainAdmin() || (activeSub() && myRole().permissions.locks == true);
+    }
+
+    match /liveTests/{testId} {
+      allow read: if mainAdmin()
+        || (signed() && resource.data.scopeId == myProfile().groupScopeId && approved())
+        || (activeSub() && resource.data.createdBy == request.auth.uid && hasScope(resource.data.scopeId));
+      allow create: if mainAdmin()
+        || (hasScope(request.resource.data.scopeId) && request.resource.data.createdBy == request.auth.uid);
+      allow update, delete: if mainAdmin()
+        || (hasScope(resource.data.scopeId) && resource.data.createdBy == request.auth.uid);
+
+      match /questions/{qId} {
+        allow read: if mainAdmin()
+          || (approved()
+              && get(/databases/$(database)/documents/liveTests/$(testId)).data.scopeId == myProfile().groupScopeId
+              && resource.data.serverOnly != true)
+          || (activeSub()
+              && get(/databases/$(database)/documents/liveTests/$(testId)).data.createdBy == request.auth.uid);
+        allow write: if mainAdmin()
+          || (activeSub()
+              && get(/databases/$(database)/documents/liveTests/$(testId)).data.createdBy == request.auth.uid
+              && hasScope(get(/databases/$(database)/documents/liveTests/$(testId)).data.scopeId));
+      }
+
+      match /results/{uid} {
+        allow read: if mainAdmin()
+          || (signed() && request.auth.uid == uid)
+          || (activeSub()
+              && get(/databases/$(database)/documents/liveTests/$(testId)).data.createdBy == request.auth.uid);
+        allow create, update: if signed()
+          && request.auth.uid == uid
+          && approved()
+          && get(/databases/$(database)/documents/liveTests/$(testId)).data.scopeId == myProfile().groupScopeId;
+        allow delete: if mainAdmin();
+      }
+    }
+  }
+}
