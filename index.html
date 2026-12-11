@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<link rel="manifest" href="./manifest.json?v=7">
+<link rel="manifest" href="./manifest.json?v=11">
 <link rel="icon" type="image/svg+xml" href="./iti-copa-icon.svg">
 <meta name="description" content="ITI MASTER — छह ITI Trades के Theory, Employability Skills, Workshop Calculation & Science और Engineering Drawing MCQ अभ्यास।">
 <meta name="application-name" content="ITI MASTER">
@@ -957,7 +957,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
   <div id="notesChapterList" class="notes-list"></div>
  </div>
 </section>
-<section id="adminLogin" class="screen hidden"><div class="card role-admin-auth"><div class="role-admin-auth-mark" aria-hidden="true">🛡️</div><h2 id="adminLoginHeading" data-i18n="adminLoginTitle">Admin Login</h2><p id="adminLoginDescription" class="muted">Firebase Email/Password से अपने अधिकृत Admin Account की पुष्टि करें।</p><label for="adminEmail">Registered Account Email</label><input id="adminEmail" type="email" placeholder="पहले अपना Account Login करें" autocomplete="username" readonly><p id="adminLoginHint" class="muted small">केवल Main Admin और सक्रिय Sub Admin को प्रवेश मिलेगा।</p><label for="adminPassword">Firebase Password</label><div class="password-field"><input id="adminPassword" type="password" placeholder="Firebase account password" autocomplete="current-password"><button class="secondary" type="button" onclick="togglePasswordVisibility('adminPassword',this)">Show</button></div><button type="button" class="role-admin-submit" onclick="adminSignIn()">Continue to Admin Panel</button><p id="loginMsg" class="muted" role="status" aria-live="polite"></p><button type="button" class="text-action" onclick="show('home')">← Back to Home</button></div></section>
+<section id="adminLogin" class="screen hidden"><div class="card role-admin-auth"><div class="role-admin-auth-mark" aria-hidden="true">🛡️</div><h2 id="adminLoginHeading" data-i18n="adminLoginTitle">Admin Login</h2><p id="adminLoginDescription" class="muted">Firebase Email/Password से अपने अधिकृत Admin Account की पुष्टि करें।</p><label for="adminEmail">Registered Account Email</label><input id="adminEmail" type="email" placeholder="पहले अपना Account Login करें" autocomplete="username" readonly><p id="adminLoginHint" class="muted small">केवल Main Admin और सक्रिय Sub Admin को प्रवेश मिलेगा।</p><label for="adminPassword">Firebase Password</label><div class="password-field"><input id="adminPassword" type="password" placeholder="Firebase account password" autocomplete="current-password"><button class="secondary" type="button" onclick="togglePasswordVisibility('adminPassword',this)">Show</button></div><button type="button" class="role-admin-submit" onclick="adminSignIn()">Continue to Admin Panel</button><p id="loginMsg" class="muted" role="status" aria-live="polite"></p><button type="button" id="adminVerifyEmailBtn" class="secondary role-admin-verify hidden" hidden onclick="resendAdminVerificationEmail()">✉️ Send / Resend Verification Email</button><button type="button" class="text-action" onclick="show('home')">← Back to Home</button></div></section>
 
 <section id="admin" class="screen hidden">
  <div class="card">
@@ -3145,12 +3145,13 @@ window.completeCustomEmailAction=async()=>{
  if(!activeEmailActionCode||!activeEmailActionMode){message.style.display="block";message.textContent="यह ईमेल लिंक उपलब्ध नहीं है। नया ईमेल मँगवाएँ।";return;}
  button.disabled=true;button.textContent="Processing…";
  try{
+  const completedMode=activeEmailActionMode;
   await cloudFns.applyActionCode(auth,activeEmailActionCode);
   activeEmailActionCode=null;activeEmailActionMode=null;
   button.hidden=true;
   document.getElementById("resetPageSuccess").hidden=false;
-  document.getElementById("resetPageSuccess").querySelector("h3").textContent="ईमेल कार्रवाई सफलतापूर्वक पूरी हुई!";
-  document.getElementById("resetPageSuccess").querySelector("p").textContent="आपकी ईमेल जानकारी अपडेट हो गई है।";
+  document.getElementById("resetPageSuccess").querySelector("h3").textContent=completedMode==="verifyEmail"?"Email Verified!":"ईमेल कार्रवाई सफलतापूर्वक पूरी हुई!";
+  document.getElementById("resetPageSuccess").querySelector("p").textContent=completedMode==="verifyEmail"?"अब ITI MASTER पर वापस जाकर Admin Login दोबारा करें।":"आपकी ईमेल जानकारी अपडेट हो गई है।";
  }catch(e){
   console.error("Firebase email action failed",e);
   message.style.display="block";message.textContent=e.code==="auth/expired-action-code"||e.code==="auth/invalid-action-code"?"यह लिंक expire हो गया है या पहले इस्तेमाल हो चुका है। नया ईमेल मँगवाएँ।":"ईमेल कार्रवाई पूरी नहीं हुई: "+(e.message||"फिर कोशिश करें।");
@@ -3172,7 +3173,25 @@ function adminLoginErrorMessage(e){
   'auth/operation-not-allowed':'Firebase Console में Email/Password sign-in चालू करें।'
  };
  return map[e?.code]||('Firebase Login नहीं हुआ: '+(e?.message||'Unknown error'));
-}// ---------------- LIVE TEST SYSTEM ----------------
+}
+window.resendAdminVerificationEmail=async()=>{
+ const msg=$("loginMsg"),btn=$("adminVerifyEmailBtn"),user=auth?.currentUser;
+ if(!msg||!user||!currentUser||user.uid!==currentUser.uid){if(msg)msg.textContent="पहले इसी Registered Gmail से Account / Login करें।";return;}
+ if(String(user.email||"").trim().toLowerCase()!==String($("adminEmail")?.value||"").trim().toLowerCase()){msg.textContent="Verification link केवल इस Admin account के Registered Email पर भेजी जा सकती है।";return;}
+ if(!cloudFns?.sendEmailVerification){msg.textContent="Firebase verification सुविधा उपलब्ध नहीं है। Internet और Firebase connection जाँचें।";return;}
+ if(btn){btn.disabled=true;btn.textContent="Verification Email भेज रहे हैं…";}
+ try{
+  await cloudFns.reload(user);currentUser=user;
+  if(user.emailVerified){if(btn){btn.hidden=true;btn.classList.add("hidden");}msg.textContent="यह Email पहले से verify है। Admin Login फिर से करें।";return;}
+  const actionCodeSettings={url:window.location.origin+window.location.pathname,handleCodeInApp:false};
+  await cloudFns.sendEmailVerification(user,actionCodeSettings);
+  msg.textContent="✅ Verification link "+String(user.email||"")+" पर भेज दी है। Inbox और Spam/Junk देखें, link खोलकर Email verify करें, फिर Admin Login दोबारा करें।";
+ }catch(e){
+  const map={"auth/too-many-requests":"बहुत जल्दी-जल्दी email भेजने की कोशिश हुई। कुछ देर बाद फिर कोशिश करें।","auth/network-request-failed":"Internet connection जाँचें और फिर verification email भेजें।","auth/user-disabled":"यह Firebase Account बंद है। Main Admin से संपर्क करें।"};
+  msg.textContent=map[e?.code]||("Verification email नहीं भेजी गई: "+(e?.message||"कृपया फिर कोशिश करें।"));
+ }finally{if(btn){btn.disabled=false;btn.textContent="✉️ Send / Resend Verification Email";}}
+};
+// ---------------- LIVE TEST SYSTEM ----------------
 function fallbackSha256(str){
  const bytes=new TextEncoder().encode(str),K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
  const H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
@@ -3443,7 +3462,8 @@ try{admTab(sessionStorage.getItem("adm_tab")||"dash",true)}catch(e){}
 
 
 window.adminSignIn=async()=>{
- const email=$("adminEmail").value.trim().toLowerCase(),password=$("adminPassword").value,msg=$("loginMsg"),expectedRole=adminLoginMode;
+ const email=$("adminEmail").value.trim().toLowerCase(),password=$("adminPassword").value,msg=$("loginMsg"),expectedRole=adminLoginMode,verifyBtn=$("adminVerifyEmailBtn");
+ if(verifyBtn){verifyBtn.hidden=true;verifyBtn.classList.add("hidden");}
  if(!email){msg.textContent="Admin Email उपलब्ध नहीं है। पहले अधिकृत Gmail से Login करें।";return;}
  if(expectedRole&&(!currentUser||String(currentUser.email||"").trim().toLowerCase()!==email)){msg.textContent="यह Login उसी Gmail से करें जिससे Main Admin / Sub Admin में प्रवेश अधिकृत है।";return;}
  if(expectedRole&&accountAdminRole!==expectedRole){msg.textContent="इस Gmail की Admin permission अब Active नहीं है। Main Admin से role status जाँचें।";return;}
@@ -3463,7 +3483,8 @@ window.adminSignIn=async()=>{
     :roleMatches?"इस Gmail को Active Admin/Sub Admin access नहीं मिला। Main Admin से role status और email जाँचें।"
      :"यह account चुने गए Admin role से match नहीं करता। सही role वाले Gmail से Login करें।";
    clearAdminSession();accountAdminRole=await lookupAccountAdminRole(cred.user);preserveAdminLoginScreen=true;
-   updateStudentMenu();updateAdminMenu();msg.textContent=deniedMessage;
+   if(verifyBtn){verifyBtn.hidden=!!cred.user.emailVerified;verifyBtn.classList.toggle("hidden",!!cred.user.emailVerified);}
+   updateStudentMenu();updateAdminMenu();msg.textContent=deniedMessage+(!cred.user.emailVerified?" नीचे दिए button से verification link दोबारा मँगवाएँ।":"");
    if(currentScreen!=="adminLogin")show("adminLogin");
    return;
   }
@@ -3988,9 +4009,13 @@ window.toggleMoreMenu=(e)=>{
 document.addEventListener('click',e=>{const m=$("moreMenu");if(m&&!m.classList.contains('hidden')&&!e.target.closest('.menu-wrap')){m.classList.add('hidden');document.querySelector('.menu-trigger')?.setAttribute('aria-expanded','false')}});
 window.openRoleAdminLogin=async role=>{
  if(!currentUser){setAuthMode('login');show('authGate');return;}
+ const signedUser=auth?.currentUser;
+ if(signedUser&&signedUser.uid===currentUser.uid&&cloudFns?.reload){try{await cloudFns.reload(signedUser);currentUser=signedUser;}catch(e){console.warn('Could not refresh email verification status',e);}}
  const verifiedRole=await refreshAccountAdminRole(currentUser);
  if(typeof window.updateAdminMenu==='function')window.updateAdminMenu();
  if(verifiedRole!==role){alert('यह account इस Admin role के लिए Active नहीं है। Main Admin से access जाँचें।');return;}
+ const needsVerification=!currentUser.emailVerified,verifyBtn=$('adminVerifyEmailBtn');
+ if(verifyBtn){verifyBtn.hidden=!needsVerification;verifyBtn.classList.toggle('hidden',!needsVerification);}
  adminLoginMode=role;preserveAdminLoginScreen=false;
  const email=$('adminEmail');if(email){email.value=String(currentUser.email||'');email.readOnly=true;}
  const title=$('adminLoginHeading'),description=$('adminLoginDescription'),hint=$('adminLoginHint'),msg=$('loginMsg');
@@ -3999,7 +4024,7 @@ window.openRoleAdminLogin=async role=>{
  if(description)description.textContent=label+' account की Firebase पहचान verify करके सुरक्षित Admin Panel खोलें।';
  if(hint)hint.textContent='Logged in account: '+String(currentUser.email||'')+' · सही Firebase Password भरें।';
  if($('adminPassword'))$('adminPassword').value='';
- if(msg)msg.textContent='';
+ if(msg)msg.textContent=needsVerification?'Email verify नहीं है। नीचे button दबाकर verification link मँगवाएँ, फिर inbox/Spam खोलें।':'';
  show('adminLogin');
 };
 window.menuAction=async action=>{const m=$("moreMenu");m.classList.add("hidden");document.querySelector('.menu-trigger')?.setAttribute('aria-expanded','false');
@@ -5523,6 +5548,8 @@ body.dark-theme .bottom-nav button.active{box-shadow:inset 0 1px 0 #ffffff12,0 3
 #adminLogin .role-admin-auth-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#eaf1ff;font-size:22px;margin-bottom:10px}
 #adminLogin .role-admin-auth h2{margin:0 0 6px}
 #adminLogin .role-admin-submit{width:100%;margin-top:14px;min-height:47px;border-radius:12px;background:linear-gradient(135deg,#3157d5,#466be8)}
+#adminLogin .role-admin-verify{width:100%;margin:4px 0 8px;min-height:44px;border-radius:11px;font-weight:800}
+#adminLogin .role-admin-verify[hidden]{display:none!important}
 #adminLogin #loginMsg{min-height:20px;white-space:pre-wrap}
 body.dark-theme #admin .ig-field label{color:#cbd7ee}
 body.dark-theme #admin .ig-field input,body.dark-theme #admin .ig-field select,body.dark-theme #admin .ig-field textarea,body.dark-theme #admin .ig-search input{background:#162235;color:#edf2ff;border-color:#40516b}
