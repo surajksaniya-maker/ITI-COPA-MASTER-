@@ -7,9 +7,9 @@ ITI MASTER is an online and offline MCQ test app for COPA, Stenographer (English
 - `manifest.json` — installable app name and PWA settings
 - `iti-copa-icon.svg`, `iti_copa_master_icon_192.png`, and `iti_copa_master_icon_512.png` — app/favicon and install icons referenced by the page and manifest
 - `sw.js` — offline cache and service worker
-- `firestore.rules` — Firebase Firestore rules for profile-based automatic group enrollment, assigned Instructor groups, announcements, and Live Tests
+- `firestore.rules` — Firebase Firestore rules for profile-based automatic group enrollment, assigned Instructor groups, announcements/reactions, Polls/votes, Events/RSVPs, and Live Tests
 - `firestore.rules.txt` — readable copy of the deployable rules
-- `firestore.indexes.json` — composite indexes for exact group-scoped roster, announcement, and Live Test queries
+- `firestore.indexes.json` — composite indexes for exact group-scoped roster, announcements, polls, events, and Live Test queries
 - `assetlinks.json` — Android Digital Asset Links configuration
 
 ## This update
@@ -20,8 +20,10 @@ ITI MASTER is an online and offline MCQ test app for COPA, Stenographer (English
 - Student group status appears lower on Home and names the actual group, such as “COPA Group.” Main Admin/Instructor-only controls remain hidden until permissions are resolved.
 - `index.html` preserves the admin-menu login/logout behavior, role-based permissions, profile selectors, Trade-specific practice, swipe navigation, and active-quiz exit confirmation.
 - `firestore.rules` allows a signed-in student to write only their own validated profile and membership. Instructor access remains limited to exact assigned scope/group pairs; students cannot manage other members or assignments. **Publish these rules in Firebase Console → Firestore Database → Rules** for cloud enrollment to work. Deploy the included composite indexes if a Firestore query prompts for one. No live Firebase deployment was performed for this package.
-- The Instructor & Groups workspace now has a searchable group directory with Trade and Batch/Year filters and selected-group tabs for Overview, Students, Announcements, Live Tests, and Settings. Quick actions open Add Student, Post Announcement, and Create Live Test flows. Group-scoped announcements and test summaries reuse existing Firestore collections and exact assigned-group permissions; there is no live chat. Group-specific shared Resources are not supported by the existing app, so no new resource collection or feature was introduced. Assignment, manual-add, and announcement forms remain collapsible; Sub Admin management sections also collapse independently to reduce screen clutter.
-- `sw.js` uses cache version `v13` so installed copies can receive the refreshed group workspace.
+- The Instructor & Groups workspace now has a searchable group directory with Trade and Batch/Year filters and selected-group tabs for Overview, Students, Announcements, Live Tests, Settings, and Polls & Events. Instructors can publish scoped polls/events and close/cancel their own items; Main Admin retains management access. Announcement pinning is supported. Roster, assignments, and settings remain Instructor/Main Admin controls.
+- Student Home opens a WhatsApp-inspired, non-chat group workspace for the student’s saved group. It includes group information, a read-only member list, pinned/recent announcements and reactions, searchable group content, local update-badge mute, scoped polls/votes, event RSVPs, and a link to existing Trade Notes. It does not add live chat, audio/video calls, push notifications, or a group-media store. Trade Notes are existing learning materials, not group-uploaded shared media.
+- `firestore.indexes.json` includes composite indexes for the student and Instructor Polls/Events queries. Publish `firestore.rules` and deploy the included indexes before expecting these cloud features to work. No live Firebase deployment or emulator test was performed.
+- `sw.js` uses cache version `v14` so installed copies can receive the refreshed group workspace.
 
 ## Branding
 The visible app name, page title, install name, share text, About screen, and footer use **ITI MASTER**.

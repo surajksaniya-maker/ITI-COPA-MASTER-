@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<link rel="manifest" href="./manifest.json?v=12">
+<link rel="manifest" href="./manifest.json?v=14">
 <link rel="icon" type="image/svg+xml" href="./iti-copa-icon.svg">
 <meta name="description" content="ITI MASTER — छह ITI Trades के Theory, Employability Skills, Workshop Calculation & Science और Engineering Drawing MCQ अभ्यास।">
 <meta name="application-name" content="ITI MASTER">
@@ -887,7 +887,73 @@ body.dark-theme .res-dist-head{color:#edf2ff}
   <button onclick="openMonthlyTests()">Monthly Test</button><button onclick="openPreviousPapers()" data-i18n="previousPapers">Previous Papers</button>
   
  </div>
- <div id="itiGroupStudentHome" class="sa-card group-home-card" style="margin:18px 0 4px"><h3 id="itiGroupStudentTitle" style="margin-top:0">🎓 Subject Group</h3><div id="itiGroupStudentStatus" class="muted small">Group details लोड हो रही हैं…</div><div id="itiGroupStudentAnnouncements"></div></div>
+ <section id="itiGroupStudentHome" class="group-home-card" aria-label="My learning group">
+  <button type="button" id="itiGroupOpenButton" class="group-home-open" onclick="openStudentGroupWorkspace()" disabled>
+   <span class="group-home-avatar" aria-hidden="true">🎓</span>
+   <span class="group-home-open-copy"><small>MY LEARNING GROUP</small><b id="itiGroupStudentTitle">Subject Group</b><span id="itiGroupStudentMeta">Group details लोड हो रही हैं…</span></span>
+   <span class="group-home-arrow" aria-hidden="true">›</span>
+  </button>
+  <div id="itiGroupStudentStatus" class="group-home-status muted small">Group details लोड हो रही हैं…</div>
+  <div id="itiGroupStudentAnnouncements" class="group-home-updates"></div>
+ </section>
+</section>
+<section id="studentGroupWorkspace" class="screen hidden">
+ <div class="student-group-shell">
+  <header class="student-group-header">
+   <button type="button" class="student-group-back" onclick="closeStudentGroupWorkspace()" aria-label="Back to Home">‹</button>
+   <span class="student-group-avatar" aria-hidden="true">🎓</span>
+   <div class="student-group-header-copy"><small>GROUP WORKSPACE</small><h2 id="studentGroupWorkspaceTitle">My Group</h2><p id="studentGroupWorkspaceMeta"></p></div>
+   <button type="button" class="student-group-info-btn" onclick="toggleStudentGroupInfo()" aria-label="Group information">ⓘ</button>
+  </header>
+  <section id="studentGroupInfoPanel" class="student-group-info-panel" hidden>
+   <div class="student-group-info-title"><div><small>GROUP INFORMATION</small><h3 id="studentGroupInfoName">My Group</h3></div><button type="button" class="student-group-close-info" onclick="toggleStudentGroupInfo(false)" aria-label="Close group information">×</button></div>
+   <div class="student-group-info-grid"><div><small>Institute</small><b id="studentGroupInfoInstitute">—</b></div><div><small>Trade</small><b id="studentGroupInfoTrade">—</b></div><div><small>Batch</small><b id="studentGroupInfoBatch">—</b></div><div><small>Year</small><b id="studentGroupInfoYear">—</b></div><div><small>Members</small><b id="studentGroupInfoMembers">—</b></div></div>
+   <p class="student-group-info-note">Membership follows your saved Student Profile. Instructor/Main Admin manages the group roster and announcements.</p>
+   <div class="student-group-mute-row"><span><b>Mute update badges</b><small>This device only; announcements remain available in the group.</small></span><button type="button" id="studentGroupMuteBtn" class="student-group-mute-btn" onclick="toggleStudentGroupMute()" aria-pressed="false">Off</button></div>
+   <button type="button" class="secondary student-group-profile-btn" onclick="showProfile(true)">✏️ Edit Student Profile</button>
+  </section>
+  <div class="student-group-search"><span aria-hidden="true">⌕</span><input id="studentGroupSearch" type="search" placeholder="Search across your group" aria-label="Search group content" oninput="filterStudentGroupContent()"></div>
+  <nav id="studentGroupTabs" class="student-group-tabs" role="tablist" aria-label="Group sections">
+   <button type="button" class="active" role="tab" aria-selected="true" data-student-group-tab="overview" onclick="setStudentGroupTab('overview')">Overview</button>
+   <button type="button" role="tab" aria-selected="false" data-student-group-tab="announcements" onclick="setStudentGroupTab('announcements')">Announcements</button>
+   <button type="button" role="tab" aria-selected="false" data-student-group-tab="members" onclick="setStudentGroupTab('members')">Members</button>
+   <button type="button" role="tab" aria-selected="false" data-student-group-tab="community" onclick="setStudentGroupTab('community')">Polls &amp; Events</button>
+   <button type="button" role="tab" aria-selected="false" data-student-group-tab="resources" onclick="setStudentGroupTab('resources')">Resources</button>
+  </nav>
+  <div id="studentGroupSearchStatus" class="student-group-search-status" hidden>SEARCHING ALL GROUP CONTENT</div>
+  <div id="studentGroupSearchEmpty" class="student-group-empty" hidden>No matching group content was found.</div>
+  <section id="studentGroupPane-overview" class="student-group-pane" role="tabpanel" aria-label="Group overview">
+   <div class="student-group-welcome"><div><small>YOUR CLASS SPACE</small><h3>Welcome to your group</h3><p>Updates, classmates, polls and learning resources—all in one place.</p></div><span aria-hidden="true">✨</span></div>
+   <div class="student-group-shortcuts">
+    <button type="button" onclick="setStudentGroupTab('announcements')"><span>📢</span><b>Announcements</b><small id="studentGroupAnnouncementCount">0 updates</small></button>
+    <button type="button" onclick="setStudentGroupTab('members')"><span>👥</span><b>Members</b><small id="studentGroupMemberCount">0 students</small></button>
+    <button type="button" onclick="setStudentGroupTab('community')"><span>📊</span><b>Polls &amp; Events</b><small id="studentGroupCommunityCount">0 items</small></button>
+    <button type="button" onclick="setStudentGroupTab('resources')"><span>📚</span><b>Study Resources</b><small id="studentGroupResourceCount">Trade notes</small></button>
+   </div>
+   <div id="studentGroupPinnedPreview" class="student-group-overview-block"></div>
+   <div id="studentGroupUpcomingPreview" class="student-group-overview-block"></div>
+   <div id="studentGroupLatestPreview" class="student-group-overview-block"></div>
+  </section>
+  <section id="studentGroupPane-announcements" class="student-group-pane" role="tabpanel" aria-label="Announcements" hidden>
+   <div class="student-group-section-head"><div><small>GROUP UPDATES</small><h3>Announcements</h3></div><span class="student-group-readonly">INSTRUCTOR POSTS</span></div>
+   <div id="studentGroupAnnouncementsList"><div class="student-group-empty">Announcements will appear here.</div></div>
+  </section>
+  <section id="studentGroupPane-members" class="student-group-pane" role="tabpanel" aria-label="Group members" hidden>
+   <div class="student-group-section-head"><div><small>YOUR CLASSMATES</small><h3>Members</h3></div><span id="studentGroupMembersPill" class="student-group-readonly">READ ONLY</span></div>
+   <div id="studentGroupMembersList"><div class="student-group-empty">Members will appear here.</div></div>
+  </section>
+  <section id="studentGroupPane-community" class="student-group-pane" role="tabpanel" aria-label="Polls and events" hidden>
+   <div class="student-group-community-section"><div class="student-group-section-head"><div><small>HAVE YOUR SAY</small><h3>Polls</h3></div></div><div id="studentGroupPollsList"><div class="student-group-empty">No active polls right now.</div></div></div>
+   <div class="student-group-community-section"><div class="student-group-section-head"><div><small>WHAT’S HAPPENING</small><h3>Events</h3></div></div><div id="studentGroupEventsList"><div class="student-group-empty">No upcoming events.</div></div></div>
+  </section>
+  <section id="studentGroupPane-resources" class="student-group-pane" role="tabpanel" aria-label="Study resources" hidden>
+   <div class="student-group-section-head"><div><small>LEARN &amp; REVISE</small><h3>Trade Study Resources</h3></div></div>
+   <p class="student-group-resource-intro">Study Notes and practice material for your Profile Trade are available in the existing Notes section.</p>
+   <div id="studentGroupResourcesList"><div class="student-group-empty">Trade resources will appear here.</div></div>
+   <button type="button" class="student-group-open-notes" onclick="openStudentGroupResources()">📚 Open Trade Study Notes <span aria-hidden="true">›</span></button>
+  </section>
+  <p id="studentGroupWorkspaceMsg" class="muted small" role="status" aria-live="polite"></p>
+ </div>
 </section>
 <section id="subjectPicker" class="screen hidden">
  <div class="card" id="subjectPickerCard">
@@ -1093,6 +1159,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
           <button type="button" role="tab" aria-selected="false" data-group-tab="announcements" onclick="igSetGroupTab('announcements')">Announcements</button>
           <button type="button" role="tab" aria-selected="false" data-group-tab="tests" onclick="igSetGroupTab('tests')">Live Tests</button>
           <button type="button" role="tab" aria-selected="false" data-group-tab="settings" onclick="igSetGroupTab('settings')">Settings</button>
+          <button type="button" role="tab" aria-selected="false" data-group-tab="community" onclick="igSetGroupTab('community')">Polls &amp; Events</button>
          </div>
          <select id="igRosterScope" class="hidden" aria-hidden="true"></select>
          <select id="igManualScope" class="hidden" aria-hidden="true"></select>
@@ -1107,6 +1174,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
            <button type="button" onclick="igOpenAddStudent()"><span>＋</span><b>Add Student</b></button>
            <button type="button" onclick="igOpenPostAnnouncement()"><span>📢</span><b>Post Announcement</b></button>
            <button type="button" id="igQuickCreateTestBtn" onclick="igOpenGroupLiveTests()"><span>📝</span><b>Create Live Test</b></button>
+           <button type="button" onclick="igOpenGroupCommunity()"><span>📊</span><b>Create Poll / Event</b></button>
            <button type="button" onclick="igSetGroupTab('students')"><span>👥</span><b>View Roster</b></button>
            <button type="button" id="igOverviewAssignBtn" hidden onclick="igOpenGroupAssignment()"><span>⚙️</span><b>Manage Assignment</b></button>
           </div>
@@ -1124,7 +1192,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
          <section id="igGroupPane-announcements" class="ig-group-pane" role="tabpanel" aria-label="Group announcements" hidden>
           <div class="ig-pane-head"><div><h4>Announcements</h4><small>Updates for students in this group</small></div><button type="button" class="sa-ghost" onclick="igLoadAnnouncements()">↻ Refresh</button></div>
           <div id="igAnnouncementsList"><div class="sa-empty"><small>Select a group to see announcements.</small></div></div>
-          <details class="ig-tool-card" id="igPostAnnouncementCard"><summary><span><i>＋</i><b>Post Announcement</b></span></summary><div class="ig-tool-body"><div class="ig-field"><label for="igAnnouncementText">Announcement</label><textarea id="igAnnouncementText" rows="3" maxlength="1200" placeholder="Write an announcement"></textarea></div><button type="button" class="sa-primary ig-primary" onclick="igPostAnnouncement()">📢 Send Announcement</button><p id="igAnnouncementMsg" class="sa-msg" role="status" aria-live="polite"></p></div></details>
+          <details class="ig-tool-card" id="igPostAnnouncementCard"><summary><span><i>＋</i><b>Post Announcement</b></span></summary><div class="ig-tool-body"><div class="ig-field"><label for="igAnnouncementText">Announcement</label><textarea id="igAnnouncementText" rows="3" maxlength="1200" placeholder="Write an announcement"></textarea></div><label class="ig-pin-option"><input id="igAnnouncementPinned" type="checkbox"> <span>📌 Pin this announcement for the group</span></label><button type="button" class="sa-primary ig-primary" onclick="igPostAnnouncement()">📢 Send Announcement</button><p id="igAnnouncementMsg" class="sa-msg" role="status" aria-live="polite"></p></div></details>
          </section>
          <section id="igGroupPane-tests" class="ig-group-pane" role="tabpanel" aria-label="Group live tests" hidden>
           <div class="ig-pane-head"><div><h4>Live Tests</h4><small id="igGroupTestsCount">Tests created for this group</small></div><button type="button" class="sa-ghost" onclick="igLoadGroupLiveTests()">↻ Refresh</button></div>
@@ -1140,6 +1208,18 @@ body.dark-theme .res-dist-head{color:#edf2ff}
           </div>
           <div class="ig-settings-note"><span aria-hidden="true">🛡️</span><div><b>Scoped group access</b><p>Students join automatically from their saved Profile. Instructor actions and data remain limited to assigned groups.</p></div></div>
           <button type="button" id="igSettingsAssignBtn" class="sa-ghost ig-settings-assign" hidden onclick="igOpenGroupAssignment()">⚙️ Open Instructor Assignment</button>
+         </section>
+         <section id="igGroupPane-community" class="ig-group-pane" role="tabpanel" aria-label="Group polls and events" hidden>
+          <div class="ig-community-columns">
+           <section class="ig-community-card"><div class="ig-pane-head"><div><h4>Group Polls</h4><small>Ask students for a quick vote</small></div></div>
+            <details class="ig-tool-card" id="igCreatePollCard"><summary><span><i>＋</i><b>Create Poll</b></span></summary><div class="ig-tool-body"><div class="ig-field"><label for="igPollQuestion">Question</label><input id="igPollQuestion" maxlength="240" placeholder="What should we cover next?" autocomplete="off"></div><div class="ig-field"><label for="igPollOptions">Options (one per line, 2–6)</label><textarea id="igPollOptions" rows="4" maxlength="500" placeholder="Topic A&#10;Topic B"></textarea></div><button type="button" class="sa-primary ig-primary" onclick="igCreateGroupPoll()">📊 Publish Poll</button><p id="igPollMsg" class="sa-msg" role="status" aria-live="polite"></p></div></details>
+            <div id="igAdminPollsList"><div class="sa-empty"><small>Select a group to manage its polls.</small></div></div>
+           </section>
+           <section class="ig-community-card"><div class="ig-pane-head"><div><h4>Group Events</h4><small>Share a class or institute event</small></div></div>
+            <details class="ig-tool-card" id="igCreateEventCard"><summary><span><i>＋</i><b>Create Event</b></span></summary><div class="ig-tool-body"><div class="ig-field"><label for="igEventTitle">Event name</label><input id="igEventTitle" maxlength="120" placeholder="Workshop / class event" autocomplete="off"></div><div class="ig-field"><label for="igEventStart">Date &amp; Time</label><input id="igEventStart" type="datetime-local"></div><div class="ig-field"><label for="igEventLocation">Location (optional)</label><input id="igEventLocation" maxlength="120" placeholder="Room / institute location"></div><div class="ig-field"><label for="igEventDescription">Details (optional)</label><textarea id="igEventDescription" rows="3" maxlength="600" placeholder="Share event details"></textarea></div><button type="button" class="sa-primary ig-primary" onclick="igCreateGroupEvent()">📅 Publish Event</button><p id="igEventMsg" class="sa-msg" role="status" aria-live="polite"></p></div></details>
+            <div id="igAdminEventsList"><div class="sa-empty"><small>Select a group to manage its events.</small></div></div>
+           </section>
+          </div>
          </section>
         </div>
        </section>
@@ -2551,7 +2631,7 @@ window.copySecurityTemplate=async kind=>{
  try{await navigator.clipboard.writeText(code);if(msg)msg.textContent=`✅ ${kind==="rules"?"firestore.rules":"functions/index.js"} copy हो गया!`;}
  catch{alert(code);}
 };
-function paintScreen(id){if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){id="home";}currentScreen=id;document.body.classList.toggle("topics-active",id==="topics");document.body.classList.toggle("auth-locked",id==="authGate");document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));$(id).classList.remove("hidden");document.body.classList.toggle("quiz-mode",id==="quiz");document.body.classList.toggle("result-mode",id==="result");const back=$("globalBackBtn");if(back)back.classList.toggle("hidden",id==="home"||id==="quiz");const navKey=(id==="home")?"home":(["subjectPicker","topics","testSettings","quiz","liveTests"].includes(id)?"tests":(["result","history","historyReview"].includes(id)?"results":(id==="notesPanel"?"notes":(id==="profilePanel"?"profile":""))));document.querySelectorAll(".bottom-nav [data-nav]").forEach(btn=>{const active=!!navKey&&btn.dataset.nav===navKey;btn.classList.toggle("active",active);if(active)btn.setAttribute("aria-current","page");else btn.removeAttribute("aria-current");});if(id==="home")renderHomePersonalization();window.scrollTo({top:0,behavior:"instant"});}
+function paintScreen(id){if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){id="home";}currentScreen=id;document.body.classList.toggle("topics-active",id==="topics");document.body.classList.toggle("auth-locked",id==="authGate");document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));$(id).classList.remove("hidden");document.body.classList.toggle("quiz-mode",id==="quiz");document.body.classList.toggle("result-mode",id==="result");const back=$("globalBackBtn");if(back)back.classList.toggle("hidden",id==="home"||id==="quiz");const navKey=(id==="home"||id==="studentGroupWorkspace")?"home":(["subjectPicker","topics","testSettings","quiz","liveTests"].includes(id)?"tests":(["result","history","historyReview"].includes(id)?"results":(id==="notesPanel"?"notes":(id==="profilePanel"?"profile":""))));document.querySelectorAll(".bottom-nav [data-nav]").forEach(btn=>{const active=!!navKey&&btn.dataset.nav===navKey;btn.classList.toggle("active",active);if(active)btn.setAttribute("aria-current","page");else btn.removeAttribute("aria-current");});if(id==="home")renderHomePersonalization();window.scrollTo({top:0,behavior:"instant"});}
 function show(id){if(!$(id))return;if(id!=="adminLogin")preserveAdminLoginScreen=false;if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){alert("Admin Dashboard केवल अधिकृत Admin Account से खुलेगा।");id="home";}if(id==="home"){screenHistory=[];}else if(id!==currentScreen){screenHistory.push(currentScreen);}paintScreen(id);if(id==="topics")prefetchTopicLocks()}
 window.togglePasswordVisibility=(id,btn)=>{const el=$(id);if(!el)return;const visible=el.type==='password';el.type=visible?'text':'password';btn.textContent=visible?'Hide':'Show';btn.setAttribute('aria-pressed',String(visible));};
 window.updateAdminMenu=()=>{
@@ -4554,6 +4634,7 @@ function igPopulateAssignmentDropdowns(){
  const otherWrap=$('igInstituteOtherWrap');if(otherWrap)otherWrap.classList.toggle('hidden',instituteSel?.value!=='__other__');
 }
 let igGroupScopes=[],igSelectedScopeId='',igGroupCounts=new Map(),igAnnouncementCounts=new Map(),igCurrentGroupTab='overview';
+let igStudentGroupProfile=null,igStudentGroupAnnouncements=[],igStudentGroupMembers=[],igStudentGroupPolls=[],igStudentGroupEvents=[],igStudentGroupTab='overview';
 function igCurrentGroup(){return igGroupScopes.find(x=>x.scopeId===igSelectedScopeId)||null}
 function igRenderGroupDirectory(){
  const host=$('igMyScopes'),tradeSelect=$('igGroupTradeFilter'),batchSelect=$('igGroupBatchFilter'),countLabel=$('igGroupDirectoryCount');
@@ -4583,7 +4664,7 @@ function igUpdateGroupCardCount(scopeId,count){
  if(scopeId===igSelectedScopeId){const selected=$('igSelectedGroupCount'),overview=$('igOverviewStudentCount'),stat=$('igStatStudents');if(selected)selected.textContent=`${count} ${count===1?'Student':'Students'}`;if(overview)overview.textContent=String(count);if(stat)stat.textContent=String(count);}
 }
 function igSetGroupTab(tab){
- const allowed=['overview','students','announcements','tests','settings'];if(!allowed.includes(tab))tab='overview';const liveTab=document.querySelector('#igGroupTabs [data-group-tab="tests"]'),liveAction=$('igQuickCreateTestBtn');if(liveTab)liveTab.hidden=!hasAdminPermission('live');if(liveAction)liveAction.hidden=!hasAdminPermission('live');if(tab==='tests'&&!hasAdminPermission('live'))tab='overview';igCurrentGroupTab=tab;
+ const allowed=['overview','students','announcements','tests','settings','community'];if(!allowed.includes(tab))tab='overview';const liveTab=document.querySelector('#igGroupTabs [data-group-tab="tests"]'),liveAction=$('igQuickCreateTestBtn');if(liveTab)liveTab.hidden=!hasAdminPermission('live');if(liveAction)liveAction.hidden=!hasAdminPermission('live');if(tab==='tests'&&!hasAdminPermission('live'))tab='overview';igCurrentGroupTab=tab;
  document.querySelectorAll('#igGroupTabs [data-group-tab]').forEach(btn=>{const active=btn.dataset.groupTab===tab;btn.classList.toggle('active',active);btn.setAttribute('aria-selected',active?'true':'false');btn.tabIndex=active?0:-1;btn.setAttribute('aria-controls','igGroupPane-'+btn.dataset.groupTab);});
  allowed.forEach(name=>{const pane=$('igGroupPane-'+name);if(pane)pane.hidden=name!==tab;});
 }
@@ -4592,14 +4673,14 @@ window.igSelectGroup=async scopeId=>{
  if(!igCanManage())return;
  const scope=igGroupScopes.find(x=>x.scopeId===String(scopeId||''));if(!scope)return;
  const changed=igSelectedScopeId!==scope.scopeId;igSelectedScopeId=scope.scopeId;igSetGroupScopeControls(scope.scopeId);
- if(changed){igSetGroupTab('overview');const manual=$('igManualStudent'),announcement=$('igAnnouncementText');if(manual)manual.value='';if(announcement)announcement.value='';['igManualMsg','igAnnouncementMsg','igTestsMsg'].forEach(id=>{const el=$(id);if(el)el.textContent='';});const add=$('igManualAddCard'),post=$('igPostAnnouncementCard');if(add)add.open=false;if(post)post.open=false;const search=$('igRosterSearch');if(search)search.value='';}
+ if(changed){igSetGroupTab('overview');const manual=$('igManualStudent'),announcement=$('igAnnouncementText');if(manual)manual.value='';if(announcement)announcement.value='';const pin=$('igAnnouncementPinned');if(pin)pin.checked=false;['igManualMsg','igAnnouncementMsg','igTestsMsg','igPollMsg','igEventMsg'].forEach(id=>{const el=$(id);if(el)el.textContent='';});const add=$('igManualAddCard'),post=$('igPostAnnouncementCard'),poll=$('igCreatePollCard'),eventCard=$('igCreateEventCard');if(add)add.open=false;if(post)post.open=false;if(poll)poll.open=false;if(eventCard)eventCard.open=false;const search=$('igRosterSearch');if(search)search.value='';}
  const empty=$('igGroupEmptySelection'),detail=$('igGroupDetail');if(empty)empty.hidden=true;if(detail)detail.hidden=false;
  const title=String(scope.trade||'Trade')+' Group',name=$('igSelectedGroupName'),meta=$('igSelectedGroupMeta'),avatar=$('igSelectedGroupAvatar');if(name)name.textContent=title;if(meta)meta.textContent=[scope.institute,scope.batch,scope.year].filter(Boolean).join(' · ');if(avatar)avatar.textContent=String(scope.trade||'G').trim().slice(0,2).toUpperCase();
  const settings={igSettingInstitute:scope.institute,igSettingTrade:scope.trade,igSettingBatch:scope.batch,igSettingYear:scope.year};Object.entries(settings).forEach(([id,value])=>{const el=$(id);if(el)el.textContent=value||'—';});
  const assignBtn=$('igOverviewAssignBtn'),settingsAssign=$('igSettingsAssignBtn');if(assignBtn)assignBtn.hidden=!isMainAdmin();if(settingsAssign)settingsAssign.hidden=!isMainAdmin();igSetGroupTab(igCurrentGroupTab);if(!hasAdminPermission('live')){const tests=$('igGroupTestsList'),testsCount=$('igGroupTestsCount');if(tests)tests.innerHTML='<div class="sa-empty"><small>Live Tests permission is not enabled for this account.</small></div>';if(testsCount)testsCount.textContent='Restricted';}
  igRenderGroupDirectory();igSetGroupScopeControls(scope.scopeId);
  const known=igGroupCounts.get(scope.scopeId),selected=$('igSelectedGroupCount'),overview=$('igOverviewStudentCount'),stat=$('igStatStudents');if(known===undefined){if(selected)selected.textContent='Loading…';if(overview)overview.textContent='…';if(stat)stat.textContent='…';}else{if(selected)selected.textContent=`${known} ${known===1?'Student':'Students'}`;if(overview)overview.textContent=String(known);if(stat)stat.textContent=String(known);}
- await Promise.all([window.igLoadRoster(),window.igLoadAnnouncements(),window.igLoadGroupLiveTests()]);
+ await Promise.all([window.igLoadRoster(),window.igLoadAnnouncements(),window.igLoadGroupLiveTests(),window.igLoadInstructorCommunity()]);
 };
 window.igOpenAddStudent=()=>{if(!igCurrentGroup())return;igSetGroupTab('students');const card=$('igManualAddCard');if(card)card.open=true;setTimeout(()=>$('igManualStudent')?.focus(),40);};
 window.igOpenPostAnnouncement=()=>{if(!igCurrentGroup())return;igSetGroupTab('announcements');const card=$('igPostAnnouncementCard');if(card)card.open=true;setTimeout(()=>$('igAnnouncementText')?.focus(),40);};
@@ -4615,13 +4696,18 @@ window.igOpenGroupLiveTests=()=>{
  const title=$('liveAdminTitle');if(title&&!title.value.trim())title.value=`${scope.trade||'Group'} ${scope.batch||''} ${scope.year||''} Live Test`.replace(/\s+/g,' ').trim();
  const msg=$('liveAdminMsg');if(msg)msg.textContent='Group target set to '+igScopeLabel(scope)+'.';window.admGo('live','admCreateAcc');
 };
+window.igOpenGroupCommunity=()=>{if(!igCurrentGroup()||!igCanManage())return;igSetGroupTab('community');const poll=$('igCreatePollCard'),event=$('igCreateEventCard');if(poll)poll.open=true;if(event)event.open=true;setTimeout(()=>$('igPollQuestion')?.focus(),40);};
 function igFormatGroupDate(value){try{if(value?.toDate)return value.toDate().toLocaleString('en-IN');const n=Number(value);if(Number.isFinite(n)&&n>0)return new Date(n).toLocaleString('en-IN');}catch(e){}return '';}
 function igRenderAnnouncementRows(rows){
- const make=x=>`<article class="ig-announcement-item"><div class="ig-announcement-mark" aria-hidden="true">📢</div><div><p>${esc(x.text||'')}</p><small>${esc(x.createdByName||'Instructor')}${igFormatGroupDate(x.createdAt)?' · '+esc(igFormatGroupDate(x.createdAt)):''}</small></div></article>`;
+ const make=(x,withActions=true)=>`<article class="ig-announcement-item${x.pinned?' ig-pinned-announcement':''}"><div class="ig-announcement-mark" aria-hidden="true">${x.pinned?'📌':'📢'}</div><div class="ig-announcement-copy">${x.pinned?'<span class="ig-pinned-tag">PINNED</span>':''}<p>${esc(x.text||'')}</p><small>${esc(x.createdByName||'Instructor')}${igFormatGroupDate(x.createdAt)?' · '+esc(igFormatGroupDate(x.createdAt)):''}</small>${withActions&&(isMainAdmin()||x.createdBy===currentUser?.uid)?`<button type="button" class="ig-pin-toggle" data-announcement-id="${esc(x.id)}" onclick="igToggleAnnouncementPin(this.dataset.announcementId)">${x.pinned?'Unpin':'📌 Pin'}</button>`:''}</div></article>`;
  const list=$('igAnnouncementsList'),preview=$('igOverviewRecentUpdates'),count=$('igOverviewAnnouncementCount');if(count)count.textContent=String(rows.length);
- if(list)list.innerHTML=rows.length?rows.map(make).join(''):'<div class="sa-empty"><b>अभी कोई Announcement नहीं है</b><small>इस Group के लिए पहला update पोस्ट करें।</small></div>';
- if(preview)preview.innerHTML=rows.length?rows.slice(0,3).map(make).join(''):'<div class="sa-empty"><small>अभी कोई Announcement नहीं है।</small></div>';
+ if(list)list.innerHTML=rows.length?rows.map(x=>make(x,true)).join(''):'<div class="sa-empty"><b>अभी कोई Announcement नहीं है</b><small>इस Group के लिए पहला update पोस्ट करें।</small></div>';
+ if(preview)preview.innerHTML=rows.length?rows.slice(0,3).map(x=>make(x,false)).join(''):'<div class="sa-empty"><small>अभी कोई Announcement नहीं है।</small></div>';
 }
+window.igToggleAnnouncementPin=async announcementId=>{
+ if(!igCanManage()||!db||!cloudFns)return;
+ try{const ref=cloudFns.doc(db,'announcements',announcementId),snap=await cloudFns.getDoc(ref);if(!snap.exists())throw Error('Announcement नहीं मिला');const data=snap.data()||{},scope=igCurrentGroup();if(!scope||data.scopeId!==scope.scopeId||data.groupKey!==scope.groupKey)throw Error('यह Announcement इस Group का नहीं है');if(!isMainAdmin()&&data.createdBy!==currentUser.uid)throw Error('केवल अपना Announcement Pin/Unpin कर सकते हैं');await cloudFns.updateDoc(ref,{pinned:!data.pinned,pinnedBy:currentUser.uid,pinnedAt:cloudFns.serverTimestamp(),updatedAt:cloudFns.serverTimestamp()});await window.igLoadAnnouncements();}catch(e){console.error('Announcement pin update failed',e);const msg=$('igAnnouncementMsg');if(msg)msg.textContent='Pin status update नहीं हुआ: '+(e.message||e);}
+};
 window.igLoadAnnouncements=async()=>{
  const scope=igCurrentGroup(),list=$('igAnnouncementsList'),preview=$('igOverviewRecentUpdates');if(!igCanManage()||!db||!cloudFns||!scope)return;
  if(list)list.innerHTML='<div class="sa-empty"><small>Announcements लोड हो रही हैं…</small></div>';if(preview)preview.innerHTML='<div class="sa-empty"><small>Announcements लोड हो रही हैं…</small></div>';
@@ -4643,6 +4729,32 @@ window.igLoadGroupLiveTests=async()=>{
   host.innerHTML=rows.length?rows.map(t=>`<article class="ig-test-item"><div><b>${esc(t.title||'Live Test')}</b><small>${esc(subjectDisplayName(t.subject||''))}${t.topic?' · '+esc(t.topic):''} · ${Number(t.questionCount)||0} questions · ${Number(t.duration)||0} min</small><small>${igFormatGroupDate(t.startAt)?'Starts '+esc(igFormatGroupDate(t.startAt)):'Schedule not set'}</small></div><span class="ig-test-state ${t.published?'published':'draft'}">${t.published?'Published':'Unpublished'}</span></article>`).join(''):'<div class="sa-empty"><b>इस Group में अभी कोई Live Test नहीं है</b><small>Open Test Manager से पहला Test बनाएँ।</small></div>';
  }catch(e){console.error('Group live tests load failed',e);if(igSelectedScopeId!==scope.scopeId)return;host.innerHTML='<div class="sa-empty"><b>Live Tests लोड नहीं हुए</b><small>'+esc(e.message||'Rules या Group Assignment जाँचें।')+'</small></div>';if(count)count.textContent='Unavailable';}
 };
+window.igLoadInstructorCommunity=async()=>{
+ const scope=igCurrentGroup(),pollHost=$('igAdminPollsList'),eventHost=$('igAdminEventsList');if(!igCanManage()||!db||!cloudFns||!scope)return;
+ if(pollHost)pollHost.innerHTML='<div class="sa-empty"><small>Polls लोड हो रहे हैं…</small></div>';if(eventHost)eventHost.innerHTML='<div class="sa-empty"><small>Events लोड हो रहे हैं…</small></div>';
+ try{
+  const groupKey=scope.groupKey||igGroupKey(scope.institute,scope.trade,scope.batch,scope.year),filters=[cloudFns.where('scopeId','==',scope.scopeId),cloudFns.where('groupKey','==',groupKey),cloudFns.where('active','==',true)];
+  const [pollSnap,eventSnap]=await Promise.all([cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,'group_polls'),...filters)),cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,'group_events'),...filters))]);
+  if(igSelectedScopeId!==scope.scopeId)return;
+  const polls=pollSnap.docs.map(d=>({id:d.id,...(d.data()||{})})).filter(x=>x.scopeId===scope.scopeId&&x.groupKey===groupKey).sort((a,b)=>(b.createdAt?.toMillis?.()||Number(b.createdAt)||0)-(a.createdAt?.toMillis?.()||Number(a.createdAt)||0));
+  const events=eventSnap.docs.map(d=>({id:d.id,...(d.data()||{})})).filter(x=>x.scopeId===scope.scopeId&&x.groupKey===groupKey).sort((a,b)=>(Number(a.startsAt)||0)-(Number(b.startsAt)||0));
+  if(pollHost)pollHost.innerHTML=polls.length?polls.map(x=>`<article class="ig-community-item"><div><b>${esc(x.question||'Group poll')}</b><small>${Array.isArray(x.options)?x.options.length:0} options · ${igFormatGroupDate(x.createdAt)||'Recently posted'}</small></div>${isMainAdmin()||x.createdBy===currentUser?.uid?`<button type="button" class="sa-ghost" data-poll-id="${esc(x.id)}" onclick="igCloseGroupPoll(this.dataset.pollId)">Close Poll</button>`:`<span class="ig-community-owner">By ${esc(x.createdByName||'Instructor')}</span>`}</article>`).join(''):'<div class="sa-empty"><small>No active Polls in this group.</small></div>';
+  if(eventHost)eventHost.innerHTML=events.length?events.map(x=>`<article class="ig-community-item"><div><b>${esc(x.title||'Group event')}</b><small>${igFormatGroupDate(x.startsAt)||'Time not set'}${x.location?' · '+esc(x.location):''}</small></div>${isMainAdmin()||x.createdBy===currentUser?.uid?`<button type="button" class="sa-ghost" data-event-id="${esc(x.id)}" onclick="igCancelGroupEvent(this.dataset.eventId)">Cancel</button>`:`<span class="ig-community-owner">By ${esc(x.createdByName||'Instructor')}</span>`}</article>`).join(''):'<div class="sa-empty"><small>No active Events in this group.</small></div>';
+ }catch(e){console.error('Instructor group poll/event load failed',e);if(igSelectedScopeId!==scope.scopeId)return;const error='<div class="sa-empty"><small>'+esc(e.message||'Group community data लोड नहीं हुई।')+'</small></div>';if(pollHost)pollHost.innerHTML=error;if(eventHost)eventHost.innerHTML=error;}
+};
+window.igCreateGroupPoll=async()=>{
+ const msg=$('igPollMsg'),scope=igCurrentGroup();if(!igCanManage()||!db||!cloudFns||!scope){if(msg)msg.textContent='Assigned Group चुनें।';return;}
+ const question=String($('igPollQuestion')?.value||'').trim(),options=String($('igPollOptions')?.value||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),unique=[...new Set(options)];
+ if(!question||unique.length<2||unique.length>6||unique.some(x=>x.length>80)){if(msg)msg.textContent='Question और 2–6 छोटे options डालें (हर option अलग line में)।';return;}
+ try{await cloudFns.addDoc(cloudFns.collection(db,'group_polls'),{scopeId:scope.scopeId,groupKey:scope.groupKey||igGroupKey(scope.institute,scope.trade,scope.batch,scope.year),institute:scope.institute,trade:scope.trade,batch:scope.batch,year:scope.year,question,options:unique,createdBy:currentUser.uid,createdByName:currentAdminName||currentUser.email||'Instructor',createdAt:cloudFns.serverTimestamp(),active:true});$('igPollQuestion').value='';$('igPollOptions').value='';if(msg)msg.textContent='Poll publish हो गया।';await window.igLoadInstructorCommunity();}catch(e){console.error(e);if(msg)msg.textContent='Poll publish नहीं हुआ: '+(e.message||e);}
+};
+window.igCreateGroupEvent=async()=>{
+ const msg=$('igEventMsg'),scope=igCurrentGroup();if(!igCanManage()||!db||!cloudFns||!scope){if(msg)msg.textContent='Assigned Group चुनें।';return;}
+ const title=String($('igEventTitle')?.value||'').trim(),dateValue=String($('igEventStart')?.value||''),startsAt=new Date(dateValue).getTime();if(!title||!dateValue||!Number.isFinite(startsAt)||startsAt<=Date.now()){if(msg)msg.textContent='Event का नाम और भविष्य की सही Date/Time भरें।';return;}
+ try{await cloudFns.addDoc(cloudFns.collection(db,'group_events'),{scopeId:scope.scopeId,groupKey:scope.groupKey||igGroupKey(scope.institute,scope.trade,scope.batch,scope.year),institute:scope.institute,trade:scope.trade,batch:scope.batch,year:scope.year,title,startsAt,location:String($('igEventLocation')?.value||'').trim(),description:String($('igEventDescription')?.value||'').trim(),createdBy:currentUser.uid,createdByName:currentAdminName||currentUser.email||'Instructor',createdAt:cloudFns.serverTimestamp(),active:true});$('igEventTitle').value='';$('igEventStart').value='';$('igEventLocation').value='';$('igEventDescription').value='';if(msg)msg.textContent='Event group में publish हो गया।';await window.igLoadInstructorCommunity();}catch(e){console.error(e);if(msg)msg.textContent='Event publish नहीं हुआ: '+(e.message||e);}
+};
+window.igCloseGroupPoll=async id=>{if(!igCanManage()||!db||!cloudFns)return;try{const ref=cloudFns.doc(db,'group_polls',id),snap=await cloudFns.getDoc(ref),scope=igCurrentGroup();if(!snap.exists()||!scope||snap.data().scopeId!==scope.scopeId||snap.data().groupKey!==scope.groupKey)throw Error('Poll access नहीं है');if(!isMainAdmin()&&snap.data().createdBy!==currentUser.uid)throw Error('केवल अपना Poll बंद कर सकते हैं');await cloudFns.updateDoc(ref,{active:false,closedAt:cloudFns.serverTimestamp(),updatedAt:cloudFns.serverTimestamp()});await window.igLoadInstructorCommunity();}catch(e){alert('Poll बंद नहीं हुआ: '+(e.message||e));}};
+window.igCancelGroupEvent=async id=>{if(!igCanManage()||!db||!cloudFns)return;try{const ref=cloudFns.doc(db,'group_events',id),snap=await cloudFns.getDoc(ref),scope=igCurrentGroup();if(!snap.exists()||!scope||snap.data().scopeId!==scope.scopeId||snap.data().groupKey!==scope.groupKey)throw Error('Event access नहीं है');if(!isMainAdmin()&&snap.data().createdBy!==currentUser.uid)throw Error('केवल अपना Event cancel कर सकते हैं');await cloudFns.updateDoc(ref,{active:false,cancelledAt:cloudFns.serverTimestamp(),updatedAt:cloudFns.serverTimestamp()});await window.igLoadInstructorCommunity();}catch(e){alert('Event cancel नहीं हुआ: '+(e.message||e));}};
 window.igInit=async()=>{
  if(!currentUser||!db||!cloudFns)return;
  igPopulateAssignmentDropdowns();
@@ -4787,33 +4899,144 @@ window.igManualAddStudent=async()=>{
   await window.igLoadRoster();
  }catch(e){console.error("Manual student add failed",e);if(msg)msg.textContent="Add नहीं हुआ: "+(e.message||e);}
 };
-window.igPostAnnouncement=async()=>{if(!igCanManage()||!db||!cloudFns)return;const scopeId=$('igAnnouncementScope').value,text=$('igAnnouncementText').value.trim(),msg=$('igAnnouncementMsg');if(!scopeId||!text){msg.textContent='Group और Announcement लिखें।';return;}try{const scopes=await igGetScopes(),sc=scopes.find(x=>x.scopeId===scopeId);if(!sc)throw Error('Group access नहीं है');await cloudFns.addDoc(cloudFns.collection(db,'announcements'),{scopeId,groupKey:sc.groupKey||igGroupKey(sc.institute,sc.trade,sc.batch,sc.year),institute:sc.institute,trade:sc.trade,batch:sc.batch,year:sc.year,text,createdBy:currentUser.uid,createdByName:currentAdminName||currentUser.email,createdAt:cloudFns.serverTimestamp(),active:true});$('igAnnouncementText').value='';msg.textContent='Announcement भेज दिया गया।';await window.igLoadAnnouncements();if(!onlineAdmin)await window.igLoadStudentHome();}catch(e){msg.textContent='Announcement नहीं भेजा गया: '+e.message;}};
+window.igPostAnnouncement=async()=>{
+ if(!igCanManage()||!db||!cloudFns)return;
+ const scopeId=$('igAnnouncementScope')?.value||'',text=String($('igAnnouncementText')?.value||'').trim(),pinned=!!$('igAnnouncementPinned')?.checked,msg=$('igAnnouncementMsg');
+ if(!scopeId||!text){if(msg)msg.textContent='Group और Announcement लिखें।';return;}
+ try{
+  const scopes=await igGetScopes(),sc=scopes.find(x=>x.scopeId===scopeId);if(!sc)throw Error('Group access नहीं है');
+  const data={scopeId,groupKey:sc.groupKey||igGroupKey(sc.institute,sc.trade,sc.batch,sc.year),institute:sc.institute,trade:sc.trade,batch:sc.batch,year:sc.year,text,createdBy:currentUser.uid,createdByName:currentAdminName||currentUser.email,createdAt:cloudFns.serverTimestamp(),active:true,pinned};
+  if(pinned){data.pinnedBy=currentUser.uid;data.pinnedAt=cloudFns.serverTimestamp();}
+  await cloudFns.addDoc(cloudFns.collection(db,'announcements'),data);$('igAnnouncementText').value='';const pin=$('igAnnouncementPinned');if(pin)pin.checked=false;if(msg)msg.textContent='Announcement भेज दिया गया'+(pinned?' और Pin कर दिया गया।':'।');await window.igLoadAnnouncements();if(!onlineAdmin)await window.igLoadStudentHome();
+ }catch(e){if(msg)msg.textContent='Announcement नहीं भेजा गया: '+(e.message||e);}
+};
+function igStudentGroupPrefKey(kind,profile=igStudentGroupProfile){const uid=String(currentUser?.uid||''),scope=String(profile?.groupScopeId||profile?.scopeId||'');return `iti_master_group_${kind}_${encodeURIComponent(uid)}_${encodeURIComponent(scope)}`;}
+function igGroupMillis(value){try{if(value?.toMillis)return value.toMillis();if(value?.toDate)return value.toDate().getTime();const n=Number(value);return Number.isFinite(n)?n:0;}catch(e){return 0}}
+function igStudentGroupMuted(profile=igStudentGroupProfile){try{return localStorage.getItem(igStudentGroupPrefKey('muted',profile))==='1';}catch(e){return false}}
+function igSetStudentGroupMuteUI(){const btn=$('studentGroupMuteBtn');if(!btn)return;const muted=igStudentGroupMuted();btn.textContent=muted?'On':'Off';btn.setAttribute('aria-pressed',muted?'true':'false');btn.classList.toggle('muted',muted);}
+window.toggleStudentGroupMute=()=>{if(!igStudentGroupProfile)return;try{const muted=!igStudentGroupMuted();localStorage.setItem(igStudentGroupPrefKey('muted'),muted?'1':'0');igSetStudentGroupMuteUI();window.igLoadStudentHome();}catch(e){console.warn('Could not save local group notification preference',e);}};
+window.toggleStudentGroupInfo=force=>{const panel=$('studentGroupInfoPanel');if(!panel)return;panel.hidden=typeof force==='boolean'?!force:!panel.hidden;};
+window.setStudentGroupTab=tab=>{
+ const allowed=['overview','announcements','members','community','resources'];if(!allowed.includes(tab))tab='overview';igStudentGroupTab=tab;
+ document.querySelectorAll('#studentGroupTabs [data-student-group-tab]').forEach(btn=>{const active=btn.dataset.studentGroupTab===tab;btn.classList.toggle('active',active);btn.setAttribute('aria-selected',active?'true':'false');btn.tabIndex=active?0:-1;btn.setAttribute('aria-controls','studentGroupPane-'+btn.dataset.studentGroupTab);});
+ allowed.forEach(name=>{const pane=$('studentGroupPane-'+name);if(pane)pane.hidden=name!==tab;});window.filterStudentGroupContent();
+};
+window.filterStudentGroupContent=()=>{const q=String($('studentGroupSearch')?.value||'').trim().toLowerCase(),root=$('studentGroupWorkspace'),nav=$('studentGroupTabs'),status=$('studentGroupSearchStatus'),empty=$('studentGroupSearchEmpty');if(!root)return;const searching=!!q;if(nav)nav.hidden=searching;if(status)status.hidden=!searching;let matches=0;root.querySelectorAll('.student-group-pane').forEach(pane=>{pane.hidden=!searching&&pane.id!=='studentGroupPane-'+igStudentGroupTab;});root.querySelectorAll('.student-group-searchable').forEach(card=>{const visible=!searching||card.textContent.toLowerCase().includes(q);card.hidden=!visible;if(searching&&visible)matches++;});if(empty)empty.hidden=!searching||matches>0;};
+function igClearStudentGroupWorkspace(){igStudentGroupProfile=null;igStudentGroupAnnouncements=[];igStudentGroupMembers=[];igStudentGroupPolls=[];igStudentGroupEvents=[];const set=(id,value)=>{const el=$(id);if(el)el.textContent=value;},html=(id,value)=>{const el=$(id);if(el)el.innerHTML=value;};set('studentGroupWorkspaceTitle','My Group');set('studentGroupWorkspaceMeta','');set('studentGroupInfoName','My Group');['studentGroupInfoInstitute','studentGroupInfoTrade','studentGroupInfoBatch','studentGroupInfoYear','studentGroupInfoMembers'].forEach(id=>set(id,'—'));set('studentGroupAnnouncementCount','0 updates');set('studentGroupMemberCount','0 students');set('studentGroupCommunityCount','0 items');set('studentGroupResourceCount','Trade notes');html('studentGroupAnnouncementsList','<div class="student-group-empty">Announcements will appear here.</div>');html('studentGroupMembersList','<div class="student-group-empty">Members will appear here.</div>');html('studentGroupPollsList','<div class="student-group-empty">No active polls right now.</div>');html('studentGroupEventsList','<div class="student-group-empty">No upcoming events.</div>');html('studentGroupPinnedPreview','<div class="student-group-empty compact">Pinned announcements will appear here.</div>');html('studentGroupLatestPreview','<div class="student-group-empty compact">Latest group updates will appear here.</div>');html('studentGroupUpcomingPreview','<div class="student-group-empty compact">Upcoming events will appear here.</div>');html('studentGroupResourcesList','<div class="student-group-empty">Trade resources will appear here.</div>');const mute=$('studentGroupMuteBtn');if(mute){mute.textContent='Off';mute.setAttribute('aria-pressed','false');mute.classList.remove('muted');}}
+window.openStudentGroupWorkspace=async()=>{if(!currentUser){show('authGate');return;}igClearStudentGroupWorkspace();show('studentGroupWorkspace');window.setStudentGroupTab('overview');const info=$('studentGroupInfoPanel');if(info)info.hidden=true;const search=$('studentGroupSearch');if(search)search.value='';await window.igLoadStudentGroupWorkspace();};
+window.closeStudentGroupWorkspace=()=>{show('home');if(!onlineAdmin)window.igLoadStudentHome();};
+function igRenderStudentHomeUpdates(profile,rows){
+ const host=$('itiGroupStudentAnnouncements');if(!host)return;const latest=rows.map(x=>igGroupMillis(x.createdAt)).sort((a,b)=>b-a)[0]||0,key=igStudentGroupPrefKey('last_seen',profile);let last=0;
+ try{const saved=localStorage.getItem(key);if(saved===null){localStorage.setItem(key,String(latest||Date.now()));last=latest||Date.now();}else last=Number(saved)||0;}catch(e){}
+ const newCount=igStudentGroupMuted(profile)?0:rows.filter(x=>igGroupMillis(x.createdAt)>last).length;
+ host.innerHTML=`<button type="button" class="group-home-update-button" onclick="openStudentGroupWorkspace()"><span>📢</span><span><b>${rows.length} ${rows.length===1?'announcement':'announcements'}</b><small>${newCount?`${newCount} new update${newCount===1?'':'s'}`:'Tap to open your group'}</small></span>${newCount?`<i>${newCount>99?'99+':newCount}</i>`:''}<span aria-hidden="true">›</span></button>`;
+}
+function igRenderStudentGroupResources(profile){
+ const host=$('studentGroupResourcesList'),counter=$('studentGroupResourceCount');if(!host)return;const trade=tradeByName(profile?.trade);if(!trade){host.innerHTML='<div class="student-group-empty">No Trade study notes are available for this Profile.</div>';if(counter)counter.textContent='No Trade notes';return;}
+ const rows=trade.subjects.map(sub=>{const chapters=new Set(questions.filter(q=>questionMatchesSubjectKey(q,sub.key)).map(q=>String(q.chapter||q.topic||'').trim()).filter(x=>x&&!/^Previous Paper\s*:/i.test(x)&&!/^Monthly Test\s*:/i.test(x)));return{sub,chapters:chapters.size};}).filter(x=>x.chapters);
+ host.innerHTML=rows.length?rows.map(x=>`<article class="student-group-resource student-group-searchable"><span aria-hidden="true">📘</span><div><b>${esc(subjectDisplayName(x.sub.key))}</b><small>${x.chapters} chapter note${x.chapters===1?'':'s'} · existing Trade Notes</small></div><span class="student-group-resource-count">${x.chapters}</span></article>`).join(''):'<div class="student-group-empty">Trade Notes are not available offline yet. Sync the question bank to load them.</div>';
+ if(counter)counter.textContent=rows.length?`${rows.length} subjects`:'No Trade notes';
+}
+function igRenderStudentMembers(rows){
+ const host=$('studentGroupMembersList'),count=$('studentGroupMemberCount'),infoCount=$('studentGroupInfoMembers');if(!host)return;if(count)count.textContent=`${rows.length} ${rows.length===1?'student':'students'}`;if(infoCount)infoCount.textContent=String(rows.length);
+ host.innerHTML=rows.length?rows.map((m,i)=>{const name=String(m.name||'Student').trim()||'Student',initial=name.slice(0,1).toUpperCase();return`<article class="student-group-member student-group-searchable"><span class="student-group-member-avatar" aria-hidden="true">${esc(initial)}</span><span class="student-group-member-copy"><b>${esc(name)}${m.uid===currentUser?.uid?' <i>You</i>':''}</b><small>${m.roll?'Roll No. '+esc(m.roll):'Group member'}</small></span><span class="student-group-member-status" aria-label="Group member">✓</span></article>`;}).join(''):'<div class="student-group-empty">No group members are visible yet.</div>';
+}
+function igRenderStudentAnnouncements(rows){
+ const host=$('studentGroupAnnouncementsList'),count=$('studentGroupAnnouncementCount'),pinnedHost=$('studentGroupPinnedPreview'),latestHost=$('studentGroupLatestPreview');if(!host)return;if(count)count.textContent=`${rows.length} ${rows.length===1?'update':'updates'}`;
+ const make=x=>{const counts=x.reactionCounts||{},buttons=['👍','❤️','👏','🎉'].map(emoji=>`<button type="button" class="student-group-reaction${x.myReaction===emoji?' chosen':''}" data-announcement-id="${esc(x.id)}" data-reaction="${emoji}" onclick="igToggleStudentGroupReaction(this.dataset.announcementId,this.dataset.reaction)" aria-pressed="${x.myReaction===emoji?'true':'false'}"><span>${emoji}</span><b>${Number(counts[emoji])||0}</b></button>`).join('');return`<article class="student-group-announcement student-group-searchable${x.pinned?' is-pinned':''}"><div class="student-group-announcement-top"><span>${x.pinned?'📌 PINNED':'📢 ANNOUNCEMENT'}</span><small>${esc(igFormatGroupDate(x.createdAt)||'Recently posted')}</small></div><p>${esc(x.text||'')}</p><div class="student-group-announcement-foot"><small>${esc(x.createdByName||'Instructor')}</small><div class="student-group-reactions" aria-label="Announcement reactions">${buttons}</div></div></article>`;};
+ host.innerHTML=rows.length?rows.map(make).join(''):'<div class="student-group-empty"><span>📢</span><b>No announcements yet</b><small>Your Instructor’s updates will appear here.</small></div>';
+ const pinned=rows.find(x=>x.pinned);if(pinnedHost)pinnedHost.innerHTML=pinned?`<div class="student-group-overview-title"><span>📌</span><b>Pinned announcement</b><button type="button" onclick="setStudentGroupTab('announcements')">View all</button></div>${make(pinned)}`:'<div class="student-group-empty compact">No pinned announcement right now.</div>';
+ if(latestHost)latestHost.innerHTML=rows.length?`<div class="student-group-overview-title"><span>📢</span><b>Latest update</b><button type="button" onclick="setStudentGroupTab('announcements')">All updates</button></div>${rows.slice(0,1).map(make).join('')}`:'<div class="student-group-empty compact">Group announcements will show up here.</div>';
+}
+function igRenderStudentPolls(polls){
+ const host=$('studentGroupPollsList'),communityCount=$('studentGroupCommunityCount');if(!host)return;
+ host.innerHTML=polls.length?polls.map(p=>{const votes=Array.isArray(p.votes)?p.votes:[],my=votes.find(v=>v.uid===currentUser?.uid),opts=Array.isArray(p.options)?p.options:[];return`<article class="student-group-poll student-group-searchable"><div class="student-group-poll-head"><span>📊 POLL</span><small>${esc(igFormatGroupDate(p.createdAt)||'Recently posted')}</small></div><h4>${esc(p.question||'Group Poll')}</h4><div class="student-group-poll-options">${opts.map((option,index)=>{const tally=votes.filter(v=>Number(v.optionIndex)===index).length,percent=votes.length?Math.round(tally/votes.length*100):0;return`<button type="button" class="student-group-poll-option${Number(my?.optionIndex)===index?' selected':''}" data-poll-id="${esc(p.id)}" data-option-index="${index}" onclick="igCastStudentGroupPollVote(this.dataset.pollId,Number(this.dataset.optionIndex))" aria-pressed="${Number(my?.optionIndex)===index?'true':'false'}"><span>${esc(option)}</span><b>${tally}</b><i style="width:${percent}%"></i></button>`;}).join('')}</div><div class="student-group-poll-foot"><small>${votes.length} ${votes.length===1?'vote':'votes'}${my?' · Your vote is saved':''}</small><small>Tap an option to vote or change your vote</small></div></article>`;}).join(''):'<div class="student-group-empty">No active polls right now.</div>';
+ const eventCount=$('studentGroupEventsList')?.querySelectorAll('.student-group-event')?.length||0;if(communityCount)communityCount.textContent=`${polls.length+eventCount} items`;
+}
+function igRenderStudentEvents(events){
+ const host=$('studentGroupEventsList'),communityCount=$('studentGroupCommunityCount');if(!host)return;
+ host.innerHTML=events.length?events.map(e=>{const responses=Array.isArray(e.responses)?e.responses:[],mine=responses.find(r=>r.uid===currentUser?.uid),going=responses.filter(r=>r.response==='going').length,maybe=responses.filter(r=>r.response==='maybe').length,past=igGroupMillis(e.startsAt)<Date.now();return`<article class="student-group-event student-group-searchable${past?' past':''}"><div class="student-group-event-date"><b>${esc(new Date(igGroupMillis(e.startsAt)||Date.now()).toLocaleDateString('en-IN',{day:'2-digit'}))}</b><small>${esc(new Date(igGroupMillis(e.startsAt)||Date.now()).toLocaleDateString('en-IN',{month:'short'}))}</small></div><div class="student-group-event-copy"><div class="student-group-event-label">${past?'PAST EVENT':'📅 GROUP EVENT'}</div><h4>${esc(e.title||'Group Event')}</h4><small>${esc(igFormatGroupDate(e.startsAt)||'Date to be announced')}${e.location?' · '+esc(e.location):''}</small>${e.description?`<p>${esc(e.description)}</p>`:''}<div class="student-group-rsvp-count">${going} going${maybe?` · ${maybe} maybe`:''}</div>${!past?`<div class="student-group-rsvp-actions"><button type="button" class="${mine?.response==='going'?'selected':''}" data-event-id="${esc(e.id)}" data-response="going" onclick="igRespondStudentGroupEvent(this.dataset.eventId,this.dataset.response)">✓ Going</button><button type="button" class="${mine?.response==='maybe'?'selected':''}" data-event-id="${esc(e.id)}" data-response="maybe" onclick="igRespondStudentGroupEvent(this.dataset.eventId,this.dataset.response)">Maybe</button><button type="button" class="${mine?.response==='not-going'?'selected':''}" data-event-id="${esc(e.id)}" data-response="not-going" onclick="igRespondStudentGroupEvent(this.dataset.eventId,this.dataset.response)">Can’t go</button></div>`:''}</div></article>`;}).join(''):'<div class="student-group-empty">No upcoming events.</div>';
+ const pollCount=$('studentGroupPollsList')?.querySelectorAll('.student-group-poll')?.length||0;if(communityCount)communityCount.textContent=`${pollCount+events.length} items`;
+ const preview=$('studentGroupUpcomingPreview'),next=events.find(e=>igGroupMillis(e.startsAt)>=Date.now());if(preview)preview.innerHTML=next?`<div class="student-group-overview-title"><span>📅</span><b>Upcoming event</b><button type="button" onclick="setStudentGroupTab('community')">View events</button></div><article class="student-group-event student-group-searchable"><div class="student-group-event-date"><b>${esc(new Date(igGroupMillis(next.startsAt)).toLocaleDateString('en-IN',{day:'2-digit'}))}</b><small>${esc(new Date(igGroupMillis(next.startsAt)).toLocaleDateString('en-IN',{month:'short'}))}</small></div><div class="student-group-event-copy"><h4>${esc(next.title||'Group Event')}</h4><small>${esc(igFormatGroupDate(next.startsAt)||'')}</small></div></article>`:'<div class="student-group-empty compact">No upcoming group event.</div>';
+}
+function igRenderStudentGroupProfile(profile){
+ const name=`${profile.trade||'Subject'} Group`,meta=[profile.institute,`Batch: ${profile.batch}`,profile.year].filter(Boolean).join(' · '),set=(id,value)=>{const el=$(id);if(el)el.textContent=value||'—';};
+ set('studentGroupWorkspaceTitle',name);set('studentGroupWorkspaceMeta',meta);set('studentGroupInfoName',name);set('studentGroupInfoInstitute',profile.institute);set('studentGroupInfoTrade',profile.trade);set('studentGroupInfoBatch',profile.batch);set('studentGroupInfoYear',profile.year);
+ igSetStudentGroupMuteUI();igRenderStudentGroupResources(profile);
+}
+window.igLoadStudentGroupWorkspace=async()=>{
+ const msg=$('studentGroupWorkspaceMsg');if(!currentUser||!db||!cloudFns){if(msg)msg.textContent='Group खोलने के लिए Login और Internet जरूरी है।';return;}
+ if(msg)msg.textContent='Group details लोड हो रही हैं…';
+ try{
+  const userSnap=await cloudFns.getDoc(cloudFns.doc(db,'users',currentUser.uid)),profile=userSnap.exists()?(userSnap.data()||{}):getAccountProfile();
+  if(!igGroupProfileReady(profile)||profile.approvalStatus!=='approved'||!(profile.groupScopeId||profile.scopeId)||!profile.groupKey){igClearStudentGroupWorkspace();if(msg)msg.innerHTML=profile.approvalStatus==='rejected'?'Group membership is not active. Please contact your Instructor or Main Admin.':'Group खोलने के लिए approved Student Profile में Institute, Trade, Batch और Year पूरा करें। <button type="button" class="secondary" onclick="showProfile(true)">✏️ Profile खोलें</button>';return;}
+  profile.groupScopeId=profile.groupScopeId||profile.scopeId;igStudentGroupProfile=profile;igRenderStudentGroupProfile(profile);if(msg)msg.textContent='';
+  const scopeId=profile.groupScopeId,groupKey=profile.groupKey;
+  const read=(name,...extra)=>cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,name),cloudFns.where('scopeId','==',scopeId),cloudFns.where('groupKey','==',groupKey),...extra));
+  const results=await Promise.allSettled([
+   read('announcements',cloudFns.where('active','==',true)),
+   read('group_members'),
+   read('group_polls',cloudFns.where('active','==',true)),
+   read('group_events',cloudFns.where('active','==',true))
+  ]);
+  const getDocsResult=i=>results[i].status==='fulfilled'?results[i].value:{docs:[]};results.forEach((x,i)=>{if(x.status==='rejected')console.warn('Student group section could not load',i,x.reason);});
+  let announcements=getDocsResult(0).docs.map(d=>({id:d.id,...(d.data()||{})})).filter(x=>x.scopeId===scopeId&&x.groupKey===groupKey&&x.active===true).sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||igGroupMillis(b.createdAt)-igGroupMillis(a.createdAt)).slice(0,50);
+  let members=getDocsResult(1).docs.map(d=>({id:d.id,...(d.data()||{})})).filter(x=>x.scopeId===scopeId&&x.groupKey===groupKey&&x.uid).sort((a,b)=>String(a.name||'Student').localeCompare(String(b.name||'Student'),'en',{sensitivity:'base'}));
+  if(!members.some(x=>x.uid===currentUser.uid))members.push({uid:currentUser.uid,name:profile.name||currentUser.displayName||'You',roll:profile.roll||''});
+  const polls=getDocsResult(2).docs.map(d=>({id:d.id,...(d.data()||{})})).filter(x=>x.scopeId===scopeId&&x.groupKey===groupKey&&x.active===true).sort((a,b)=>igGroupMillis(b.createdAt)-igGroupMillis(a.createdAt)).slice(0,30);
+  const events=getDocsResult(3).docs.map(d=>({id:d.id,...(d.data()||{})})).filter(x=>x.scopeId===scopeId&&x.groupKey===groupKey&&x.active===true).sort((a,b)=>(Number(a.startsAt)||0)-(Number(b.startsAt)||0)).slice(0,30);
+  announcements=await Promise.all(announcements.map(async item=>{try{const rs=await cloudFns.getDocs(cloudFns.collection(db,'announcements',item.id,'reactions')),rows=rs.docs.map(d=>({id:d.id,...(d.data()||{})})),counts={};rows.forEach(r=>{counts[r.reaction]=(counts[r.reaction]||0)+1;});return{...item,reactionCounts:counts,myReaction:rows.find(r=>r.uid===currentUser.uid)?.reaction||''};}catch(e){return{...item,reactionCounts:{},myReaction:''};}}));
+  const pollsWithVotes=await Promise.all(polls.map(async item=>{try{const vs=await cloudFns.getDocs(cloudFns.collection(db,'group_polls',item.id,'votes'));return{...item,votes:vs.docs.map(d=>({id:d.id,...(d.data()||{})}))};}catch(e){return{...item,votes:[]};}}));
+  const eventsWithResponses=await Promise.all(events.map(async item=>{try{const rs=await cloudFns.getDocs(cloudFns.collection(db,'group_events',item.id,'rsvps'));return{...item,responses:rs.docs.map(d=>({id:d.id,...(d.data()||{})}))};}catch(e){return{...item,responses:[]};}}));
+  if(igStudentGroupProfile?.groupScopeId!==scopeId)return;igStudentGroupAnnouncements=announcements;igStudentGroupMembers=members;igStudentGroupPolls=pollsWithVotes;igStudentGroupEvents=eventsWithResponses;
+  igRenderStudentMembers(members);igRenderStudentAnnouncements(announcements);igRenderStudentPolls(pollsWithVotes);igRenderStudentEvents(eventsWithResponses);
+  const memberCount=$('studentGroupMemberCount')?.textContent||String(members.length),announcementCount=$('studentGroupAnnouncementCount')?.textContent||String(announcements.length);const pinned=$('studentGroupPinnedPreview');
+  if(pinned&& !announcements.some(x=>x.pinned))pinned.innerHTML='<div class="student-group-empty compact">No pinned announcement right now.</div>';
+  setStudentGroupTab(igStudentGroupTab||'overview');
+  const lastSeen=igStudentGroupPrefKey('last_seen',profile);try{localStorage.setItem(lastSeen,String(Date.now()));}catch(e){}
+  if(msg)msg.textContent=results.some(x=>x.status==='rejected')?'Some group sections could not load. Check the group setup and Firebase indexes.':'';
+ }catch(e){console.error('Student group workspace failed',e);igClearStudentGroupWorkspace();if(msg)msg.textContent='Group load नहीं हुआ: '+(e.message||e);}
+};
+window.igToggleStudentGroupReaction=async(announcementId,emoji)=>{
+ const p=igStudentGroupProfile;if(!p||!currentUser||!db||!cloudFns||!['👍','❤️','👏','🎉'].includes(emoji))return;
+ try{const ref=cloudFns.doc(db,'announcements',announcementId,'reactions',currentUser.uid),old=await cloudFns.getDoc(ref);if(old.exists()&&old.data()?.reaction===emoji)await cloudFns.deleteDoc(ref);else await cloudFns.setDoc(ref,{uid:currentUser.uid,reaction:emoji,createdAt:old.exists()?(old.data()?.createdAt||cloudFns.serverTimestamp()):cloudFns.serverTimestamp(),updatedAt:cloudFns.serverTimestamp()},{merge:true});await window.igLoadStudentGroupWorkspace();}catch(e){console.error(e);const msg=$('studentGroupWorkspaceMsg');if(msg)msg.textContent='Reaction save नहीं हुआ: '+(e.message||e);}
+};
+window.igCastStudentGroupPollVote=async(pollId,optionIndex)=>{
+ const p=igStudentGroupProfile;if(!p||!currentUser||!db||!cloudFns)return;
+ try{const parent=await cloudFns.getDoc(cloudFns.doc(db,'group_polls',pollId));if(!parent.exists())throw Error('Poll नहीं मिला');const data=parent.data()||{};if(!data.active||data.scopeId!==p.groupScopeId||data.groupKey!==p.groupKey)throw Error('यह Poll आपके Group के लिए उपलब्ध नहीं है');const opts=Array.isArray(data.options)?data.options:[];if(!Number.isInteger(optionIndex)||optionIndex<0||optionIndex>=opts.length)throw Error('Poll option गलत है');const ref=cloudFns.doc(db,'group_polls',pollId,'votes',currentUser.uid),old=await cloudFns.getDoc(ref);await cloudFns.setDoc(ref,{uid:currentUser.uid,optionIndex,createdAt:old.exists()?(old.data()?.createdAt||cloudFns.serverTimestamp()):cloudFns.serverTimestamp(),updatedAt:cloudFns.serverTimestamp()},{merge:true});await window.igLoadStudentGroupWorkspace();}catch(e){console.error(e);const msg=$('studentGroupWorkspaceMsg');if(msg)msg.textContent='Vote save नहीं हुआ: '+(e.message||e);}
+};
+window.igRespondStudentGroupEvent=async(eventId,response)=>{
+ const p=igStudentGroupProfile;if(!p||!currentUser||!db||!cloudFns||!['going','maybe','not-going'].includes(response))return;
+ try{const parent=await cloudFns.getDoc(cloudFns.doc(db,'group_events',eventId));if(!parent.exists())throw Error('Event नहीं मिला');const data=parent.data()||{};if(!data.active||data.scopeId!==p.groupScopeId||data.groupKey!==p.groupKey)throw Error('यह Event आपके Group के लिए उपलब्ध नहीं है');const ref=cloudFns.doc(db,'group_events',eventId,'rsvps',currentUser.uid),old=await cloudFns.getDoc(ref);await cloudFns.setDoc(ref,{uid:currentUser.uid,response,createdAt:old.exists()?(old.data()?.createdAt||cloudFns.serverTimestamp()):cloudFns.serverTimestamp(),updatedAt:cloudFns.serverTimestamp()},{merge:true});await window.igLoadStudentGroupWorkspace();}catch(e){console.error(e);const msg=$('studentGroupWorkspaceMsg');if(msg)msg.textContent='RSVP save नहीं हुआ: '+(e.message||e);}
+};
+window.openStudentGroupResources=()=>{const p=igStudentGroupProfile;if(p){const trade=tradeByName(p.trade);notesTradeFilter=trade?.id||'all';notesSubjectFilter='all';}if(typeof window.showNotes==='function')window.showNotes();else show('notesPanel');};
 window.igLoadStudentHome=async()=>{
- const status=$('itiGroupStudentStatus'),ann=$('itiGroupStudentAnnouncements'),title=$('itiGroupStudentTitle');if(!currentUser||!db||!cloudFns||!status||onlineAdmin)return;
+ const status=$('itiGroupStudentStatus'),ann=$('itiGroupStudentAnnouncements'),title=$('itiGroupStudentTitle'),meta=$('itiGroupStudentMeta'),openBtn=$('itiGroupOpenButton');if(!currentUser||!db||!cloudFns||!status||onlineAdmin)return;
+ if(openBtn)openBtn.disabled=true;
  try{
   let snap=await cloudFns.getDoc(cloudFns.doc(db,'users',currentUser.uid));
   if(!snap.exists()){
    const local=getAccountProfile();
-   if(!igGroupProfileReady(local)){if(title)title.textContent='🎓 My Group';status.innerHTML='<b>Group में स्वतः जुड़ने के लिए Profile पूरी करें</b><br>Institute, Trade, Batch और Year चुनें। <button type="button" class="secondary" onclick="showProfile(true)">👤 Student Profile खोलें</button>';if(ann)ann.innerHTML='';return;}
+   if(!igGroupProfileReady(local)){if(title)title.textContent='Subject Group';if(meta)meta.textContent='Profile पूरा करके अपना Group खोलें';status.innerHTML='<b>Group में स्वतः जुड़ने के लिए Profile पूरी करें</b><br>Institute, Trade, Batch और Year चुनें। <button type="button" class="secondary" onclick="showProfile(true)">👤 Student Profile खोलें</button>';if(ann)ann.innerHTML='';return;}
    const joined=await window.igAutoEnrollCurrentStudent(local);if(!joined.ok){status.textContent='Group enrollment अभी पूरा नहीं हुआ। Profile Save करके फिर कोशिश करें।';return;}
    snap=await cloudFns.getDoc(cloudFns.doc(db,'users',currentUser.uid));
   }
   let u=snap.data()||{};
-  if(!igGroupProfileReady(u)||u.approvalStatus!=='approved'||!u.groupScopeId||!u.groupKey){
+  if(!igGroupProfileReady(u)||u.approvalStatus!=='approved'||!(u.groupScopeId||u.scopeId)||!u.groupKey){
    const joined=await window.igAutoEnrollCurrentStudent(u);
    if(joined.ok){snap=await cloudFns.getDoc(cloudFns.doc(db,'users',currentUser.uid));u=snap.data()||u;}
   }
-  if(!igGroupProfileReady(u)||u.approvalStatus!=='approved'||!u.groupScopeId||!u.groupKey){
-   if(title)title.textContent='🎓 My Group';status.innerHTML='<b>Group में स्वतः जुड़ने के लिए Profile पूरी करें</b><br>Student Profile में Institute, Trade, Batch और Year चुनकर Save करें। <button type="button" class="secondary" onclick="showProfile(true)">✏️ Profile पूरी करें</button>';if(ann)ann.innerHTML='';return;
+  if(!igGroupProfileReady(u)||u.approvalStatus!=='approved'||!(u.groupScopeId||u.scopeId)||!u.groupKey){
+   if(title)title.textContent='Subject Group';if(meta)meta.textContent='Profile पूरा करके अपना Group खोलें';status.innerHTML='<b>Group में स्वतः जुड़ने के लिए Profile पूरी करें</b><br>Student Profile में Institute, Trade, Batch और Year चुनकर Save करें। <button type="button" class="secondary" onclick="showProfile(true)">✏️ Profile पूरी करें</button>';if(ann)ann.innerHTML='';return;
   }
-  const groupName=`${u.trade} Group`;if(title)title.textContent='🎓 '+groupName;
-  status.innerHTML=`<div class="group-home-details"><b>${esc(groupName)}</b><br>${esc([u.institute,`Batch: ${u.batch}`,u.year].filter(Boolean).join(' · '))}<br><span style="color:#16845b;font-weight:750">✓ Automatically enrolled · Group Active</span><br><button type="button" class="secondary" onclick="showProfile(true)">✏️ Group Profile बदलें</button></div>`;
-  const sn=await cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,'announcements'),cloudFns.where('groupKey','==',u.groupKey),cloudFns.where('active','==',true)));const rows=sn.docs.map(d=>d.data()).sort((a,b)=>{const ta=a.createdAt?.toMillis?.()||0,tb=b.createdAt?.toMillis?.()||0;return tb-ta});
-  if(ann)ann.innerHTML=rows.length?'<h4>📢 Instructor Announcements</h4>'+rows.map(x=>`<article class="sa-item"><p>${esc(x.text||'')}</p><small>${esc(x.createdByName||'Instructor')} · ${esc(x.createdAt?.toDate?.().toLocaleString('en-IN')||'')}</small></article>`).join(''):'<p class="muted small">अभी कोई Announcement नहीं है।</p>';
- }catch(e){status.textContent='Group Status लोड नहीं हुआ: '+e.message;}
+  u.groupScopeId=u.groupScopeId||u.scopeId;igStudentGroupProfile=u;
+  const groupName=`${u.trade} Group`;if(title)title.textContent=groupName;if(meta)meta.textContent=[u.institute,`Batch: ${u.batch}`,u.year].filter(Boolean).join(' · ');if(openBtn)openBtn.disabled=false;
+  status.innerHTML=`<span class="group-home-active"><i>✓</i> Active · Automatically enrolled</span><button type="button" class="group-home-profile-edit" onclick="showProfile(true)">✏️ Edit Profile</button>`;
+  const sn=await cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,'announcements'),cloudFns.where('groupKey','==',u.groupKey),cloudFns.where('active','==',true)));
+  const rows=sn.docs.map(d=>({id:d.id,...(d.data()||{})})).filter(x=>x.groupKey===u.groupKey&&x.active===true).sort((a,b)=>(Number(!!b.pinned)-Number(!!a.pinned))||igGroupMillis(b.createdAt)-igGroupMillis(a.createdAt));
+  igRenderStudentHomeUpdates(u,rows);
+ }catch(e){console.error('Student group home load failed',e);if(status)status.textContent='Group Status लोड नहीं हुआ: '+(e.message||e);if(openBtn)openBtn.disabled=true;}
 };
-
-
 // Show group management only to Main Admin or explicitly assigned Instructor.
 (function(){const original=window.updateAdminMenu;window.updateAdminMenu=function(){if(original)original();const t=$('admTab-groups');if(t)t.classList.toggle('hidden',!(isMainAdmin()||igIsInstructor()));};})();
 </script>
@@ -5921,6 +6144,213 @@ body.dark-theme #admin .ig-test-state.draft{border-color:#675735;background:#393
  #admin .ig-settings-grid{gap:6px}
  #admin .ig-group-pane{padding-top:10px}
 }
+
+
+/* Student group workspace — app-like class hub (no chat/calls). */
+#itiGroupStudentHome{overflow:hidden;margin:16px 0 20px;padding:0;border:1px solid #dce7f3;border-radius:21px;background:var(--card,#fff);box-shadow:0 12px 30px #213b7011}
+#itiGroupStudentHome .group-home-open{display:flex;width:100%;min-height:88px;align-items:center;gap:12px;margin:0;padding:15px 16px;border:0;border-radius:0;background:linear-gradient(120deg,#103e43,#167768 65%,#24997d);color:#fff;text-align:left;box-shadow:none}
+#itiGroupStudentHome .group-home-open:disabled{opacity:.8;cursor:wait}
+#itiGroupStudentHome .group-home-avatar{display:grid;width:48px;height:48px;flex:0 0 48px;place-items:center;border:1px solid #ffffff38;border-radius:16px;background:#ffffff20;font-size:22px}
+#itiGroupStudentHome .group-home-open-copy{display:flex;min-width:0;flex:1;flex-direction:column;line-height:1.3}
+#itiGroupStudentHome .group-home-open-copy small{color:#c8f5e9;font-size:9px;font-weight:900;letter-spacing:1.3px}
+#itiGroupStudentHome .group-home-open-copy b{overflow:hidden;margin-top:3px;color:#fff;font-size:17px;text-overflow:ellipsis;white-space:nowrap}
+#itiGroupStudentHome .group-home-open-copy>span{overflow:hidden;margin-top:4px;color:#dbf7ef;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+#itiGroupStudentHome .group-home-arrow{color:#d0f3e8;font-size:29px;line-height:1}
+#itiGroupStudentHome .group-home-status{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 15px 3px;color:var(--muted,#68758d);font-size:11px}
+#itiGroupStudentHome .group-home-active{display:inline-flex;align-items:center;gap:6px;color:#13845b;font-weight:800}
+#itiGroupStudentHome .group-home-active i{display:grid;width:18px;height:18px;place-items:center;border-radius:50%;background:#e4f7ee;font-size:11px;font-style:normal}
+#itiGroupStudentHome .group-home-profile-edit{min-height:30px;padding:5px 9px;border:1px solid #dce6f0;border-radius:9px;background:#f8fafc;color:#426176;font-size:10px;box-shadow:none}
+#itiGroupStudentHome .group-home-updates{padding:8px 12px 12px}
+#itiGroupStudentHome .group-home-update-button{display:flex;width:100%;min-height:58px;align-items:center;gap:10px;margin:0;padding:10px 11px;border:1px solid #deebe8;border-radius:14px;background:linear-gradient(110deg,#f2faf7,#f5f8ff);color:#243b52;text-align:left;box-shadow:none}
+#itiGroupStudentHome .group-home-update-button>span:first-child{display:grid;width:34px;height:34px;flex:0 0 34px;place-items:center;border-radius:11px;background:#e2f3ec;font-size:16px}
+#itiGroupStudentHome .group-home-update-button>span:nth-child(2){display:flex;min-width:0;flex:1;flex-direction:column}
+#itiGroupStudentHome .group-home-update-button b{font-size:11px}
+#itiGroupStudentHome .group-home-update-button small{margin-top:2px;color:#74839a;font-size:9px}
+#itiGroupStudentHome .group-home-update-button i{display:grid;min-width:22px;height:22px;place-items:center;padding:0 5px;border-radius:99px;background:#16846f;color:white;font-size:9px;font-style:normal;font-weight:900}
+#studentGroupWorkspace{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+#studentGroupWorkspace .student-group-shell{width:min(100%,850px);margin:0 auto;padding:0 0 12px}
+#studentGroupWorkspace .student-group-header{position:relative;display:flex;min-height:96px;align-items:center;gap:12px;overflow:hidden;margin:0 0 12px;padding:16px;border:1px solid #175c57;border-radius:20px;background:radial-gradient(circle at 90% 0%,#ffffff24,transparent 34%),linear-gradient(125deg,#123b45,#126c65 57%,#1f8870);color:#fff;box-shadow:0 12px 28px #144f4524}
+#studentGroupWorkspace .student-group-header::after{content:none!important}
+#studentGroupWorkspace .student-group-back,#studentGroupWorkspace .student-group-info-btn{display:grid;width:40px;height:40px;min-height:40px;flex:0 0 40px;place-items:center;margin:0;padding:0;border:1px solid #ffffff48;border-radius:12px;background:#ffffff17;color:white;font-size:27px;line-height:1;box-shadow:none}
+#studentGroupWorkspace .student-group-avatar{display:grid;width:48px;height:48px;flex:0 0 48px;place-items:center;border:1px solid #ffffff3b;border-radius:16px;background:#ffffff1e;font-size:21px}
+#studentGroupWorkspace .student-group-header-copy{min-width:0;flex:1}
+#studentGroupWorkspace .student-group-header-copy>small{color:#bcefe2;font-size:8px;font-weight:900;letter-spacing:1.3px}
+#studentGroupWorkspace .student-group-header-copy h2{overflow:hidden;margin:2px 0;color:#fff;font-size:19px;line-height:1.25;text-overflow:ellipsis;white-space:nowrap}
+#studentGroupWorkspace .student-group-header-copy p{overflow:hidden;margin:0;color:#dbf5ee;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+#studentGroupWorkspace .student-group-info-btn{font-size:18px;font-weight:800}
+#studentGroupWorkspace .student-group-info-panel{margin:0 0 12px;padding:15px;border:1px solid #dce7ee;border-radius:17px;background:var(--card,#fff);box-shadow:0 7px 20px #142f4a0b}
+#studentGroupWorkspace .student-group-info-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+#studentGroupWorkspace .student-group-info-title small{color:#15776d;font-size:8px;font-weight:900;letter-spacing:1px}
+#studentGroupWorkspace .student-group-info-title h3{margin:2px 0;color:var(--text,#17233b);font-size:15px}
+#studentGroupWorkspace .student-group-close-info{width:31px;height:31px;min-height:31px;padding:0;border-radius:10px;background:#edf3f6;color:#506476;box-shadow:none}
+#studentGroupWorkspace .student-group-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#studentGroupWorkspace .student-group-info-grid>div{min-width:0;padding:9px 10px;border:1px solid #e7edf1;border-radius:11px;background:#f8fafb}
+#studentGroupWorkspace .student-group-info-grid small{display:block;color:#78879b;font-size:9px;font-weight:700}
+#studentGroupWorkspace .student-group-info-grid b{display:block;overflow:hidden;margin-top:2px;color:#25374f;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+#studentGroupWorkspace .student-group-info-note{margin:10px 0;color:#718096;font-size:10px;line-height:1.5}
+#studentGroupWorkspace .student-group-mute-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #edf0f3}
+#studentGroupWorkspace .student-group-mute-row span{display:flex;flex-direction:column}
+#studentGroupWorkspace .student-group-mute-row b{color:#2a3b50;font-size:10px}
+#studentGroupWorkspace .student-group-mute-row small{color:#78879b;font-size:9px}
+#studentGroupWorkspace .student-group-mute-btn{min-width:54px;min-height:31px;padding:5px 10px;border:1px solid #d7e6df;border-radius:99px;background:#e8f6ef;color:#187653;font-size:10px;box-shadow:none}
+#studentGroupWorkspace .student-group-mute-btn.muted{border-color:#e1e6ed;background:#f1f3f7;color:#68758d}
+#studentGroupWorkspace .student-group-profile-btn{min-height:35px;padding:7px 11px;border-radius:10px;font-size:10px;box-shadow:none}
+#studentGroupWorkspace .student-group-search{position:relative;margin:0 0 10px}
+#studentGroupWorkspace .student-group-search>span{position:absolute;z-index:1;top:50%;left:14px;transform:translateY(-55%);color:#78889e;font-size:21px;pointer-events:none}
+#studentGroupWorkspace .student-group-search input{width:100%;min-height:46px;margin:0;padding:9px 13px 9px 42px;border:1px solid #dce5ed;border-radius:14px;background:var(--card,#fff);color:var(--text,#17233b);font-size:12px;box-shadow:0 4px 12px #142f4a08}
+#studentGroupWorkspace .student-group-search input::placeholder{color:#96a2b3}
+#studentGroupWorkspace .student-group-tabs{display:flex;gap:5px;overflow-x:auto;margin:0 0 10px;padding:0 0 5px;scrollbar-width:thin}
+#studentGroupWorkspace .student-group-tabs button{flex:0 0 auto;min-height:36px;padding:7px 11px;border:1px solid #e1e8ed;border-radius:11px;background:var(--card,#fff);color:#5c6d7c;font-size:10px;font-weight:800;white-space:nowrap;box-shadow:none}
+#studentGroupWorkspace .student-group-tabs button.active{border-color:#b8ded1;background:#e8f7f1;color:#12745f}
+#studentGroupWorkspace .student-group-tabs button:focus-visible{outline:3px solid #4db9a366;outline-offset:2px}
+#studentGroupWorkspace .student-group-search-status{margin:2px 0 9px;color:#618074;font-size:8px;font-weight:900;letter-spacing:1px}
+#studentGroupWorkspace .student-group-empty{display:flex;min-height:86px;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px;text-align:center;border:1px dashed #dce5e9;border-radius:14px;background:#fafcfc;color:#758395;font-size:10px}
+#studentGroupWorkspace .student-group-empty>span{font-size:20px}
+#studentGroupWorkspace .student-group-empty>b{color:#4e6173;font-size:11px}
+#studentGroupWorkspace .student-group-empty small{color:#8290a0;font-size:9px}
+#studentGroupWorkspace .student-group-empty.compact{min-height:54px;padding:11px}
+#studentGroupWorkspace .student-group-pane{min-width:0;padding:14px;border:1px solid #e4eaf0;border-radius:18px;background:var(--card,#fff);box-shadow:0 7px 22px #1a36540b}
+#studentGroupWorkspace .student-group-pane[hidden],#studentGroupWorkspace [hidden]{display:none!important}
+#studentGroupWorkspace .student-group-welcome{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:16px;border:1px solid #d7eee5;border-radius:15px;background:radial-gradient(circle at 85% 0%,#d3f0e3 0,transparent 33%),linear-gradient(120deg,#f0faf5,#f3f7ff)}
+#studentGroupWorkspace .student-group-welcome small{color:#248573;font-size:8px;font-weight:900;letter-spacing:1px}
+#studentGroupWorkspace .student-group-welcome h3{margin:3px 0;color:#203c46;font-size:15px}
+#studentGroupWorkspace .student-group-welcome p{margin:0;color:#6c7e89;font-size:10px;line-height:1.5}
+#studentGroupWorkspace .student-group-welcome>span{font-size:26px}
+#studentGroupWorkspace .student-group-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
+#studentGroupWorkspace .student-group-shortcuts button{display:grid;min-width:0;min-height:77px;grid-template-columns:32px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:8px;margin:0;padding:10px;border:1px solid #e4ebf0;border-radius:13px;background:#fff;color:#293e53;text-align:left;box-shadow:none}
+#studentGroupWorkspace .student-group-shortcuts button>span{grid-row:1/3;display:grid;width:32px;height:32px;place-items:center;border-radius:10px;background:#edf7f3;font-size:15px}
+#studentGroupWorkspace .student-group-shortcuts button>b{font-size:10px;line-height:1.3}
+#studentGroupWorkspace .student-group-shortcuts button>small{margin-top:3px;color:#7b8998;font-size:8px}
+#studentGroupWorkspace .student-group-overview-block{margin:10px 0 0;padding:11px;border:1px solid #e6ecef;border-radius:14px;background:#fbfcfd}
+#studentGroupWorkspace .student-group-overview-title{display:flex;align-items:center;gap:6px;margin-bottom:8px;color:#293e53;font-size:10px}
+#studentGroupWorkspace .student-group-overview-title>b{flex:1;font-size:10px}
+#studentGroupWorkspace .student-group-overview-title button{min-height:27px;padding:4px 7px;border-radius:8px;background:transparent;color:#167768;font-size:8px;box-shadow:none}
+#studentGroupWorkspace .student-group-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 11px}
+#studentGroupWorkspace .student-group-section-head small{color:#16806f;font-size:8px;font-weight:900;letter-spacing:1px}
+#studentGroupWorkspace .student-group-section-head h3{margin:2px 0 0;color:#23384a;font-size:16px}
+#studentGroupWorkspace .student-group-readonly{flex:0 0 auto;padding:5px 8px;border:1px solid #e4eaf0;border-radius:99px;background:#f8fafb;color:#7d8a98;font-size:7px;font-weight:900;letter-spacing:.6px}
+#studentGroupWorkspace .student-group-announcement{margin:9px 0;padding:13px;border:1px solid #e5ebef;border-radius:14px;background:#fff}
+#studentGroupWorkspace .student-group-announcement.is-pinned{border-color:#f0dba8;background:linear-gradient(140deg,#fffdf6,#fff)}
+#studentGroupWorkspace .student-group-announcement-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#studentGroupWorkspace .student-group-announcement-top>span{color:#177b70;font-size:8px;font-weight:900;letter-spacing:.7px}
+#studentGroupWorkspace .student-group-announcement.is-pinned .student-group-announcement-top>span{color:#987027}
+#studentGroupWorkspace .student-group-announcement-top small{color:#8994a1;font-size:8px}
+#studentGroupWorkspace .student-group-announcement>p{margin:9px 0;color:#293a4d;font-size:11px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+#studentGroupWorkspace .student-group-announcement-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid #eef1f3}
+#studentGroupWorkspace .student-group-announcement-foot>small{color:#7b8795;font-size:8px}
+#studentGroupWorkspace .student-group-reactions{display:flex;gap:5px;flex-wrap:wrap}
+#studentGroupWorkspace .student-group-reaction{display:inline-flex;min-width:38px;min-height:29px;align-items:center;justify-content:center;gap:4px;margin:0;padding:4px 7px;border:1px solid #e2e8ed;border-radius:99px;background:#f8fafb;color:#566676;font-size:10px;box-shadow:none}
+#studentGroupWorkspace .student-group-reaction b{font-size:8px}
+#studentGroupWorkspace .student-group-reaction.chosen{border-color:#9fd7c7;background:#e7f6ef;color:#11755e}
+#studentGroupWorkspace .student-group-members-list{display:grid;gap:7px}
+#studentGroupWorkspace .student-group-member{display:flex;align-items:center;gap:10px;margin:7px 0;padding:10px;border:1px solid #e7edf0;border-radius:13px;background:#fff}
+#studentGroupWorkspace .student-group-member-avatar{display:grid;width:35px;height:35px;flex:0 0 35px;place-items:center;border-radius:12px;background:#e9f5f2;color:#187768;font-size:13px;font-weight:900}
+#studentGroupWorkspace .student-group-member-copy{min-width:0;flex:1}
+#studentGroupWorkspace .student-group-member-copy>b{display:block;overflow:hidden;color:#293d50;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+#studentGroupWorkspace .student-group-member-copy>b i{margin-left:4px;color:#13745d;font-size:8px;font-style:normal}
+#studentGroupWorkspace .student-group-member-copy>small{display:block;margin-top:2px;color:#84909d;font-size:8px}
+#studentGroupWorkspace .student-group-member-status{display:grid;width:23px;height:23px;place-items:center;border-radius:50%;background:#e8f5ee;color:#1c8563;font-size:11px}
+#studentGroupWorkspace .student-group-community-section+.student-group-community-section{margin-top:18px;padding-top:15px;border-top:1px solid #edf0f3}
+#studentGroupWorkspace .student-group-poll,#studentGroupWorkspace .student-group-event{display:flex;gap:10px;margin:9px 0;padding:12px;border:1px solid #e5ebef;border-radius:14px;background:#fff}
+#studentGroupWorkspace .student-group-poll{display:block}
+#studentGroupWorkspace .student-group-poll-head{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#16806f}
+#studentGroupWorkspace .student-group-poll-head>span{font-size:8px;font-weight:900;letter-spacing:.7px}
+#studentGroupWorkspace .student-group-poll-head small{color:#8994a1;font-size:8px}
+#studentGroupWorkspace .student-group-poll h4,#studentGroupWorkspace .student-group-event h4{margin:7px 0;color:#263b4e;font-size:12px;line-height:1.4}
+#studentGroupWorkspace .student-group-poll-options{display:grid;gap:6px;margin-top:9px}
+#studentGroupWorkspace .student-group-poll-option{position:relative;display:flex;width:100%;min-height:39px;align-items:center;justify-content:space-between;gap:10px;overflow:hidden;margin:0;padding:8px 10px;border:1px solid #e2e9ed;border-radius:10px;background:#f8fafb;color:#33485b;text-align:left;box-shadow:none}
+#studentGroupWorkspace .student-group-poll-option.selected{border-color:#9dd7c5;background:#eef9f4;color:#126a56}
+#studentGroupWorkspace .student-group-poll-option span{position:relative;z-index:1;overflow:hidden;font-size:9px;text-overflow:ellipsis}
+#studentGroupWorkspace .student-group-poll-option>b{position:relative;z-index:1;color:#5d6e7c;font-size:9px}
+#studentGroupWorkspace .student-group-poll-option>i{position:absolute;bottom:0;left:0;height:3px;border-radius:0 4px 4px 0;background:#39aa87;pointer-events:none}
+#studentGroupWorkspace .student-group-poll-foot{display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap;margin-top:8px;color:#8792a0;font-size:8px}
+#studentGroupWorkspace .student-group-event-date{display:flex;width:42px;height:48px;flex:0 0 42px;flex-direction:column;align-items:center;justify-content:center;border:1px solid #d5ebe2;border-radius:12px;background:#eef8f3;color:#197462}
+#studentGroupWorkspace .student-group-event-date>b{font-size:15px;line-height:1.1}
+#studentGroupWorkspace .student-group-event-date>small{font-size:8px;font-weight:800;text-transform:uppercase}
+#studentGroupWorkspace .student-group-event-copy{min-width:0;flex:1}
+#studentGroupWorkspace .student-group-event-label{color:#1a8070;font-size:7px;font-weight:900;letter-spacing:.7px}
+#studentGroupWorkspace .student-group-event-copy h4{margin:3px 0 4px}
+#studentGroupWorkspace .student-group-event-copy>small{display:block;color:#7c8997;font-size:8px;line-height:1.45}
+#studentGroupWorkspace .student-group-event-copy>p{margin:6px 0;color:#5c6d7e;font-size:9px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+#studentGroupWorkspace .student-group-rsvp-count{margin-top:6px;color:#6c7d8c;font-size:8px;font-weight:700}
+#studentGroupWorkspace .student-group-rsvp-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+#studentGroupWorkspace .student-group-rsvp-actions button{min-height:29px;padding:4px 8px;border:1px solid #dfe7e9;border-radius:9px;background:#f7f9fa;color:#556778;font-size:8px;box-shadow:none}
+#studentGroupWorkspace .student-group-rsvp-actions button.selected{border-color:#9ed7c4;background:#e9f7f0;color:#13735d}
+#studentGroupWorkspace .student-group-resource-intro{margin:0 0 10px;color:#708090;font-size:10px;line-height:1.55}
+#studentGroupWorkspace .student-group-resource{display:flex;align-items:center;gap:10px;margin:7px 0;padding:10px;border:1px solid #e5ebef;border-radius:13px;background:#fff}
+#studentGroupWorkspace .student-group-resource>span:first-child{display:grid;width:33px;height:33px;flex:0 0 33px;place-items:center;border-radius:10px;background:#edf6f1;font-size:15px}
+#studentGroupWorkspace .student-group-resource>div{min-width:0;flex:1}
+#studentGroupWorkspace .student-group-resource b{display:block;color:#304457;font-size:10px}
+#studentGroupWorkspace .student-group-resource small{display:block;margin-top:2px;color:#8793a0;font-size:8px}
+#studentGroupWorkspace .student-group-resource-count{color:#197b66;font-size:9px;font-weight:850}
+#studentGroupWorkspace .student-group-open-notes{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;margin:11px 0 0;padding:10px 12px;border:1px solid #cfe6dc;border-radius:12px;background:#eff8f3;color:#176c5b;font-size:10px;box-shadow:none}
+#studentGroupWorkspace #studentGroupWorkspaceMsg{margin:10px 2px 0;color:#7c6b43;font-size:10px}
+body.dark-theme #itiGroupStudentHome{border-color:#344663;background:#17253a}
+body.dark-theme #itiGroupStudentHome .group-home-status{color:#aab7cc}
+body.dark-theme #itiGroupStudentHome .group-home-profile-edit{border-color:#40516c;background:#223149;color:#dce6f6}
+body.dark-theme #itiGroupStudentHome .group-home-update-button{border-color:#355550;background:linear-gradient(110deg,#1a3435,#202e45);color:#eaf2f7}
+body.dark-theme #itiGroupStudentHome .group-home-update-button small{color:#abb8c9}
+body.dark-theme #studentGroupWorkspace .student-group-info-panel,body.dark-theme #studentGroupWorkspace .student-group-pane{border-color:#344663;background:#18263b;box-shadow:0 10px 28px #0002}
+body.dark-theme #studentGroupWorkspace .student-group-info-title h3,body.dark-theme #studentGroupWorkspace .student-group-section-head h3{color:#edf2ff}
+body.dark-theme #studentGroupWorkspace .student-group-info-grid>div,body.dark-theme #studentGroupWorkspace .student-group-empty{border-color:#35465b;background:#1d2c41}
+body.dark-theme #studentGroupWorkspace .student-group-info-grid b,body.dark-theme #studentGroupWorkspace .student-group-mute-row b{color:#e3ebf6}
+body.dark-theme #studentGroupWorkspace .student-group-info-note,body.dark-theme #studentGroupWorkspace .student-group-info-grid small,body.dark-theme #studentGroupWorkspace .student-group-mute-row small{color:#aab7c8}
+body.dark-theme #studentGroupWorkspace .student-group-close-info{background:#26364d;color:#eaf1fa}
+body.dark-theme #studentGroupWorkspace .student-group-search input{border-color:#40516a;background:#17253a;color:#edf2ff}
+body.dark-theme #studentGroupWorkspace .student-group-tabs button{border-color:#35465b;background:#1a293e;color:#b5c1d0}
+body.dark-theme #studentGroupWorkspace .student-group-tabs button.active{border-color:#3b756c;background:#1d3a3b;color:#a2e4d2}
+body.dark-theme #studentGroupWorkspace .student-group-welcome{border-color:#355653;background:linear-gradient(120deg,#1c3737,#202e45)}
+body.dark-theme #studentGroupWorkspace .student-group-welcome h3,body.dark-theme #studentGroupWorkspace .student-group-announcement>p,body.dark-theme #studentGroupWorkspace .student-group-poll h4,body.dark-theme #studentGroupWorkspace .student-group-event h4{color:#edf2ff}
+body.dark-theme #studentGroupWorkspace .student-group-welcome p,body.dark-theme #studentGroupWorkspace .student-group-resource-intro{color:#b2becc}
+body.dark-theme #studentGroupWorkspace .student-group-shortcuts button,body.dark-theme #studentGroupWorkspace .student-group-overview-block,body.dark-theme #studentGroupWorkspace .student-group-announcement,body.dark-theme #studentGroupWorkspace .student-group-member,body.dark-theme #studentGroupWorkspace .student-group-poll,body.dark-theme #studentGroupWorkspace .student-group-event,body.dark-theme #studentGroupWorkspace .student-group-resource{border-color:#344663;background:#1d2c41;color:#edf2ff}
+body.dark-theme #studentGroupWorkspace .student-group-shortcuts button>b,body.dark-theme #studentGroupWorkspace .student-group-overview-title,body.dark-theme #studentGroupWorkspace .student-group-member-copy>b,body.dark-theme #studentGroupWorkspace .student-group-resource b{color:#edf2ff}
+body.dark-theme #studentGroupWorkspace .student-group-shortcuts button>span,body.dark-theme #studentGroupWorkspace .student-group-member-avatar,body.dark-theme #studentGroupWorkspace .student-group-resource>span:first-child{background:#263d44;color:#a0e0d0}
+body.dark-theme #studentGroupWorkspace .student-group-announcement.is-pinned{border-color:#65563a;background:#302e25}
+body.dark-theme #studentGroupWorkspace .student-group-announcement-foot{border-color:#344663}
+body.dark-theme #studentGroupWorkspace .student-group-poll-option,body.dark-theme #studentGroupWorkspace .student-group-rsvp-actions button{border-color:#40516a;background:#25344a;color:#e1eafa}
+body.dark-theme #studentGroupWorkspace .student-group-poll-option.selected,body.dark-theme #studentGroupWorkspace .student-group-rsvp-actions button.selected{border-color:#3f7c6d;background:#1f403b;color:#a5ebd4}
+body.dark-theme #studentGroupWorkspace .student-group-event-date{border-color:#3b655a;background:#203d3a;color:#a5e2d0}
+body.dark-theme #studentGroupWorkspace .student-group-open-notes{border-color:#3b665a;background:#203d38;color:#a8ead6}
+@media(max-width:560px){
+ #studentGroupWorkspace .student-group-shell{padding:0}
+ #studentGroupWorkspace .student-group-header{min-height:84px;gap:8px;padding:12px;border-radius:16px}
+ #studentGroupWorkspace .student-group-header .student-group-back,#studentGroupWorkspace .student-group-header .student-group-info-btn{width:35px;height:35px;min-height:35px;flex-basis:35px;border-radius:10px;font-size:22px}
+ #studentGroupWorkspace .student-group-avatar{width:40px;height:40px;flex-basis:40px;border-radius:13px;font-size:18px}
+ #studentGroupWorkspace .student-group-header-copy h2{font-size:15px}
+ #studentGroupWorkspace .student-group-header-copy p{font-size:8px}
+ #studentGroupWorkspace .student-group-tabs{gap:4px}
+ #studentGroupWorkspace .student-group-tabs button{min-height:34px;padding:6px 9px;font-size:9px}
+ #studentGroupWorkspace .student-group-pane{padding:11px;border-radius:15px}
+ #studentGroupWorkspace .student-group-welcome{padding:12px}
+ #studentGroupWorkspace .student-group-welcome h3{font-size:13px}
+ #studentGroupWorkspace .student-group-rsvp-actions button{flex:1 1 auto}
+}
+@media(prefers-reduced-motion:reduce){#studentGroupWorkspace .student-group-header,#studentGroupWorkspace .student-group-pane{animation:none}}
+
+
+/* Instructor group Polls / Events and announcement pin controls. */
+#admin .ig-community-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+#admin .ig-community-card{min-width:0;padding:12px;border:1px solid var(--ln);border-radius:14px;background:var(--bg2)}
+#admin .ig-community-card .ig-pane-head{margin-bottom:8px}
+#admin .ig-community-card .ig-tool-card{background:var(--card)}
+#admin .ig-community-item{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:7px 0;padding:10px;border:1px solid var(--ln);border-radius:11px;background:var(--card)}
+#admin .ig-community-item>div{min-width:0;flex:1}
+#admin .ig-community-item>div>b{display:block;overflow:hidden;color:var(--ink);font-size:10.5px;text-overflow:ellipsis;white-space:nowrap}
+#admin .ig-community-item>div>small{display:block;margin-top:3px;color:var(--sub);font-size:8.5px;line-height:1.4}
+#admin .ig-community-item .sa-ghost{flex:0 0 auto;min-height:29px;padding:5px 8px;font-size:8.5px}
+#admin .ig-community-owner{flex:0 0 auto;color:var(--sub);font-size:8px;text-align:right}
+#admin .ig-pin-option{display:flex;align-items:center;gap:7px;margin:2px 0 10px;padding:8px 9px;border:1px solid #e6eaf0;border-radius:10px;background:var(--bg2);color:var(--sub);font-size:10px;font-weight:750}
+#admin .ig-pin-option input{width:16px;height:16px;min-height:16px;flex:0 0 16px;margin:0;accent-color:#187a70}
+#admin .ig-announcement-item.ig-pinned-announcement{border-color:#eadcae;background:linear-gradient(135deg,#fffdf6,#fff)}
+#admin .ig-pinned-tag{display:inline-block;margin-bottom:4px;color:#8d6d1e;font-size:8px;font-weight:900;letter-spacing:.7px}
+#admin .ig-pin-toggle{min-height:26px;margin-top:6px;padding:4px 8px;border:1px solid #dce8e4;border-radius:8px;background:#f1f8f5;color:#177763;font-size:8px;box-shadow:none}
+body.dark-theme #admin .ig-community-card,body.dark-theme #admin .ig-community-item{border-color:#344663;background:#1b293d}
+body.dark-theme #admin .ig-community-card .ig-tool-card{background:#223149}
+body.dark-theme #admin .ig-community-item>div>b{color:#edf2ff}
+body.dark-theme #admin .ig-pin-option{border-color:#344663;background:#1b293d;color:#c0ccdc}
+body.dark-theme #admin .ig-announcement-item.ig-pinned-announcement{border-color:#665938;background:#302e25}
+body.dark-theme #admin .ig-pin-toggle{border-color:#3a6358;background:#1d3a36;color:#a1e4d1}
+@media(max-width:640px){#admin .ig-community-columns{grid-template-columns:minmax(0,1fr)}}
 
 </style>
 

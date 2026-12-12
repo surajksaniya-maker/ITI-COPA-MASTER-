@@ -82,6 +82,58 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
     }
 
+    function studentInGroup(scopeId, groupKey) {
+      return approved()
+        && myProfile().groupScopeId == scopeId
+        && myProfile().groupKey == groupKey;
+    }
+
+    function groupRecordAccess(data) {
+      return mainAdmin()
+        || studentInGroup(data.scopeId, data.groupKey)
+        || hasAssignedGroup(data.scopeId, data.groupKey);
+    }
+
+    function pollGroupAccess(pollId) {
+      let poll = get(/databases/$(database)/documents/group_polls/$(pollId)).data;
+      return groupRecordAccess(poll);
+    }
+
+    function pollVoteAllowed(pollId, uid, data) {
+      let poll = get(/databases/$(database)/documents/group_polls/$(pollId)).data;
+      return signed()
+        && approved()
+        && uid == request.auth.uid
+        && data is map
+        && data.keys().hasOnly(["uid", "optionIndex", "createdAt", "updatedAt"])
+        && data.uid == request.auth.uid
+        && data.optionIndex is int
+        && data.optionIndex >= 0
+        && poll.active == true
+        && poll.scopeId == myProfile().groupScopeId
+        && poll.groupKey == myProfile().groupKey
+        && data.optionIndex < poll.options.size();
+    }
+
+    function eventGroupAccess(eventId) {
+      let event = get(/databases/$(database)/documents/group_events/$(eventId)).data;
+      return groupRecordAccess(event);
+    }
+
+    function eventRsvpAllowed(eventId, uid, data) {
+      let event = get(/databases/$(database)/documents/group_events/$(eventId)).data;
+      return signed()
+        && approved()
+        && uid == request.auth.uid
+        && data is map
+        && data.keys().hasOnly(["uid", "response", "createdAt", "updatedAt"])
+        && data.uid == request.auth.uid
+        && data.response in ["going", "maybe", "not-going"]
+        && event.active == true
+        && event.scopeId == myProfile().groupScopeId
+        && event.groupKey == myProfile().groupKey;
+    }
+
     function selfGroupMemberWrite(memberId, data) {
       let userPath = /databases/$(database)/documents/users/$(request.auth.uid);
       let profile = getAfter(userPath).data;
@@ -108,6 +160,22 @@ service cloud.firestore {
         && data.name == profile.name
         && data.email == profile.email
         && data.roll == profile.roll;
+    }
+
+    function validPollOption(option) {
+      return option is string && option.size() > 0 && option.size() <= 80;
+    }
+
+    function validPollOptions(options) {
+      return options is list
+        && options.size() >= 2
+        && options.size() <= 6
+        && validPollOption(options[0])
+        && validPollOption(options[1])
+        && (options.size() < 3 || validPollOption(options[2]))
+        && (options.size() < 4 || validPollOption(options[3]))
+        && (options.size() < 5 || validPollOption(options[4]))
+        && (options.size() < 6 || validPollOption(options[5]));
     }
 
     match /users/{uid} {
@@ -193,6 +261,7 @@ service cloud.firestore {
     match /group_members/{id} {
       allow read: if mainAdmin()
         || (signed() && resource.data.uid == request.auth.uid)
+        || studentInGroup(resource.data.scopeId, resource.data.groupKey)
         || hasAssignedGroup(resource.data.scopeId, resource.data.groupKey);
       allow create, update: if mainAdmin()
         || (hasAssignedGroup(request.resource.data.scopeId, request.resource.data.groupKey)
@@ -210,7 +279,113 @@ service cloud.firestore {
       allow create: if mainAdmin()
         || (hasAssignedGroup(request.resource.data.scopeId, request.resource.data.groupKey)
             && request.resource.data.createdBy == request.auth.uid);
-      allow update, delete: if mainAdmin();
+      allow update: if mainAdmin()
+        || (hasAssignedGroup(resource.data.scopeId, resource.data.groupKey)
+            && resource.data.createdBy == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["pinned", "pinnedBy", "pinnedAt", "updatedAt"])
+            && request.resource.data.pinned is bool
+            && request.resource.data.pinnedBy == request.auth.uid);
+      allow delete: if mainAdmin();
+
+      match /reactions/{uid} {
+        function parentAnnouncement() {
+          return get(/databases/$(database)/documents/announcements/$(id)).data;
+        }
+        allow read: if mainAdmin()
+          || studentInGroup(parentAnnouncement().scopeId, parentAnnouncement().groupKey)
+          || hasAssignedGroup(parentAnnouncement().scopeId, parentAnnouncement().groupKey);
+        allow create, update: if uid == request.auth.uid
+          && request.resource.data is map
+          && request.resource.data.keys().hasOnly(["uid", "reaction", "createdAt", "updatedAt"])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.reaction in ["👍", "❤️", "👏", "🎉"]
+          && parentAnnouncement().active == true
+          && studentInGroup(parentAnnouncement().scopeId, parentAnnouncement().groupKey);
+        allow delete: if signed() && uid == request.auth.uid
+          && studentInGroup(parentAnnouncement().scopeId, parentAnnouncement().groupKey);
+      }
+    }
+
+    match /group_polls/{pollId} {
+      allow read: if groupRecordAccess(resource.data);
+      allow create: if mainAdmin()
+        || (hasAssignedGroup(request.resource.data.scopeId, request.resource.data.groupKey)
+            && request.resource.data.keys().hasAll([
+              "scopeId", "groupKey", "institute", "trade", "batch", "year",
+              "question", "options", "createdBy", "createdByName", "createdAt", "active"
+            ])
+            && request.resource.data.keys().hasOnly([
+              "scopeId", "groupKey", "institute", "trade", "batch", "year",
+              "question", "options", "createdBy", "createdByName", "createdAt", "active"
+            ])
+            && request.resource.data.institute is string
+            && request.resource.data.trade is string
+            && request.resource.data.batch is string
+            && request.resource.data.year is string
+            && request.resource.data.createdBy == request.auth.uid
+            && request.resource.data.createdByName is string
+            && request.resource.data.question is string
+            && request.resource.data.question.size() > 0
+            && request.resource.data.question.size() <= 240
+            && validPollOptions(request.resource.data.options)
+            && request.resource.data.active == true);
+      allow update: if mainAdmin()
+        || (hasAssignedGroup(resource.data.scopeId, resource.data.groupKey)
+            && resource.data.createdBy == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["active", "closedAt", "updatedAt"])
+            && request.resource.data.active is bool);
+      allow delete: if mainAdmin()
+        || (hasAssignedGroup(resource.data.scopeId, resource.data.groupKey)
+            && resource.data.createdBy == request.auth.uid);
+
+      match /votes/{uid} {
+        allow read: if pollGroupAccess(pollId);
+        allow create, update: if pollVoteAllowed(pollId, uid, request.resource.data);
+        allow delete: if signed() && uid == request.auth.uid && pollGroupAccess(pollId);
+      }
+    }
+
+    match /group_events/{eventId} {
+      allow read: if groupRecordAccess(resource.data);
+      allow create: if mainAdmin()
+        || (hasAssignedGroup(request.resource.data.scopeId, request.resource.data.groupKey)
+            && request.resource.data.keys().hasAll([
+              "scopeId", "groupKey", "institute", "trade", "batch", "year",
+              "title", "startsAt", "location", "description", "createdBy", "createdByName", "createdAt", "active"
+            ])
+            && request.resource.data.keys().hasOnly([
+              "scopeId", "groupKey", "institute", "trade", "batch", "year",
+              "title", "startsAt", "location", "description", "createdBy", "createdByName", "createdAt", "active"
+            ])
+            && request.resource.data.institute is string
+            && request.resource.data.trade is string
+            && request.resource.data.batch is string
+            && request.resource.data.year is string
+            && request.resource.data.createdBy == request.auth.uid
+            && request.resource.data.createdByName is string
+            && request.resource.data.title is string
+            && request.resource.data.title.size() > 0
+            && request.resource.data.title.size() <= 120
+            && request.resource.data.startsAt is int
+            && request.resource.data.location is string
+            && request.resource.data.location.size() <= 120
+            && request.resource.data.description is string
+            && request.resource.data.description.size() <= 600
+            && request.resource.data.active == true);
+      allow update: if mainAdmin()
+        || (hasAssignedGroup(resource.data.scopeId, resource.data.groupKey)
+            && resource.data.createdBy == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["active", "cancelledAt", "updatedAt"])
+            && request.resource.data.active is bool);
+      allow delete: if mainAdmin()
+        || (hasAssignedGroup(resource.data.scopeId, resource.data.groupKey)
+            && resource.data.createdBy == request.auth.uid);
+
+      match /rsvps/{uid} {
+        allow read: if eventGroupAccess(eventId);
+        allow create, update: if eventRsvpAllowed(eventId, uid, request.resource.data);
+        allow delete: if signed() && uid == request.auth.uid && eventGroupAccess(eventId);
+      }
     }
 
     match /admin_roles/{uid} {
