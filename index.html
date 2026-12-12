@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<link rel="manifest" href="./manifest.json?v=15">
+<link rel="manifest" href="./manifest.json?v=16">
 <link rel="icon" type="image/svg+xml" href="./iti-copa-icon.svg">
 <meta name="description" content="ITI MASTER — छह ITI Trades के Theory, Employability Skills, Workshop Calculation & Science और Engineering Drawing MCQ अभ्यास।">
 <meta name="application-name" content="ITI MASTER">
@@ -890,8 +890,8 @@ body.dark-theme .res-dist-head{color:#edf2ff}
  <section id="itiGroupStudentHome" class="group-home-card" aria-label="My learning group">
   <button type="button" id="itiGroupOpenButton" class="group-home-open" onclick="openStudentGroupWorkspace()" disabled>
    <span class="group-home-avatar" aria-hidden="true">🎓</span>
-   <span class="group-home-open-copy"><small>MY LEARNING GROUP</small><b id="itiGroupStudentTitle">Subject Group</b><span id="itiGroupStudentMeta">Group details लोड हो रही हैं…</span></span>
-   <span class="group-home-arrow" aria-hidden="true">›</span>
+   <span class="group-home-open-copy"><small>YOUR CLASS GROUP</small><b id="itiGroupStudentTitle">Subject Group</b><span id="itiGroupStudentMeta">Group details लोड हो रही हैं…</span></span>
+   <span class="group-home-open-action"><span>Open group</span><b aria-hidden="true">›</b></span>
   </button>
   <div id="itiGroupStudentStatus" class="group-home-status muted small">Group details लोड हो रही हैं…</div>
   <div id="itiGroupStudentAnnouncements" class="group-home-updates"></div>
@@ -1105,19 +1105,25 @@ body.dark-theme .res-dist-head{color:#edf2ff}
    <div class="ig-wrap sa-wrap">
     <div class="sa-hero ig-hero">
      <span class="sa-hero-ic ig-hero-icon" aria-hidden="true">🎓</span>
-     <div><small>INSTRUCTOR ACCESS</small><h3>Instructor &amp; Groups</h3><p>Manage assigned groups, students, announcements, and Live Tests.</p></div>
-     <span id="igRoleBadge" class="ig-role-badge">ADMIN</span>
+     <div><small id="igHeroEyebrow">GROUP MANAGEMENT</small><h3 id="igHeroTitle">Groups &amp; Instructors</h3><p id="igHeroDescription">Assign an instructor, open a group, and manage its students and updates.</p></div>
+     <span id="igRoleBadge" class="ig-role-badge">MAIN ADMIN</span>
+    </div>
+    <div id="igGroupRoleGuide" class="ig-group-role-guide">
+     <span class="ig-guide-mark" aria-hidden="true">🧭</span>
+     <div class="ig-guide-copy"><small id="igGroupGuideLabel">START HERE</small><b id="igGroupGuideTitle">A simple group workflow</b><p id="igGroupGuideText">Assign an instructor, select a group, then manage the class from its workspace.</p></div>
+     <button type="button" id="igGroupGuideAction" onclick="igOpenGroupAssignment()">＋ Assign instructor</button>
     </div>
     <div class="sa-stats ig-stats" aria-label="Group overview">
-     <div><b id="igStatGroups">0</b><small>Assigned Groups</small></div>
-     <div class="ok"><b id="igStatStudents">0</b><small>Students in Selected Group</small></div>
-     <div class="warn"><b>Auto</b><small>Enrollment</small></div>
-     <div><b>Scoped</b><small>Group Access</small></div>
+     <div><b id="igStatGroups">0</b><small id="igStatGroupsLabel">Groups assigned</small></div>
+     <div class="ok"><b id="igStatStudents">0</b><small id="igStatStudentsLabel">Learners in selected group</small></div>
+     <div class="warn"><b>Profile</b><small id="igStatEnrollmentLabel">Students join automatically</small></div>
+     <div><b>Assigned</b><small id="igStatAccessLabel">Instructor access</small></div>
     </div>
     <p id="igAssignMsg" class="sa-msg ig-global-msg" role="status" aria-live="polite"></p>
     <details class="adm-acc ig-accordion" id="igAssignCard" hidden>
-     <summary><span>＋ Assign Instructor Group</span><span class="ig-access-pill">MAIN ADMIN</span></summary>
+     <summary><span>＋ Step 1 · Assign an Instructor &amp; Group</span><span class="ig-access-pill">MAIN ADMIN ONLY</span></summary>
      <div class="adm-acc-body ig-accordion-body">
+      <p class="ig-assign-explainer">Choose a registered, active Instructor and the group they will teach. Students join automatically when their saved Institute, Trade, Batch and Year match.</p>
       <div class="ig-form-grid">
        <div class="ig-field ig-full"><label for="igInstructorEmail">Instructor Registered Email</label><input id="igInstructorEmail" type="email" placeholder="instructor@example.com" autocomplete="off"></div>
        <div class="ig-field"><label for="igInstitute">Institute</label><select id="igInstitute" required onchange="toggleOtherInput('igInstitute','igInstituteOtherWrap')"><option value="">Choose Institute…</option></select></div>
@@ -1130,12 +1136,15 @@ body.dark-theme .res-dist-head{color:#edf2ff}
      </div>
     </details>
     <details class="adm-acc ig-accordion" id="igInstructorCard" hidden>
-     <summary><span>👥 Group Workspace</span><span class="ig-access-pill">ASSIGNED GROUPS</span></summary>
+     <summary class="ig-workspace-summary">
+      <span class="ig-summary-primary"><i aria-hidden="true">👥</i><span><b id="igWorkspaceSummaryTitle">Step 2 · Open a group to manage it</b><small id="igWorkspaceSummaryText">Choose one of your assigned groups below.</small></span></span>
+      <span id="igWorkspaceBadge" class="ig-access-pill">ONLY ASSIGNED GROUPS</span>
+     </summary>
      <div class="adm-acc-body ig-accordion-body">
       <div class="ig-workspace-grid">
        <aside class="ig-directory-panel" aria-label="Assigned group directory">
         <div class="ig-directory-head">
-         <div><small>GROUP DIRECTORY</small><h4>My Groups</h4><span id="igGroupDirectoryCount">0 groups</span></div>
+         <div><small id="igDirectoryEyebrow">YOUR GROUPS</small><h4 id="igDirectoryTitle">Assigned Groups</h4><span id="igGroupDirectoryCount">0 groups</span></div>
          <span class="ig-directory-mark" aria-hidden="true">⌘</span>
         </div>
         <div class="ig-group-search"><span aria-hidden="true">⌕</span><input id="igGroupSearch" type="search" placeholder="Search groups" oninput="filterIgGroups()" aria-label="Search assigned groups"></div>
@@ -1146,7 +1155,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
         <div id="igMyScopes" class="ig-group-list" role="list" aria-label="Assigned groups"><div class="sa-empty"><b>Groups will appear here</b></div></div>
        </aside>
        <section class="ig-group-content" aria-label="Selected group workspace">
-        <div id="igGroupEmptySelection" class="ig-selection-empty"><span aria-hidden="true">🎓</span><b>Select a group</b><small>Choose a group from the directory to view students and updates.</small></div>
+        <div id="igGroupEmptySelection" class="ig-selection-empty"><span aria-hidden="true">🎓</span><b id="igGroupEmptyTitle">Choose a group</b><small id="igGroupEmptyText">Open a group to see its students, announcements, tests, polls and events.</small></div>
         <div id="igGroupDetail" class="ig-group-detail" hidden>
          <div class="ig-active-group-header">
           <span id="igSelectedGroupAvatar" class="ig-active-group-avatar" aria-hidden="true">🎓</span>
@@ -4767,10 +4776,29 @@ window.igInit=async()=>{
   if(isMainAdmin())await igBackfillRoleGroupKeys();
   const scopes=await igGetScopes();igGroupScopes=scopes;
   if(isMainAdmin())await igBackfillGroupMetadata(scopes);
-  const groupStat=$('igStatGroups'),studentStat=$('igStatStudents'),roleBadge=$('igRoleBadge');
+  const main=isMainAdmin(),groupStat=$('igStatGroups'),studentStat=$('igStatStudents'),roleBadge=$('igRoleBadge');
   if(groupStat)groupStat.textContent=String(scopes.length);
   if(studentStat)studentStat.textContent='0';
-  if(roleBadge)roleBadge.textContent=isMainAdmin()?'MAIN ADMIN':'INSTRUCTOR';
+  if(roleBadge)roleBadge.textContent=main?'MAIN ADMIN':'SUB ADMIN · INSTRUCTOR';
+  const setText=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
+  setText('igHeroEyebrow',main?'GROUP MANAGEMENT':'SUB ADMIN · YOUR GROUPS');
+  setText('igHeroTitle',main?'Groups & Instructors':'My Teaching Groups');
+  setText('igHeroDescription',main?'Assign instructors, open a group, and manage its students and updates.':'Open an assigned group to manage its roster, announcements, tests, polls and events.');
+  setText('igStatGroupsLabel',main?'Groups assigned':'My assigned groups');
+  setText('igStatStudentsLabel','Learners in selected group');
+  setText('igStatEnrollmentLabel','Students join automatically');
+  setText('igStatAccessLabel',main?'Instructor access is group-limited':'You see assigned groups only');
+  setText('igDirectoryEyebrow',main?'MANAGED GROUPS':'YOUR GROUPS');
+  setText('igDirectoryTitle',main?'Assigned groups':'My teaching groups');
+  setText('igWorkspaceSummaryTitle',main?'Step 2 · Select a group to manage':'Open a group to get started');
+  setText('igWorkspaceSummaryText',main?'Choose a group below to see its students and class activity.':'Select a group below to open its roster and teaching tools.');
+  setText('igWorkspaceBadge',main?'GROUPS YOU MANAGE':'ONLY YOUR ASSIGNED GROUPS');
+  const guideAction=$('igGroupGuideAction');if(guideAction)guideAction.hidden=!main;
+  const guideLabel=$('igGroupGuideLabel'),guideTitle=$('igGroupGuideTitle'),guideText=$('igGroupGuideText');
+  if(main){if(guideLabel)guideLabel.textContent='MAIN ADMIN · START HERE';if(guideTitle)guideTitle.textContent=scopes.length?'Three simple steps':'Assign your first Instructor';if(guideText)guideText.textContent=scopes.length?'1. Assign an Instructor  ·  2. Select a group  ·  3. Manage its roster and updates.':'Assign an active Instructor to a group. Then select that group below to manage students and updates.';if(guideAction)guideAction.textContent='＋ Assign Instructor';}
+  else if(scopes.length){if(guideLabel)guideLabel.textContent='SUB ADMIN / INSTRUCTOR · YOUR WORKSPACE';if(guideTitle)guideTitle.textContent='Your teaching groups are ready';if(guideText)guideText.textContent='Pick a group below. Its roster, announcements, Live Tests, Polls and Events are organized inside the group.';if(guideAction)guideAction.hidden=true;}
+  else{if(guideLabel)guideLabel.textContent='SUB ADMIN / INSTRUCTOR · ACCESS';if(guideTitle)guideTitle.textContent='No group assigned yet';if(guideText)guideText.textContent='Ask your Main Admin to assign a teaching group. Only groups assigned to you will appear here.';if(guideAction)guideAction.hidden=true;}
+  const groupsAccordion=$('igInstructorCard');if(groupsAccordion)groupsAccordion.open=true;
   const fillScopeSelect=(id,placeholder)=>{const el=$(id);if(!el)return;const keep=el.value;el.innerHTML=`<option value="">${placeholder}</option>`+scopes.map(x=>`<option value="${esc(x.scopeId)}">${esc(igScopeLabel(x))}</option>`).join('');if(keep&&scopes.some(x=>x.scopeId===keep))el.value=keep;};
   fillScopeSelect('igManualScope','Group चुनें');fillScopeSelect('igAnnouncementScope','Group चुनें');fillScopeSelect('igRosterScope','पहले Group चुनें');fillScopeSelect('liveAdminScope','Group चुनें');
   if(scopes.some(x=>x.scopeId===igSelectedScopeId)){}else igSelectedScopeId=scopes.length?scopes[0].scopeId:'';
@@ -4778,7 +4806,10 @@ window.igInit=async()=>{
   if(scopes.length)await window.igSelectGroup(igSelectedScopeId);
   else{
    igSelectedScopeId='';const empty=$('igGroupEmptySelection'),detail=$('igGroupDetail');if(empty)empty.hidden=false;if(detail)detail.hidden=true;
-   const host=$('igRoster');if(host)host.innerHTML='<div class="sa-empty"><b>अभी कोई Assigned Group नहीं है</b><small>Main Admin से Group Assignment करवाएँ।</small></div>';
+   const emptyTitle=$('igGroupEmptyTitle'),emptyText=$('igGroupEmptyText');
+   if(emptyTitle)emptyTitle.textContent=isMainAdmin()?'No groups assigned yet':'No teaching group assigned yet';
+   if(emptyText)emptyText.textContent=isMainAdmin()?'Use “Assign Instructor” above. After assignment, select the group here to manage it.':'Ask your Main Admin to assign a group. You can only access groups assigned to you.';
+   const host=$('igRoster');if(host)host.innerHTML=isMainAdmin()?'<div class="sa-empty"><b>अभी कोई Assigned Group नहीं है</b><small>ऊपर “Assign Instructor” से पहला Group जोड़ें।</small></div>':'<div class="sa-empty"><b>अभी कोई Teaching Group Assigned नहीं है</b><small>Main Admin से Assignment करवाएँ।</small></div>';
    const count=$('igGroupDirectoryCount');if(count)count.textContent='0 groups';if(studentStat)studentStat.textContent='0';
   }
  }
@@ -6354,6 +6385,103 @@ body.dark-theme #admin .ig-pin-option{border-color:#344663;background:#1b293d;co
 body.dark-theme #admin .ig-announcement-item.ig-pinned-announcement{border-color:#665938;background:#302e25}
 body.dark-theme #admin .ig-pin-toggle{border-color:#3a6358;background:#1d3a36;color:#a1e4d1}
 @media(max-width:640px){#admin .ig-community-columns{grid-template-columns:minmax(0,1fr)}}
+
+
+/* Clear, role-aware Instructor & Groups start screen. */
+#admin .ig-wrap{max-width:1010px;margin:0 auto}
+#admin .ig-hero{min-height:108px;padding:19px 18px;background:radial-gradient(circle at 88% -8%,#ffffff26,transparent 31%),linear-gradient(125deg,#12304e 0%,#135c68 54%,#188574 100%)}
+#admin .ig-hero-icon{width:49px;height:49px;flex:0 0 49px;border:1px solid #ffffff35;border-radius:15px;background:#ffffff18;font-size:22px}
+#admin .ig-hero h3{margin:3px 0 4px;color:#fff;font-size:clamp(19px,4vw,24px);line-height:1.2}
+#admin .ig-hero p{max-width:510px;margin:0;color:#d7eeef;font-size:11px;line-height:1.5}
+#admin .ig-role-badge{padding:6px 10px;border-color:#ffffff42;background:#ffffff17;color:#f4ffff;font-size:8px;letter-spacing:.8px}
+#admin .ig-group-role-guide{display:flex;align-items:center;gap:11px;margin:10px 0 12px;padding:12px 13px;border:1px solid #d7e9e7;border-radius:14px;background:linear-gradient(110deg,#edf8f6,#f7f9ff);box-shadow:0 5px 14px #1d45550a}
+#admin .ig-guide-mark{display:grid;width:39px;height:39px;flex:0 0 39px;place-items:center;border:1px solid #d8eae6;border-radius:12px;background:#fff;color:#15776e;font-size:18px}
+#admin .ig-guide-copy{min-width:0;flex:1}
+#admin .ig-guide-copy>small{display:block;color:#16786e;font-size:8px;font-weight:900;letter-spacing:.9px}
+#admin .ig-guide-copy>b{display:block;margin-top:2px;color:#203b4d;font-size:11px;line-height:1.35}
+#admin .ig-guide-copy>p{margin:3px 0 0;color:#697c8b;font-size:9px;line-height:1.45}
+#admin #igGroupGuideAction{flex:0 0 auto;min-height:35px;padding:7px 10px;border:1px solid #cde4dd;border-radius:10px;background:#e5f4ee;color:#176d5d;font-size:9px;box-shadow:none;white-space:nowrap}
+#admin #igGroupGuideAction[hidden]{display:none!important}
+#admin .ig-stats{gap:8px;margin-bottom:10px}
+#admin .ig-stats>div{min-width:0;min-height:71px;padding:10px 7px;border:1px solid #e3eaf0;border-radius:13px;background:var(--card);box-shadow:0 4px 13px #19325209}
+#admin .ig-stats>div>b{font-size:20px;line-height:1.2}
+#admin .ig-stats>div>small{display:block;margin-top:4px;color:var(--sub);font-size:8.5px;line-height:1.25}
+#admin .ig-stats .warn{border-top:3px solid #e4a222}
+#admin .ig-stats .ok{border-top:3px solid #19846b}
+#admin #igAssignMsg{min-height:0}
+#admin .ig-accordion{margin:10px 0;border-color:#dce7ec;border-radius:15px;box-shadow:0 6px 17px #1235500b}
+#admin .ig-accordion>summary{gap:8px;min-height:58px;padding:12px 14px}
+#admin .ig-accordion>summary>span:first-child{font-size:11px;line-height:1.35}
+#admin .ig-accordion>summary .ig-access-pill{padding:5px 8px;font-size:7.5px;letter-spacing:.35px}
+#admin .ig-accordion[open]>summary{border-radius:14px 14px 0 0}
+#admin .ig-assign-explainer{margin:0 0 11px;padding:10px 11px;border:1px solid #dfece9;border-radius:11px;background:#f4faf8;color:#536e77;font-size:9.5px;line-height:1.55}
+#admin .ig-workspace-summary{align-items:center}
+#admin .ig-workspace-summary .ig-summary-primary{display:flex;align-items:center;gap:9px;min-width:0}
+#admin .ig-workspace-summary .ig-summary-primary>i{display:grid;width:34px;height:34px;flex:0 0 34px;place-items:center;border:1px solid #d3e7e2;border-radius:11px;background:#fff;color:#167a70;font-size:16px;font-style:normal}
+#admin .ig-workspace-summary .ig-summary-primary>span{display:flex;min-width:0;flex-direction:column;gap:2px}
+#admin .ig-workspace-summary .ig-summary-primary b{color:var(--ink);font-size:11px;font-weight:900}
+#admin .ig-workspace-summary .ig-summary-primary small{overflow:hidden;color:var(--sub);font-size:8.5px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+#admin .ig-workspace-summary .ig-access-pill{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#admin .ig-accordion .ig-accordion-body{padding:11px}
+#admin .ig-directory-panel{top:8px}
+#admin .ig-directory-head h4{font-size:15px}
+#admin .ig-directory-head>div>small{font-size:8px;letter-spacing:.75px}
+#admin .ig-directory-head>div>span{font-size:9px}
+#admin .ig-selection-empty{min-height:240px}
+#admin .ig-selection-empty>span{background:linear-gradient(145deg,#e8f6f2,#e8efff);color:#187d70}
+#admin .ig-selection-empty>b{font-size:14px}
+#admin .ig-selection-empty>small{max-width:280px;font-size:9.5px}
+#admin .ig-active-group-title>small{font-size:8px}
+#admin .ig-active-group-title h3{font-size:16px}
+#admin .ig-count-chip{padding:6px 9px;font-size:9px}
+#admin .ig-group-tabs button{min-height:38px;padding:8px 10px;font-size:9.5px}
+#admin .ig-group-tabs button.active{box-shadow:inset 0 -2px 0 #16786e}
+#admin .ig-quick-actions button{min-height:65px}
+#admin .ig-quick-actions button>b{font-size:9.5px;line-height:1.35}
+#admin .ig-group-directory-empty{padding:17px;border:1px dashed var(--ln);border-radius:12px;background:var(--bg2);color:var(--sub);font-size:10px;line-height:1.5;text-align:center}
+body.dark-theme #admin .ig-group-role-guide{border-color:#355653;background:linear-gradient(110deg,#1a3437,#1d2b42)}
+body.dark-theme #admin .ig-guide-mark{border-color:#3d5d5e;background:#223a42;color:#a5e2d1}
+body.dark-theme #admin .ig-guide-copy>b{color:#eaf2fb}
+body.dark-theme #admin .ig-guide-copy>p{color:#aab8c8}
+body.dark-theme #admin #igGroupGuideAction{border-color:#3b655a;background:#203d38;color:#a9e6d4}
+body.dark-theme #admin .ig-stats>div{border-color:#344663;background:#1b293d}
+body.dark-theme #admin .ig-assign-explainer{border-color:#355653;background:#1b3238;color:#b4c8cf}
+body.dark-theme #admin .ig-workspace-summary .ig-summary-primary>i{border-color:#385755;background:#203a3e;color:#a4e4d2}
+body.dark-theme #admin .ig-workspace-summary .ig-summary-primary b{color:#eaf2fb}
+@media(max-width:640px){
+ #admin .ig-hero{min-height:100px;padding:15px 13px}
+ #admin .ig-hero-icon{width:40px;height:40px;flex-basis:40px;border-radius:12px;font-size:18px}
+ #admin .ig-hero p{font-size:9px}
+ #admin .ig-role-badge{max-width:92px;padding:5px 7px;font-size:7px;white-space:normal;text-align:center}
+ #admin .ig-group-role-guide{align-items:flex-start;padding:10px}
+ #admin .ig-guide-mark{width:34px;height:34px;flex-basis:34px;border-radius:10px;font-size:15px}
+ #admin .ig-guide-copy>p{font-size:8.5px}
+ #admin #igGroupGuideAction{align-self:center;max-width:96px;min-height:32px;padding:6px 7px;font-size:8px;white-space:normal}
+ #admin .ig-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #admin .ig-stats>div{min-height:64px;padding:8px}
+ #admin .ig-stats>div>b{font-size:17px}
+ #admin .ig-stats>div>small{font-size:8px}
+ #admin .ig-accordion>summary{padding:10px}
+ #admin .ig-workspace-summary .ig-summary-primary{gap:7px}
+ #admin .ig-workspace-summary .ig-summary-primary>i{width:30px;height:30px;flex-basis:30px;font-size:14px}
+ #admin .ig-workspace-summary .ig-summary-primary b{font-size:9.5px}
+ #admin .ig-workspace-summary .ig-summary-primary small{max-width:150px;font-size:7.5px}
+ #admin .ig-workspace-summary .ig-access-pill{max-width:100px;padding:4px 6px;font-size:6.5px}
+ #admin .ig-selection-empty{min-height:155px;padding:15px}
+}
+@media(max-width:390px){
+ #admin .ig-group-role-guide{gap:7px}
+ #admin .ig-guide-mark{display:none}
+ #admin #igGroupGuideAction{max-width:82px}
+ #admin .ig-workspace-summary .ig-access-pill{max-width:76px;white-space:normal}
+}
+/* Student's group entry is an obvious action, but never exposes admin controls. */
+#itiGroupStudentHome .group-home-open-copy small{letter-spacing:1px}
+#itiGroupStudentHome .group-home-open-action{display:flex;min-height:34px;flex:0 0 auto;align-items:center;gap:4px;padding:6px 9px;border:1px solid #ffffff55;border-radius:999px;background:#ffffff18;color:#fff}
+#itiGroupStudentHome .group-home-open-action>span{font-size:8px;font-weight:850;white-space:nowrap}
+#itiGroupStudentHome .group-home-open-action>b{font-size:18px;line-height:1}
+#itiGroupStudentHome .group-home-open:disabled .group-home-open-action{opacity:.7}
+@media(max-width:390px){#itiGroupStudentHome .group-home-open{gap:8px;padding:13px 11px}#itiGroupStudentHome .group-home-avatar{width:41px;height:41px;flex-basis:41px;border-radius:13px;font-size:19px}#itiGroupStudentHome .group-home-open-copy b{font-size:15px}#itiGroupStudentHome .group-home-open-copy>span{font-size:9px}#itiGroupStudentHome .group-home-open-action{padding:5px 7px}#itiGroupStudentHome .group-home-open-action>span{font-size:7px}}
 
 </style>
 
