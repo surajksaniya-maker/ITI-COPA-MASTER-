@@ -16,35 +16,84 @@ service cloud.firestore {
       return signed()
         && exists(/databases/$(database)/documents/admin_roles/$(request.auth.uid))
         && get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.role == "sub_admin"
-        && get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.status == "active";
+        && get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.status == "active"
+        && (!get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.keys().hasAny(["expiresAt"])
+            || get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.expiresAt == null
+            || get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.expiresAt == 0
+            || (get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.expiresAt is int
+                && get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.expiresAt >= request.time.toMillis()));
     }
 
     function myRole() {
       return get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data;
     }
 
-    // The app keeps assignedScopeIds for compatibility with existing assignments.
-    // Instructor data access also requires the exact stored scopeId/groupKey pair.
-    function hasScope(scopeId) {
+    // Group access is Trade-scoped. Any active Sub Admin assigned to that Trade
+    // and enabled for Groups can manage its group directory; no per-group assignment is needed.
+    function groupManager() {
       return activeSub()
         && myRole().keys().hasAny(["permissions"])
         && myRole().permissions is map
         && myRole().permissions.keys().hasAny(["groups"])
         && myRole().permissions.groups == true
-        && myRole().keys().hasAny(["assignedScopeIds"])
-        && myRole().assignedScopeIds is list
-        && scopeId in myRole().assignedScopeIds;
+        && myRole().keys().hasAny(["assignedTrade"])
+        && myRole().assignedTrade is string
+        && myRole().assignedTrade.size() > 0;
+    }
+
+    function instructorGroupPath(scopeId) {
+      return /databases/$(database)/documents/instructor_groups/$(scopeId);
+    }
+
+    function managesInstructorGroup(scopeId) {
+      return groupManager()
+        && scopeId is string
+        && exists(instructorGroupPath(scopeId))
+        && get(instructorGroupPath(scopeId)).data.trade == myRole().assignedTrade
+        && get(instructorGroupPath(scopeId)).data.scopeId == scopeId;
+    }
+
+    function hasScope(scopeId) {
+      return managesInstructorGroup(scopeId);
     }
 
     function hasAssignedGroup(scopeId, groupKey) {
-      // Require an exact stored pair, not independent scope/key arrays whose
-      // cross-product could authorize a group the Instructor was never assigned.
-      return hasScope(scopeId)
+      return managesInstructorGroup(scopeId)
         && groupKey is string
         && groupKey.size() > 0
-        && myRole().keys().hasAny(["assignedGroupPairs"])
-        && myRole().assignedGroupPairs is list
-        && ({"scopeId": scopeId, "groupKey": groupKey} in myRole().assignedGroupPairs);
+        && get(instructorGroupPath(scopeId)).data.groupKey == groupKey;
+    }
+
+    function validInstructorGroup(scopeId, data) {
+      return groupManager()
+        && data is map
+        && data.keys().hasAll([
+          "scopeId", "groupKey", "institute", "trade", "batch", "year",
+          "ownerUid", "groupName", "description", "createdAt", "updatedAt"
+        ])
+        && data.keys().hasOnly([
+          "scopeId", "groupKey", "institute", "trade", "batch", "year",
+          "ownerUid", "groupName", "description", "createdAt", "updatedAt"
+        ])
+        && scopeId == data.scopeId
+        && data.scopeId is string
+        && data.scopeId.size() > 0
+        && data.ownerUid == request.auth.uid
+        && data.institute is string
+        && data.institute.size() > 0
+        && data.institute.matches("^[^|]+$")
+        && data.trade == myRole().assignedTrade
+        && data.batch is string
+        && data.batch.size() > 0
+        && data.batch.matches("^[^|]+$")
+        && data.year is string
+        && data.year.size() > 0
+        && data.year.matches("^[^|]+$")
+        && data.groupKey == data.institute + "|" + data.trade + "|" + data.batch + "|" + data.year
+        && data.groupName is string
+        && data.groupName.size() <= 80
+        && data.description is string
+        && data.description.size() <= 400;
     }
 
     function validGroupProfile(data) {
@@ -178,6 +227,29 @@ service cloud.firestore {
         && (options.size() < 4 || validPollOption(options[3]))
         && (options.size() < 5 || validPollOption(options[4]))
         && (options.size() < 6 || validPollOption(options[5]));
+    }
+
+    match /instructor_groups/{scopeId} {
+      function path() {
+        return /databases/$(database)/documents/instructor_groups/$(scopeId);
+      }
+      allow get: if mainAdmin()
+        || (groupManager()
+            && (!exists(path()) || resource.data.trade == myRole().assignedTrade))
+        || (approved() && resource.data.scopeId == myProfile().groupScopeId
+            && resource.data.groupKey == myProfile().groupKey);
+      allow list: if mainAdmin()
+        || (groupManager() && resource.data.trade == myRole().assignedTrade)
+        || (approved() && resource.data.scopeId == myProfile().groupScopeId
+            && resource.data.groupKey == myProfile().groupKey);
+      allow create: if validInstructorGroup(scopeId, request.resource.data);
+      allow update: if managesInstructorGroup(scopeId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["groupName", "description", "updatedAt"])
+        && request.resource.data.groupName is string
+        && request.resource.data.groupName.size() <= 80
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 400;
+      allow delete: if mainAdmin();
     }
 
     match /users/{uid} {

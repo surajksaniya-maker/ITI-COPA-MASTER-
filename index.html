@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<link rel="manifest" href="./manifest.json?v=16">
+<link rel="manifest" href="./manifest.json?v=17">
 <link rel="icon" type="image/svg+xml" href="./iti-copa-icon.svg">
 <meta name="description" content="ITI MASTER — छह ITI Trades के Theory, Employability Skills, Workshop Calculation & Science और Engineering Drawing MCQ अभ्यास।">
 <meta name="application-name" content="ITI MASTER">
@@ -1040,7 +1040,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
 
     <div class="sa-hero">
      <span class="sa-hero-ic" data-ic="users"></span>
-     <div><small>ACCESS CONTROL</small><h3>Team &amp; Access</h3><p>Sub Admin roles, permissions, and access duration.</p></div>
+     <div><small>ACCESS CONTROL</small><h3>Sub Admin</h3></div>
     </div>
 
     <div class="sa-stats">
@@ -1052,11 +1052,11 @@ body.dark-theme .res-dist-head{color:#edf2ff}
     <p id="subAdminMsg" class="sa-msg sa-global-msg" role="status"></p>
 
     <details class="adm-acc sa-accordion" id="saFormAccordion">
-     <summary><span>＋ Add / Edit Sub Admin</span><small>Account · permissions · duration</small></summary>
+     <summary><span>＋ Add / Edit Sub Admin</span></summary>
      <div class="adm-acc-body">
       <section class="sa-card" id="saFormCard">
        <div class="sa-card-h">
-        <div><h4 id="saFormTitle">Add Sub Admin</h4><p id="saFormSub">Add a team member and choose access.</p></div>
+        <div><h4 id="saFormTitle">Add Sub Admin</h4><p id="saFormSub" hidden></p></div>
         <button type="button" id="saCancelEdit" class="sa-ghost hidden" onclick="resetSubAdminForm()">Cancel</button>
        </div>
        <div class="sa-step"><i>1</i>Account</div>
@@ -1064,11 +1064,13 @@ body.dark-theme .res-dist-head{color:#edf2ff}
        <input id="saName" type="text" maxlength="60" placeholder="Full name" autocomplete="off">
        <label for="subAdminEmail">Registered Email</label>
        <input id="subAdminEmail" type="email" placeholder="student@example.com" autocomplete="off">
-       <div class="sa-step"><i>2</i>Role Preset</div>
+       <div class="sa-step"><i>2</i>Assigned Trade</div>
+       <label class="hidden" for="saTrade">Trade / Course</label><select id="saTrade" aria-label="Assigned Trade"></select>
+       <div class="sa-step"><i>3</i>Role Preset</div>
        <div class="sa-presets" id="saPresets"></div>
-       <div class="sa-step"><i>3</i>Permissions <span id="saPermCount" class="sa-count"></span></div>
+       <div class="sa-step"><i>4</i>Permissions <span id="saPermCount" class="sa-count"></span></div>
        <div id="subAdminPermissionChecks" onchange="saUpdateCount()"></div>
-       <div class="sa-step"><i>4</i>Access Duration</div>
+       <div class="sa-step"><i>5</i>Access Duration</div>
        <select id="saExpiry"></select>
        <button type="button" class="sa-primary" onclick="saveSubAdminRole()"><span data-ic="check"></span>Save Sub Admin</button>
       </section>
@@ -1076,7 +1078,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
     </details>
 
     <details class="adm-acc sa-accordion" id="saTeamAccordion">
-     <summary><span>👥 Team Members</span><small>Manage role status and access</small></summary>
+     <summary><span>👥 Team Members</span></summary>
      <div class="adm-acc-body">
       <section class="sa-card">
        <div class="sa-search"><span data-ic="search"></span><input id="saSearch" type="search" placeholder="Name or email" oninput="renderSubAdminList()"></div>
@@ -1087,7 +1089,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
     </details>
 
     <details class="adm-acc sa-accordion" id="saActivityAccordion">
-     <summary><span>🕘 Activity Log</span><small>Recent changes</small></summary>
+     <summary><span>🕘 Activity Log</span></summary>
      <div class="adm-acc-body">
       <section class="sa-card">
        <div class="sa-card-h">
@@ -1105,54 +1107,46 @@ body.dark-theme .res-dist-head{color:#edf2ff}
    <div class="ig-wrap sa-wrap">
     <div class="sa-hero ig-hero">
      <span class="sa-hero-ic ig-hero-icon" aria-hidden="true">🎓</span>
-     <div><small id="igHeroEyebrow">GROUP MANAGEMENT</small><h3 id="igHeroTitle">Groups &amp; Instructors</h3><p id="igHeroDescription">Assign an instructor, open a group, and manage its students and updates.</p></div>
-     <span id="igRoleBadge" class="ig-role-badge">MAIN ADMIN</span>
-    </div>
-    <div id="igGroupRoleGuide" class="ig-group-role-guide">
-     <span class="ig-guide-mark" aria-hidden="true">🧭</span>
-     <div class="ig-guide-copy"><small id="igGroupGuideLabel">START HERE</small><b id="igGroupGuideTitle">A simple group workflow</b><p id="igGroupGuideText">Assign an instructor, select a group, then manage the class from its workspace.</p></div>
-     <button type="button" id="igGroupGuideAction" onclick="igOpenGroupAssignment()">＋ Assign instructor</button>
+     <div><small id="igHeroEyebrow">GROUPS</small><h3 id="igHeroTitle">My Teaching Groups</h3><p id="igHeroDescription" class="ig-trade-line">—</p></div>
+     <span id="igRoleBadge" class="ig-role-badge">SUB ADMIN</span>
     </div>
     <div class="sa-stats ig-stats" aria-label="Group overview">
-     <div><b id="igStatGroups">0</b><small id="igStatGroupsLabel">Groups assigned</small></div>
-     <div class="ok"><b id="igStatStudents">0</b><small id="igStatStudentsLabel">Learners in selected group</small></div>
-     <div class="warn"><b>Profile</b><small id="igStatEnrollmentLabel">Students join automatically</small></div>
-     <div><b>Assigned</b><small id="igStatAccessLabel">Instructor access</small></div>
+     <div><b id="igStatGroups">0</b><small>Groups</small></div>
+     <div class="ok"><b id="igStatStudents">0</b><small>Students in selected group</small></div>
+     <div class="warn"><b id="igStatTrade">—</b><small>Assigned Trade</small></div>
     </div>
     <p id="igAssignMsg" class="sa-msg ig-global-msg" role="status" aria-live="polite"></p>
-    <details class="adm-acc ig-accordion" id="igAssignCard" hidden>
-     <summary><span>＋ Step 1 · Assign an Instructor &amp; Group</span><span class="ig-access-pill">MAIN ADMIN ONLY</span></summary>
-     <div class="adm-acc-body ig-accordion-body">
-      <p class="ig-assign-explainer">Choose a registered, active Instructor and the group they will teach. Students join automatically when their saved Institute, Trade, Batch and Year match.</p>
-      <div class="ig-form-grid">
-       <div class="ig-field ig-full"><label for="igInstructorEmail">Instructor Registered Email</label><input id="igInstructorEmail" type="email" placeholder="instructor@example.com" autocomplete="off"></div>
-       <div class="ig-field"><label for="igInstitute">Institute</label><select id="igInstitute" required onchange="toggleOtherInput('igInstitute','igInstituteOtherWrap')"><option value="">Choose Institute…</option></select></div>
-       <div class="ig-field"><label for="igTrade">Trade / Course</label><select id="igTrade" required><option value="">Choose Trade…</option></select></div>
-       <div id="igInstituteOtherWrap" class="ig-field ig-full hidden"><label for="igInstituteOther">Other Institute Name</label><input id="igInstituteOther" maxlength="80" placeholder="Institute name"></div>
-       <div class="ig-field"><label for="igBatch">Batch</label><select id="igBatch" required><option value="">Choose Batch…</option></select></div>
-       <div class="ig-field"><label for="igYear">Year</label><select id="igYear" required><option value="">Choose Year…</option></select></div>
-      </div>
-      <button type="button" class="sa-primary ig-primary" onclick="igAssignScope()">＋ Assign Group</button>
-     </div>
-    </details>
     <details class="adm-acc ig-accordion" id="igInstructorCard" hidden>
      <summary class="ig-workspace-summary">
-      <span class="ig-summary-primary"><i aria-hidden="true">👥</i><span><b id="igWorkspaceSummaryTitle">Step 2 · Open a group to manage it</b><small id="igWorkspaceSummaryText">Choose one of your assigned groups below.</small></span></span>
-      <span id="igWorkspaceBadge" class="ig-access-pill">ONLY ASSIGNED GROUPS</span>
+      <span class="ig-summary-primary"><i aria-hidden="true">👥</i><span><b id="igWorkspaceSummaryTitle">My Groups</b></span></span>
+      <span id="igWorkspaceBadge" class="ig-access-pill">MY GROUPS</span>
      </summary>
      <div class="adm-acc-body ig-accordion-body">
       <div class="ig-workspace-grid">
-       <aside class="ig-directory-panel" aria-label="Assigned group directory">
+       <aside class="ig-directory-panel" aria-label="My groups">
         <div class="ig-directory-head">
-         <div><small id="igDirectoryEyebrow">YOUR GROUPS</small><h4 id="igDirectoryTitle">Assigned Groups</h4><span id="igGroupDirectoryCount">0 groups</span></div>
-         <span class="ig-directory-mark" aria-hidden="true">⌘</span>
+         <div><small id="igDirectoryEyebrow">MY GROUPS</small><h4 id="igDirectoryTitle">Groups</h4><span id="igGroupDirectoryCount">0 groups</span></div>
+         <button type="button" class="ig-new-group-button" onclick="igOpenCreateGroup()">＋ New group</button>
         </div>
-        <div class="ig-group-search"><span aria-hidden="true">⌕</span><input id="igGroupSearch" type="search" placeholder="Search groups" oninput="filterIgGroups()" aria-label="Search assigned groups"></div>
-        <label class="ig-filter-label" for="igGroupTradeFilter">Filter by Trade</label>
-        <select id="igGroupTradeFilter" class="ig-group-filter" onchange="filterIgGroups()" aria-label="Filter groups by trade"><option value="">All Trades</option></select>
+        <details class="ig-tool-card ig-create-group-card" id="igCreateGroupCard">
+         <summary><span><i>＋</i><b>Create group</b></span></summary>
+         <div class="ig-tool-body">
+          <div class="ig-field"><label for="igGroupName">Group name</label><input id="igGroupName" maxlength="80" placeholder="Class name"></div>
+          <div class="ig-field"><label for="igInstitute">Institute</label><select id="igInstitute" required onchange="toggleOtherInput('igInstitute','igInstituteOtherWrap')"><option value="">Choose institute</option></select></div>
+          <div id="igInstituteOtherWrap" class="ig-field hidden"><label for="igInstituteOther">Institute name</label><input id="igInstituteOther" maxlength="80" placeholder="Institute name"></div>
+          <div class="ig-field"><label for="igTrade">Assigned trade</label><select id="igTrade" disabled aria-label="Assigned trade"><option value="">—</option></select></div>
+          <div class="ig-form-grid ig-group-batch-grid">
+           <div class="ig-field"><label for="igBatch">Batch</label><select id="igBatch" required><option value="">Choose batch</option></select></div>
+           <div class="ig-field"><label for="igYear">Year</label><select id="igYear" required><option value="">Choose year</option></select></div>
+          </div>
+          <div class="ig-field"><label for="igGroupDescription">Notes (optional)</label><textarea id="igGroupDescription" rows="2" maxlength="400" placeholder="Short group note"></textarea></div>
+          <button type="button" class="sa-primary ig-primary" onclick="igCreateGroup()">Create group</button>
+         </div>
+        </details>
+        <div class="ig-group-search"><span aria-hidden="true">⌕</span><input id="igGroupSearch" type="search" placeholder="Search groups" oninput="filterIgGroups()" aria-label="Search groups"></div>
         <label class="ig-filter-label ig-batch-filter-label" for="igGroupBatchFilter">Filter by Batch / Year</label>
         <select id="igGroupBatchFilter" class="ig-group-filter" onchange="filterIgGroups()" aria-label="Filter groups by batch and year"><option value="">All Batches / Years</option></select>
-        <div id="igMyScopes" class="ig-group-list" role="list" aria-label="Assigned groups"><div class="sa-empty"><b>Groups will appear here</b></div></div>
+        <div id="igMyScopes" class="ig-group-list" role="list" aria-label="My groups"><div class="sa-empty"><b>No groups yet</b></div></div>
        </aside>
        <section class="ig-group-content" aria-label="Selected group workspace">
         <div id="igGroupEmptySelection" class="ig-selection-empty"><span aria-hidden="true">🎓</span><b id="igGroupEmptyTitle">Choose a group</b><small id="igGroupEmptyText">Open a group to see its students, announcements, tests, polls and events.</small></div>
@@ -1178,14 +1172,6 @@ body.dark-theme .res-dist-head{color:#edf2ff}
            <div><small>Students</small><b id="igOverviewStudentCount">0</b></div>
            <div><small>Announcements</small><b id="igOverviewAnnouncementCount">0</b></div>
            <div class="auto"><small>Enrollment</small><b>Automatic</b></div>
-          </div>
-          <div class="ig-quick-actions">
-           <button type="button" onclick="igOpenAddStudent()"><span>＋</span><b>Add Student</b></button>
-           <button type="button" onclick="igOpenPostAnnouncement()"><span>📢</span><b>Post Announcement</b></button>
-           <button type="button" id="igQuickCreateTestBtn" onclick="igOpenGroupLiveTests()"><span>📝</span><b>Create Live Test</b></button>
-           <button type="button" onclick="igOpenGroupCommunity()"><span>📊</span><b>Create Poll / Event</b></button>
-           <button type="button" onclick="igSetGroupTab('students')"><span>👥</span><b>View Roster</b></button>
-           <button type="button" id="igOverviewAssignBtn" hidden onclick="igOpenGroupAssignment()"><span>⚙️</span><b>Manage Assignment</b></button>
           </div>
           <div class="ig-feed-preview">
            <div class="ig-pane-head"><h4>Recent Announcements</h4><button type="button" class="sa-ghost" onclick="igLoadAnnouncements()">↻ Refresh</button></div>
@@ -1215,8 +1201,15 @@ body.dark-theme .res-dist-head{color:#edf2ff}
            <div><small>Institute</small><b id="igSettingInstitute">—</b></div><div><small>Trade</small><b id="igSettingTrade">—</b></div>
            <div><small>Batch</small><b id="igSettingBatch">—</b></div><div><small>Year</small><b id="igSettingYear">—</b></div>
           </div>
-          <div class="ig-settings-note"><span aria-hidden="true">🛡️</span><div><b>Scoped group access</b><p>Students join automatically from their saved Profile. Instructor actions and data remain limited to assigned groups.</p></div></div>
-          <button type="button" id="igSettingsAssignBtn" class="sa-ghost ig-settings-assign" hidden onclick="igOpenGroupAssignment()">⚙️ Open Instructor Assignment</button>
+          <details class="ig-tool-card" id="igEditGroupCard">
+           <summary><span><i>✎</i><b>Edit group details</b></span></summary>
+           <div class="ig-tool-body">
+            <div class="ig-field"><label for="igEditGroupName">Group name</label><input id="igEditGroupName" maxlength="80"></div>
+            <div class="ig-field"><label for="igEditGroupDescription">Notes</label><textarea id="igEditGroupDescription" rows="3" maxlength="400"></textarea></div>
+            <button type="button" class="sa-primary ig-primary" onclick="igSaveGroupDetails()">Save changes</button>
+            <p id="igGroupDetailsMsg" class="sa-msg" role="status" aria-live="polite"></p>
+           </div>
+          </details>
          </section>
          <section id="igGroupPane-community" class="ig-group-pane" role="tabpanel" aria-label="Group polls and events" hidden>
           <div class="ig-community-columns">
@@ -1239,7 +1232,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
    </div>
   </div>
   <div class="adm-pane" id="admPane-live" role="tabpanel">
- <details class="adm-acc" id="admCreateAcc" open><summary>＋ Create New Live Test</summary><div class="adm-acc-body"><div id="liveTestAdminPanel">    <p class="admin-hint">Question Bank में मौजूद प्रश्न चुनकर Scheduled या Instant Live Test बनाएँ।</p>
+ <details class="adm-acc" id="admCreateAcc"><summary>＋ Create New Live Test</summary><div class="adm-acc-body"><div id="liveTestAdminPanel">    <p class="admin-hint">Question Bank में मौजूद प्रश्न चुनकर Scheduled या Instant Live Test बनाएँ।</p>
     <label>Test Title / टेस्ट का नाम</label><input id="liveAdminTitle" placeholder="जैसे COPA Computer Fundamentals Live Test">
     <label for="liveAdminScope">Target Trade Group (Instructor के लिए जरूरी)</label><select id="liveAdminScope"><option value="">Group चुनें</option></select>
     <label for="liveAdminSubject">Trade / Subject</label><select id="liveAdminSubject"><option value="COPA Trade Theory">COPA — Theory</option></select>
@@ -1268,7 +1261,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
     <label>Instructions (Optional)</label><textarea id="liveAdminInstructions" rows="3" placeholder="टेस्ट शुरू करने से पहले निर्देश..."></textarea>
     <p class="muted small">Settings: 1 attempt · 2 marks per correct answer · Result &amp; Live Rank after submission · Leaderboard ON.</p>
     <button class="success" onclick="createLiveTest()">＋ Create &amp; Publish Live Test</button><p id="liveAdminMsg" class="muted small" role="status"></p></div></div></details>
- <details class="adm-acc live-history-accordion" id="admLiveHistoryAcc" open>
+ <details class="adm-acc live-history-accordion" id="admLiveHistoryAcc">
   <summary><span>🕘 Live Test History</span></summary>
   <div class="adm-acc-body">
    <div class="adm-sec-head" style="margin:0 0 12px"><p class="admin-hint" style="margin:0">सभी बनाए गए Live Tests, उनकी स्थिति और actions</p><button type="button" class="secondary" onclick="loadAdminLiveTests()">↻ Refresh</button></div>
@@ -1278,7 +1271,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
 </div>
   <div class="adm-pane" id="admPane-locks" role="tabpanel"><div class="admin-subcard" id="testLockPanel"><div id="lkRoot"><p class="muted">लोड हो रहा है...</p></div><p id="testLockMsg" class="muted small" role="status"></p></div></div>
   <div class="adm-pane" id="admPane-ques" role="tabpanel">
- <details class="adm-acc" id="admBankAcc" open><summary>📚 Question Bank</summary><div class="adm-acc-body">  <div class="admin-subcard" id="questionBankPanel"><h3 class="admin-section-title">📚 Question Bank</h3><p class="admin-hint">प्रश्न खोजें, चुनें, Duplicate करें या Delete करें। Select All केवल उपलब्ध प्रश्नों पर सक्रिय होगा।</p>
+ <details class="adm-acc" id="admBankAcc"><summary>📚 Question Bank</summary><div class="adm-acc-body">  <div class="admin-subcard" id="questionBankPanel"><h3 class="admin-section-title">📚 Question Bank</h3><p class="admin-hint">प्रश्न खोजें, चुनें, Duplicate करें या Delete करें। Select All केवल उपलब्ध प्रश्नों पर सक्रिय होगा।</p>
    <input id="adminQuestionSearch" class="admin-search" type="search" placeholder="प्रश्न / Subject / Topic खोजें..." oninput="renderAdminQuestions()">
    <div class="row" style="align-items:center;gap:10px;flex-wrap:wrap"><label style="display:flex;align-items:center;gap:8px;margin:0"><input type="checkbox" id="selectAllQuestions" onchange="selectAllVisibleQuestions(this.checked)" style="width:18px;height:18px"> Select All</label><span id="selectedQuestionCount" class="muted small"></span><button class="danger" id="deleteSelectedQuestionsBtn" onclick="deleteSelectedQuestions()" style="display:none">Delete Selected / चुने हुए हटाएँ</button></div>
    <div id="adminQuestionList" style="margin-top:12px"></div>
@@ -1514,12 +1507,65 @@ const FIREBASE_READY = true;
 const ADMIN_EMAILS=new Set(["surajksaniya@gmail.com","pmaheshwari148@gmail.com"]);
 const ADMIN_SESSION_KEY="iti_master_admin_session_uid_v1";
 const ADMIN_SWITCHED_KEY="iti_master_admin_switched_v1";
+const APP_VIEW_KEY="iti_master_last_view_v1";
+const QUIZ_STATE_KEY="iti_master_active_quiz_v1";
 let memoryAdminSessionUid="",memoryAdminSwitched=false;
 let accountAdminRole="",adminLoginMode="",preserveAdminLoginScreen=false;
-function getAdminSessionUid(){try{return sessionStorage.getItem(ADMIN_SESSION_KEY)||memoryAdminSessionUid||"";}catch(e){return memoryAdminSessionUid||"";}}
-function getAdminSessionSwitched(){try{return sessionStorage.getItem(ADMIN_SWITCHED_KEY)==="1"||memoryAdminSwitched;}catch(e){return memoryAdminSwitched;}}
-function setAdminSessionUid(uid,switched=false){memoryAdminSessionUid=uid?String(uid):"";memoryAdminSwitched=!!(uid&&switched);try{if(uid){sessionStorage.setItem(ADMIN_SESSION_KEY,String(uid));sessionStorage.setItem(ADMIN_SWITCHED_KEY,switched?"1":"0");}else{sessionStorage.removeItem(ADMIN_SESSION_KEY);sessionStorage.removeItem(ADMIN_SWITCHED_KEY);}}catch(e){}}
-function clearAdminSession(){setAdminSessionUid("");onlineAdmin=false;offlineAdmin=false;currentAdminRole="student";currentAdminPermissions={};currentAdminName="";}
+function getAdminSessionUid(){try{return localStorage.getItem(ADMIN_SESSION_KEY)||sessionStorage.getItem(ADMIN_SESSION_KEY)||memoryAdminSessionUid||"";}catch(e){try{return sessionStorage.getItem(ADMIN_SESSION_KEY)||memoryAdminSessionUid||"";}catch(_){return memoryAdminSessionUid||""}}}
+function getAdminSessionSwitched(){try{return localStorage.getItem(ADMIN_SWITCHED_KEY)==="1"||sessionStorage.getItem(ADMIN_SWITCHED_KEY)==="1"||memoryAdminSwitched;}catch(e){return memoryAdminSwitched;}}
+function setAdminSessionUid(uid,switched=false){memoryAdminSessionUid=uid?String(uid):"";memoryAdminSwitched=!!(uid&&switched);try{if(uid){localStorage.setItem(ADMIN_SESSION_KEY,String(uid));localStorage.setItem(ADMIN_SWITCHED_KEY,switched?"1":"0");sessionStorage.setItem(ADMIN_SESSION_KEY,String(uid));sessionStorage.setItem(ADMIN_SWITCHED_KEY,switched?"1":"0");}else{localStorage.removeItem(ADMIN_SESSION_KEY);localStorage.removeItem(ADMIN_SWITCHED_KEY);sessionStorage.removeItem(ADMIN_SESSION_KEY);sessionStorage.removeItem(ADMIN_SWITCHED_KEY);}}catch(e){try{if(uid){sessionStorage.setItem(ADMIN_SESSION_KEY,String(uid));sessionStorage.setItem(ADMIN_SWITCHED_KEY,switched?"1":"0");}else{sessionStorage.removeItem(ADMIN_SESSION_KEY);sessionStorage.removeItem(ADMIN_SWITCHED_KEY);}}catch(_){}}}
+function clearAdminSession(){setAdminSessionUid("");onlineAdmin=false;offlineAdmin=false;currentAdminRole="student";currentAdminPermissions={};currentAdminName="";currentAdminAssignedTrade="";}
+function readSavedAppView(uid=""){
+ try{const value=JSON.parse(localStorage.getItem(APP_VIEW_KEY)||"null");if(!value||typeof value!=="object"||!value.screen)return null;if(uid&&value.uid!==uid)return null;return value;}catch(e){return null;}
+}
+function saveAppView(patch={}){
+ const uid=currentUser?.uid;if(!uid||!currentScreen||currentScreen==="authGate")return;
+ const state={...(readSavedAppView(uid)||{}),uid,...patch,screen:currentScreen};
+ if(currentScreen==="admin"){
+  const pane=document.querySelector(".adm-pane.on");if(pane)state.adminTab=pane.id.replace("admPane-","");
+  if(igSelectedScopeId)state.groupScopeId=igSelectedScopeId;
+  if(igCurrentGroupTab)state.groupTab=igCurrentGroupTab;
+  state.adminOpen=[...document.querySelectorAll("#admin details[id]")].filter(el=>el.open).map(el=>el.id);
+  state.saFilter=window.__saFilter||"all";state.saSearch=$("saSearch")?.value||"";state.saLogFilter=$("saLogFilter")?.value||"";
+  state.igGroupSearch=$("igGroupSearch")?.value||"";state.igGroupBatchFilter=$("igGroupBatchFilter")?.value||"";state.igRosterSearch=$("igRosterSearch")?.value||"";
+  state.adminResultTestId=$("adminResultTestSelect")?.value||"";state.adminQuestionSearch=$("adminQuestionSearch")?.value||"";
+  state.adminHistoryOpen=!!($("adminHistoryPanel")&&!$("adminHistoryPanel").classList.contains("hidden"));
+ }
+ if(currentScreen==="studentGroupWorkspace"&&igStudentGroupTab){state.studentGroupTab=igStudentGroupTab;state.studentGroupSearch=$("studentGroupSearch")?.value||"";state.studentGroupInfoOpen=!!($("studentGroupInfoPanel")&&!$("studentGroupInfoPanel").hidden);}
+ if(currentScreen==="adminLogin")state.adminLoginMode=adminLoginMode||state.adminLoginMode||"";
+ if(currentScreen==="subjectPicker")state.selectedTradeId=String(window.selectedTradeId||"");
+ if(currentScreen==="topics"){
+  state.topicSearch=$("topicSearch")?.value||"";
+  state.selectedTopic=document.querySelector('input[name="topic"]:checked')?.value||"";
+  state.topic=state.selectedTopic||topic||state.topic||"";
+ }
+ if(currentScreen==="testSettings")state.testTime=$("testTime")?.value||"20";
+ if(currentScreen==="notesPanel"){
+  state.notesTradeFilter=notesTradeFilter||$("notesTradeSelect")?.value||"all";
+  state.notesSubjectFilter=notesSubjectFilter||$("notesSubjectSelect")?.value||"all";
+  state.notesSearch=$("notesSearch")?.value||"";
+ }
+ if(currentScreen==="history"){
+  state.historyFilterMode=historyFilterMode||"all";state.historySearch=$("historySearch")?.value||"";state.historySort=$("historySort")?.value||"newest";
+ }
+ if(currentScreen==="historyReview")state.historyReviewIndex=Number.isInteger(state.historyReviewIndex)?state.historyReviewIndex:-1;
+ if(currentScreen==="profilePanel")state.profileEditOpen=!!($("profileEditCard")&&!$("profileEditCard").classList.contains("hidden"));
+ state.subject=subject||state.subject||"";state.testOriginScreen=testOriginScreen||state.testOriginScreen||"topics";
+ if(Array.isArray(activeTopicNames))state.activeTopicNames=activeTopicNames;
+ if(window.subjectChooserKind)state.subjectChooserKind=window.subjectChooserKind;
+ if(currentScreen==="quiz"&&typeof saveQuizState==="function")saveQuizState(true);
+ try{localStorage.setItem(APP_VIEW_KEY,JSON.stringify(state));}catch(e){console.warn("Could not save the last screen",e);}
+}
+function clearSavedAppView(uid=""){
+ try{const saved=readSavedAppView();if(!uid||!saved||saved.uid===uid)localStorage.removeItem(APP_VIEW_KEY);}catch(e){}
+}
+function readSavedQuizState(uid=""){
+ try{const state=JSON.parse(localStorage.getItem(QUIZ_STATE_KEY)||"null");if(!state||typeof state!=="object"||!Array.isArray(state.quiz)||!state.quiz.length)return null;if(uid&&state.uid!==uid)return null;return state;}catch(e){return null;}
+}
+function clearQuizState(uid=""){
+ if(!uid)return;
+ try{const state=JSON.parse(localStorage.getItem(QUIZ_STATE_KEY)||"null");if(!state||!state.uid||state.uid===uid)localStorage.removeItem(QUIZ_STATE_KEY);}catch(e){try{localStorage.removeItem(QUIZ_STATE_KEY)}catch(_){}}
+}
 function isAdminEmail(email){return ADMIN_EMAILS.has(String(email||"").trim().toLowerCase());}
 function isMainAdmin(){return !!(onlineAdmin&&currentUser&&currentUser.emailVerified&&isAdminEmail(currentUser.email));}
 function accountRoleIsActive(role,user){
@@ -1536,7 +1582,7 @@ async function lookupAccountAdminRole(user){
 }
 async function refreshAccountAdminRole(user=currentUser){accountAdminRole=await lookupAccountAdminRole(user);return accountAdminRole;}
 async function resolveAdminAccess(user){
- currentAdminRole="student";currentAdminPermissions={};currentAdminName="";
+ currentAdminRole="student";currentAdminPermissions={};currentAdminName="";currentAdminAssignedTrade="";
  if(!user||!user.email||!user.emailVerified||!db||!cloudFns)return false;
  if(isAdminEmail(user.email)){currentAdminRole="main_admin";currentAdminName=String(user.displayName||getAccountProfile(user.uid).name||"").trim();return true;}
  try{
@@ -1544,7 +1590,7 @@ async function resolveAdminAccess(user){
   if(!roleSnap.exists())return false;
   const role=roleSnap.data()||{};
   if(!accountRoleIsActive(role,user))return false;
-  currentAdminRole="sub_admin";currentAdminPermissions=role.permissions||{};currentAdminName=String(role.displayName||user.displayName||"").trim();return true;
+  currentAdminRole="sub_admin";currentAdminPermissions=role.permissions||{};currentAdminName=String(role.displayName||user.displayName||"").trim();currentAdminAssignedTrade=String(role.assignedTrade||"").trim();return true;
  }catch(e){console.warn("Sub Admin role check failed",e);return false;}
 }
 function hasAdminPermission(key){if(key==="subadmin"||key==="support")return isMainAdmin();return offlineAdmin||isMainAdmin()||(currentAdminRole==="sub_admin"&&currentAdminPermissions[key]===true);}
@@ -1598,7 +1644,7 @@ function resolveLiveOwnerInfo(t){
 function liveOwnerChip(t){if(!isMainAdmin())return "";const info=resolveLiveOwnerInfo(t),o=info.display;return o?`<span class="adm-owner-chip" title="${esc(info.email||o)}">👤 ${esc(o.length>38?o.slice(0,37)+"…":o)}</span>`:""}
 
 let auth=null, db=null, cloudFns=null, currentUser=null, offlineAdmin=false, onlineAdmin=false, adminLoginPending=false, activePasswordResetCode=null, activeEmailActionCode=null, activeEmailActionMode=null;
-let currentAdminRole="student", currentAdminPermissions={}, currentAdminName="";
+let currentAdminRole="student", currentAdminPermissions={}, currentAdminName="", currentAdminAssignedTrade="";
 const AUTH_GUARD_LS_KEY="iti_master_auth_guard_v1";
 const AUTH_GUARD_DB_NAME="iti_master_guard_db";
 const AUTH_GUARD_STORE="session";
@@ -1706,23 +1752,8 @@ async function verifyAuthGuardOnBoot(uid){
  }
  return true;
 }
-window.addEventListener("beforeinstallprompt",async()=>{
- earlyInstallEventSeen=true;
- const ls=readAuthGuardLS();
- if(ls&&ls.mode==="standalone"){
-  await clearAuthSessionGuard();
-  if(auth&&auth.currentUser&&cloudFns?.signOut){
-   try{await cloudFns.signOut(auth)}catch(e){}
-  }
- }
-});
-window.addEventListener("appinstalled",async()=>{
- earlyAppInstalledSeen=true;
- await clearAuthSessionGuard();
- if(auth&&auth.currentUser&&cloudFns?.signOut){
-  try{await cloudFns.signOut(auth)}catch(e){}
- }
-});
+window.addEventListener("beforeinstallprompt",()=>{earlyInstallEventSeen=true;});
+window.addEventListener("appinstalled",async()=>{earlyAppInstalledSeen=true;if(auth?.currentUser)await stampAuthSessionGuard(auth.currentUser.uid);});
 function updateStudentMenu(){
  const loggedIn=!!currentUser;
  const accountItem=document.getElementById("accountLoginMenuItem");
@@ -1802,25 +1833,14 @@ try{
     await stampAuthSessionGuard(user.uid);
    }else{
     const guardOk=await verifyAuthGuardOnBoot(user.uid);
-    if(!guardOk){
-     await clearAuthSessionGuard();
-     try{await authMod.signOut(auth)}catch(e){}
-     currentUser=null;
-     accountAdminRole="";
-     clearAdminSession();
-     lastAuthUid="";
-     resetAccountScopedUI();
-     updateStudentMenu();
-     if(typeof updateAdminMenu==="function")updateAdminMenu();
-     if(boot)boot.style.display="none";
-     if(typeof show==="function")show("authGate");
-     return;
-    }
+    if(!guardOk)await stampAuthSessionGuard(user.uid);
    }
   }
   currentUser=user;
+  if(user&&getAdminSessionUid()&&getAdminSessionUid()!==user.uid)clearAdminSession();
   if(boot)boot.style.display="none";
   if(prevUid!==null&&prevUid!==nextUid){
+   if(prevUid)clearQuizState(prevUid);
    accountAdminRole="";
    resetAccountScopedUI();
   }
@@ -1829,7 +1849,7 @@ try{
   if(!adminLoginPending){
    const hasExplicitAdmin=!!(user&&getAdminSessionUid()===user.uid);
    onlineAdmin=hasExplicitAdmin?(await resolveAdminAccess(user)):false;
-   if(!onlineAdmin){currentAdminRole="student";currentAdminPermissions={};currentAdminName="";}
+   if(!onlineAdmin){currentAdminRole="student";currentAdminPermissions={};currentAdminName="";currentAdminAssignedTrade="";}
    if(onlineAdmin) offlineAdmin=false;
    await refreshAccountAdminRole(user);
    if(typeof updateAdminMenu==="function") updateAdminMenu();
@@ -1838,13 +1858,13 @@ try{
    clearSharedLegacyAccountKeys();
    document.getElementById("authMessage").textContent="";
    if(adminLoginPending) return;
-   if(currentScreen==="authGate"&&typeof show==="function") show("home");
    await loadStudentCloudProfile();
    if(!onlineAdmin&&typeof window.igAutoEnrollCurrentStudent==='function'){
     try{await window.igAutoEnrollCurrentStudent();}catch(enrollError){console.warn("Automatic student group enrollment failed",enrollError);}
    }
    if(!onlineAdmin&&typeof window.igLoadStudentHome==='function')await window.igLoadStudentHome();
    await syncUserCloudHistory();
+   await restoreLastAppView(user);
    renderStreak();
    window.__refreshXP&&window.__refreshXP();
    if(currentScreen==="history")showHistory();
@@ -2127,6 +2147,45 @@ function renderStreak(){const el=document.querySelector(".streak-pill");if(!el)r
 function recordStreakDay(){if(!activeUid())return;const data=getAccountStreak();const today=localDayKey();if(data.lastDay===today){}else if(data.lastDay===shiftDayKey(today,-1))data.count=(Number(data.count)||0)+1;else data.count=1;data.lastDay=today;setAccountStreak(data);renderStreak();persistUserProgressToCloud();}
 let currentScreen="home", screenHistory=[], testOriginScreen="topics";
 let activeLiveTest=null, liveResultCache=[];
+let quizStateLastSavedAt=0;
+function saveQuizState(force=false){
+ const uid=currentUser?.uid;if(!uid||currentScreen!=="quiz"||!Array.isArray(quiz)||!quiz.length||finished)return;
+ const now=Date.now();if(!force&&now-quizStateLastSavedAt<5000)return;quizStateLastSavedAt=now;
+ let live=null;
+ if(activeLiveTest){const t=activeLiveTest;live={id:String(t.id||""),title:String(t.title||""),subject:String(t.subject||""),topic:String(t.topic||""),duration:Number(t.duration)||0,startAt:Number(t.startAt)||0,endAt:Number(t.endAt)||0,serverProtected:!!t.serverProtected,proctorGuard:t.proctorGuard!==false,leaderboard:t.leaderboard!==false,scopeId:String(t.scopeId||""),groupKey:String(t.groupKey||""),startedAt:Number(t.startedAt)||now,tabSwitchCount:Number(t.tabSwitchCount)||0,autoSubmittedReason:String(t.autoSubmittedReason||"")};}
+ const state={uid,subject:String(subject||""),topic:String(topic||""),testOriginScreen:String(testOriginScreen||"topics"),quiz:JSON.parse(JSON.stringify(quiz)),answers:JSON.parse(JSON.stringify(answers||{})),index:Number(index)||0,seconds:Math.max(0,Number(seconds)||0),mode:String(mode||"exam"),savedAt:now,activeLiveTest:live,answerVault:activeLiveTest&&!activeLiveTest.serverProtected?[...activeAnswerVault.entries()]:[]};
+ try{localStorage.setItem(QUIZ_STATE_KEY,JSON.stringify(state));}catch(e){console.warn("Active quiz progress could not be saved",e);}
+}
+async function restoreSavedQuizState(user=currentUser){
+ const state=readSavedQuizState(user?.uid);if(!state||!Array.isArray(state.quiz)||!state.quiz.length)return false;
+ let live=state.activeLiveTest||null;
+ if(live){
+  if(!live.id||!db||!cloudFns)return false;
+  try{
+   const ref=cloudFns.doc(db,"liveTests",live.id),resultRef=cloudFns.doc(db,"liveTests",live.id,"results",user.uid),[testSnap,resultSnap]=await Promise.all([cloudFns.getDoc(ref),cloudFns.getDoc(resultRef)]);
+   if(!testSnap.exists()||resultSnap.exists())return false;
+   const latest=testSnap.data()||{},now=Date.now();
+   if(!latest.published||latest.locked||Number(latest.endAt)<=now||!matchesAllowedBatches(latest)||!!latest.serverProtected!==!!live.serverProtected)return false;
+   live={id:live.id,title:String(latest.title||live.title||"Live Test"),subject:String(latest.subject||live.subject||""),topic:String(latest.topic||live.topic||""),duration:Number(latest.duration)||live.duration||0,startAt:Number(latest.startAt)||live.startAt||0,endAt:Number(latest.endAt)||live.endAt||0,serverProtected:!!latest.serverProtected,proctorGuard:latest.proctorGuard!==false,leaderboard:latest.leaderboard!==false,scopeId:String(latest.scopeId||live.scopeId||""),groupKey:String(latest.groupKey||live.groupKey||""),startedAt:Number(live.startedAt)||now,tabSwitchCount:Number(live.tabSwitchCount)||0,autoSubmittedReason:String(live.autoSubmittedReason||"")};
+  }catch(e){console.warn("Active Live Test could not be revalidated",e);return false;}
+ }
+ const elapsed=Math.max(0,Math.floor((Date.now()-(Number(state.savedAt)||Date.now()))/1000));
+ let remaining=Math.max(0,(Number(state.seconds)||0)-elapsed);
+ if(live)remaining=Math.min(remaining,Math.max(0,Math.floor((Number(live.endAt)-Date.now())/1000)));
+ if(live&&remaining<=0)return false;
+ if(!state.quiz.every(q=>q&&Array.isArray(q.options)))return false;
+ subject=String(state.subject||"");topic=String(state.topic||"");testOriginScreen=$(state.testOriginScreen)?state.testOriginScreen:(live?"liveTests":"topics");
+ quiz=JSON.parse(JSON.stringify(state.quiz));answers=state.answers&&typeof state.answers==="object"?JSON.parse(JSON.stringify(state.answers)):{};index=Math.max(0,Math.min(quiz.length-1,Number(state.index)||0));seconds=remaining;mode=String(state.mode||"exam");finished=false;finalResult=null;activeLiveTest=live;activeAnswerVault.clear();
+ if(Array.isArray(state.answerVault))state.answerVault.forEach(pair=>{if(Array.isArray(pair)&&pair.length===2)activeAnswerVault.set(Number(pair[0]),pair[1]);});
+ const lbBox=$("liveLeaderboardBox");if(lbBox){lbBox.classList.add("hidden");lbBox.innerHTML="";}
+ renderQuestion();show("quiz");
+ if(live&&live.proctorGuard)startLiveProctor({enabled:true,initialCount:live.tabSwitchCount});
+ clearInterval(timerId);timerId=setInterval(()=>{seconds--;if($("timer"))$("timer").textContent=mode==="exam"&&seconds>0?formatTime(seconds):"Practice";saveQuizState();if(seconds<=0)finishTest();},1000);
+ saveQuizState(true);
+ if(!live&&remaining<=0)await window.finishTest();
+ else if(live&&Number(live.tabSwitchCount)>=3){activeLiveTest.autoSubmittedReason=activeLiveTest.autoSubmittedReason||"Tab/App switch limit (3/3)";await window.finishTest();}
+ return true;
+}
 const activeAnswerVault=new Map();
 function safeImageUrl(u){const s=String(u||"").trim();if(!s)return"";if(/^https?:\/\//i.test(s)||/^data:image\/(png|jpe?g|gif|webp|svg\+xml);base64,/i.test(s))return s;return""}
 window.openImageZoom=src=>{const safe=safeImageUrl(src);const m=$("imageZoomModal"),img=$("imageZoomTarget");if(!safe||!m||!img)return;img.src=safe;m.style.display="flex"};
@@ -2257,7 +2316,9 @@ function updateProctorPill(){
 function startLiveProctor(opts){
  stopLiveProctor();
  if(!opts||!opts.enabled)return;
- proctorActive={enabled:true,count:0,max:3,startedAt:Date.now(),lastEventAt:0};
+ const initialCount=Math.max(0,Math.min(3,Number(opts.initialCount)||0));
+ proctorActive={enabled:true,count:initialCount,max:3,startedAt:Date.now(),lastEventAt:0};
+ if(activeLiveTest)activeLiveTest.tabSwitchCount=initialCount;
  updateProctorPill();
  const onLeave=()=>{
   if(!proctorActive||finished)return;
@@ -2266,7 +2327,7 @@ function startLiveProctor(opts){
   proctorActive.lastEventAt=now;
   proctorActive.count++;
   if(activeLiveTest)activeLiveTest.tabSwitchCount=proctorActive.count;
-  updateProctorPill();
+  updateProctorPill();saveQuizState(true);
   if(proctorActive.count>=proctorActive.max){
    if(activeLiveTest)activeLiveTest.autoSubmittedReason=`Tab/App switch limit (${proctorActive.count}/${proctorActive.max})`;
    const m=$("proctorWarningModal");if(m)m.style.display="none";
@@ -2370,35 +2431,84 @@ service cloud.firestore {
       return signed()
         && exists(/databases/$(database)/documents/admin_roles/$(request.auth.uid))
         && get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.role == "sub_admin"
-        && get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.status == "active";
+        && get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.status == "active"
+        && (!get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.keys().hasAny(["expiresAt"])
+            || get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.expiresAt == null
+            || get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.expiresAt == 0
+            || (get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.expiresAt is int
+                && get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.expiresAt >= request.time.toMillis()));
     }
 
     function myRole() {
       return get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data;
     }
 
-    // The app keeps assignedScopeIds for compatibility with existing assignments.
-    // Instructor data access also requires the exact stored scopeId/groupKey pair.
-    function hasScope(scopeId) {
+    // Group access is Trade-scoped. Any active Sub Admin assigned to that Trade
+    // and enabled for Groups can manage its group directory; no per-group assignment is needed.
+    function groupManager() {
       return activeSub()
         && myRole().keys().hasAny(["permissions"])
         && myRole().permissions is map
         && myRole().permissions.keys().hasAny(["groups"])
         && myRole().permissions.groups == true
-        && myRole().keys().hasAny(["assignedScopeIds"])
-        && myRole().assignedScopeIds is list
-        && scopeId in myRole().assignedScopeIds;
+        && myRole().keys().hasAny(["assignedTrade"])
+        && myRole().assignedTrade is string
+        && myRole().assignedTrade.size() > 0;
+    }
+
+    function instructorGroupPath(scopeId) {
+      return /databases/$(database)/documents/instructor_groups/$(scopeId);
+    }
+
+    function managesInstructorGroup(scopeId) {
+      return groupManager()
+        && scopeId is string
+        && exists(instructorGroupPath(scopeId))
+        && get(instructorGroupPath(scopeId)).data.trade == myRole().assignedTrade
+        && get(instructorGroupPath(scopeId)).data.scopeId == scopeId;
+    }
+
+    function hasScope(scopeId) {
+      return managesInstructorGroup(scopeId);
     }
 
     function hasAssignedGroup(scopeId, groupKey) {
-      // Require an exact stored pair, not independent scope/key arrays whose
-      // cross-product could authorize a group the Instructor was never assigned.
-      return hasScope(scopeId)
+      return managesInstructorGroup(scopeId)
         && groupKey is string
         && groupKey.size() > 0
-        && myRole().keys().hasAny(["assignedGroupPairs"])
-        && myRole().assignedGroupPairs is list
-        && ({"scopeId": scopeId, "groupKey": groupKey} in myRole().assignedGroupPairs);
+        && get(instructorGroupPath(scopeId)).data.groupKey == groupKey;
+    }
+
+    function validInstructorGroup(scopeId, data) {
+      return groupManager()
+        && data is map
+        && data.keys().hasAll([
+          "scopeId", "groupKey", "institute", "trade", "batch", "year",
+          "ownerUid", "groupName", "description", "createdAt", "updatedAt"
+        ])
+        && data.keys().hasOnly([
+          "scopeId", "groupKey", "institute", "trade", "batch", "year",
+          "ownerUid", "groupName", "description", "createdAt", "updatedAt"
+        ])
+        && scopeId == data.scopeId
+        && data.scopeId is string
+        && data.scopeId.size() > 0
+        && data.ownerUid == request.auth.uid
+        && data.institute is string
+        && data.institute.size() > 0
+        && data.institute.matches("^[^|]+$")
+        && data.trade == myRole().assignedTrade
+        && data.batch is string
+        && data.batch.size() > 0
+        && data.batch.matches("^[^|]+$")
+        && data.year is string
+        && data.year.size() > 0
+        && data.year.matches("^[^|]+$")
+        && data.groupKey == data.institute + "|" + data.trade + "|" + data.batch + "|" + data.year
+        && data.groupName is string
+        && data.groupName.size() <= 80
+        && data.description is string
+        && data.description.size() <= 400;
     }
 
     function validGroupProfile(data) {
@@ -2436,6 +2546,60 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
     }
 
+    function studentInGroup(scopeId, groupKey) {
+      return approved()
+        && myProfile().groupScopeId == scopeId
+        && myProfile().groupKey == groupKey;
+    }
+
+    function groupRecordAccess(data) {
+      return mainAdmin()
+        || studentInGroup(data.scopeId, data.groupKey)
+        || hasAssignedGroup(data.scopeId, data.groupKey);
+    }
+
+    function pollGroupAccess(pollId) {
+      let poll = get(/databases/$(database)/documents/group_polls/$(pollId)).data;
+      return mainAdmin()
+        || (approved() && poll.groupKey == myProfile().groupKey)
+        || hasAssignedGroup(poll.scopeId, poll.groupKey);
+    }
+
+    function pollVoteAllowed(pollId, uid, data) {
+      let poll = get(/databases/$(database)/documents/group_polls/$(pollId)).data;
+      return signed()
+        && approved()
+        && uid == request.auth.uid
+        && data is map
+        && data.keys().hasOnly(["uid", "optionIndex", "createdAt", "updatedAt"])
+        && data.uid == request.auth.uid
+        && data.optionIndex is int
+        && data.optionIndex >= 0
+        && poll.active == true
+        && poll.groupKey == myProfile().groupKey
+        && data.optionIndex < poll.options.size();
+    }
+
+    function eventGroupAccess(eventId) {
+      let event = get(/databases/$(database)/documents/group_events/$(eventId)).data;
+      return mainAdmin()
+        || (approved() && event.groupKey == myProfile().groupKey)
+        || hasAssignedGroup(event.scopeId, event.groupKey);
+    }
+
+    function eventRsvpAllowed(eventId, uid, data) {
+      let event = get(/databases/$(database)/documents/group_events/$(eventId)).data;
+      return signed()
+        && approved()
+        && uid == request.auth.uid
+        && data is map
+        && data.keys().hasOnly(["uid", "response", "createdAt", "updatedAt"])
+        && data.uid == request.auth.uid
+        && data.response in ["going", "maybe", "not-going"]
+        && event.active == true
+        && event.groupKey == myProfile().groupKey;
+    }
+
     function selfGroupMemberWrite(memberId, data) {
       let userPath = /databases/$(database)/documents/users/$(request.auth.uid);
       let profile = getAfter(userPath).data;
@@ -2462,6 +2626,45 @@ service cloud.firestore {
         && data.name == profile.name
         && data.email == profile.email
         && data.roll == profile.roll;
+    }
+
+    function validPollOption(option) {
+      return option is string && option.size() > 0 && option.size() <= 80;
+    }
+
+    function validPollOptions(options) {
+      return options is list
+        && options.size() >= 2
+        && options.size() <= 6
+        && validPollOption(options[0])
+        && validPollOption(options[1])
+        && (options.size() < 3 || validPollOption(options[2]))
+        && (options.size() < 4 || validPollOption(options[3]))
+        && (options.size() < 5 || validPollOption(options[4]))
+        && (options.size() < 6 || validPollOption(options[5]));
+    }
+
+    match /instructor_groups/{scopeId} {
+      function path() {
+        return /databases/$(database)/documents/instructor_groups/$(scopeId);
+      }
+      allow get: if mainAdmin()
+        || (groupManager()
+            && (!exists(path()) || resource.data.trade == myRole().assignedTrade))
+        || (approved() && resource.data.scopeId == myProfile().groupScopeId
+            && resource.data.groupKey == myProfile().groupKey);
+      allow list: if mainAdmin()
+        || (groupManager() && resource.data.trade == myRole().assignedTrade)
+        || (approved() && resource.data.scopeId == myProfile().groupScopeId
+            && resource.data.groupKey == myProfile().groupKey);
+      allow create: if validInstructorGroup(scopeId, request.resource.data);
+      allow update: if managesInstructorGroup(scopeId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["groupName", "description", "updatedAt"])
+        && request.resource.data.groupName is string
+        && request.resource.data.groupName.size() <= 80
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 400;
+      allow delete: if mainAdmin();
     }
 
     match /users/{uid} {
@@ -2547,6 +2750,7 @@ service cloud.firestore {
     match /group_members/{id} {
       allow read: if mainAdmin()
         || (signed() && resource.data.uid == request.auth.uid)
+        || (approved() && resource.data.groupKey == myProfile().groupKey)
         || hasAssignedGroup(resource.data.scopeId, resource.data.groupKey);
       allow create, update: if mainAdmin()
         || (hasAssignedGroup(request.resource.data.scopeId, request.resource.data.groupKey)
@@ -2564,7 +2768,117 @@ service cloud.firestore {
       allow create: if mainAdmin()
         || (hasAssignedGroup(request.resource.data.scopeId, request.resource.data.groupKey)
             && request.resource.data.createdBy == request.auth.uid);
-      allow update, delete: if mainAdmin();
+      allow update: if mainAdmin()
+        || (hasAssignedGroup(resource.data.scopeId, resource.data.groupKey)
+            && resource.data.createdBy == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["pinned", "pinnedBy", "pinnedAt", "updatedAt"])
+            && request.resource.data.pinned is bool
+            && request.resource.data.pinnedBy == request.auth.uid);
+      allow delete: if mainAdmin();
+
+      match /reactions/{uid} {
+        function parentAnnouncement() {
+          return get(/databases/$(database)/documents/announcements/$(id)).data;
+        }
+        allow read: if mainAdmin()
+          || studentInGroup(parentAnnouncement().scopeId, parentAnnouncement().groupKey)
+          || hasAssignedGroup(parentAnnouncement().scopeId, parentAnnouncement().groupKey);
+        allow create, update: if uid == request.auth.uid
+          && request.resource.data is map
+          && request.resource.data.keys().hasOnly(["uid", "reaction", "createdAt", "updatedAt"])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.reaction in ["👍", "❤️", "👏", "🎉"]
+          && parentAnnouncement().active == true
+          && studentInGroup(parentAnnouncement().scopeId, parentAnnouncement().groupKey);
+        allow delete: if signed() && uid == request.auth.uid
+          && studentInGroup(parentAnnouncement().scopeId, parentAnnouncement().groupKey);
+      }
+    }
+
+    match /group_polls/{pollId} {
+      allow read: if mainAdmin()
+        || (approved() && resource.data.groupKey == myProfile().groupKey)
+        || hasAssignedGroup(resource.data.scopeId, resource.data.groupKey);
+      allow create: if mainAdmin()
+        || (hasAssignedGroup(request.resource.data.scopeId, request.resource.data.groupKey)
+            && request.resource.data.keys().hasAll([
+              "scopeId", "groupKey", "institute", "trade", "batch", "year",
+              "question", "options", "createdBy", "createdByName", "createdAt", "active"
+            ])
+            && request.resource.data.keys().hasOnly([
+              "scopeId", "groupKey", "institute", "trade", "batch", "year",
+              "question", "options", "createdBy", "createdByName", "createdAt", "active"
+            ])
+            && request.resource.data.institute is string
+            && request.resource.data.trade is string
+            && request.resource.data.batch is string
+            && request.resource.data.year is string
+            && request.resource.data.createdBy == request.auth.uid
+            && request.resource.data.createdByName is string
+            && request.resource.data.question is string
+            && request.resource.data.question.size() > 0
+            && request.resource.data.question.size() <= 240
+            && validPollOptions(request.resource.data.options)
+            && request.resource.data.active == true);
+      allow update: if mainAdmin()
+        || (hasAssignedGroup(resource.data.scopeId, resource.data.groupKey)
+            && resource.data.createdBy == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["active", "closedAt", "updatedAt"])
+            && request.resource.data.active is bool);
+      allow delete: if mainAdmin()
+        || (hasAssignedGroup(resource.data.scopeId, resource.data.groupKey)
+            && resource.data.createdBy == request.auth.uid);
+
+      match /votes/{uid} {
+        allow read: if pollGroupAccess(pollId);
+        allow create, update: if pollVoteAllowed(pollId, uid, request.resource.data);
+        allow delete: if signed() && uid == request.auth.uid && pollGroupAccess(pollId);
+      }
+    }
+
+    match /group_events/{eventId} {
+      allow read: if mainAdmin()
+        || (approved() && resource.data.groupKey == myProfile().groupKey)
+        || hasAssignedGroup(resource.data.scopeId, resource.data.groupKey);
+      allow create: if mainAdmin()
+        || (hasAssignedGroup(request.resource.data.scopeId, request.resource.data.groupKey)
+            && request.resource.data.keys().hasAll([
+              "scopeId", "groupKey", "institute", "trade", "batch", "year",
+              "title", "startsAt", "location", "description", "createdBy", "createdByName", "createdAt", "active"
+            ])
+            && request.resource.data.keys().hasOnly([
+              "scopeId", "groupKey", "institute", "trade", "batch", "year",
+              "title", "startsAt", "location", "description", "createdBy", "createdByName", "createdAt", "active"
+            ])
+            && request.resource.data.institute is string
+            && request.resource.data.trade is string
+            && request.resource.data.batch is string
+            && request.resource.data.year is string
+            && request.resource.data.createdBy == request.auth.uid
+            && request.resource.data.createdByName is string
+            && request.resource.data.title is string
+            && request.resource.data.title.size() > 0
+            && request.resource.data.title.size() <= 120
+            && request.resource.data.startsAt is int
+            && request.resource.data.location is string
+            && request.resource.data.location.size() <= 120
+            && request.resource.data.description is string
+            && request.resource.data.description.size() <= 600
+            && request.resource.data.active == true);
+      allow update: if mainAdmin()
+        || (hasAssignedGroup(resource.data.scopeId, resource.data.groupKey)
+            && resource.data.createdBy == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["active", "cancelledAt", "updatedAt"])
+            && request.resource.data.active is bool);
+      allow delete: if mainAdmin()
+        || (hasAssignedGroup(resource.data.scopeId, resource.data.groupKey)
+            && resource.data.createdBy == request.auth.uid);
+
+      match /rsvps/{uid} {
+        allow read: if eventGroupAccess(eventId);
+        allow create, update: if eventRsvpAllowed(eventId, uid, request.resource.data);
+        allow delete: if signed() && uid == request.auth.uid && eventGroupAccess(eventId);
+      }
     }
 
     match /admin_roles/{uid} {
@@ -2631,7 +2945,8 @@ service cloud.firestore {
       }
     }
   }
-}`,
+}
+`,
  functions:`const { onCall, HttpsError } = require("firebase-functions/v2/https");\nconst admin = require("firebase-admin");\nconst crypto = require("crypto");\nadmin.initializeApp();\nconst db = admin.firestore();\n\nexports.startLiveTestSecure = onCall(async (req) => {\n  if (!req.auth) throw new HttpsError("unauthenticated", "Login required");\n  const { testId, passcode } = req.data || {};\n  const testRef = db.collection("liveTests").doc(String(testId));\n  const snap = await testRef.get();\n  if (!snap.exists) throw new HttpsError("not-found", "Test not found");\n  const t = snap.data();\n  const now = Date.now();\n  if (!t.published || t.locked || now < t.startAt || now > t.endAt) {\n    throw new HttpsError("failed-precondition", "Test unavailable");\n  }\n  const resSnap = await testRef.collection("results").doc(req.auth.uid).get();\n  if (resSnap.exists) throw new HttpsError("already-exists", "Already attempted");\n  if (t.passcodeProtected && t.passcodeHash) {\n    const raw = String(t.passcodeSalt || "") + ":" + String(passcode || "").trim();\n    const hash = crypto.createHash("sha256").update(raw).digest("hex");\n    if (hash !== t.passcodeHash) throw new HttpsError("permission-denied", "Invalid passcode");\n  }\n  const qsSnap = await testRef.collection("questions").get();\n  const safeQuestions = qsSnap.docs.map((d) => {\n    const q = d.data();\n    return { id: d.id, question: q.question, options: q.options, imageUrl: q.imageUrl || "", topic: q.topic || "" };\n  });\n  return { questions: safeQuestions };\n});\n\nexports.submitLiveTestSecure = onCall(async (req) => {\n  if (!req.auth) throw new HttpsError("unauthenticated", "Login required");\n  const { testId, answers, tabSwitchCount, autoSubmittedReason } = req.data || {};\n  const testRef = db.collection("liveTests").doc(String(testId));\n  const qsSnap = await testRef.collection("questions").get();\n  const qMap = new Map(qsSnap.docs.map((d) => [d.id, d.data()]));\n  let correct = 0, wrong = 0, unanswered = 0;\n  const reviewItems = (answers || []).map((a) => {\n    const q = qMap.get(a.id);\n    if (!q) return null;\n    const corr = Number(q.correct);\n    const sel = a.selected === null || a.selected === undefined ? null : (Array.isArray(a.optionMap) ? a.optionMap[a.selected] : Number(a.selected));\n    if (sel === null) unanswered++; else if (sel === corr) correct++; else wrong++;\n    return { question: q.question, options: q.options, correct: corr, selected: sel, explanation: q.explanation || "", imageUrl: q.imageUrl || "", topic: q.topic || "" };\n  }).filter(Boolean);\n  const total = reviewItems.length, score = correct * 2, maxScore = total * 2;\n  return { correct, wrong, unanswered, score, maxScore, pct: maxScore ? score / maxScore * 100 : 0, accuracy: total ? Math.round(correct / total * 100) : 0, reviewItems, tabSwitchCount: Number(tabSwitchCount) || 0, autoSubmittedReason: String(autoSubmittedReason || "") };\n});`
 };
 window.copySecurityTemplate=async kind=>{
@@ -2640,8 +2955,110 @@ window.copySecurityTemplate=async kind=>{
  try{await navigator.clipboard.writeText(code);if(msg)msg.textContent=`✅ ${kind==="rules"?"firestore.rules":"functions/index.js"} copy हो गया!`;}
  catch{alert(code);}
 };
-function paintScreen(id){if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){id="home";}currentScreen=id;document.body.classList.toggle("topics-active",id==="topics");document.body.classList.toggle("auth-locked",id==="authGate");document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));$(id).classList.remove("hidden");document.body.classList.toggle("quiz-mode",id==="quiz");document.body.classList.toggle("result-mode",id==="result");const back=$("globalBackBtn");if(back)back.classList.toggle("hidden",id==="home"||id==="quiz");const navKey=(id==="home"||id==="studentGroupWorkspace")?"home":(["subjectPicker","topics","testSettings","quiz","liveTests"].includes(id)?"tests":(["result","history","historyReview"].includes(id)?"results":(id==="notesPanel"?"notes":(id==="profilePanel"?"profile":""))));document.querySelectorAll(".bottom-nav [data-nav]").forEach(btn=>{const active=!!navKey&&btn.dataset.nav===navKey;btn.classList.toggle("active",active);if(active)btn.setAttribute("aria-current","page");else btn.removeAttribute("aria-current");});if(id==="home")renderHomePersonalization();window.scrollTo({top:0,behavior:"instant"});}
+function paintScreen(id){if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){id="home";}currentScreen=id;if(id!=="quiz"&&currentUser)clearQuizState(currentUser.uid);document.body.classList.toggle("topics-active",id==="topics");document.body.classList.toggle("auth-locked",id==="authGate");document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));$(id).classList.remove("hidden");document.body.classList.toggle("quiz-mode",id==="quiz");document.body.classList.toggle("result-mode",id==="result");const back=$("globalBackBtn");if(back)back.classList.toggle("hidden",id==="home"||id==="quiz");const navKey=(id==="home"||id==="studentGroupWorkspace")?"home":(["subjectPicker","topics","testSettings","quiz","liveTests"].includes(id)?"tests":(["result","history","historyReview"].includes(id)?"results":(id==="notesPanel"?"notes":(id==="profilePanel"?"profile":""))));document.querySelectorAll(".bottom-nav [data-nav]").forEach(btn=>{const active=!!navKey&&btn.dataset.nav===navKey;btn.classList.toggle("active",active);if(active)btn.setAttribute("aria-current","page");else btn.removeAttribute("aria-current");});if(id==="home")renderHomePersonalization();window.scrollTo({top:0,behavior:"instant"});saveAppView();}
 function show(id){if(!$(id))return;if(id!=="adminLogin")preserveAdminLoginScreen=false;if(id!=="authGate"&&!currentUser){id="authGate";}if(id==="admin"&&!onlineAdmin){alert("Admin Dashboard केवल अधिकृत Admin Account से खुलेगा।");id="home";}if(id==="home"){screenHistory=[];}else if(id!==currentScreen){screenHistory.push(currentScreen);}paintScreen(id);if(id==="topics")prefetchTopicLocks()}
+function restoreStoredResultView(record,savedView={}){
+ if(!record||typeof record!=='object')return false;
+ finalResult=Object.freeze({...record,reviewItems:Array.isArray(record.reviewItems)?record.reviewItems:[]});
+ subject=String(record.subject||'');topic=String(record.topic||'');testOriginScreen=$(record.testOriginScreen||savedView.testOriginScreen)?(record.testOriginScreen||savedView.testOriginScreen):'home';
+ finished=true;quiz=[];answers={};index=0;activeLiveTest=null;activeAnswerVault.clear();clearInterval(timerId);timerId=null;
+ const r=finalResult,pct=Number(r.pct)||0,correct=Number(r.correct)||0,wrong=Number(r.wrong)||0,unanswered=Number(r.unanswered)||0,total=Math.max(1,Number(r.total)||r.reviewItems.length||1),score=Number(r.score)||0,maxScore=Number(r.maxScore)||total*2;
+ if($('finalScore'))$('finalScore').textContent=`${score}/${maxScore}`;if($('correctCount'))$('correctCount').textContent=String(correct);if($('wrongCount'))$('wrongCount').textContent=String(wrong);if($('accuracyPct'))$('accuracyPct').textContent=(Number(r.accuracy)||0)+'%';if($('unansweredCount'))$('unansweredCount').textContent=String(unanswered);if($('obtainedMarks'))$('obtainedMarks').textContent=String(score);if($('totalMarks'))$('totalMarks').textContent=String(maxScore);
+ if($('resultHeading'))$('resultHeading').textContent=r.isLive?'Live Test Submitted':pct>=80?'Great job!':pct>=50?'Good effort!':'Keep practicing!';if($('resultText'))$('resultText').textContent=`${subjectDisplayName(subject)} · ${topic}`;if($('weakTopic'))$('weakTopic').textContent=r.weakTopic==='No weak topic found'?r.weakTopic:`${r.weakTopic||'No weak topic found'} needs more practice`;
+ const dist=$('resultDistBar');if(dist){const grade=pct>=90?'A+ Outstanding':pct>=80?'A Excellent':pct>=65?'B+ Very Good':pct>=50?'B Good':'C Needs Practice';dist.classList.remove('hidden');dist.innerHTML=`<div class="res-dist-head"><span>Grade: <b>${grade}</b></span><span>${pct.toFixed(1)}% Score</span></div><div class="res-seg-bar" style="height:10px;margin:0 0 6px"><span class="res-seg-c" style="width:${(correct/total*100).toFixed(1)}%"></span><span class="res-seg-w" style="width:${(wrong/total*100).toFixed(1)}%"></span><span class="res-seg-s" style="width:${(unanswered/total*100).toFixed(1)}%"></span></div><div class="history-card-foot"><span>✓ ${correct} Correct</span><span>✕ ${wrong} Wrong</span><span>○ ${unanswered} Skipped</span></div>`;}
+ const review=$('review');if(review)review.innerHTML='<h3>Answer Review</h3>'+r.reviewItems.map((q,i)=>{const img=safeImageUrl(q.imageUrl);return `<div><b>${i+1}. ${esc(q.question||'')}</b>${img?`<img class="rev-img" src="${esc(img)}" alt="Question diagram" onclick="openImageZoom(this.src)">`:''}<p class="small">Your answer: ${q.selected===null||q.selected===undefined?'Not answered':esc((q.options||[])[q.selected]||'')}</p><p class="small" style="color:green">Correct: ${esc((q.options||[])[q.correct]||'')}</p><p class="muted small">${esc(q.explanation||'')}</p></div>`;}).join('');
+ const lb=$('liveLeaderboardBox');if(lb){if(r.isLive&&r.liveTestId){lb.classList.remove('hidden');lb.innerHTML='<p class="muted small" style="margin:0">🏆 Live Rank and Leaderboard loading…</p>';renderLiveLeaderboard(r.liveTestId,lb);}else{lb.classList.add('hidden');lb.innerHTML='';}}
+ paintScreen('result');return true;
+}
+async function restoreLastAppView(user=currentUser){
+ screenHistory=[];
+ try{await restoreLastAppViewRoute(user,readSavedAppView(user?.uid));}
+ finally{screenHistory=[];if(currentUser?.uid===user?.uid&&currentScreen!=="authGate")saveAppView();}
+}
+async function restoreLastAppViewRoute(user,saved){
+ if(!saved){show('home');return;}
+ if(saved.screen==='admin'&&onlineAdmin&&getAdminSessionUid()===user?.uid){
+  show('admin');applyAdminPermissions();renderAdminQuestions();refreshLiveTopicOptions();
+  const keys=['dash','subadmin','groups','live','locks','ques','results','support','settings'];let tab=String(saved.adminTab||'dash');
+  const canRestore=k=>k==='groups'?igIsInstructor():hasAdminPermission(k);
+  if(!keys.includes(tab)||!canRestore(tab))tab=keys.find(canRestore)||'';
+  if(!tab){show('home');return;}
+  window.admTab(tab,true);
+  try{
+   if(tab==='groups')await window.igInit();
+   else if(tab==='subadmin')await window.loadSubAdminManagement();
+   else if(tab==='live'||tab==='results'){if(igIsInstructor())await window.igInit();await window.loadAdminLiveTests();}
+   else if(tab==='locks'){if(igIsInstructor())await window.igInit();await window.loadTestLockManager();}
+   else if(tab==='support')await window.loadAdminSupportTickets();
+  }catch(e){console.warn('Admin screen restore data load failed',e);}
+  if(tab==='subadmin'){
+   window.__saFilter=['all','active','suspended','expired'].includes(saved.saFilter)?saved.saFilter:'all';
+   if($('saSearch'))$('saSearch').value=String(saved.saSearch||'');if($('saLogFilter'))$('saLogFilter').value=String(saved.saLogFilter||'');
+   window.renderSubAdminList();window.renderSubAdminActivity();
+  }
+  if(tab==='groups'){
+   if($('igGroupSearch'))$('igGroupSearch').value=String(saved.igGroupSearch||'');if($('igGroupBatchFilter'))$('igGroupBatchFilter').value=String(saved.igGroupBatchFilter||'');
+   if($('igRosterSearch'))$('igRosterSearch').value=String(saved.igRosterSearch||'');window.filterIgGroups();window.filterIgRoster();
+  }
+  if($('adminQuestionSearch'))$('adminQuestionSearch').value=String(saved.adminQuestionSearch||'');if(saved.adminQuestionSearch)renderAdminQuestions();
+  if(tab==='results'&&saved.adminResultTestId&&$('adminResultTestSelect')){const select=$('adminResultTestSelect');select.value=String(saved.adminResultTestId);if(select.value)await window.loadLiveTestResults();}
+  if(saved.adminHistoryOpen&&$('adminHistoryPanel')?.classList.contains('hidden'))window.showAdminHistory();
+  if(Array.isArray(saved.adminOpen))document.querySelectorAll('#admin details[id]').forEach(el=>{el.open=saved.adminOpen.includes(el.id);});
+  saveAppView();return;
+ }
+ if(saved.screen==='adminLogin'){
+  const role=String(saved.adminLoginMode||accountAdminRole||'');
+  if(currentUser&&role&&accountAdminRole===role){await window.openRoleAdminLogin(role);return;}
+  show('home');return;
+ }
+ let screen=String(saved.screen||'home');if(screen==='admin')screen='home';
+ if(screen==='studentGroupWorkspace'&&!onlineAdmin){
+  await window.openStudentGroupWorkspace(saved.studentGroupTab||'overview');
+  if($('studentGroupSearch'))$('studentGroupSearch').value=String(saved.studentGroupSearch||'');window.filterStudentGroupContent();
+  if(saved.studentGroupInfoOpen)window.toggleStudentGroupInfo(true);saveAppView();return;
+ }
+ if(screen==='subjectPicker'){
+  const kind=saved.subjectChooserKind==='chapter'?'chapter':'all';window.subjectChooserKind=kind;
+  const trade=tradeById(saved.selectedTradeId||'');if(trade)window.openTradeSubjects(trade.id,kind);else window.openSubjectChooser(kind);return;
+ }
+ if(screen==='topics'){
+  subject=String(saved.subject||'');topic=String(saved.selectedTopic||saved.topic||'');window.subjectChooserKind=saved.subjectChooserKind==='chapter'?'chapter':'all';
+  if(Array.isArray(saved.activeTopicNames))activeTopicNames=saved.activeTopicNames;
+  else if(subject==='Previous Paper')activeTopicNames=[...new Set(questions.filter(q=>/^Previous Paper\s*:/i.test(q.topic||'')).map(q=>q.topic))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));
+  else if(subject==='Monthly Test')activeTopicNames=[...new Set(questions.filter(q=>/^Monthly Test\s*:/i.test(q.topic||'')).map(q=>q.topic))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));
+  else if(subject)activeTopicNames=[...new Set(questions.filter(q=>questionMatchesSubjectKey(q,subject)&&!/^Previous Paper\s*:/i.test(q.topic||'')).map(q=>window.subjectChooserKind==='chapter'?(q.chapter||q.topic):(q.topic||q.chapter)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));
+  const subjectTitle=$('subjectName');if(subjectTitle)subjectTitle.textContent=subjectDisplayName(subject);if($('topicSearch'))$('topicSearch').value=String(saved.topicSearch||'');renderTopicList();
+  if(topic)document.querySelectorAll('input[name="topic"]').forEach(el=>{if(el.value===topic)el.checked=true;});show('topics');return;
+ }
+ if(screen==='testSettings'){
+  subject=String(saved.subject||'');topic=String(saved.topic||'');if($('testTime'))$('testTime').value=String(saved.testTime||'20');show('testSettings');return;
+ }
+ if(screen==='quiz'){
+  if(await restoreSavedQuizState(user))return;
+  screen=String(saved.testOriginScreen||'home');if(!$(screen)||screen==='quiz'||screen==='admin')screen='home';
+ }
+ if(screen==='result'){
+  const record=getAccountLastResult(user?.uid);if(restoreStoredResultView(record,saved))return;screen='history';
+ }
+ if(screen==='historyReview'){
+  const historyIndex=Number(saved.historyReviewIndex);if(Number.isInteger(historyIndex)&&historyIndex>=0){window.openHistoryTest(historyIndex);if(currentScreen==='historyReview')return;}
+  screen='history';
+ }
+ if(screen==='history'){
+  historyFilterMode=['all','live','high','low'].includes(saved.historyFilterMode)?saved.historyFilterMode:'all';
+  if($('historySearch'))$('historySearch').value=String(saved.historySearch||'');if($('historySort'))$('historySort').value=['newest','highest','lowest'].includes(saved.historySort)?saved.historySort:'newest';
+  window.showHistory();document.querySelectorAll('#historyFilterChips .res-chip').forEach(btn=>btn.classList.toggle('on',btn.getAttribute('onclick')?.includes(`'${historyFilterMode}'`)));window.renderHistoryList();return;
+ }
+ if(screen==='notesPanel'){
+  if($('notesTradeSelect'))$('notesTradeSelect').value=String(saved.notesTradeFilter||'all');renderNotesFilterOptions();
+  if($('notesSubjectSelect'))$('notesSubjectSelect').value=String(saved.notesSubjectFilter||'all');
+  notesTradeFilter=$('notesTradeSelect')?.value||'all';notesSubjectFilter=$('notesSubjectSelect')?.value||'all';if($('notesSearch'))$('notesSearch').value=String(saved.notesSearch||'');
+  await window.showNotes();return;
+ }
+ if(screen==='profilePanel'){window.showProfile(saved.profileEditOpen===true);return;}
+ if(screen==='liveTests'){show('liveTests');await window.loadLiveTests();return;}
+ if(!$(screen)||screen==='admin')screen='home';show(screen);
+}
 window.togglePasswordVisibility=(id,btn)=>{const el=$(id);if(!el)return;const visible=el.type==='password';el.type=visible?'text':'password';btn.textContent=visible?'Hide':'Show';btn.setAttribute('aria-pressed',String(visible));};
 window.updateAdminMenu=()=>{
  const active=!!(currentUser&&onlineAdmin&&getAdminSessionUid()===currentUser.uid&&(currentAdminRole==='main_admin'||currentAdminRole==='sub_admin'));
@@ -2649,6 +3066,13 @@ window.updateAdminMenu=()=>{
  states.forEach(([el,hidden])=>{if(!el)return;el.classList.toggle('hidden',hidden);el.hidden=hidden;el.setAttribute('aria-hidden',String(hidden));});
 };window.updateAdminMenu();
 window.show=show;
+document.addEventListener('toggle',e=>{if(e.target instanceof HTMLDetailsElement&&e.target.closest('#admin')&&currentUser&&currentScreen==='admin')saveAppView();},true);
+const APP_VIEW_CONTROLS=new Set(["topicSearch","testTime","notesSearch","notesTradeSelect","notesSubjectSelect","historySearch","historySort","saSearch","saLogFilter","igGroupSearch","igGroupBatchFilter","igRosterSearch","studentGroupSearch","adminResultTestSelect","adminQuestionSearch"]);
+function persistRelevantViewControl(e){const el=e.target;if(!el||!currentUser)return;if(el.name==="topic"){topic=String(el.value||"");saveAppView();return;}if(APP_VIEW_CONTROLS.has(el.id))saveAppView();}
+document.addEventListener("input",persistRelevantViewControl);
+document.addEventListener("change",persistRelevantViewControl);
+window.addEventListener("pagehide",()=>{if(currentUser)saveQuizState(true);});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&currentUser)saveQuizState(true);});
 const BOTTOM_TAB_ORDER=["home","tests","results","notes","profile"];
 function bottomTabIndexForScreen(screen){
  if(screen==="home")return 0;
@@ -2832,7 +3256,7 @@ window.renderNotesTab=()=>{
  list.innerHTML=cards.length?cards.join(""):`<div class="history-empty"><div>📘</div><h3>कोई Study Note नहीं मिला</h3><p>${questions.length?"दूसरा Subject या Keyword लिखकर खोजें।":"Question Bank लोड होते ही यहाँ Chapter-wise Notes दिखाई देंगे।"}</p></div>`;
 };
 window.showNotes=async()=>{show("notesPanel");renderNotesTab();await prefetchTopicLocks();if(currentScreen==="notesPanel")renderNotesTab();};
-window.showProfile=(editMode=false)=>{show("profilePanel");renderProfileDashboard();openProfileEdit(!!editMode);};
+window.showProfile=(editMode=false)=>{show("profilePanel");renderProfileDashboard();openProfileEdit(!!editMode);saveAppView({profileEditOpen:!!editMode});};
 window.reviewWrongAnswers=()=>{if(!finished||!finalResult){alert("पहले टेस्ट Submit करें।");return}const letters="ABCD",items=Array.isArray(finalResult.reviewItems)&&finalResult.reviewItems.length?finalResult.reviewItems:quiz.map((q,i)=>({question:q.question,options:q.options,correct:q.correct,selected:answers[i],explanation:q.explanation,imageUrl:q.imageUrl}));$("review").innerHTML="<h3>All Questions Review</h3><p class=\"muted small\">सभी प्रश्न दिखाए जा रहे हैं — सही, गलत और बिना उत्तर वाले।</p>"+items.map((q,i)=>{const chosen=(q.selected===null||q.selected===undefined)?undefined:Number(q.selected);const isCorrect=chosen===Number(q.correct);const status=chosen===undefined?"Not Attempted":(isCorrect?"Correct":"Wrong");const statusColor=chosen===undefined?"#8a6d1d":(isCorrect?"#238b65":"#c0392b");const img=safeImageUrl(q.imageUrl);return `<div class=\"review-question\"><b>${i+1}. ${esc(q.question)}</b>${img?`<img class=\"rev-img\" src=\"${esc(img)}\" alt=\"Question image\" onclick=\"openImageZoom(this.src)\">`:""}<p class=\"small\" style=\"font-weight:700;color:${statusColor}\">${status}</p><div class=\"review-options\">${(q.options||[]).map((o,j)=>{const cls=j===Number(q.correct)?"correct-answer":(j===chosen&&!isCorrect?"wrong-answer":"");const tag=j===Number(q.correct)?" ✓ Correct answer":(j===chosen?" ✗ Your answer":"");return `<p class=\"small ${cls}\"><b>${letters[j]}.</b> ${esc(o)}${tag}</p>`}).join("")}</div><p class=\"muted small\">Your answer: ${chosen===undefined?"Not answered":letters[chosen]+". "+esc((q.options||[])[chosen]||"")}</p><p class=\"small\" style=\"color:#238b65\">Correct answer: ${letters[Number(q.correct)]}. ${esc((q.options||[])[Number(q.correct)]||"")}</p>${q.explanation?`<p class=\"muted small\">Explanation: ${esc(q.explanation)}</p>`:""}</div>`}).join("");$("review").scrollIntoView({behavior:"smooth"})};
 function online(){return navigator.onLine}
 function netStatus(){const n=$("net");if(!n)return;n.textContent=online()?"Online":"Offline";n.style.background=online()?"#dff5e7":"#fff0d8"}
@@ -2941,10 +3365,20 @@ window.loadTestLockManager=async()=>{
  const root=$("lkRoot");
  if(root&&!lk.loaded)root.innerHTML="<p class='muted'>लोड हो रहा है...</p>";
  try{
-  const [ls,live]=await Promise.all([cloudFns.getDocs(cloudFns.collection(db,"topicLocks")),cloudFns.getDocs(cloudFns.collection(db,"liveTests"))]);
+  const ls=await cloudFns.getDocs(cloudFns.collection(db,"topicLocks"));
   lk.locks=new Map();
   ls.docs.forEach(d=>{const x=d.data()||{},k=topicLockKey(x.subject||"",x.topic||"");lk.locks.set(k,!!x.locked);topicLockCache.set(k,!!x.locked)});
-  const liveAll=live.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));const liveMine=isMainAdmin()?liveAll:liveAll.filter(t=>t.createdBy===currentUser.uid);if(isMainAdmin())await hydrateLiveOwners(liveMine);lk.live=liveMine.map(t=>({live:true,id:t.id,name:t.title||"Live Test",count:Number(t.questionCount)||0,locked:!!t.locked,owner:isMainAdmin()?resolveLiveOwnerInfo(t).display:""}));
+  let liveMine=[];
+  if(isMainAdmin()){
+   const live=await cloudFns.getDocs(cloudFns.collection(db,"liveTests"));
+   liveMine=live.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+   await hydrateLiveOwners(liveMine);
+  }else if(igIsInstructor()){
+   const scopes=await igGetScopes(),snaps=await Promise.all(scopes.map(scope=>cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,"liveTests"),cloudFns.where("createdBy","==",currentUser.uid),cloudFns.where("scopeId","==",scope.scopeId),cloudFns.where("groupKey","==",scope.groupKey)))));
+   const byId=new Map();snaps.flatMap(x=>x.docs).forEach(d=>byId.set(d.id,{id:d.id,...d.data()}));
+   liveMine=[...byId.values()].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  }
+  lk.live=liveMine.map(t=>({live:true,id:t.id,name:t.title||"Live Test",count:Number(t.questionCount)||0,locked:!!t.locked,owner:isMainAdmin()?resolveLiveOwnerInfo(t).display:""}));
   lk.loaded=true;renderLockManager();renderTopicManager();renderChapterManager();
  }catch(e){
   console.error("Lock manager load failed",e);
@@ -3030,7 +3464,7 @@ window.openTradeSubjects=(tradeRef,kind)=>{
  if(cards){cards.className="subject-grid catalog-subject-grid";cards.innerHTML=trade.subjects.map(sub=>catalogSubjectCardMarkup(trade,sub)).join("")}
  show("subjectPicker");
 };
-window.openSubject=s=>{subject=s;const tradeId=tradeIdForSubjectKey(s);if(tradeId)window.selectedTradeId=tradeId;$("subjectName").textContent=subjectDisplayName(s);const chapterMode=window.subjectChooserKind==="chapter";$("chapterTopicHeading").textContent=chapterMode?"Choose Chapter":"Choose Topic";$("topicSearch").placeholder=chapterMode?"Search chapters...":"Search topics...";$("topicSearch").setAttribute("aria-label",chapterMode?"Search chapters":"Search topics");activeTopicNames=[...new Set(questions.filter(q=>questionMatchesSubjectKey(q,s)&&!/^Previous Paper\s*:/i.test(q.topic||"")).map(q=>chapterMode?(q.chapter||q.topic):(q.topic||q.chapter)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));$("topicSearch").value="";renderTopicList();show("topics")};
+window.openSubject=s=>{subject=s;topic="";const tradeId=tradeIdForSubjectKey(s);if(tradeId)window.selectedTradeId=tradeId;$("subjectName").textContent=subjectDisplayName(s);const chapterMode=window.subjectChooserKind==="chapter";$("chapterTopicHeading").textContent=chapterMode?"Choose Chapter":"Choose Topic";$("topicSearch").placeholder=chapterMode?"Search chapters...":"Search topics...";$("topicSearch").setAttribute("aria-label",chapterMode?"Search chapters":"Search topics");activeTopicNames=[...new Set(questions.filter(q=>questionMatchesSubjectKey(q,s)&&!/^Previous Paper\s*:/i.test(q.topic||"")).map(q=>chapterMode?(q.chapter||q.topic):(q.topic||q.chapter)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));$("topicSearch").value="";renderTopicList();show("topics")};
 window.openSubjectChooser=kind=>{
  window.subjectChooserKind=kind==="chapter"?"chapter":"all";
  const profile=getAccountProfile(),trade=tradeByName(profile.trade||"");
@@ -3055,8 +3489,8 @@ function renderNotesFilterOptions(){
  subjectSel.value=visible.some(sub=>sub.key===keepSubject)?keepSubject:"all";
  notesTradeFilter=tradeSel.value;notesSubjectFilter=subjectSel.value;
 }
-window.setNotesTradeFilter=tradeId=>{notesTradeFilter=tradeId||"all";notesSubjectFilter="all";if($("notesSubjectSelect"))$("notesSubjectSelect").value="all";renderNotesFilterOptions();renderNotesTab()};
-window.setNotesSubjectFilter=key=>{notesSubjectFilter=key||"all";renderNotesTab()};
+window.setNotesTradeFilter=tradeId=>{notesTradeFilter=tradeId||"all";notesSubjectFilter="all";if($("notesSubjectSelect"))$("notesSubjectSelect").value="all";renderNotesFilterOptions();renderNotesTab();saveAppView()};
+window.setNotesSubjectFilter=key=>{notesSubjectFilter=key||"all";renderNotesTab();saveAppView()};
 
 // ---------------- PREVIOUS PAPERS + FAST TOPIC LOCKS ----------------
 const lockMap=new Map();let lockMapAt=0;
@@ -3067,7 +3501,7 @@ function topicTradeMatch(q){
  const trade=tradeByName(getAccountProfile().trade);return !trade||questionMatchesTrade(q,trade);
 }
 window.openPreviousPapers=()=>{
- subject="Previous Paper";window.subjectChooserKind="topic";
+ subject="Previous Paper";topic="";window.subjectChooserKind="topic";
  const trade=tradeByName(getAccountProfile().trade);
  activeTopicNames=[...new Set(questions.filter(q=>(!trade||questionMatchesTrade(q,trade))&&/^Previous Paper\s*:/i.test(q.topic||"")).map(q=>q.topic))].sort((a,b)=>b.localeCompare(a,undefined,{numeric:true,sensitivity:"base"}));
  $("subjectName").textContent="Previous Papers";$("chapterTopicHeading").textContent="Choose Paper";$("topicSearch").placeholder="Search papers...";$("topicSearch").value="";
@@ -3076,11 +3510,11 @@ window.openPreviousPapers=()=>{
  show("topics");
 };
 window.topicPrefix=p=>{const i=$("topicCSVName");if(i){i.value=p;i.focus()}};
-window.openMonthlyTests=()=>{subject="Monthly Test";const trade=tradeByName(getAccountProfile().trade);activeTopicNames=[...new Set(questions.filter(q=>(!trade||questionMatchesTrade(q,trade))&&/^Monthly Test\s*:/i.test(q.topic||"")).map(q=>q.topic))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));$("subjectName").textContent="Monthly Tests";$("topicSearch").value="";renderTopicList();show("topics")};
+window.openMonthlyTests=()=>{subject="Monthly Test";topic="";const trade=tradeByName(getAccountProfile().trade);activeTopicNames=[...new Set(questions.filter(q=>(!trade||questionMatchesTrade(q,trade))&&/^Monthly Test\s*:/i.test(q.topic||"")).map(q=>q.topic))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));$("subjectName").textContent="Monthly Tests";$("topicSearch").value="";renderTopicList();show("topics")};
 window.startTopic=async()=>{if(!currentUser){show("authGate");alert("टेस्ट शुरू करने से पहले Login करें।");return}let r=document.querySelector('input[name="topic"]:checked');if(!r){alert("कृपया Topic/Chapter चुनें");return}topic=r.value;if(!db||!cloudFns||!online()){alert("Test Lock की स्थिति जाँचने के लिए Internet जरूरी है। कृपया Online होकर दोबारा कोशिश करें।");return}const chapterMode=window.subjectChooserKind==="chapter";const lock=await getTopicLock(subject,topic);if(lock.readError){alert("Test की स्थिति जाँची नहीं जा सकी। कृपया बाद में कोशिश करें।");return}if(lock.locked){alert("यह "+(chapterMode?"Chapter":"Topic")+" Admin द्वारा Lock किया गया है। कृपया Admin की अनुमति की प्रतीक्षा करें।");return}let pool=questions.filter(q=>admSubj(subject,q)&&topicTradeMatch(q)&&(chapterMode?(q.chapter||q.topic):(q.topic||q.chapter))===topic);begin(pool)};
 window.startQuick=()=>{if(!currentUser){show("authGate");alert("टेस्ट शुरू करने से पहले Login करें।");return}const pool=questionsForProfileTrade();if(!pool)return;subject="Quick Test";topic="Quick Test";begin(pool,MOCK_TEST_LIMIT)};
-function begin(pool,limit=null){if(!currentUser){show("authGate");alert("टेस्ट शुरू करने से पहले Login करें।");return}stopLiveProctor();activeLiveTest=null;activeAnswerVault.clear();const lbBox=$("liveLeaderboardBox");if(lbBox){lbBox.classList.add("hidden");lbBox.innerHTML=""}if(!pool.length){alert("इस Topic में प्रश्न उपलब्ध नहीं हैं।");return}testOriginScreen=currentScreen;quiz=shuffle([...pool]).slice(0,limit===null?pool.length:Math.min(limit,pool.length));answers={};index=0;finished=false;finalResult=null;mode="exam";seconds=Math.max(1,Number($("testTime")?.value||20))*60;renderQuestion();show("quiz");clearInterval(timerId);if(seconds>0){timerId=setInterval(()=>{seconds--; $("timer").textContent=formatTime(seconds);if(seconds<=0)finishTest()},1000)}else $("timer").textContent="No timer"}
-function renderQuestion(){let q=quiz[index];if(!q)return;if($("prevQuestionBtn"))$("prevQuestionBtn").disabled=index===0;$("quizTopSubject").textContent=subjectDisplayName(subject);$("qNo").textContent=`Question ${index+1} of ${quiz.length}`;$("percentDone").textContent=Math.round((index+1)/quiz.length*100)+"%";$("qText").textContent=q.question;const imgWrap=$("qImageWrap"),imgUrl=safeImageUrl(q.imageUrl);if(imgWrap){if(imgUrl){imgWrap.classList.remove("hidden");imgWrap.innerHTML=`<img src="${esc(imgUrl)}" alt="Question diagram" onclick="openImageZoom(this.src)"><span class="q-img-hint">🔍 Image बड़ा देखने के लिए टैप करें</span>`}else{imgWrap.classList.add("hidden");imgWrap.innerHTML=""}}$("progress").style.width=((index+1)/quiz.length*100)+"%";$("options").innerHTML=q.options.map((o,i)=>`<button data-letter="${"ABCD"[i]}" class="option ${answers[index]===i?"selected":""}" onclick="choose(${i})" ${finished?"disabled":""}>${esc(o)}</button>`).join("");$("feedback").textContent="";$("timer").textContent=mode==="exam"&&seconds>0?formatTime(seconds):"Practice"}
+function begin(pool,limit=null){if(!currentUser){show("authGate");alert("टेस्ट शुरू करने से पहले Login करें।");return}stopLiveProctor();activeLiveTest=null;activeAnswerVault.clear();const lbBox=$("liveLeaderboardBox");if(lbBox){lbBox.classList.add("hidden");lbBox.innerHTML=""}if(!pool.length){alert("इस Topic में प्रश्न उपलब्ध नहीं हैं।");return}testOriginScreen=currentScreen;quiz=shuffle([...pool]).slice(0,limit===null?pool.length:Math.min(limit,pool.length));answers={};index=0;finished=false;finalResult=null;mode="exam";seconds=Math.max(1,Number($("testTime")?.value||20))*60;renderQuestion();show("quiz");clearInterval(timerId);if(seconds>0){timerId=setInterval(()=>{seconds--; $("timer").textContent=formatTime(seconds);saveQuizState();if(seconds<=0)finishTest()},1000)}else $("timer").textContent="No timer"}
+function renderQuestion(){let q=quiz[index];if(!q)return;if($("prevQuestionBtn"))$("prevQuestionBtn").disabled=index===0;$("quizTopSubject").textContent=subjectDisplayName(subject);$("qNo").textContent=`Question ${index+1} of ${quiz.length}`;$("percentDone").textContent=Math.round((index+1)/quiz.length*100)+"%";$("qText").textContent=q.question;const imgWrap=$("qImageWrap"),imgUrl=safeImageUrl(q.imageUrl);if(imgWrap){if(imgUrl){imgWrap.classList.remove("hidden");imgWrap.innerHTML=`<img src="${esc(imgUrl)}" alt="Question diagram" onclick="openImageZoom(this.src)"><span class="q-img-hint">🔍 Image बड़ा देखने के लिए टैप करें</span>`}else{imgWrap.classList.add("hidden");imgWrap.innerHTML=""}}$("progress").style.width=((index+1)/quiz.length*100)+"%";$("options").innerHTML=q.options.map((o,i)=>`<button data-letter="${"ABCD"[i]}" class="option ${answers[index]===i?"selected":""}" onclick="choose(${i})" ${finished?"disabled":""}>${esc(o)}</button>`).join("");$("feedback").textContent="";$("timer").textContent=mode==="exam"&&seconds>0?formatTime(seconds):"Practice";saveQuizState()}
 // परीक्षा या अभ्यास—किसी भी मोड में सही/गलत उत्तर Submit Test के बाद ही दिखेंगे।
 window.choose=i=>{if(finished)return;answers[index]=i;renderQuestion()};
 window.nextQuestion=()=>{if(index<quiz.length-1){index++;renderQuestion()}else alert("यह अंतिम प्रश्न है। Submit Test दबाएँ।")};
@@ -3089,7 +3523,7 @@ window.exitTest=(targetTabIndex=null)=>{if(finished){if(targetTabIndex!==null){w
 window.finishTest=async()=>{if(finished||!quiz.length)return;finished=true;clearInterval(timerId);stopLiveProctor();const liveToSave=activeLiveTest;let serverRes=null;if(liveToSave&&liveToSave.serverProtected){try{const fn=await getCloudCallable("submitLiveTestSecure");const payload=quiz.map((q,i)=>({id:q.id,selected:answers[i]===undefined?null:answers[i],optionMap:q._optOrder||null}));const out=await fn({testId:liveToSave.id,answers:payload,tabSwitchCount:liveToSave.tabSwitchCount||0,autoSubmittedReason:liveToSave.autoSubmittedReason||""});serverRes=out?.data||null;}catch(e){console.warn("Server grading failed, falling back to local if available",e);}}let correct=0,wrong=0,unanswered=0,topicStats={};const reviewItems=[];if(serverRes&&Array.isArray(serverRes.reviewItems)){correct=Number(serverRes.correct)||0;wrong=Number(serverRes.wrong)||0;unanswered=Number(serverRes.unanswered)||0;serverRes.reviewItems.forEach(item=>{const tp=item.topic||topic||"General";topicStats[tp]=topicStats[tp]||{correct:0,total:0};topicStats[tp].total++;if(item.selected!==null&&item.selected!==undefined&&Number(item.selected)===Number(item.correct))topicStats[tp].correct++;reviewItems.push(item);});}else{quiz.forEach((q,i)=>{const vault=activeAnswerVault.get(i),corr=vault?vault.correct:Number(q.correct),expl=vault?vault.explanation:(q.explanation||"");const tp=q.topic||topic||"General";topicStats[tp]=topicStats[tp]||{correct:0,total:0};topicStats[tp].total++;if(answers[i]===undefined)unanswered++;else if(answers[i]===corr){correct++;topicStats[tp].correct++}else wrong++;reviewItems.push({question:q.question,options:[...(q.options||[])],correct:corr,selected:answers[i]===undefined?null:answers[i],explanation:expl,imageUrl:q.imageUrl||""});});}activeAnswerVault.clear();let score=serverRes?Number(serverRes.score):correct*2;let total=quiz.length;let maxScore=serverRes?Number(serverRes.maxScore):total*2;let pct=maxScore?score/maxScore*100:0;let accuracy=total?Math.round(correct/total*100):0;let weakest=Object.entries(topicStats).sort((a,b)=>(a[1].correct/a[1].total)-(b[1].correct/b[1].total))[0];
 // अंतिम परिणाम एक बार तैयार होता है; इसके बाद इसी टेस्ट के उत्तर/स्कोर नहीं बदले जा सकते।
 const historyId=(crypto.randomUUID?crypto.randomUUID():"h_"+Date.now()+"_"+Math.random().toString(36).slice(2));
-finalResult=Object.freeze({id:historyId,correct,wrong,unanswered,score,total,maxScore,pct,accuracy,subject,topic,isLive:!!liveToSave,liveTestId:liveToSave?.id||"",weakTopic:weakest?weakest[0]:"No weak topic found",date:new Date().toLocaleString(),timestamp:Date.now(),reviewItems});
+finalResult=Object.freeze({id:historyId,correct,wrong,unanswered,score,total,maxScore,pct,accuracy,subject,topic,testOriginScreen,isLive:!!liveToSave,liveTestId:liveToSave?.id||"",weakTopic:weakest?weakest[0]:"No weak topic found",date:new Date().toLocaleString(),timestamp:Date.now(),reviewItems});
 $("finalScore").textContent=`${score}/${maxScore}`;$("correctCount").textContent=correct;$("wrongCount").textContent=wrong;$("accuracyPct").textContent=accuracy+"%";if($("unansweredCount"))$("unansweredCount").textContent=unanswered;if($("obtainedMarks"))$("obtainedMarks").textContent=score;if($("totalMarks"))$("totalMarks").textContent=maxScore;$("resultHeading").textContent=accuracy>=80?"Great job!":accuracy>=50?"Good effort!":"Keep practicing!";$("resultText").textContent=`${subjectDisplayName(subject)} · ${topic}`;$("weakTopic").textContent=finalResult.weakTopic==="No weak topic found"?finalResult.weakTopic:`${finalResult.weakTopic} needs more practice`;
 const distEl=$("resultDistBar");if(distEl){const tQ=Math.max(1,total),cW=(correct/tQ*100).toFixed(1),wW=(wrong/tQ*100).toFixed(1),sW=(unanswered/tQ*100).toFixed(1),grade=pct>=90?"A+ Outstanding":pct>=80?"A Excellent":pct>=65?"B+ Very Good":pct>=50?"B Good":"C Needs Practice";distEl.classList.remove("hidden");distEl.innerHTML=`<div class="res-dist-head"><span>Grade: <b>${grade}</b></span><span>${pct.toFixed(1)}% Score</span></div><div class="res-seg-bar" style="height:10px;margin:0 0 6px"><span class="res-seg-c" style="width:${cW}%"></span><span class="res-seg-w" style="width:${wW}%"></span><span class="res-seg-s" style="width:${sW}%"></span></div><div class="history-card-foot"><span>✓ ${correct} Correct</span><span>✕ ${wrong} Wrong</span><span>○ ${unanswered} Skipped</span></div>`;}
 $("review").innerHTML="<h3>Answer Review</h3>"+reviewItems.map((q,i)=>{const img=safeImageUrl(q.imageUrl);return `<div><b>${i+1}. ${esc(q.question)}</b>${img?`<img class="rev-img" src="${esc(img)}" alt="Question diagram" onclick="openImageZoom(this.src)">`:""}<p class='small'>Your answer: ${q.selected===null||q.selected===undefined?"Not answered":esc((q.options||[])[q.selected]||"")}</p><p class='small' style='color:green'>Correct: ${esc((q.options||[])[q.correct]||"")}</p><p class='muted small'>${esc(q.explanation||"")}</p></div>`}).join("");
@@ -3109,7 +3543,7 @@ window.setHistoryFilter=(mode,btn)=>{
  historyFilterMode=mode||"all";
  document.querySelectorAll("#historyFilterChips .res-chip").forEach(b=>b.classList.remove("on"));
  if(btn)btn.classList.add("on");
- renderHistoryList();
+ renderHistoryList();saveAppView();
 };
 window.selectChartPoint=idx=>{
  const pt=historyChartPoints[idx];if(!pt)return;
@@ -3222,7 +3656,7 @@ window.openHistoryTest=(historyIndex)=>{
  let html=`<div class="history-review-hero"><div style="font-size:11px;font-weight:850;letter-spacing:1.3px;color:#d8e3ff">READ ONLY · TEST REVIEW</div><h2>${esc((subjectDisplayName(x.subject||"Test"))+(x.topic?" – "+x.topic:""))}</h2><p>${esc(x.date||"Date not available")} · ${items.length||Number(x.total)||0} प्रश्न</p></div><div class="history-review-summary"><div class="history-review-stat"><b>${Number(x.score)||0}/${Number(x.maxScore)||Number(x.total)*2||0}</b><small>Score</small></div><div class="history-review-stat"><b>${pct.toFixed(1)}%</b><small>Percentage</small></div><div class="history-review-stat"><b>${items.length||Number(x.total)||0}</b><small>Total Questions</small></div></div>`;
  if(!items.length){html+=`<div class="history-review-note">इस पुराने टेस्ट का स्कोर और तारीख सेव है, लेकिन उस समय प्रश्नों के उत्तरों की कॉपी सेव नहीं हुई थी। इसलिए इसके प्रश्न यहाँ नहीं दिखाए जा सकते। नए टेस्ट के प्रश्न आगे से सुरक्षित रहेंगे।</div>`;}
  else {html+=`<h3 class="history-review-subhead">सभी प्रश्न और दिए गए उत्तर</h3>`+items.map((q,i)=>{const chosen=q.selected===null||q.selected===undefined?null:Number(q.selected),correct=Number(q.correct),status=chosen===null?"छोड़ा गया":(chosen===correct?"सही उत्तर":"गलत उत्तर"),statusColor=chosen===null?"#9a6b13":(chosen===correct?"#16845b":"#c03945"),img=safeImageUrl(q.imageUrl);return `<article class="history-review-question"><h3>${i+1}. ${esc(q.question||"")}</h3>${img?`<img class="rev-img" src="${esc(img)}" alt="Question diagram" onclick="openImageZoom(this.src)">`:""}<div class="history-review-status" style="color:${statusColor}">${status}</div>${(q.options||[]).map((o,j)=>`<div class="history-review-option ${j===correct?"correct":(j===chosen?"chosen-wrong":"")}">${"ABCD"[j]||j+1}. ${esc(o)}${j===correct?" ✓ सही उत्तर":(j===chosen?" ✕ आपका उत्तर":"")}</div>`).join("")}<p class="muted small" style="margin:8px 0 0">आपका उत्तर: ${chosen===null?"उत्तर नहीं दिया":esc((q.options||[])[chosen]||"")}</p>${q.explanation?`<p class="muted small">व्याख्या: ${esc(q.explanation)}</p>`:""}</article>`}).join("")}
- $("historyReviewContent").innerHTML=html;show("historyReview");
+ $("historyReviewContent").innerHTML=html;show("historyReview");saveAppView({historyReviewIndex:Number(historyIndex)});
 };
 let studentAuthMode="login";
 window.toggleOtherInput=(selId,wrapId)=>{const s=$(selId),w=$(wrapId);if(w&&s)w.classList.toggle("hidden",s.value!=="__other__");};
@@ -3327,7 +3761,7 @@ window.completeCustomEmailAction=async()=>{
   button.disabled=false;button.textContent="फिर कोशिश करें";
  }
 };
-window.studentSignOut=async()=>{preserveAdminLoginScreen=false;accountAdminRole="";clearAdminSession();updateAdminMenu();await clearAuthSessionGuard();if(auth&&currentUser){await cloudFns.signOut(auth);}else{currentUser=null;resetAccountScopedUI();updateStudentMenu();show("authGate");}};
+window.studentSignOut=async()=>{preserveAdminLoginScreen=false;accountAdminRole="";clearSavedAppView(currentUser?.uid||"");clearQuizState(currentUser?.uid||"");clearAdminSession();updateAdminMenu();await clearAuthSessionGuard();if(auth&&currentUser){await cloudFns.signOut(auth);}else{currentUser=null;resetAccountScopedUI();updateStudentMenu();show("authGate");}};
 async function loadStudentCloudProfile(){if(!currentUser||!db)return;const uid=currentUser.uid;try{const snap=await cloudFns.getDoc(cloudFns.doc(db,'users',uid));if(snap.exists()){const d=snap.data()||{};if(d.name&&!currentAdminName)currentAdminName=String(d.name).trim();const phone=String(d.phone||d.mobile||'').trim();setAccountProfile({name:d.name||currentUser.displayName||'',institute:d.institute||'',trade:d.trade||'',batch:d.batch||'',year:d.year||'',roll:d.roll||'',phone},uid);if(d.streakCount!==undefined||d.streakLastDay!==undefined){const curSt=getAccountStreak(uid);if((Number(d.streakCount)||0)>=(curSt.count||0)||d.streakLastDay)setAccountStreak({count:Number(d.streakCount)||0,lastDay:String(d.streakLastDay||'')},uid);}if(d.xp!==undefined){const curXp=getAccountXP(uid);if((Number(d.xp)||0)>=(curXp.xp||0))setAccountXP({xp:Number(d.xp)||0,tests:Number(d.xpTests)||0,best:Number(d.xpBest)||0,maxStreak:Number(d.xpMaxStreak)||0,last:String(d.xpLast||'')},uid);}if($('studentName'))$('studentName').value=d.name||currentUser.displayName||'';if(window.syncInstituteCombo)syncInstituteCombo('studentInstitute','studentInstituteOther','studentInstituteOtherWrap',d.institute||'');if($('studentRoll'))$('studentRoll').value=d.roll||'';if($('studentPhone'))$('studentPhone').value=phone;if(window.syncProfileCombo){syncProfileCombo('studentTradeSelect','studentTrade','studentTradeOtherWrap',d.trade||'');if($('studentBatchSelect'))$('studentBatchSelect').value=d.batch||'';if($('studentYearSelect'))$('studentYearSelect').value=d.year||'';}else{if($('studentTrade'))$('studentTrade').value=d.trade||'';if($('studentBatchSelect'))$('studentBatchSelect').value=d.batch||'';if($('studentYearSelect'))$('studentYearSelect').value=d.year||'';}}else{const local=getAccountProfile(uid),fallback={...local,name:local.name||currentUser.displayName||''};setAccountProfile(fallback,uid);if($('studentName'))$('studentName').value=fallback.name;if(window.syncInstituteCombo)syncInstituteCombo('studentInstitute','studentInstituteOther','studentInstituteOtherWrap',fallback.institute||'');if($('studentRoll'))$('studentRoll').value=fallback.roll||'';if($('studentPhone'))$('studentPhone').value=fallback.phone||'';if(window.syncProfileCombo){syncProfileCombo('studentTradeSelect','studentTrade','studentTradeOtherWrap',fallback.trade||'');if($('studentBatchSelect'))$('studentBatchSelect').value=fallback.batch||'';if($('studentYearSelect'))$('studentYearSelect').value=fallback.year||'';}}renderHomePersonalization();}catch(e){console.warn('Profile read failed',e);}}
 function openOfflineAdmin(){const msg=$("loginMsg");if(msg)msg.textContent="Offline Admin Login बंद है। सुरक्षा के लिए Admin को Firebase Email और Password से Login करना होगा।";return false;}
 function adminLoginErrorMessage(e){
@@ -3472,7 +3906,7 @@ window.createLiveTest=async()=>{
   msg.textContent=`Live Test सफलतापूर्वक Publish हुआ${rawPasscode?" (🔑 Passcode)":""}${allowedBatches?" ("+allowedBatches+")":""}। ${pool.length} प्रश्न सेव हुए। ID: ${createdRef.id}`;$("liveAdminTitle").value="";$("liveAdminInstructions").value="";if($("liveAdminPasscode"))$("liveAdminPasscode").value="";["liveAdminAllowedTrade","liveAdminAllowedBatch","liveAdminAllowedYear"].forEach(clearMultiChoicePicker);await loadAdminLiveTests();if(scopeId&&scopeId===igSelectedScopeId&&typeof window.igLoadGroupLiveTests==="function")await window.igLoadGroupLiveTests();if(hasAdminPermission("locks"))loadTestLockManager();
  }catch(e){console.error("Create Live Test failed",e);msg.textContent="Live Test सेव नहीं हुआ: "+(e.code?e.code+" — ":"")+e.message+(createdRef?" (Test ID: "+createdRef.id+"; Questions save अधूरा हो सकता है।)":"")}finally{if(btn){btn.disabled=false;btn.textContent="＋ Create & Publish Live Test"}}
 };
-window.startLiveTest=async id=>{if(!currentUser||!db||!cloudFns){alert("पहले Login करें।");return}try{const sn=await cloudFns.getDoc(cloudFns.doc(db,"liveTests",id));if(!sn.exists()){alert("Test उपलब्ध नहीं है।");return}const t=sn.data(),n=Date.now();if(!t.published||t.locked||n<t.startAt||n>t.endAt){alert(t.locked?"यह Live Test Admin द्वारा Lock किया गया है।":"यह टेस्ट अभी उपलब्ध नहीं है।");return}if(!matchesAllowedBatches(t)){alert(`यह Live Test केवल "${formatTestTargetLabel(t)}" के विद्यार्थियों के लिए है। कृपया Student Profile में अपना Trade और Batch अपडेट करें।`);return}const rr=cloudFns.doc(db,"liveTests",id,"results",currentUser.uid);const old=await cloudFns.getDoc(rr);if(old.exists()){alert("आप यह टेस्ट पहले दे चुके हैं।");return}let enteredPass="";if(t.passcodeProtected&&(t.passcodeHash||t.serverProtected)){if(t.serverProtected){enteredPass=prompt("Admin द्वारा दिया गया Test Password लिखें:")||"";if(!enteredPass.trim())return;}else{const verified=await promptLivePasscode(t);if(!verified)return;}}let testQuestions=[];if(t.serverProtected){try{const fn=await getCloudCallable("startLiveTestSecure");const out=await fn({testId:id,passcode:enteredPass});testQuestions=Array.isArray(out?.data?.questions)?out.data.questions:[];}catch(err){alert("Server test start failed: "+(err.message||"Cloud Function उपलब्ध नहीं है।"));return;}}else{testQuestions=Array.isArray(t.questions)?t.questions:[];if(!testQuestions.length&&t.questionStorage==="subcollection"){const qs=await cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"questions"));testQuestions=qs.docs.map(d=>d.data());}}if(!testQuestions.length){alert("प्रश्न उपलब्ध नहीं हैं।");return}const rulesMsg=(t.instructions?t.instructions+"\n\n":"")+(t.proctorGuard!==false?"🛡️ ध्यान दें: टेस्ट के दौरान App/Tab न बदलें (3 बार बदलने पर Auto-Submit हो जाएगा)।\n\n":"")+"टेस्ट शुरू करें?";if(!confirm(rulesMsg))return;if(t.fullscreenMode&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{});}const nowStart=Date.now();const safeTestMeta={...t};delete safeTestMeta.passcodeHash;delete safeTestMeta.passcodeSalt;activeLiveTest={id,...safeTestMeta,startedAt:nowStart,tabSwitchCount:0,autoSubmittedReason:""};subject=t.subject;topic=t.topic;const doShuffle=t.shuffleOptions!==false;let prepared=doShuffle?shuffle([...testQuestions]):[...testQuestions];activeAnswerVault.clear();if(doShuffle){prepared=prepared.map(q=>shuffleQuestionWithOptions(q));}quiz=prepared.map((q,idx)=>{if(!t.serverProtected){activeAnswerVault.set(idx,{correct:Number(q.correct),explanation:q.explanation||""});}const clean={...q};delete clean.correct;delete clean.explanation;return clean;});answers={};index=0;finished=false;finalResult=null;seconds=Math.max(1,Math.floor(Math.min(Number(t.duration)*60000,Number(t.endAt)-nowStart)/1000));const lbBox=$("liveLeaderboardBox");if(lbBox){lbBox.classList.add("hidden");lbBox.innerHTML=""}testOriginScreen="liveTests";renderQuestion();show("quiz");startLiveProctor({enabled:t.proctorGuard!==false});clearInterval(timerId);timerId=setInterval(()=>{seconds--;if($("timer"))$("timer").textContent=formatTime(seconds);if(seconds<=0)finishTest()},1000)}catch(e){alert("Test start error: "+e.message)}};
+window.startLiveTest=async id=>{if(!currentUser||!db||!cloudFns){alert("पहले Login करें।");return}try{const sn=await cloudFns.getDoc(cloudFns.doc(db,"liveTests",id));if(!sn.exists()){alert("Test उपलब्ध नहीं है।");return}const t=sn.data(),n=Date.now();if(!t.published||t.locked||n<t.startAt||n>t.endAt){alert(t.locked?"यह Live Test Admin द्वारा Lock किया गया है।":"यह टेस्ट अभी उपलब्ध नहीं है।");return}if(!matchesAllowedBatches(t)){alert(`यह Live Test केवल "${formatTestTargetLabel(t)}" के विद्यार्थियों के लिए है। कृपया Student Profile में अपना Trade और Batch अपडेट करें।`);return}const rr=cloudFns.doc(db,"liveTests",id,"results",currentUser.uid);const old=await cloudFns.getDoc(rr);if(old.exists()){alert("आप यह टेस्ट पहले दे चुके हैं।");return}let enteredPass="";if(t.passcodeProtected&&(t.passcodeHash||t.serverProtected)){if(t.serverProtected){enteredPass=prompt("Admin द्वारा दिया गया Test Password लिखें:")||"";if(!enteredPass.trim())return;}else{const verified=await promptLivePasscode(t);if(!verified)return;}}let testQuestions=[];if(t.serverProtected){try{const fn=await getCloudCallable("startLiveTestSecure");const out=await fn({testId:id,passcode:enteredPass});testQuestions=Array.isArray(out?.data?.questions)?out.data.questions:[];}catch(err){alert("Server test start failed: "+(err.message||"Cloud Function उपलब्ध नहीं है।"));return;}}else{testQuestions=Array.isArray(t.questions)?t.questions:[];if(!testQuestions.length&&t.questionStorage==="subcollection"){const qs=await cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"questions"));testQuestions=qs.docs.map(d=>d.data());}}if(!testQuestions.length){alert("प्रश्न उपलब्ध नहीं हैं।");return}const rulesMsg=(t.instructions?t.instructions+"\n\n":"")+(t.proctorGuard!==false?"🛡️ ध्यान दें: टेस्ट के दौरान App/Tab न बदलें (3 बार बदलने पर Auto-Submit हो जाएगा)।\n\n":"")+"टेस्ट शुरू करें?";if(!confirm(rulesMsg))return;if(t.fullscreenMode&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{});}const nowStart=Date.now();const safeTestMeta={...t};delete safeTestMeta.passcodeHash;delete safeTestMeta.passcodeSalt;activeLiveTest={id,...safeTestMeta,startedAt:nowStart,tabSwitchCount:0,autoSubmittedReason:""};subject=t.subject;topic=t.topic;const doShuffle=t.shuffleOptions!==false;let prepared=doShuffle?shuffle([...testQuestions]):[...testQuestions];activeAnswerVault.clear();if(doShuffle){prepared=prepared.map(q=>shuffleQuestionWithOptions(q));}quiz=prepared.map((q,idx)=>{if(!t.serverProtected){activeAnswerVault.set(idx,{correct:Number(q.correct),explanation:q.explanation||""});}const clean={...q};delete clean.correct;delete clean.explanation;return clean;});answers={};index=0;finished=false;finalResult=null;seconds=Math.max(1,Math.floor(Math.min(Number(t.duration)*60000,Number(t.endAt)-nowStart)/1000));const lbBox=$("liveLeaderboardBox");if(lbBox){lbBox.classList.add("hidden");lbBox.innerHTML=""}testOriginScreen="liveTests";renderQuestion();show("quiz");startLiveProctor({enabled:t.proctorGuard!==false});clearInterval(timerId);timerId=setInterval(()=>{seconds--;if($("timer"))$("timer").textContent=formatTime(seconds);saveQuizState();if(seconds<=0)finishTest()},1000)}catch(e){alert("Test start error: "+e.message)}};
 async function saveLiveTestResult(r,serverRes=null){if(!activeLiveTest||!currentUser||!db||!cloudFns)return;const t=activeLiveTest,stu=studentBatchTokens(),prof=getAccountProfile(),data={uid:currentUser.uid,email:currentUser.email||"",name:($("studentName")?.value||prof.name||currentUser.displayName||currentUser.email||"Student").trim(),trade:stu.trade,batch:stu.batch,year:stu.year,roll:prof.roll||"",subject:t.subject,topic:t.topic,title:t.title,score:r.score,maxScore:r.maxScore,correct:r.correct,wrong:r.wrong,unanswered:r.unanswered,pct:r.pct,accuracy:r.accuracy,date:new Date().toISOString(),startedAt:t.startedAt,submittedAt:Date.now(),durationSeconds:Math.floor((Date.now()-t.startedAt)/1000),tabSwitchCount:Number(t.tabSwitchCount)||0,autoSubmittedReason:String(t.autoSubmittedReason||""),serverGraded:!!serverRes,reviewItems:r.reviewItems};activeLiveTest=null;try{await cloudFns.setDoc(cloudFns.doc(db,"liveTests",t.id,"results",currentUser.uid),data);$("resultHeading").textContent=data.autoSubmittedReason?"Auto-Submitted (Proctor Limit)":"Live Test Submitted";$("resultText").textContent=t.title+" · Result Saved";const lbBox=$("liveLeaderboardBox");if(lbBox&&t.leaderboard!==false){await renderLiveLeaderboard(t.id,lbBox);}}catch(e){console.error(e);if($("resultText"))$("resultText").textContent=t.title+" · Result local में दिखाया गया; Cloud save असफल";const lbBox=$("liveLeaderboardBox");if(lbBox)lbBox.innerHTML='<p class="muted small">Result Cloud पर सेव नहीं हुआ, इसलिए Rank लोड नहीं हो सकी।</p>';}}
 window.loadAdminLiveTests=async()=>{if(!(hasAdminPermission("live")||hasAdminPermission("results"))||!db||!cloudFns){alert("Live Tests या Results Permission जरूरी है।");return;}const box=$("adminLiveTestList"),sel=$("adminResultTestSelect");try{box.innerHTML='<div class="adm-empty"><span class="adm-spin"></span> लोड हो रहा है...</div>';const instructorScopes=igIsInstructor()?await igGetScopes():[];const sn=isMainAdmin()?await cloudFns.getDocs(cloudFns.collection(db,"liveTests")):{docs:(await Promise.all(instructorScopes.map(x=>cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,"liveTests"),cloudFns.where("createdBy","==",currentUser.uid),cloudFns.where("scopeId","==",x.scopeId),cloudFns.where("groupKey","==",x.groupKey)))))).flatMap(x=>x.docs)};let ts=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));if(!isMainAdmin()&&currentAdminRole==="sub_admin"&&currentUser)ts=ts.filter(t=>t.createdBy===currentUser.uid);if(isMainAdmin())await hydrateLiveOwners(ts);window.__liveStats&&window.__liveStats(ts);box.innerHTML=ts.length?ts.map(t=>{const tgt=formatTestTargetLabel(t);return `<div class="admin-question-card adm-test"><div class="adm-test-head"><b>${esc(t.title)}</b>${admStateBadge(t)}</div><div class="adm-badges">${t.published?'<span class="adm-badge pub">Published</span>':'<span class="adm-badge unpub">Unpublished</span>'}${t.locked?'<span class="adm-badge lock">🔒 Locked</span>':''}${t.passcodeProtected?'<span class="adm-badge lock">🔑 Passcode</span>':''}${tgt?`<span class="adm-badge pub">🎓 ${esc(tgt)}</span>`:''}${t.proctorGuard!==false?'<span class="adm-badge live">🛡️ Anti-Cheat</span>':''}${liveOwnerChip(t)}</div><p class="muted small">${esc(subjectDisplayName(t.subject))} · ${esc(t.topic)} · ${t.questionCount} प्रश्न · ${Number(t.duration)||0} मिनट</p><p class="muted small">🕒 ${esc(new Date(Number(t.startAt)).toLocaleString())} → ${esc(new Date(Number(t.endAt)).toLocaleString())}</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="secondary" onclick="toggleLivePublish('${t.id}',${!t.published})">${t.published?"Unpublish":"Publish"}</button>${hasAdminPermission("locks")?`<button data-live-lock-id="${esc(t.id)}" class="secondary" onclick="setLiveTestLock('${t.id}',${!t.locked},this)">${t.locked?"Unlock":"Lock"}</button>`:""}<button onclick="openLiveEdit('${t.id}')">✏️ Edit</button><button class="secondary" onclick="duplicateLiveTest('${t.id}')">📄 Duplicate</button>${hasAdminPermission("results")?`<button class="secondary" onclick="selectLiveResults('${t.id}')">View Results</button>`:""}<button class="danger" onclick="deleteLiveTest('${t.id}')">Delete</button></div></div>`;}).join(""):'<div class="adm-empty">📭<br>अभी कोई Live Test नहीं है।<br><small>नीचे "＋ नया Live Test बनाएँ" से बनाएँ।</small></div>';sel.innerHTML='<option value="">Select Live Test</option>'+ts.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join("")}catch(e){box.innerHTML="<p class='muted'>Load error: "+esc(e.message)+"</p>"}};
 window.toggleLivePublish=async(id,p)=>{if(!requireAdmin("live"))return;if(!(await assertLiveTestOwnership(id))){denyOtherOwnerTest();await loadAdminLiveTests();return}try{await cloudFns.updateDoc(cloudFns.doc(db,"liveTests",id),{published:p});await loadAdminLiveTests()}catch(e){alert(e.message)}};
@@ -3617,17 +4051,19 @@ window.duplicateLiveTest=async id=>{
 function admStateBadge(t){const n=Date.now(),st=Number(t.startAt)||0,en=Number(t.endAt)||0;return n<st?'<span class="adm-badge up">🟡 UPCOMING</span>':n>en?'<span class="adm-badge done">⚫ COMPLETED</span>':'<span class="adm-badge live">🟢 LIVE NOW</span>'}
 window.__liveStats=ts=>{const n=Date.now(),set=(i,v)=>{const e=$(i);if(e)e.textContent=v};set("admStatLive",ts.length);set("admStatPub",ts.filter(t=>t.published).length);set("admStatNow",ts.filter(t=>t.published&&!t.locked&&n>=Number(t.startAt)&&n<=Number(t.endAt)).length)};
 window.admTab=(name,silent)=>{
+ if(name==="groups"&&!igIsInstructor()){if(!silent)alert("Instructor & Groups केवल Trade-assigned Sub Admin के लिए है।");return;}
  if((name==="subadmin"||name==="support")&&!isMainAdmin()){if(!silent)alert("यह Section केवल Main Admin के लिए है।");return;}
  if(onlineAdmin&&!hasAdminPermission(name)){if(!silent)alert("इस Admin Section की Permission नहीं है।");return;}
  const ids=["dash","subadmin","groups","live","locks","ques","results","support","settings"];if(!ids.includes(name))name="dash";
  ids.forEach(k=>{const p=$("admPane-"+k),b=$("admTab-"+k);if(p)p.classList.toggle("on",k===name);if(b){b.setAttribute("aria-selected",k===name?"true":"false");b.tabIndex=k===name?0:-1;if(k===name)b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}});
- try{sessionStorage.setItem("adm_tab",name)}catch(e){}
+ try{localStorage.setItem("adm_tab",name)}catch(e){}
+ if(currentUser)saveAppView({adminTab:name});
  if(!silent&&db&&cloudFns&&onlineAdmin&&currentUser){if((name==="live"||name==="results")&&(hasAdminPermission("live")||hasAdminPermission("results")))loadAdminLiveTests();if(name==="locks")loadTestLockManager();if(name==="subadmin"&&isMainAdmin())loadSubAdminManagement();if(name==="groups")window.igInit();if(name==="support"&&isMainAdmin())loadAdminSupportTickets();}
  if(!silent)window.scrollTo({top:0,behavior:"smooth"});
 };
 window.admGo=(tab,accId)=>{admTab(tab);if(accId){const a=$(accId);if(a){a.open=true;setTimeout(()=>a.scrollIntoView({behavior:"smooth",block:"start"}),120)}}};
 $("admTabs")?.addEventListener("keydown",e=>{const ids=["dash","subadmin","groups","live","locks","ques","results","support","settings"].filter(k=>$("admTab-"+k)&&!$("admTab-"+k).classList.contains("hidden")),cur=ids.findIndex(k=>$("admTab-"+k).getAttribute("aria-selected")==="true");if(cur<0)return;let n=null;if(e.key==="ArrowRight")n=ids[(cur+1)%ids.length];else if(e.key==="ArrowLeft")n=ids[(cur+ids.length-1)%ids.length];if(n){admTab(n,true);$("admTab-"+n).focus()}});
-try{admTab(sessionStorage.getItem("adm_tab")||"dash",true)}catch(e){}
+try{admTab(localStorage.getItem("adm_tab")||"dash",true)}catch(e){}
 
 
 window.adminSignIn=async()=>{
@@ -3705,7 +4141,7 @@ function applyAdminPermissions(){
  const apRole=$("adminPanelRole");if(apRole){apRole.hidden=false;apRole.innerHTML='<i class="account-status-dot" aria-hidden="true"></i><span>'+(currentAdminRole==="sub_admin"?"SUB ADMIN":"MAIN ADMIN")+'</span>';apRole.style.background=currentAdminRole==="sub_admin"?"#e0930f33":"#ffffff1c";apRole.style.borderColor=currentAdminRole==="sub_admin"?"#ffca6a7a":"#ffffff30"}
  const keys=["dash","subadmin","groups","live","locks","ques","results","support","settings"];
  keys.forEach(k=>{
-  const allowed=hasAdminPermission(k);
+  const allowed=k==="groups"?igIsInstructor():hasAdminPermission(k);
   const tab=$("admTab-"+k),pane=$("admPane-"+k);
   if(tab)tab.classList.toggle("hidden",!allowed);
   if(pane)pane.classList.toggle("permission-hidden",!allowed);
@@ -3714,8 +4150,8 @@ function applyAdminPermissions(){
  const secCard=$("serverSecuritySettingsCard");if(secCard)secCard.style.display=isMainAdmin()?"block":"none";
  syncServerSecurityUI();
  document.querySelectorAll(".adm-quick button").forEach(btn=>{const m=String(btn.getAttribute("onclick")||"").match(/admGo\('([^']+)'/);if(m)btn.style.display=hasAdminPermission(m[1])?"":"none";});
- const first=keys.find(k=>hasAdminPermission(k));
- if(first&&(!hasAdminPermission(activeAdminPermission())||!$("admPane-"+activeAdminPermission())?.classList.contains("on")))window.admTab(first,true);
+ const first=keys.find(k=>k==="groups"?igIsInstructor():hasAdminPermission(k));
+ if(first&&(!(activeAdminPermission()==="groups"?igIsInstructor():hasAdminPermission(activeAdminPermission()))||!$("admPane-"+activeAdminPermission())?.classList.contains("on")))window.admTab(first,true);
 }
 const SA_ICONS={
  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6M18.5 14.6A6.5 6.5 0 0 1 21.5 20"/>',
@@ -3746,10 +4182,11 @@ const SA_PERMS={
  locks:{ic:"locks",n:"Locks",d:"Tests / Topics Lock-Unlock करना"},
  ques:{ic:"ques",n:"Questions",d:"Question Bank, CSV Upload, Topic व Chapter"},
  results:{ic:"results",n:"Results",d:"Results, Leaderboard और CSV Export"},
- groups:{ic:"dash",n:"Instructor & Groups",d:"Trade Groups, Auto Enrollment और Announcements"},
+ groups:{ic:"dash",n:"Instructor & Groups",d:"अपने Trade में groups बनाएँ; roster, announcements, polls और events संभालें"},
  settings:{ic:"settings",n:"Settings",d:"Backup, Restore, History और Cloud Sync",risk:true}
 };
 const SA_PRESETS={
+ group:{n:"Group Instructor",d:"Groups + students",p:["dash","groups"]},
  content:{n:"Content Manager",d:"Questions + Dashboard",p:["dash","ques"]},
  test:{n:"Test Manager",d:"Live Tests + Locks",p:["dash","live","locks"]},
  viewer:{n:"Result Viewer",d:"Results देखना",p:["dash","results"]},
@@ -3770,22 +4207,28 @@ function saRenderExpiry(cur){
  if(cur)h=`<option value="keep">Keep current — ${saDate(cur)}</option>`+h;
  el.innerHTML=h;el.value=cur?"keep":"0";
 }
-function saRenderForm(sel,expiresAt){
+function saPopulateTradeOptions(selected=""){
+ const el=$("saTrade");if(!el)return;const value=String(selected||"").trim();
+ el.innerHTML='<option value="">Choose Trade / Course</option>'+TRADE_CATALOG.map(t=>`<option value="${esc(t.name)}">${esc(t.name)}</option>`).join("");
+ if(value&&!tradeByName(value)){const opt=document.createElement("option");opt.value=value;opt.textContent=value+" (existing assignment)";el.append(opt);}
+ el.value=value;
+}
+function saRenderForm(sel,expiresAt,assignedTrade=""){
  const pc=$("subAdminPermissionChecks");if(pc)pc.innerHTML=subAdminPermissionHTML(sel||{});
  const pr=$("saPresets");if(pr)pr.innerHTML=Object.entries(SA_PRESETS).map(([k,v])=>`<button type="button" class="sa-preset" data-preset="${k}" onclick="applySubAdminPreset('${k}')"><b>${esc(v.n)}</b><small>${esc(v.d)}</small></button>`).join("");
- saRenderExpiry(expiresAt);saUpdateCount();
+ saPopulateTradeOptions(assignedTrade);saRenderExpiry(expiresAt);saUpdateCount();
 }
 window.resetSubAdminForm=()=>{
  const status=$("subAdminMsg");if(status)status.textContent="";
  const e=$("subAdminEmail");if(e){e.value="";e.readOnly=false}
  if($("saName"))$("saName").value="";
- saRenderForm({});
- $("saFormTitle").textContent="Add Sub Admin";$("saFormSub").textContent="नया team member जोड़ें और permissions तय करें";$("saCancelEdit")?.classList.add("hidden");
+ saRenderForm({groups:true});
+ $("saFormTitle").textContent="Add Sub Admin";$("saCancelEdit")?.classList.add("hidden");
 };
 function saState(r){if(r.expiresAt&&Number(r.expiresAt)<Date.now())return"expired";return r.status==="active"?"active":"suspended";}
 function saExpiryText(r){const e=Number(r.expiresAt)||0;if(!e)return"No expiry";const d=Math.ceil((e-Date.now())/864e5);if(d<0)return"Expired "+Math.abs(d)+" दिन पहले";if(d===0)return"आज expire होगा";return d+" दिन बाकी · "+saDate(e);}
 function saAvatarClass(t){let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))>>>0;return"c"+(h%6);}
-window.setSaFilter=f=>{window.__saFilter=f;renderSubAdminList();};
+window.setSaFilter=f=>{window.__saFilter=f;renderSubAdminList();saveAppView();};
 window.renderSubAdminList=()=>{
  const host=$("subAdminList"),fh=$("saFilters");if(!host)return;
  const rows=window.__subAdminRows||[],q=($("saSearch")?.value||"").trim().toLowerCase(),f=window.__saFilter||"all";
@@ -3799,7 +4242,7 @@ window.renderSubAdminList=()=>{
   const label=st==="active"?"Active":st==="suspended"?"Suspended":"Expired",nm=r.displayName||r.email||r.uid;
   const btn2=st==="expired"?`<button type="button" class="sa-btn" onclick="editSubAdminRole('${u}')">${saIc("renew")}Renew</button>`:`<button type="button" class="sa-btn" onclick="setSubAdminStatus('${u}','${st==="active"?"suspended":"active"}')">${saIc(st==="active"?"pause":"play")}${st==="active"?"Suspend":"Activate"}</button>`;
   return `<article class="sa-item ${st}"><div class="sa-item-top"><div class="sa-avatar ${saAvatarClass(r.email)}">${esc(String(nm).charAt(0).toUpperCase())}</div><div class="sa-item-id"><b>${esc(nm)}</b><small>${r.displayName?esc(r.email||""):"Added "+saDate(r.createdAt)}</small></div><span class="sa-pill ${st}"><i></i>${label}</span></div>
-  <div class="sa-meta"><span>${saIc("clock")}${esc(saExpiryText(r))}</span><span>${saIc("cal")}Updated ${esc(saAgo(r.updatedAt)||"—")}</span></div>
+  <div class="sa-meta"><span>🎓 ${esc(r.assignedTrade||"Trade not set")}</span><span>${saIc("clock")}${esc(saExpiryText(r))}</span><span>${saIc("cal")}Updated ${esc(saAgo(r.updatedAt)||"—")}</span></div>
   <div class="sa-access"><b>${full?"Full Access":perms.length+" of "+Object.keys(SA_PERMS).length+" sections"}</b><div class="sa-chips">${perms.length?perms.map(k=>`<span>${saIc(SA_PERMS[k].ic)}${esc(SA_PERMS[k].n)}</span>`).join(""):"<span>No permission</span>"}</div></div>
   <div class="sa-actions"><button type="button" class="sa-btn" onclick="editSubAdminRole('${u}')">${saIc("edit")}Edit</button>${btn2}<button type="button" class="sa-btn danger" onclick="removeSubAdminRole('${u}')">${saIc("trash")}Remove</button></div></article>`;
  }).join("");
@@ -3821,11 +4264,20 @@ window.exportSubAdminActivityCSV=()=>{
 };
 window.loadSubAdminManagement=async()=>{
  if(!isMainAdmin()||!db||!cloudFns)return;
- const pc=$("subAdminPermissionChecks");if(pc&&!pc.children.length)saRenderForm({});
+ const pc=$("subAdminPermissionChecks");if(pc&&!pc.children.length)saRenderForm({groups:true});
  const host=$("subAdminList");
  try{
   const [roles,logs]=await Promise.all([cloudFns.getDocs(cloudFns.collection(db,"admin_roles")),cloudFns.getDocs(cloudFns.collection(db,"admin_activity"))]);
-  const list=roles.docs.map(d=>({uid:d.id,...d.data()})).sort((a,b)=>String(a.email||"").localeCompare(String(b.email||"")));
+  const list=roles.docs.map(d=>({uid:d.id,...d.data()}));
+  for(const r of list){
+   if(r.role!=="sub_admin"||String(r.assignedTrade||"").trim())continue;
+   const legacyTrades=[...new Set((Array.isArray(r.assignedScopes)?r.assignedScopes:[]).map(x=>String(x?.trade||"").trim()).filter(Boolean))];
+   if(legacyTrades.length!==1)continue;
+   const assignedTrade=legacyTrades[0],scopes=(Array.isArray(r.assignedScopes)?r.assignedScopes:[]).filter(x=>String(x?.trade||"").trim()===assignedTrade).map(igNormalizeScope);
+   r.assignedTrade=assignedTrade;r.assignedScopes=scopes;r.assignedScopeIds=scopes.map(x=>x.scopeId);r.assignedGroupKeys=scopes.map(x=>x.groupKey);r.assignedGroupPairs=scopes.map(x=>({scopeId:x.scopeId,groupKey:x.groupKey}));
+   try{await cloudFns.updateDoc(cloudFns.doc(db,"admin_roles",r.uid),{assignedTrade,assignedScopes:r.assignedScopes,assignedScopeIds:r.assignedScopeIds,assignedGroupKeys:r.assignedGroupKeys,assignedGroupPairs:r.assignedGroupPairs,updatedAt:Date.now()});}catch(e){console.warn("Legacy Sub Admin trade migration failed",r.uid,e);}
+  }
+  list.sort((a,b)=>String(a.email||"").localeCompare(String(b.email||"")));
   window.__subAdminRows=list;
   window.__saLogs=logs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0)).slice(0,20);
   const set=(i,v)=>{const e=$(i);if(e)e.textContent=v},c={active:0,suspended:0,expired:0};list.forEach(r=>c[saState(r)]++);
@@ -3833,12 +4285,13 @@ window.loadSubAdminManagement=async()=>{
   renderSubAdminList();renderSubAdminActivity();saHydrate();
  }catch(e){if(host)host.innerHTML="<p class='muted'>Sub Admin सूची लोड नहीं हुई: "+esc(e.message)+"</p>";}
 };
-try{saRenderForm({});saHydrate();}catch(e){}
+try{saRenderForm({groups:true});saHydrate();}catch(e){}
 window.saveSubAdminRole=async()=>{
  if(!isMainAdmin()||!db||!cloudFns){alert("केवल Main Admin यह बदलाव कर सकता है।");return;}
- const msg=$("subAdminMsg"),email=$("subAdminEmail").value.trim().toLowerCase();
+ const msg=$("subAdminMsg"),email=$("subAdminEmail").value.trim().toLowerCase(),assignedTrade=String($("saTrade")?.value||"").trim();
  if(!email||!email.includes("@")){msg.textContent="सही Email लिखें।";return;}
  if(isAdminEmail(email)){msg.textContent="Main Admin ईमेल को Sub Admin नहीं बनाया जा सकता।";return;}
+ if(!tradeByName(assignedTrade)){msg.textContent="Sub Admin के लिए एक Trade चुनें।";return;}
  const permissions={};document.querySelectorAll(".subadmin-permission").forEach(el=>permissions[el.value]=el.checked);
  if(!Object.values(permissions).some(Boolean)){msg.textContent="कम-से-कम एक Permission चुनें।";return;}
  msg.textContent="Registered Student Account खोज रहे हैं…";
@@ -3848,20 +4301,21 @@ window.saveSubAdminRole=async()=>{
   if(found.empty){msg.textContent="यह Email users में नहीं मिला। पहले इस Email से Student Account बनाएँ और एक बार Login करें।";return;}
   const uid=found.docs[0].id,existing=await cloudFns.getDoc(cloudFns.doc(db,"admin_roles",uid));
   const ex=existing.exists()?existing.data():{},dv=$("saExpiry")?.value||"0";
-  const data={role:"sub_admin",email,status:ex.status||"active",permissions,displayName:($("saName")?.value||"").trim().slice(0,60)||String(found.docs[0].data()?.name||"").trim().slice(0,60),updatedAt:Date.now(),updatedBy:currentUser.uid};
+  const legacyScopes=(Array.isArray(ex.assignedScopes)?ex.assignedScopes:[]).filter(x=>String(x?.trade||"").trim().toLowerCase()===assignedTrade.toLowerCase()).map(igNormalizeScope);
+  const data={role:"sub_admin",email,status:ex.status||"active",permissions,assignedTrade,assignedScopes:legacyScopes,assignedScopeIds:legacyScopes.map(x=>x.scopeId),assignedGroupKeys:legacyScopes.map(x=>x.groupKey),assignedGroupPairs:legacyScopes.map(x=>({scopeId:x.scopeId,groupKey:x.groupKey})),displayName:($("saName")?.value||"").trim().slice(0,60)||String(found.docs[0].data()?.name||"").trim().slice(0,60),updatedAt:Date.now(),updatedBy:currentUser.uid};
   if(dv==="0")data.expiresAt=null;else if(dv!=="keep")data.expiresAt=Date.now()+Number(dv)*86400000;
   if(!existing.exists())Object.assign(data,{createdAt:Date.now(),createdBy:currentUser.uid});
   await cloudFns.setDoc(cloudFns.doc(db,"admin_roles",uid),data,{merge:true});
   liveOwnerCache.set(uid,{name:data.displayName,email,role:"sub_admin"});
   await cloudFns.addDoc(cloudFns.collection(db,"admin_activity"),{action:existing.exists()?"Updated Sub Admin":"Added Sub Admin",targetEmail:email,actorEmail:currentUser.email,createdAt:Date.now()});
-  const savedMessage="✅ Sub Admin सेव हो गया। Assigned account में Login करें; 3-dot menu खोलने पर role refresh होगा।";resetSubAdminForm();msg.textContent=savedMessage;const formAcc=$("saFormAccordion"),teamAcc=$("saTeamAccordion");if(formAcc)formAcc.open=false;if(teamAcc)teamAcc.open=true;await loadSubAdminManagement();
+  const savedMessage="✅ Sub Admin, Trade और permissions सेव हो गए। Group management enabled है तो यह account अपने Trade में groups बना और manage कर सकता है।";resetSubAdminForm();msg.textContent=savedMessage;const formAcc=$("saFormAccordion"),teamAcc=$("saTeamAccordion");if(formAcc)formAcc.open=false;if(teamAcc)teamAcc.open=true;await loadSubAdminManagement();
  }catch(e){msg.textContent="Save नहीं हुआ: "+(e.message||e);}
 };
 window.editSubAdminRole=async uid=>{
  if(!isMainAdmin())return;
  try{const snap=await cloudFns.getDoc(cloudFns.doc(db,"admin_roles",uid));if(!snap.exists())return;const r=snap.data();
-  const e=$("subAdminEmail");e.value=r.email||"";e.readOnly=true;$("saName").value=r.displayName||"";saRenderForm(r.permissions||{},r.expiresAt);
-  $("saFormTitle").textContent="Edit Sub Admin";$("saFormSub").textContent="Permissions या Access Duration बदलकर Save करें";$("saCancelEdit").classList.remove("hidden");
+  const e=$("subAdminEmail");e.value=r.email||"";e.readOnly=true;$("saName").value=r.displayName||"";const roleTrades=[...new Set((Array.isArray(r.assignedScopes)?r.assignedScopes:[]).map(x=>String(x?.trade||"").trim()).filter(Boolean))];saRenderForm(r.permissions||{},r.expiresAt,r.assignedTrade|| (roleTrades.length===1?roleTrades[0]:""));
+  $("saFormTitle").textContent="Edit Sub Admin";$("saCancelEdit").classList.remove("hidden");
   $("subAdminMsg").textContent="";
   const formAccordion=$("saFormAccordion"),teamAccordion=$("saTeamAccordion");if(formAccordion)formAccordion.open=true;if(teamAccordion)teamAccordion.open=false;
   $("saFormCard").scrollIntoView({behavior:"smooth",block:"start"});
@@ -4266,6 +4720,7 @@ window.openProfileEdit=(open=true)=>{
   if($('studentBatchSelect'))$('studentBatchSelect').value=prof.batch||'';if($('studentYearSelect'))$('studentYearSelect').value=prof.year||'';
   editCard?.scrollIntoView({behavior:'smooth',block:'nearest'});
  }
+ if(currentScreen==='profilePanel')saveAppView({profileEditOpen:!!open});
 };
 window.renderProfileDashboard=()=>{
  const h=getAccountHistory(),pct=x=>Math.max(0,Math.min(100,Number(x.pct!==undefined?x.pct:(Number(x.maxScore||x.total)?Number(x.score)/Number(x.maxScore||x.total)*100:0))||0));
@@ -4567,101 +5022,98 @@ window.igAutoEnrollCurrentStudent=async(profileOverride)=>{
  }catch(cleanupError){console.warn('Old student group membership cleanup skipped',cleanupError);}
  return{ok:true,scopeId,groupKey,trade:p.trade};
 };
-function igIsInstructor(){return !!(onlineAdmin&&currentUser&&currentAdminRole==='sub_admin'&&currentAdminPermissions.groups===true)}
-function igCanManage(){return isMainAdmin()||igIsInstructor()}
+function igIsInstructor(){return !!(onlineAdmin&&currentUser&&currentAdminRole==='sub_admin'&&currentAdminPermissions.groups===true&&tradeByName(currentAdminAssignedTrade))}
+function igCanManage(){return igIsInstructor()}
 async function igGetRole(){if(!currentUser||!db||!cloudFns)return null;const s=await cloudFns.getDoc(cloudFns.doc(db,'admin_roles',currentUser.uid));return s.exists()?s.data():null}
+function igRoleTrade(role){const direct=String(role?.assignedTrade||'').trim();if(direct)return direct;const legacy=[...new Set((Array.isArray(role?.assignedScopes)?role.assignedScopes:[]).map(x=>String(x?.trade||'').trim()).filter(Boolean))];return legacy.length===1?legacy[0]:''}
 function igNormalizeScope(x){const data=x&&typeof x==='object'?x:{};return{...data,scopeId:String(data.scopeId||igScopeId(data.institute,data.trade,data.batch,data.year)),groupKey:String(data.groupKey||igGroupKey(data.institute,data.trade,data.batch,data.year))}}
-async function igGetScopes(){if(!igCanManage())return [];if(isMainAdmin()){const all=await cloudFns.getDocs(cloudFns.collection(db,'admin_roles'));const map=new Map();all.docs.forEach(d=>(Array.isArray(d.data().assignedScopes)?d.data().assignedScopes:[]).forEach(raw=>{const x=igNormalizeScope(raw);if(x.scopeId)map.set(x.scopeId,x)}));return [...map.values()];}const r=await igGetRole();return Array.isArray(r?.assignedScopes)?r.assignedScopes.map(igNormalizeScope):[]}
-async function igBackfillRoleGroupKeys(){
- if(!isMainAdmin())return;
- try{
-  const all=await cloudFns.getDocs(cloudFns.collection(db,'admin_roles'));
-  for(const docSnap of all.docs){
-   const role=docSnap.data()||{};if(!Array.isArray(role.assignedScopes)||!role.assignedScopes.length)continue;
-   const scopes=role.assignedScopes.map(igNormalizeScope),ids=scopes.map(x=>x.scopeId),keys=scopes.map(x=>x.groupKey),pairs=scopes.map(x=>({scopeId:x.scopeId,groupKey:x.groupKey}));
-   if(JSON.stringify(role.assignedScopes)===JSON.stringify(scopes)&&JSON.stringify(role.assignedScopeIds||[])===JSON.stringify(ids)&&JSON.stringify(role.assignedGroupKeys||[])===JSON.stringify(keys)&&JSON.stringify(role.assignedGroupPairs||[])===JSON.stringify(pairs))continue;
-   await cloudFns.updateDoc(docSnap.ref,{assignedScopes:scopes,assignedScopeIds:ids,assignedGroupKeys:keys,assignedGroupPairs:pairs,updatedAt:Date.now()});
-  }
- }catch(e){console.warn('Instructor role group-key migration skipped',e);}
-}
-async function igBackfillGroupMetadata(scopes){
- if(!isMainAdmin()||!Array.isArray(scopes)||!scopes.length)return;
- for(const scope of scopes){
-  for(const collectionName of ['liveTests','announcements','users','group_members']){
-   try{
-    const snap=await cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,collectionName),cloudFns.where('scopeId','==',scope.scopeId)));
-    const pending=snap.docs.filter(d=>{
-     const x=d.data()||{};
-     if(collectionName==='users'||collectionName==='group_members'){
-      return igScopeId(x.institute,x.trade,x.batch,x.year)===scope.scopeId
-        && igGroupKey(x.institute,x.trade,x.batch,x.year)===scope.groupKey
-        && (x.groupKey!==scope.groupKey||(collectionName==='users'&&(x.approvalStatus!=='approved'||x.groupScopeId!==scope.scopeId)));
-     }
-     return x.groupKey!==scope.groupKey||!x.institute||!x.trade||!x.batch||!x.year;
-    });
-    for(let i=0;i<pending.length;i+=400){
-     const b=cloudFns.writeBatch(db),now=cloudFns.serverTimestamp();
-     pending.slice(i,i+400).forEach(d=>{
-      const patch={groupKey:scope.groupKey};
-      if(collectionName==='liveTests'||collectionName==='announcements')Object.assign(patch,{institute:scope.institute,trade:scope.trade,batch:scope.batch,year:scope.year});
-      if(collectionName==='users')Object.assign(patch,{approvalStatus:'approved',groupScopeId:scope.scopeId,updatedAt:now});
-      if(collectionName==='group_members')patch.updatedAt=now;
-      b.update(d.ref,patch);
-     });
-     await b.commit();
-    }
-   }catch(e){console.warn('Group metadata backfill skipped for '+collectionName+'/'+scope.scopeId,e);}
-  }
+function igGroupRecord(scope,ownerUid=currentUser?.uid,extra={}){return{scopeId:scope.scopeId,groupKey:scope.groupKey,institute:scope.institute,trade:scope.trade,batch:scope.batch,year:scope.year,ownerUid,groupName:String(extra.groupName||scope.groupName||'').trim(),description:String(extra.description||scope.description||'').trim(),createdAt:extra.createdAt||cloudFns.serverTimestamp(),updatedAt:cloudFns.serverTimestamp()}}
+async function igGetScopes(){
+ if(!igCanManage()||!currentUser||!db||!cloudFns)return[];
+ const role=await igGetRole(),assignedTrade=igRoleTrade(role);if(!assignedTrade)return[];
+ const groupsRef=cloudFns.collection(db,'instructor_groups'),query=cloudFns.query(groupsRef,cloudFns.where('trade','==',assignedTrade));
+ const result=await cloudFns.getDocs(query),byId=new Map();
+ result.docs.forEach(d=>{const x=igNormalizeScope({id:d.id,...(d.data()||{})});if(x.scopeId&&x.trade===assignedTrade)byId.set(x.scopeId,x);});
+ // Older role documents may still contain explicit scopes. Bring missing metadata
+ // forward only for the Sub Admin's assigned Trade; existing matching metadata is
+ // shared with every active Groups manager for that Trade.
+ const legacy=(Array.isArray(role?.assignedScopes)?role.assignedScopes:[]).map(igNormalizeScope).filter(x=>x.scopeId&&String(x.trade||'').trim()===assignedTrade);
+ for(const scope of legacy){
+  if(byId.has(scope.scopeId))continue;
+  try{
+   const ref=cloudFns.doc(db,'instructor_groups',scope.scopeId),snap=await cloudFns.getDoc(ref);
+   if(snap.exists()){
+    const data=snap.data()||{};if(data.trade===assignedTrade)byId.set(scope.scopeId,igNormalizeScope({id:snap.id,...data}));
+    continue;
+   }
+   const data=igGroupRecord(scope,currentUser.uid,{groupName:scope.groupName||'',description:scope.description||''});
+   await cloudFns.setDoc(ref,data);byId.set(scope.scopeId,igNormalizeScope({id:scope.scopeId,...data}));
+  }catch(e){console.warn('Legacy group import skipped',scope.scopeId,e);}
  }
+ return [...byId.values()].sort((a,b)=>String(a.institute||'').localeCompare(String(b.institute||''),'en',{sensitivity:'base'})||String(a.batch||'').localeCompare(String(b.batch||''),'en',{numeric:true})||String(a.year||'').localeCompare(String(b.year||''),'en',{numeric:true}));
 }
-window.igAssignScope=async()=>{
- if(!isMainAdmin()||!db||!cloudFns)return;
- const email=$('igInstructorEmail').value.trim().toLowerCase(),instituteChoice=$('igInstitute').value.trim(),institute=(instituteChoice==='__other__'?String($('igInstituteOther')?.value||'').trim():instituteChoice),trade=$('igTrade').value.trim(),batch=$('igBatch').value.trim(),year=$('igYear').value.trim(),msg=$('igAssignMsg');
- if(!email||!institute||!trade||!batch||!year){msg.textContent='सभी जानकारी भरें।';return;}
- if(/[|]/.test(institute+trade+batch+year)){msg.textContent='Institute / Trade / Batch / Year में | चिह्न इस्तेमाल न करें।';return;}
- try{
-  const users=await cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,'users'),cloudFns.where('email','==',email)));
-  if(users.empty){msg.textContent='इस Email का Student Account नहीं मिला। Instructor को पहले Student Account बनाकर Login करना होगा।';return;}
-  const uid=users.docs[0].id,ref=cloudFns.doc(db,'admin_roles',uid),rs=await cloudFns.getDoc(ref);
-  if(!rs.exists()||rs.data().role!=='sub_admin'||rs.data().status!=='active'){msg.textContent='पहले Sub Admin सेक्शन से इस User को Active Sub Admin/Instructor बनाएँ।';return;}
-  const role=rs.data(),scope={scopeId:igScopeId(institute,trade,batch,year),groupKey:igGroupKey(institute,trade,batch,year),institute,trade,batch,year};
-  const allRoles=await cloudFns.getDocs(cloudFns.collection(db,'admin_roles'));const owner=allRoles.docs.find(d=>d.id!==uid&&(Array.isArray(d.data().assignedScopes)?d.data().assignedScopes:[]).some(x=>x.scopeId===scope.scopeId));if(owner)throw Error('यह Institute/Trade/Batch/Year Group पहले से किसी दूसरे Instructor को Assigned है। पहले पुरानी Assignment हटाएँ।');
-  const scopes=(Array.isArray(role.assignedScopes)?role.assignedScopes:[]).map(igNormalizeScope);
-  const next=[...scopes.filter(x=>x.scopeId!==scope.scopeId),scope];
-  await cloudFns.updateDoc(ref,{assignedScopes:next,assignedScopeIds:next.map(x=>x.scopeId),assignedGroupKeys:next.map(x=>x.groupKey),assignedGroupPairs:next.map(x=>({scopeId:x.scopeId,groupKey:x.groupKey})),permissions:{...(role.permissions||{}),groups:true,live:true,results:true},updatedAt:Date.now()});
-  msg.textContent='Instructor को Group Assignment दे दी गई।';$('igInstructorEmail').value='';await window.igInit();const assignAccordion=$('igAssignCard'),groupsAccordion=$('igInstructorCard');if(assignAccordion)assignAccordion.open=false;if(groupsAccordion)groupsAccordion.open=true;
- }catch(e){console.error(e);msg.textContent='Assignment सेव नहीं हुई: '+(e.message||e);}
-};
-function igPopulateAssignmentDropdowns(){
+function igPopulateAssignmentDropdowns(assignedTrade=''){
  const instituteSel=$('igInstitute'),keepInstitute=instituteSel?.value||'';
  const fill=(id,placeholder,values)=>{const el=$(id);if(!el)return;const current=el.value;el.innerHTML=`<option value="">${placeholder}</option>`+values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');if(current&&values.includes(current))el.value=current;};
- fill('igInstitute','Institute चुनें…',ITI_INSTITUTE_OPTIONS);
- if(instituteSel){instituteSel.innerHTML+='<option value="__other__">सूची में नहीं — अपना Institute लिखें</option>';if(keepInstitute&&(ITI_INSTITUTE_OPTIONS.includes(keepInstitute)||keepInstitute==='__other__'))instituteSel.value=keepInstitute;}
- fill('igTrade','Trade चुनें…',TRADE_CATALOG.map(t=>t.name));
- fill('igBatch','Batch चुनें…',PROFILE_BATCH_OPTIONS);
- fill('igYear','Year चुनें…',PROFILE_YEAR_OPTIONS);
+ fill('igInstitute','Choose institute',ITI_INSTITUTE_OPTIONS);
+ if(instituteSel){instituteSel.innerHTML+='<option value="__other__">Other institute</option>';if(keepInstitute&&(ITI_INSTITUTE_OPTIONS.includes(keepInstitute)||keepInstitute==='__other__'))instituteSel.value=keepInstitute;}
+ fill('igTrade','—',assignedTrade?[assignedTrade]:[]);const tradeSel=$('igTrade');if(tradeSel){tradeSel.value=assignedTrade||'';tradeSel.disabled=true;}
+ fill('igBatch','Choose batch',PROFILE_BATCH_OPTIONS);
+ fill('igYear','Choose year',PROFILE_YEAR_OPTIONS);
  const otherWrap=$('igInstituteOtherWrap');if(otherWrap)otherWrap.classList.toggle('hidden',instituteSel?.value!=='__other__');
 }
+window.igCreateGroup=async()=>{
+ const msg=$('igAssignMsg');if(msg)msg.textContent='';
+ if(!igCanManage()||!db||!cloudFns){if(msg)msg.textContent='Group access is not enabled for this account.';return;}
+ const role=await igGetRole(),trade=igRoleTrade(role),instituteChoice=String($('igInstitute')?.value||'').trim(),institute=instituteChoice==='__other__'?String($('igInstituteOther')?.value||'').trim():instituteChoice,batch=String($('igBatch')?.value||'').trim(),year=String($('igYear')?.value||'').trim(),name=String($('igGroupName')?.value||'').trim(),description=String($('igGroupDescription')?.value||'').trim();
+ if(!tradeByName(trade)){if(msg)msg.textContent='Main Admin se apna Trade assign karvayen.';return;}
+ if(!institute||!batch||!year){if(msg)msg.textContent='Institute, Batch aur Year select karein.';return;}
+ if(/[|]/.test(institute+trade+batch+year)){if(msg)msg.textContent='Group details mein | ka istemal na karein.';return;}
+ if(!PROFILE_BATCH_OPTIONS.includes(batch)||!PROFILE_YEAR_OPTIONS.includes(year)){if(msg)msg.textContent='Batch ya Year invalid hai.';return;}
+ const scope={scopeId:igScopeId(institute,trade,batch,year),groupKey:igGroupKey(institute,trade,batch,year),institute,trade,batch,year,groupName:name||`${trade} · ${batch} · ${year}`,description};
+ try{
+  const ref=cloudFns.doc(db,'instructor_groups',scope.scopeId),old=await cloudFns.getDoc(ref);
+  if(old.exists()){
+   const existing=old.data()||{};
+   if(existing.trade!==trade||existing.scopeId!==scope.scopeId||(existing.groupKey&&existing.groupKey!==scope.groupKey))throw Error('Ye group pehle se maujood hai. Institute, Batch ya Year janch karen.');
+   throw Error('Ye group pehle se hai. Use list se kholen.');
+  }
+  await cloudFns.setDoc(ref,igGroupRecord(scope,currentUser.uid,{groupName:scope.groupName,description}));
+  const card=$('igCreateGroupCard');if(card)card.open=false;
+  ['igGroupName','igGroupDescription','igInstituteOther'].forEach(id=>{const el=$(id);if(el)el.value='';});
+  const inst=$('igInstitute');if(inst)inst.value='';const batchSel=$('igBatch');if(batchSel)batchSel.value='';const yearSel=$('igYear');if(yearSel)yearSel.value='';const other=$('igInstituteOtherWrap');if(other)other.classList.add('hidden');
+  if(msg)msg.textContent='Group create ho gaya.';
+  await window.igInit();await window.igSelectGroup(scope.scopeId);
+ }catch(e){console.error('Instructor group create failed',e);if(msg)msg.textContent=(e.code==='permission-denied'?'Group create nahi hua. Is Trade ka group pehle se ho sakta hai ya Firestore Rules update karni hongi. ':'Group create nahi hua: ')+(e.message||e);}
+};
+window.igOpenCreateGroup=()=>{const card=$('igCreateGroupCard');if(card){card.open=true;setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'nearest'}),60);}setTimeout(()=>$('igInstitute')?.focus(),80);};
+window.igSaveGroupDetails=async()=>{
+ const scope=igCurrentGroup(),msg=$('igGroupDetailsMsg');if(msg)msg.textContent='';if(!igCanManage()||!db||!cloudFns||!scope){if(msg)msg.textContent='Group select karein.';return;}
+ const groupName=String($('igEditGroupName')?.value||'').trim()||`${scope.trade} · ${scope.batch} · ${scope.year}`,description=String($('igEditGroupDescription')?.value||'').trim();
+ try{
+  await cloudFns.updateDoc(cloudFns.doc(db,'instructor_groups',scope.scopeId),{groupName,description,updatedAt:cloudFns.serverTimestamp()});
+  const current=igGroupScopes.findIndex(x=>x.scopeId===scope.scopeId);if(current>=0)igGroupScopes[current]={...igGroupScopes[current],groupName,description};
+  const title=$('igSelectedGroupName');if(title)title.textContent=groupName;if(msg)msg.textContent='Group details save ho gayi.';igRenderGroupDirectory();saveAppView();
+ }catch(e){console.error('Instructor group detail save failed',e);if(msg)msg.textContent='Update nahi hua: '+(e.message||e);}
+};
 let igGroupScopes=[],igSelectedScopeId='',igGroupCounts=new Map(),igAnnouncementCounts=new Map(),igCurrentGroupTab='overview';
 let igStudentGroupProfile=null,igStudentGroupAnnouncements=[],igStudentGroupMembers=[],igStudentGroupPolls=[],igStudentGroupEvents=[],igStudentGroupTab='overview';
 function igCurrentGroup(){return igGroupScopes.find(x=>x.scopeId===igSelectedScopeId)||null}
+function igDisplayGroupName(scope){return String(scope?.groupName||`${scope?.trade||'Trade'} Group · ${scope?.batch||''} · ${scope?.year||''}`).replace(/\s+/g,' ').trim()}
 function igRenderGroupDirectory(){
- const host=$('igMyScopes'),tradeSelect=$('igGroupTradeFilter'),batchSelect=$('igGroupBatchFilter'),countLabel=$('igGroupDirectoryCount');
- if(!host)return;
- const trades=[...new Set(igGroupScopes.map(x=>String(x.trade||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base'}));
- if(tradeSelect){const keep=tradeSelect.value;tradeSelect.innerHTML='<option value="">All Trades</option>'+trades.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');if(trades.includes(keep))tradeSelect.value=keep;}
- const batches=[...new Set(igGroupScopes.map(x=>[x.batch,x.year].filter(Boolean).join(' · ')).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true,sensitivity:'base'}));if(batchSelect){const keep=batchSelect.value;batchSelect.innerHTML='<option value="">All Batches / Years</option>'+batches.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');if(batches.includes(keep))batchSelect.value=keep;}
- const ordered=[...igGroupScopes].sort((a,b)=>String(a.trade||'').localeCompare(String(b.trade||''),'en',{sensitivity:'base'})||String(a.institute||'').localeCompare(String(b.institute||''),'en',{sensitivity:'base'})||String(a.batch||'').localeCompare(String(b.batch||''),'en',{numeric:true})||String(a.year||'').localeCompare(String(b.year||''),'en',{numeric:true}));
+ const host=$('igMyScopes'),tradeSelect=$('igGroupTradeFilter'),batchSelect=$('igGroupBatchFilter'),countLabel=$('igGroupDirectoryCount');if(!host)return;
+ const batches=[...new Set(igGroupScopes.map(x=>[x.batch,x.year].filter(Boolean).join(' · ')).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true,sensitivity:'base'}));
+ if(batchSelect){const keep=batchSelect.value;batchSelect.innerHTML='<option value="">All Batches / Years</option>'+batches.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');if(batches.includes(keep))batchSelect.value=keep;}
+ const ordered=[...igGroupScopes].sort((a,b)=>String(a.institute||'').localeCompare(String(b.institute||''),'en',{sensitivity:'base'})||String(a.batch||'').localeCompare(String(b.batch||''),'en',{numeric:true})||String(a.year||'').localeCompare(String(b.year||''),'en',{numeric:true}));
  host.innerHTML=igGroupScopes.length?ordered.map(scope=>{
-  const title=String(scope.trade||'Group').trim()||'Group',details=[scope.institute,scope.batch?'Batch: '+scope.batch:'',scope.year?'Year: '+scope.year:''].filter(Boolean).join(' · '),known=igGroupCounts.has(scope.scopeId),studentCount=igGroupCounts.get(scope.scopeId);
-  return `<button type="button" class="ig-group-card${scope.scopeId===igSelectedScopeId?' active':''}" data-ig-scope="${esc(scope.scopeId)}" data-ig-trade="${esc(scope.trade||'')}" data-ig-batch-year="${esc([scope.batch,scope.year].filter(Boolean).join(' · '))}" role="listitem" aria-pressed="${scope.scopeId===igSelectedScopeId?'true':'false'}" onclick="igSelectGroup(this.dataset.igScope)"><span class="ig-group-card-top"><span class="ig-group-avatar" aria-hidden="true">${esc(title.slice(0,2).toUpperCase())}</span><span class="ig-group-card-copy"><b>${esc(title)} Group</b><small>${esc(details||'Assigned group')}</small></span></span><span class="ig-group-card-foot"><span>${scope.scopeId===igSelectedScopeId?'SELECTED':'ASSIGNED'}</span><b class="ig-group-card-count">${known?`${studentCount} ${studentCount===1?'Student':'Students'}`:'Assigned'}</b></span></button>`;
- }).join('')+'<div id="igGroupNoMatches" class="ig-no-matches" hidden>No groups match these filters.</div>':'<div class="sa-empty"><b>अभी कोई Assigned Group नहीं है</b><small>Main Admin से Group Assignment करवाएँ।</small></div>';
+  const title=igDisplayGroupName(scope),details=[scope.institute,scope.batch,scope.year].filter(Boolean).join(' · '),known=igGroupCounts.has(scope.scopeId),studentCount=igGroupCounts.get(scope.scopeId);
+  return `<button type="button" class="ig-group-card${scope.scopeId===igSelectedScopeId?' active':''}" data-ig-scope="${esc(scope.scopeId)}" data-ig-batch-year="${esc([scope.batch,scope.year].filter(Boolean).join(' · '))}" role="listitem" aria-pressed="${scope.scopeId===igSelectedScopeId?'true':'false'}" onclick="igSelectGroup(this.dataset.igScope)"><span class="ig-group-card-top"><span class="ig-group-avatar" aria-hidden="true">${esc(String(scope.trade||'G').trim().slice(0,2).toUpperCase())}</span><span class="ig-group-card-copy"><b>${esc(title)}</b><small>${esc(details||scope.trade||'Group')}</small></span></span><span class="ig-group-card-foot"><span>${scope.scopeId===igSelectedScopeId?'OPEN':'OPEN GROUP'}</span><b class="ig-group-card-count">${known?`${studentCount} ${studentCount===1?'Student':'Students'}`:'›'}</b></span></button>`;
+ }).join('')+'<div id="igGroupNoMatches" class="ig-no-matches" hidden>No groups match these filters.</div>':'<div class="ig-group-directory-empty"><b>No groups yet</b><br>Create a group for this Trade.</div>';
  if(countLabel)countLabel.textContent=`${igGroupScopes.length} ${igGroupScopes.length===1?'group':'groups'}`;
  window.filterIgGroups();
 }
 window.filterIgGroups=()=>{
- const host=$('igMyScopes'),query=String($('igGroupSearch')?.value||'').trim().toLowerCase(),trade=String($('igGroupTradeFilter')?.value||''),batchYear=String($('igGroupBatchFilter')?.value||'');
- if(!host)return;
+ const host=$('igMyScopes'),query=String($('igGroupSearch')?.value||'').trim().toLowerCase(),trade=String($('igGroupTradeFilter')?.value||''),batchYear=String($('igGroupBatchFilter')?.value||'');if(!host)return;
  const cards=[...host.querySelectorAll('.ig-group-card')];let shown=0;
  cards.forEach(card=>{const text=card.textContent.toLowerCase(),tradeOk=!trade||card.dataset.igTrade===trade,batchOk=!batchYear||card.dataset.igBatchYear===batchYear,show=tradeOk&&batchOk&&(!query||text.includes(query));card.hidden=!show;if(show)shown++;});
  const empty=host.querySelector('#igGroupNoMatches');if(empty)empty.hidden=!cards.length||shown>0;
@@ -4672,28 +5124,27 @@ function igUpdateGroupCardCount(scopeId,count){
  document.querySelectorAll('#igMyScopes .ig-group-card').forEach(card=>{if(card.dataset.igScope!==scopeId)return;const chip=card.querySelector('.ig-group-card-count');if(chip)chip.textContent=`${count} ${count===1?'Student':'Students'}`;});
  if(scopeId===igSelectedScopeId){const selected=$('igSelectedGroupCount'),overview=$('igOverviewStudentCount'),stat=$('igStatStudents');if(selected)selected.textContent=`${count} ${count===1?'Student':'Students'}`;if(overview)overview.textContent=String(count);if(stat)stat.textContent=String(count);}
 }
-function igSetGroupTab(tab){
- const allowed=['overview','students','announcements','tests','settings','community'];if(!allowed.includes(tab))tab='overview';const liveTab=document.querySelector('#igGroupTabs [data-group-tab="tests"]'),liveAction=$('igQuickCreateTestBtn');if(liveTab)liveTab.hidden=!hasAdminPermission('live');if(liveAction)liveAction.hidden=!hasAdminPermission('live');if(tab==='tests'&&!hasAdminPermission('live'))tab='overview';igCurrentGroupTab=tab;
+window.igSetGroupTab=tab=>{
+ const allowed=['overview','students','announcements','tests','settings','community'];if(!allowed.includes(tab))tab='overview';const liveTab=document.querySelector('#igGroupTabs [data-group-tab="tests"]');if(liveTab)liveTab.hidden=!hasAdminPermission('live');if(tab==='tests'&&!hasAdminPermission('live'))tab='overview';igCurrentGroupTab=tab;
  document.querySelectorAll('#igGroupTabs [data-group-tab]').forEach(btn=>{const active=btn.dataset.groupTab===tab;btn.classList.toggle('active',active);btn.setAttribute('aria-selected',active?'true':'false');btn.tabIndex=active?0:-1;btn.setAttribute('aria-controls','igGroupPane-'+btn.dataset.groupTab);});
- allowed.forEach(name=>{const pane=$('igGroupPane-'+name);if(pane)pane.hidden=name!==tab;});
-}
+ allowed.forEach(name=>{const pane=$('igGroupPane-'+name);if(pane)pane.hidden=name!==tab;});saveAppView();
+};
 function igSetGroupScopeControls(scopeId){['igRosterScope','igManualScope','igAnnouncementScope'].forEach(id=>{const select=$(id);if(select)select.value=scopeId;});}
 window.igSelectGroup=async scopeId=>{
- if(!igCanManage())return;
- const scope=igGroupScopes.find(x=>x.scopeId===String(scopeId||''));if(!scope)return;
+ if(!igCanManage())return;const scope=igGroupScopes.find(x=>x.scopeId===String(scopeId||''));if(!scope)return;
  const changed=igSelectedScopeId!==scope.scopeId;igSelectedScopeId=scope.scopeId;igSetGroupScopeControls(scope.scopeId);
- if(changed){igSetGroupTab('overview');const manual=$('igManualStudent'),announcement=$('igAnnouncementText');if(manual)manual.value='';if(announcement)announcement.value='';const pin=$('igAnnouncementPinned');if(pin)pin.checked=false;['igManualMsg','igAnnouncementMsg','igTestsMsg','igPollMsg','igEventMsg'].forEach(id=>{const el=$(id);if(el)el.textContent='';});const add=$('igManualAddCard'),post=$('igPostAnnouncementCard'),poll=$('igCreatePollCard'),eventCard=$('igCreateEventCard');if(add)add.open=false;if(post)post.open=false;if(poll)poll.open=false;if(eventCard)eventCard.open=false;const search=$('igRosterSearch');if(search)search.value='';}
+ if(changed){igCurrentGroupTab='overview';const manual=$('igManualStudent'),announcement=$('igAnnouncementText');if(manual)manual.value='';if(announcement)announcement.value='';const pin=$('igAnnouncementPinned');if(pin)pin.checked=false;['igManualMsg','igAnnouncementMsg','igTestsMsg','igPollMsg','igEventMsg','igGroupDetailsMsg'].forEach(id=>{const el=$(id);if(el)el.textContent='';});['igManualAddCard','igPostAnnouncementCard','igCreatePollCard','igCreateEventCard','igEditGroupCard'].forEach(id=>{const el=$(id);if(el)el.open=false;});const search=$('igRosterSearch');if(search)search.value='';}
  const empty=$('igGroupEmptySelection'),detail=$('igGroupDetail');if(empty)empty.hidden=true;if(detail)detail.hidden=false;
- const title=String(scope.trade||'Trade')+' Group',name=$('igSelectedGroupName'),meta=$('igSelectedGroupMeta'),avatar=$('igSelectedGroupAvatar');if(name)name.textContent=title;if(meta)meta.textContent=[scope.institute,scope.batch,scope.year].filter(Boolean).join(' · ');if(avatar)avatar.textContent=String(scope.trade||'G').trim().slice(0,2).toUpperCase();
+ const title=igDisplayGroupName(scope),name=$('igSelectedGroupName'),meta=$('igSelectedGroupMeta'),avatar=$('igSelectedGroupAvatar');if(name)name.textContent=title;if(meta)meta.textContent=[scope.institute,scope.trade,scope.batch,scope.year].filter(Boolean).join(' · ');if(avatar)avatar.textContent=String(scope.trade||'G').trim().slice(0,2).toUpperCase();
  const settings={igSettingInstitute:scope.institute,igSettingTrade:scope.trade,igSettingBatch:scope.batch,igSettingYear:scope.year};Object.entries(settings).forEach(([id,value])=>{const el=$(id);if(el)el.textContent=value||'—';});
- const assignBtn=$('igOverviewAssignBtn'),settingsAssign=$('igSettingsAssignBtn');if(assignBtn)assignBtn.hidden=!isMainAdmin();if(settingsAssign)settingsAssign.hidden=!isMainAdmin();igSetGroupTab(igCurrentGroupTab);if(!hasAdminPermission('live')){const tests=$('igGroupTestsList'),testsCount=$('igGroupTestsCount');if(tests)tests.innerHTML='<div class="sa-empty"><small>Live Tests permission is not enabled for this account.</small></div>';if(testsCount)testsCount.textContent='Restricted';}
- igRenderGroupDirectory();igSetGroupScopeControls(scope.scopeId);
+ const editName=$('igEditGroupName'),editDescription=$('igEditGroupDescription');if(editName)editName.value=scope.groupName||'';if(editDescription)editDescription.value=scope.description||'';
+ const view=readSavedAppView(currentUser?.uid);if(!changed&&view?.groupScopeId===scope.scopeId&&view.groupTab)igCurrentGroupTab=view.groupTab;
+ window.igSetGroupTab(igCurrentGroupTab);igRenderGroupDirectory();igSetGroupScopeControls(scope.scopeId);saveAppView({groupScopeId:scope.scopeId,groupTab:igCurrentGroupTab});
  const known=igGroupCounts.get(scope.scopeId),selected=$('igSelectedGroupCount'),overview=$('igOverviewStudentCount'),stat=$('igStatStudents');if(known===undefined){if(selected)selected.textContent='Loading…';if(overview)overview.textContent='…';if(stat)stat.textContent='…';}else{if(selected)selected.textContent=`${known} ${known===1?'Student':'Students'}`;if(overview)overview.textContent=String(known);if(stat)stat.textContent=String(known);}
  await Promise.all([window.igLoadRoster(),window.igLoadAnnouncements(),window.igLoadGroupLiveTests(),window.igLoadInstructorCommunity()]);
 };
 window.igOpenAddStudent=()=>{if(!igCurrentGroup())return;igSetGroupTab('students');const card=$('igManualAddCard');if(card)card.open=true;setTimeout(()=>$('igManualStudent')?.focus(),40);};
 window.igOpenPostAnnouncement=()=>{if(!igCurrentGroup())return;igSetGroupTab('announcements');const card=$('igPostAnnouncementCard');if(card)card.open=true;setTimeout(()=>$('igAnnouncementText')?.focus(),40);};
-window.igOpenGroupAssignment=()=>{if(!isMainAdmin())return;igSetGroupTab('settings');const card=$('igAssignCard');if(card)card.open=true;setTimeout(()=>card?.scrollIntoView({behavior:'smooth',block:'center'}),80);};
 function igSetLiveChoice(id,value){
  const picker=$(id+'Picker');if(!picker)return;const values=splitChoiceTokens(value).map(normBatchVal);picker.querySelectorAll('input[type="checkbox"]').forEach(input=>input.checked=values.includes(normBatchVal(input.value)));syncMultiChoicePicker(picker);
 }
@@ -4766,109 +5217,45 @@ window.igCloseGroupPoll=async id=>{if(!igCanManage()||!db||!cloudFns)return;try{
 window.igCancelGroupEvent=async id=>{if(!igCanManage()||!db||!cloudFns)return;try{const ref=cloudFns.doc(db,'group_events',id),snap=await cloudFns.getDoc(ref),scope=igCurrentGroup();if(!snap.exists()||!scope||snap.data().scopeId!==scope.scopeId||snap.data().groupKey!==scope.groupKey)throw Error('Event access नहीं है');if(!isMainAdmin()&&snap.data().createdBy!==currentUser.uid)throw Error('केवल अपना Event cancel कर सकते हैं');await cloudFns.updateDoc(ref,{active:false,cancelledAt:cloudFns.serverTimestamp(),updatedAt:cloudFns.serverTimestamp()});await window.igLoadInstructorCommunity();}catch(e){alert('Event cancel नहीं हुआ: '+(e.message||e));}};
 window.igInit=async()=>{
  if(!currentUser||!db||!cloudFns)return;
- igPopulateAssignmentDropdowns();
- const adminCard=$('igAssignCard'),instCard=$('igInstructorCard'),stuPanel=$('igStudentPanel'),stuPanelCard=$('igStudentPanelCard');
- if(adminCard)adminCard.hidden=!isMainAdmin();
- if(instCard)instCard.hidden=!igCanManage();
- if(stuPanel)stuPanel.hidden=!!onlineAdmin;
- if(stuPanelCard)stuPanelCard.hidden=!!onlineAdmin;
- if(igCanManage()){
-  if(isMainAdmin())await igBackfillRoleGroupKeys();
-  const scopes=await igGetScopes();igGroupScopes=scopes;
-  if(isMainAdmin())await igBackfillGroupMetadata(scopes);
-  const main=isMainAdmin(),groupStat=$('igStatGroups'),studentStat=$('igStatStudents'),roleBadge=$('igRoleBadge');
-  if(groupStat)groupStat.textContent=String(scopes.length);
-  if(studentStat)studentStat.textContent='0';
-  if(roleBadge)roleBadge.textContent=main?'MAIN ADMIN':'SUB ADMIN · INSTRUCTOR';
-  const setText=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
-  setText('igHeroEyebrow',main?'GROUP MANAGEMENT':'SUB ADMIN · YOUR GROUPS');
-  setText('igHeroTitle',main?'Groups & Instructors':'My Teaching Groups');
-  setText('igHeroDescription',main?'Assign instructors, open a group, and manage its students and updates.':'Open an assigned group to manage its roster, announcements, tests, polls and events.');
-  setText('igStatGroupsLabel',main?'Groups assigned':'My assigned groups');
-  setText('igStatStudentsLabel','Learners in selected group');
-  setText('igStatEnrollmentLabel','Students join automatically');
-  setText('igStatAccessLabel',main?'Instructor access is group-limited':'You see assigned groups only');
-  setText('igDirectoryEyebrow',main?'MANAGED GROUPS':'YOUR GROUPS');
-  setText('igDirectoryTitle',main?'Assigned groups':'My teaching groups');
-  setText('igWorkspaceSummaryTitle',main?'Step 2 · Select a group to manage':'Open a group to get started');
-  setText('igWorkspaceSummaryText',main?'Choose a group below to see its students and class activity.':'Select a group below to open its roster and teaching tools.');
-  setText('igWorkspaceBadge',main?'GROUPS YOU MANAGE':'ONLY YOUR ASSIGNED GROUPS');
-  const guideAction=$('igGroupGuideAction');if(guideAction)guideAction.hidden=!main;
-  const guideLabel=$('igGroupGuideLabel'),guideTitle=$('igGroupGuideTitle'),guideText=$('igGroupGuideText');
-  if(main){if(guideLabel)guideLabel.textContent='MAIN ADMIN · START HERE';if(guideTitle)guideTitle.textContent=scopes.length?'Three simple steps':'Assign your first Instructor';if(guideText)guideText.textContent=scopes.length?'1. Assign an Instructor  ·  2. Select a group  ·  3. Manage its roster and updates.':'Assign an active Instructor to a group. Then select that group below to manage students and updates.';if(guideAction)guideAction.textContent='＋ Assign Instructor';}
-  else if(scopes.length){if(guideLabel)guideLabel.textContent='SUB ADMIN / INSTRUCTOR · YOUR WORKSPACE';if(guideTitle)guideTitle.textContent='Your teaching groups are ready';if(guideText)guideText.textContent='Pick a group below. Its roster, announcements, Live Tests, Polls and Events are organized inside the group.';if(guideAction)guideAction.hidden=true;}
-  else{if(guideLabel)guideLabel.textContent='SUB ADMIN / INSTRUCTOR · ACCESS';if(guideTitle)guideTitle.textContent='No group assigned yet';if(guideText)guideText.textContent='Ask your Main Admin to assign a teaching group. Only groups assigned to you will appear here.';if(guideAction)guideAction.hidden=true;}
-  const groupsAccordion=$('igInstructorCard');if(groupsAccordion)groupsAccordion.open=true;
-  const fillScopeSelect=(id,placeholder)=>{const el=$(id);if(!el)return;const keep=el.value;el.innerHTML=`<option value="">${placeholder}</option>`+scopes.map(x=>`<option value="${esc(x.scopeId)}">${esc(igScopeLabel(x))}</option>`).join('');if(keep&&scopes.some(x=>x.scopeId===keep))el.value=keep;};
-  fillScopeSelect('igManualScope','Group चुनें');fillScopeSelect('igAnnouncementScope','Group चुनें');fillScopeSelect('igRosterScope','पहले Group चुनें');fillScopeSelect('liveAdminScope','Group चुनें');
-  if(scopes.some(x=>x.scopeId===igSelectedScopeId)){}else igSelectedScopeId=scopes.length?scopes[0].scopeId:'';
-  igRenderGroupDirectory();
-  if(scopes.length)await window.igSelectGroup(igSelectedScopeId);
-  else{
-   igSelectedScopeId='';const empty=$('igGroupEmptySelection'),detail=$('igGroupDetail');if(empty)empty.hidden=false;if(detail)detail.hidden=true;
-   const emptyTitle=$('igGroupEmptyTitle'),emptyText=$('igGroupEmptyText');
-   if(emptyTitle)emptyTitle.textContent=isMainAdmin()?'No groups assigned yet':'No teaching group assigned yet';
-   if(emptyText)emptyText.textContent=isMainAdmin()?'Use “Assign Instructor” above. After assignment, select the group here to manage it.':'Ask your Main Admin to assign a group. You can only access groups assigned to you.';
-   const host=$('igRoster');if(host)host.innerHTML=isMainAdmin()?'<div class="sa-empty"><b>अभी कोई Assigned Group नहीं है</b><small>ऊपर “Assign Instructor” से पहला Group जोड़ें।</small></div>':'<div class="sa-empty"><b>अभी कोई Teaching Group Assigned नहीं है</b><small>Main Admin से Assignment करवाएँ।</small></div>';
-   const count=$('igGroupDirectoryCount');if(count)count.textContent='0 groups';if(studentStat)studentStat.textContent='0';
-  }
+ const groupCard=$('igInstructorCard'),studentPanel=$('igStudentPanel'),studentPanelCard=$('igStudentPanelCard');
+ if(studentPanel)studentPanel.hidden=!!onlineAdmin;if(studentPanelCard)studentPanelCard.hidden=!!onlineAdmin;
+ if(!igCanManage()){if(groupCard)groupCard.hidden=true;if(!onlineAdmin)await window.igLoadStudentHome();return;}
+ if(groupCard){groupCard.hidden=false;groupCard.open=true;}
+ let role=null,scopes=[];
+ try{role=await igGetRole();const trade=igRoleTrade(role);igPopulateAssignmentDropdowns(trade);const heroTrade=$('igHeroDescription'),statTrade=$('igStatTrade');if(heroTrade)heroTrade.textContent=trade||'Trade not assigned';if(statTrade)statTrade.textContent=trade||'—';const createButton=document.querySelector('#igCreateGroupCard button[onclick="igCreateGroup()"]');if(createButton)createButton.disabled=!tradeByName(trade);const msg=$('igAssignMsg');if(msg)msg.textContent=tradeByName(trade)?'':'Main Admin se apne Sub Admin role par ek Trade assign karvayen.';scopes=await igGetScopes();}
+ catch(e){console.error('Instructor group list could not load',e);const msg=$('igAssignMsg');if(msg)msg.textContent='Groups load nahi hue: '+(e.message||e);}
+ igGroupScopes=scopes;
+ const groupStat=$('igStatGroups'),studentStat=$('igStatStudents'),roleBadge=$('igRoleBadge');if(groupStat)groupStat.textContent=String(scopes.length);if(studentStat)studentStat.textContent='0';if(roleBadge)roleBadge.textContent='SUB ADMIN · '+(igRoleTrade(role)||'INSTRUCTOR');
+ const count=$('igGroupDirectoryCount');if(count)count.textContent=`${scopes.length} ${scopes.length===1?'group':'groups'}`;
+ const fillScopeSelect=(id,placeholder)=>{const el=$(id);if(!el)return;el.innerHTML=`<option value="">${placeholder}</option>`+scopes.map(x=>`<option value="${esc(x.scopeId)}">${esc(igScopeLabel(x))}</option>`).join('');};
+ fillScopeSelect('igManualScope','Choose group');fillScopeSelect('igAnnouncementScope','Choose group');fillScopeSelect('igRosterScope','Choose group');fillScopeSelect('liveAdminScope','Choose group');
+ const saved=readSavedAppView(currentUser.uid),savedId=String(saved?.groupScopeId||'');igSelectedScopeId=scopes.some(x=>x.scopeId===savedId)?savedId:(scopes[0]?.scopeId||'');
+ if(scopes.length){const empty=$('igGroupEmptySelection');if(empty)empty.hidden=false;const emptyTitle=$('igGroupEmptyTitle'),emptyText=$('igGroupEmptyText');if(emptyTitle)emptyTitle.textContent='Select a group';if(emptyText)emptyText.textContent='';igRenderGroupDirectory();await window.igSelectGroup(igSelectedScopeId);}
+ else{
+  igSelectedScopeId='';igCurrentGroupTab='overview';igRenderGroupDirectory();const empty=$('igGroupEmptySelection'),detail=$('igGroupDetail');if(empty)empty.hidden=false;if(detail)detail.hidden=true;const emptyTitle=$('igGroupEmptyTitle'),emptyText=$('igGroupEmptyText');if(emptyTitle)emptyTitle.textContent=igRoleTrade(role)?'No groups yet':'Trade not assigned';if(emptyText)emptyText.textContent='';const host=$('igRoster');if(host)host.innerHTML='<div class="sa-empty"><b>No students</b></div>';if(studentStat)studentStat.textContent='0';
  }
- if(!onlineAdmin)await window.igLoadStudentHome();
 };
 window.igLoadRoster=async()=>{
- const host=$('igRoster'),summary=$('igRosterSummary'),select=$('igRosterScope');
- if(!host||!igCanManage()||!db||!cloudFns)return;
+ const host=$('igRoster'),summary=$('igRosterSummary'),select=$('igRosterScope');if(!host||!igCanManage()||!db||!cloudFns)return;
  const scopes=igGroupScopes.length?igGroupScopes:await igGetScopes();
- if(!scopes.length){if(summary)summary.textContent='';host.innerHTML='<div class="sa-empty"><b>अभी कोई Assigned Group नहीं है</b><small>Main Admin से Group Assignment करवाएँ।</small></div>';const n=$('igStatStudents');if(n)n.textContent='0';return;}
- let scopeId=String(select?.value||igSelectedScopeId||'');
- if(!scopeId&&scopes.length===1){scopeId=scopes[0].scopeId;if(select)select.value=scopeId;}
- const scope=scopes.find(x=>x.scopeId===scopeId);
- if(!scope){if(summary)summary.textContent='';const n=$('igStatStudents');if(n)n.textContent='0';host.innerHTML='<div class="sa-empty"><b>Assigned Group चुनें</b><small>ऊपर के menu से Group select करें।</small></div>';return;}
- if(summary)summary.textContent=`${igScopeLabel(scope)} · Students लोड हो रहे हैं…`;
- const studentStat=$('igStatStudents');if(studentStat)studentStat.textContent='…';
- host.innerHTML='<p class="muted small">Group के विद्यार्थियों की सूची लोड हो रही है…</p>';
+ if(!scopes.length){if(summary)summary.textContent='';host.innerHTML='<div class="sa-empty"><b>No students</b></div>';const n=$('igStatStudents');if(n)n.textContent='0';return;}
+ let scopeId=String(select?.value||igSelectedScopeId||'');if(!scopeId&&scopes.length===1){scopeId=scopes[0].scopeId;if(select)select.value=scopeId;}
+ const scope=scopes.find(x=>x.scopeId===scopeId);if(!scope){if(summary)summary.textContent='';const n=$('igStatStudents');if(n)n.textContent='0';host.innerHTML='<div class="sa-empty"><b>Select a group</b></div>';return;}
+ if(summary)summary.textContent=`${igScopeLabel(scope)} · Loading`;if($('igStatStudents'))$('igStatStudents').textContent='…';host.innerHTML='<div class="sa-empty">Loading students…</div>';
  try{
-  const rosterRole=isMainAdmin()?null:await igGetRole(),strictGroupKey=!isMainAdmin()&&Array.isArray(rosterRole?.assignedGroupPairs);
-  const groupFilters=[cloudFns.where('scopeId','==',scope.scopeId)];if(strictGroupKey)groupFilters.push(cloudFns.where('groupKey','==',scope.groupKey));
-  const [membersSnap,usersSnap]=await Promise.all([
-   cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,'group_members'),...groupFilters)),
-   cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,'users'),...groupFilters))
-  ]);
-  const memberDocs=new Map(membersSnap.docs.map(d=>[String(d.data()?.uid||''),{id:d.id,data:d.data()||{},ref:d.ref}]));
-  const userRows=[];
-  usersSnap.docs.forEach(docSnap=>{
-   const u=docSnap.data()||{};
-   if(igScopeId(u.institute,u.trade,u.batch,u.year)!==scope.scopeId||igGroupKey(u.institute,u.trade,u.batch,u.year)!==scope.groupKey)return;
-   userRows.push({uid:docSnap.id,u,ref:docSnap.ref});
-  });
-  const work=[];
-  for(const row of userRows){
-   const old=memberDocs.get(row.uid),u=row.u,memberRef=cloudFns.doc(db,'group_members',igMemberId(scope.scopeId,row.uid));
-   const needsMember=!old||old.data.groupKey!==scope.groupKey||old.data.name!==u.name||old.data.email!==u.email||old.data.roll!==u.roll;
-   const needsUser=u.approvalStatus!=='approved'||u.groupScopeId!==scope.scopeId||u.groupKey!==scope.groupKey;
-   if(!needsMember&&!needsUser)continue;
-   work.push({row,memberRef,old,needsMember,needsUser});
-  }
-  for(let i=0;i<work.length;i+=200){
-   const b=cloudFns.writeBatch(db),chunk=work.slice(i,i+200),now=cloudFns.serverTimestamp();
-   chunk.forEach(item=>{
-    const {row,memberRef,old,needsMember,needsUser}=item,u=row.u;
-    if(needsMember){const md={uid:row.uid,scopeId:scope.scopeId,groupKey:scope.groupKey,name:u.name||'',email:u.email||'',roll:u.roll||'',institute:u.institute||scope.institute,trade:u.trade||scope.trade,batch:u.batch||scope.batch,year:u.year||scope.year,addedBy:currentUser.uid,updatedAt:now};if(!old)md.createdAt=now;b.set(memberRef,md,{merge:true});}
-    if(needsUser)b.update(row.ref,{approvalStatus:'approved',groupScopeId:scope.scopeId,groupKey:scope.groupKey,approvedBy:currentUser.uid,approvedAt:now,updatedAt:now});
-   });
-   await b.commit();
-  }
-  const rows=new Map();
-  membersSnap.docs.forEach(d=>{const m=d.data()||{};if(!m.uid)return;if(igScopeKeyFromRecord(m)!==scope.groupKey)return;rows.set(String(m.uid),m);});
-  userRows.forEach(({uid,u})=>rows.set(uid,{uid,name:u.name||'',email:u.email||'',roll:u.roll||'',institute:u.institute||'',trade:u.trade||'',batch:u.batch||'',year:u.year||'',groupKey:scope.groupKey}));
-  const list=[...rows.values()].sort((a,b)=>String(a.name||'Student').localeCompare(String(b.name||'Student'),'en',{sensitivity:'base'}));
-  if(igSelectedScopeId&&igSelectedScopeId!==scope.scopeId)return;
-  igUpdateGroupCardCount(scope.scopeId,list.length);
-  if(summary)summary.textContent=`${igScopeLabel(scope)} · ${list.length} ${list.length===1?'Student':'Students'}`;
-  if(studentStat)studentStat.textContent=String(list.length);
-  host.innerHTML=list.length?'<div class="group-roster-list">'+list.map(m=>`<article class="group-roster-member"><span><b>${esc(m.name||'Student')}</b><small>${esc(m.email||'')}${m.roll?' · Roll: '+esc(m.roll):''}</small><small>${esc([m.institute,m.trade,m.batch,m.year].filter(Boolean).join(' · '))}</small></span><span aria-hidden="true">✓</span></article>`).join('')+'</div>':'<div class="sa-empty"><b>इस Group में अभी कोई विद्यार्थी नहीं है</b><small>Profile पूरी होने पर विद्यार्थी स्वतः यहाँ दिखेंगे।</small></div>';
-  window.filterIgRoster();
- }catch(e){console.error('Instructor group roster load failed',e);if(igSelectedScopeId&&igSelectedScopeId!==scope.scopeId)return;if(summary)summary.textContent=igScopeLabel(scope);if(studentStat)studentStat.textContent='—';const selected=$('igSelectedGroupCount'),overview=$('igOverviewStudentCount');if(selected)selected.textContent='Unavailable';if(overview)overview.textContent='—';host.innerHTML='<div class="sa-empty"><b>Roster लोड नहीं हुई</b><small>'+esc(e.message||'Rules या Group Assignment जाँचें।')+'</small></div>';}
+  const queryFor=name=>cloudFns.query(cloudFns.collection(db,name),cloudFns.where('scopeId','==',scope.scopeId),cloudFns.where('groupKey','==',scope.groupKey));
+  const results=await Promise.allSettled([cloudFns.getDocs(queryFor('group_members')),cloudFns.getDocs(queryFor('users'))]);
+  const memberSnap=results[0].status==='fulfilled'?results[0].value:null,userSnap=results[1].status==='fulfilled'?results[1].value:null,failures=results.filter(x=>x.status==='rejected').map(x=>x.reason);
+  if(!memberSnap&&!userSnap)throw failures[0]||new Error('Student records unavailable');
+  const roster=new Map();
+  (memberSnap?.docs||[]).forEach(d=>{const m=d.data()||{},uid=String(m.uid||'');if(!uid||m.scopeId!==scope.scopeId||m.groupKey!==scope.groupKey)return;roster.set(uid,{uid,name:m.name||'',email:m.email||'',roll:m.roll||'',institute:m.institute||scope.institute,trade:m.trade||scope.trade,batch:m.batch||scope.batch,year:m.year||scope.year});});
+  (userSnap?.docs||[]).forEach(d=>{const u=d.data()||{};if(igScopeId(u.institute,u.trade,u.batch,u.year)!==scope.scopeId||igGroupKey(u.institute,u.trade,u.batch,u.year)!==scope.groupKey)return;const old=roster.get(d.id)||{};roster.set(d.id,{...old,uid:d.id,name:u.name||old.name||'',email:u.email||old.email||'',roll:u.roll||old.roll||'',institute:u.institute||old.institute||'',trade:u.trade||old.trade||'',batch:u.batch||old.batch||'',year:u.year||old.year||''});});
+  const list=[...roster.values()].sort((a,b)=>String(a.name||'Student').localeCompare(String(b.name||'Student'),'en',{sensitivity:'base'}));if(igSelectedScopeId&&igSelectedScopeId!==scope.scopeId)return;
+  igUpdateGroupCardCount(scope.scopeId,list.length);if(summary)summary.textContent=`${igScopeLabel(scope)} · ${list.length} ${list.length===1?'student':'students'}`;if($('igStatStudents'))$('igStatStudents').textContent=String(list.length);
+  const selected=$('igSelectedGroupCount'),overview=$('igOverviewStudentCount');if(selected)selected.textContent=`${list.length} ${list.length===1?'Student':'Students'}`;if(overview)overview.textContent=String(list.length);
+  const partial=failures.length?'<div class="ig-roster-load-note">Some student records could not be read. Check Firestore Rules.</div>':'';
+  host.innerHTML=(list.length?'<div class="group-roster-list">'+list.map(m=>`<article class="group-roster-member"><span><b>${esc(m.name||'Student')}</b><small>${esc(m.email||'')}${m.roll?' · Roll: '+esc(m.roll):''}</small><small>${esc([m.institute,m.trade,m.batch,m.year].filter(Boolean).join(' · '))}</small></span><span aria-hidden="true">✓</span></article>`).join('')+'</div>':'<div class="sa-empty"><b>No students in this group</b></div>')+partial;window.filterIgRoster();
+ }catch(e){console.error('Instructor group roster load failed',e);if(igSelectedScopeId&&igSelectedScopeId!==scope.scopeId)return;if(summary)summary.textContent=`${igScopeLabel(scope)} · Unavailable`;if($('igStatStudents'))$('igStatStudents').textContent='—';const selected=$('igSelectedGroupCount'),overview=$('igOverviewStudentCount');if(selected)selected.textContent='Unavailable';if(overview)overview.textContent='—';host.innerHTML='<div class="sa-empty"><b>Roster load nahi hui</b><small>'+esc(e?.message||'Firestore Rules ya connection check karein.')+'</small></div>';}
 };
 window.filterIgRoster=()=>{const q=String($('igRosterSearch')?.value||'').trim().toLowerCase(),host=$('igRoster');if(!host||typeof host.querySelectorAll!=='function')return;host.querySelectorAll('.group-roster-member').forEach(card=>{card.hidden=!!q&&!card.textContent.toLowerCase().includes(q);});};
 function igScopeKeyFromRecord(x){return igGroupKey(x?.institute,x?.trade,x?.batch,x?.year)}
@@ -4905,7 +5292,7 @@ window.igManualAddStudent=async()=>{
  if(!q||!scopeId){if(msg)msg.textContent="Student Email/Roll और Group चुनें।";return;}
  try{
   const scopes=await igGetScopes(),sc=scopes.find(x=>x.scopeId===scopeId);
-  if(!sc)throw Error("यह Group इस Instructor को Assigned नहीं है।");
+  if(!sc)throw Error("यह Group आपके assigned Trade में उपलब्ध नहीं है।");
   const candidates=await cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,"users"),cloudFns.where("scopeId","==",scopeId),cloudFns.where("groupKey","==",sc.groupKey)));
   const found=candidates.docs.find(docSnap=>{const u=docSnap.data()||{};return String(u.email||"").trim().toLowerCase()===q.toLowerCase()||String(u.roll||"").trim()===q;});
   if(!found)throw Error("इस Group में यह Student नहीं मिला। Student पहले Registered/Login हो और Profile का Institute, Trade, Batch व Year चुने हुए Group से मेल खाना चाहिए।");
@@ -4950,11 +5337,11 @@ window.toggleStudentGroupInfo=force=>{const panel=$('studentGroupInfoPanel');if(
 window.setStudentGroupTab=tab=>{
  const allowed=['overview','announcements','members','community','resources'];if(!allowed.includes(tab))tab='overview';igStudentGroupTab=tab;
  document.querySelectorAll('#studentGroupTabs [data-student-group-tab]').forEach(btn=>{const active=btn.dataset.studentGroupTab===tab;btn.classList.toggle('active',active);btn.setAttribute('aria-selected',active?'true':'false');btn.tabIndex=active?0:-1;btn.setAttribute('aria-controls','studentGroupPane-'+btn.dataset.studentGroupTab);});
- allowed.forEach(name=>{const pane=$('studentGroupPane-'+name);if(pane)pane.hidden=name!==tab;});window.filterStudentGroupContent();
+ allowed.forEach(name=>{const pane=$('studentGroupPane-'+name);if(pane)pane.hidden=name!==tab;});window.filterStudentGroupContent();saveAppView({studentGroupTab:tab});
 };
 window.filterStudentGroupContent=()=>{const q=String($('studentGroupSearch')?.value||'').trim().toLowerCase(),root=$('studentGroupWorkspace'),nav=$('studentGroupTabs'),status=$('studentGroupSearchStatus'),empty=$('studentGroupSearchEmpty');if(!root)return;const searching=!!q;if(nav)nav.hidden=searching;if(status)status.hidden=!searching;let matches=0;root.querySelectorAll('.student-group-pane').forEach(pane=>{pane.hidden=!searching&&pane.id!=='studentGroupPane-'+igStudentGroupTab;});root.querySelectorAll('.student-group-searchable').forEach(card=>{const visible=!searching||card.textContent.toLowerCase().includes(q);card.hidden=!visible;if(searching&&visible)matches++;});if(empty)empty.hidden=!searching||matches>0;};
 function igClearStudentGroupWorkspace(){igStudentGroupProfile=null;igStudentGroupAnnouncements=[];igStudentGroupMembers=[];igStudentGroupPolls=[];igStudentGroupEvents=[];const set=(id,value)=>{const el=$(id);if(el)el.textContent=value;},html=(id,value)=>{const el=$(id);if(el)el.innerHTML=value;};set('studentGroupWorkspaceTitle','My Group');set('studentGroupWorkspaceMeta','');set('studentGroupInfoName','My Group');['studentGroupInfoInstitute','studentGroupInfoTrade','studentGroupInfoBatch','studentGroupInfoYear','studentGroupInfoMembers'].forEach(id=>set(id,'—'));set('studentGroupAnnouncementCount','0 updates');set('studentGroupMemberCount','0 students');set('studentGroupCommunityCount','0 items');set('studentGroupResourceCount','Trade notes');html('studentGroupAnnouncementsList','<div class="student-group-empty">Announcements will appear here.</div>');html('studentGroupMembersList','<div class="student-group-empty">Members will appear here.</div>');html('studentGroupPollsList','<div class="student-group-empty">No active polls right now.</div>');html('studentGroupEventsList','<div class="student-group-empty">No upcoming events.</div>');html('studentGroupPinnedPreview','<div class="student-group-empty compact">Pinned announcements will appear here.</div>');html('studentGroupLatestPreview','<div class="student-group-empty compact">Latest group updates will appear here.</div>');html('studentGroupUpcomingPreview','<div class="student-group-empty compact">Upcoming events will appear here.</div>');html('studentGroupResourcesList','<div class="student-group-empty">Trade resources will appear here.</div>');const mute=$('studentGroupMuteBtn');if(mute){mute.textContent='Off';mute.setAttribute('aria-pressed','false');mute.classList.remove('muted');}}
-window.openStudentGroupWorkspace=async()=>{if(!currentUser){show('authGate');return;}igClearStudentGroupWorkspace();show('studentGroupWorkspace');const info=$('studentGroupInfoPanel');if(info)info.hidden=true;const search=$('studentGroupSearch');if(search)search.value='';window.setStudentGroupTab('overview');await window.igLoadStudentGroupWorkspace();};
+window.openStudentGroupWorkspace=async(initialTab='')=>{if(!currentUser){show('authGate');return;}igClearStudentGroupWorkspace();show('studentGroupWorkspace');const info=$('studentGroupInfoPanel');if(info)info.hidden=true;const search=$('studentGroupSearch');if(search)search.value='';const allowed=['overview','announcements','members','community','resources'],saved=readSavedAppView(currentUser.uid),tab=allowed.includes(initialTab)?initialTab:(saved?.screen==='studentGroupWorkspace'&&allowed.includes(saved.studentGroupTab)?saved.studentGroupTab:'overview');window.setStudentGroupTab(tab);await window.igLoadStudentGroupWorkspace();};
 window.closeStudentGroupWorkspace=()=>{show('home');if(!onlineAdmin)window.igLoadStudentHome();};
 function igRenderStudentHomeUpdates(profile,rows){
  const host=$('itiGroupStudentAnnouncements');if(!host)return;const latest=rows.map(x=>igGroupMillis(x.createdAt)).sort((a,b)=>b-a)[0]||0,key=igStudentGroupPrefKey('last_seen',profile);let last=0;
@@ -5071,8 +5458,8 @@ window.igLoadStudentHome=async()=>{
   igRenderStudentHomeUpdates(u,rows);
  }catch(e){console.error('Student group home load failed',e);if(status)status.textContent='Group Status लोड नहीं हुआ: '+(e.message||e);if(openBtn)openBtn.disabled=true;}
 };
-// Show group management only to Main Admin or explicitly assigned Instructor.
-(function(){const original=window.updateAdminMenu;window.updateAdminMenu=function(){if(original)original();const t=$('admTab-groups');if(t)t.classList.toggle('hidden',!(isMainAdmin()||igIsInstructor()));};})();
+// Only the trade-assigned Sub Admin owns the Instructor & Groups workspace.
+(function(){const original=window.updateAdminMenu;window.updateAdminMenu=function(){if(original)original();const t=$('admTab-groups');if(t)t.classList.toggle('hidden',!igIsInstructor());};})();
 </script>
 <script>
 if ("serviceWorker" in navigator) {
@@ -6483,6 +6870,15 @@ body.dark-theme #admin .ig-workspace-summary .ig-summary-primary b{color:#eaf2fb
 #itiGroupStudentHome .group-home-open:disabled .group-home-open-action{opacity:.7}
 @media(max-width:390px){#itiGroupStudentHome .group-home-open{gap:8px;padding:13px 11px}#itiGroupStudentHome .group-home-avatar{width:41px;height:41px;flex-basis:41px;border-radius:13px;font-size:19px}#itiGroupStudentHome .group-home-open-copy b{font-size:15px}#itiGroupStudentHome .group-home-open-copy>span{font-size:9px}#itiGroupStudentHome .group-home-open-action{padding:5px 7px}#itiGroupStudentHome .group-home-open-action>span{font-size:7px}}
 
+
+/* Less instructional clutter; Admin labels and live status remain visible. */
+#admin .admin-hint,#admin .adm-quick small,#admin .sa-hero p,#admin .sa-card-h p,#admin .adm-acc>summary small,#admin .ig-tests-card p{display:none!important}
+#admin .ig-trade-line{display:block!important;color:#d6eeef!important;font-size:11px!important;font-weight:750!important;letter-spacing:.5px}
+#admin .ig-new-group-button{min-height:35px;padding:7px 9px;border:1px solid #cfe4df;border-radius:10px;background:#e8f5f1;color:#176e62;font-size:9px;font-weight:850;white-space:nowrap;box-shadow:none}
+#admin .ig-roster-load-note{margin:8px 0;padding:8px 10px;border:1px solid #f0ddad;border-radius:9px;background:#fff9e8;color:#815d12;font-size:9px}
+body.dark-theme #admin .ig-new-group-button{border-color:#3d655d;background:#203d38;color:#a9e6d4}
+body.dark-theme #admin .ig-roster-load-note{border-color:#64502d;background:#3c3220;color:#ecd294}
+@media(max-width:560px){#admin .ig-new-group-button{font-size:8px;padding:6px 7px}}
 </style>
 
 </body>

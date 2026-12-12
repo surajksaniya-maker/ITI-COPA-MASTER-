@@ -1,34 +1,34 @@
 # ITI MASTER
 
-ITI MASTER is an online and offline MCQ test app for COPA, Stenographer (English), Electrician, Fitter, Welder, and Mechanic Electric Vehicle (MEV). It offers trade-specific Theory, Employability Skills, Workshop Calculation & Science, and Engineering Drawing practice.
+ITI MASTER is an online/offline MCQ practice app for COPA, Stenographer (English), Electrician, Fitter, Welder, and Mechanic Electric Vehicle (MEV).
 
 ## Main files
 - `index.html` — app interface and application logic
-- `manifest.json` — installable app name and PWA settings
-- `iti-copa-icon.svg`, `iti_copa_master_icon_192.png`, and `iti_copa_master_icon_512.png` — app/favicon and install icons referenced by the page and manifest
-- `sw.js` — offline cache and service worker
-- `firestore.rules` — Firebase Firestore rules for profile-based automatic group enrollment, assigned Instructor groups, announcements/reactions, Polls/votes, Events/RSVPs, and Live Tests
-- `firestore.rules.txt` — readable copy of the deployable rules
-- `firestore.indexes.json` — composite indexes for exact group-scoped roster, announcements, polls, events, and Live Test queries
+- `manifest.json` and `sw.js` — installable app settings and offline cache
+- `iti-copa-icon.svg`, `iti_copa_master_icon_192.png`, `iti_copa_master_icon_512.png` — app icons
+- `firestore.rules` — deployable Firestore security rules
+- `firestore.rules.txt` — synchronized readable copy of the rules
+- `firestore.indexes.json` — composite indexes used by group roster, announcement, poll, event, and Live Test queries
 - `assetlinks.json` — Android Digital Asset Links configuration
+- `SUB_ADMIN_SETUP_HINDI.md` — setup and use instructions in Hindi
 
 ## This update
-- The Home and Chapter-wise subject chooser now show all subjects belonging to the Trade selected in Student Profile; there is no separate subject multi-select.
-- Main Admin Login appears only for the signed-in Main Admin Gmail; Sub Admin Login appears only for an active, matching Sub Admin account. The 3-dot menu rechecks the signed-in account's Firestore role whenever it opens, so a newly assigned Sub Admin can see the option without a hardcoded email. The Admin form is bound to that signed-in email, and role-check failures stay on the Admin screen instead of forcing a Student-login loop. Unverified accounts can request/resend Firebase's verification email from that screen.
-- Complete student profiles automatically join the matching Institute + Trade + Batch + Year group, including before an Instructor is assigned. Existing signed-in students are synced on login or when they save their Profile.
-- When a Main Admin assigns an Instructor later, the Instructor's Sub Admin Panel can see the entire matching roster, including previously enrolled students. On Main Admin Group-panel initialization, legacy Instructor assignments are migrated to explicit scope/group pairs and existing records are backfilled. The panel also retains the optional manual-add tool and scoped announcements.
-- Student group status appears lower on Home and names the actual group, such as “COPA Group.” Main Admin/Instructor-only controls remain hidden until permissions are resolved.
-- `index.html` preserves the admin-menu login/logout behavior, role-based permissions, profile selectors, Trade-specific practice, swipe navigation, and active-quiz exit confirmation.
-- `firestore.rules` allows a signed-in student to write only their own validated profile and membership. Instructor access remains limited to exact assigned scope/group pairs; students cannot manage other members or assignments. **Publish these rules in Firebase Console → Firestore Database → Rules** for cloud enrollment to work. Deploy the included composite indexes if a Firestore query prompts for one. No live Firebase deployment was performed for this package.
-- The Instructor & Groups module now uses role-specific instructions: Main Admin sees the assign → select → manage workflow, while Sub Admin/Instructor sees only their assigned teaching groups. The group workspace opens directly, with a clear roster, announcement, Live Test, settings, and Poll/Event navigation. Students get an explicit “Open group” action on Home and still see only their own group; admin roster/assignment controls are not exposed to students. Trade/Batch filters, scoped access, announcement pinning, and assigned Instructor permissions remain in place.
-- Student Home opens a WhatsApp-inspired, non-chat group workspace for the student’s saved group. It includes group information, a read-only member list, pinned/recent announcements and reactions, searchable group content, local update-badge mute, scoped polls/votes, event RSVPs, and a link to existing Trade Notes. It does not add live chat, audio/video calls, push notifications, or a group-media store. Trade Notes are existing learning materials, not group-uploaded shared media.
-- `firestore.indexes.json` includes composite indexes for Instructor-scoped Poll/Event management. Student group reads use the single-field `groupKey` index so these sections do not depend on new composite indexes. Publish `firestore.rules`; deploy the included composite indexes for Instructor management. No live Firebase deployment or emulator test was performed.
-- `sw.js` uses cache version `v16` so installed copies can receive the refreshed group workspace.
+- **Main Admin appoints Sub Admins, assigns one Trade, and controls granular section permissions.** The existing per-section permission model remains in place.
+- A Sub Admin with the **Instructor & Groups** permission can create, open, edit, and manage groups in their assigned Trade. Main Admin no longer has to assign every group or instructor individually.
+- Groups are keyed by Institute + Trade + Batch + Year. Sub Admins assigned to the same Trade and granted Groups permission can access that Trade's group directory; they cannot access other Trades through these rules.
+- The group roster reader merges matching `group_members` and `users` documents, so existing members and complete student profiles can appear in the student list. Roster reads and writes remain scoped to the selected group and authorized Trade.
+- Instructor & Groups uses progressive navigation: select a group, then open its Overview, Students, Announcements, Live Tests, Settings, or Polls & Events section. Group tools use nested accordions, search, and batch/year filtering. Visual redesign is limited to Instructor & Groups; unrelated Admin panels were not redesigned.
+- Redundant instructional prose around Admin options was reduced while labels, permissions, status, and functional controls remain.
+- Firebase Auth uses same-browser local persistence. The app stores a per-user route snapshot and restores the last screen, Admin section, group/tab, student-group tab, filters, and open accordions after refresh. In-progress quizzes are checkpointed; a Live Test is revalidated against Firestore before the app resumes it.
+- Existing legacy Sub Admin roles with one Trade in `assignedScopes` are migrated to an explicit `assignedTrade` when Main Admin opens the Sub Admin management section. Roles with multiple legacy Trades need Main Admin review and one Trade selection.
+- `sw.js` uses cache version `v17` to refresh installed copies.
 
-## Branding
-The visible app name, page title, install name, share text, About screen, and footer use **ITI MASTER**.
+## Firebase setup and deployment status
+Publish `firestore.rules` in Firebase Console → Firestore Database → Rules, and deploy `firestore.indexes.json` if Firebase reports a missing composite index. The included rules enforce active role status, expiry, the Groups permission, and assigned-Trade boundaries. The Rules file, its `.txt` copy, and the rule-copy template inside Admin Settings are synchronized.
 
-## Important
-Keep the existing Firebase project configuration, Android package name, signing fingerprint, storage keys, and icon file paths unchanged. They are technical identifiers, not the displayed app name.
+**Validation in this workspace:** the inline JavaScript passed module-aware/classic syntax checks, the index JSON parsed, and the Firestore Emulator Rules tests passed for active expiry, Groups permission, shared same-Trade access, cross-Trade denial, roster queries, Live Test ownership, and Main Admin access. The emulator is a simulated project; it is not your live Firebase deployment.
 
-Upload these updated files to the same website/repository paths, keeping the existing icon files in place.
+**No Firebase rules or indexes were deployed from this workspace, and no live-project/browser test was performed.** Do not treat this source package as deployed until the rules/indexes are published and signed-in tests are run in the target Firebase project.
+
+## Branding and identifiers
+The displayed app name is **ITI MASTER**. Keep the existing Firebase project configuration, Android package name, signing fingerprint, storage keys, and icon paths unchanged; they are technical identifiers.
