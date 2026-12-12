@@ -96,7 +96,9 @@ service cloud.firestore {
 
     function pollGroupAccess(pollId) {
       let poll = get(/databases/$(database)/documents/group_polls/$(pollId)).data;
-      return groupRecordAccess(poll);
+      return mainAdmin()
+        || (approved() && poll.groupKey == myProfile().groupKey)
+        || hasAssignedGroup(poll.scopeId, poll.groupKey);
     }
 
     function pollVoteAllowed(pollId, uid, data) {
@@ -110,14 +112,15 @@ service cloud.firestore {
         && data.optionIndex is int
         && data.optionIndex >= 0
         && poll.active == true
-        && poll.scopeId == myProfile().groupScopeId
         && poll.groupKey == myProfile().groupKey
         && data.optionIndex < poll.options.size();
     }
 
     function eventGroupAccess(eventId) {
       let event = get(/databases/$(database)/documents/group_events/$(eventId)).data;
-      return groupRecordAccess(event);
+      return mainAdmin()
+        || (approved() && event.groupKey == myProfile().groupKey)
+        || hasAssignedGroup(event.scopeId, event.groupKey);
     }
 
     function eventRsvpAllowed(eventId, uid, data) {
@@ -130,7 +133,6 @@ service cloud.firestore {
         && data.uid == request.auth.uid
         && data.response in ["going", "maybe", "not-going"]
         && event.active == true
-        && event.scopeId == myProfile().groupScopeId
         && event.groupKey == myProfile().groupKey;
     }
 
@@ -261,7 +263,7 @@ service cloud.firestore {
     match /group_members/{id} {
       allow read: if mainAdmin()
         || (signed() && resource.data.uid == request.auth.uid)
-        || studentInGroup(resource.data.scopeId, resource.data.groupKey)
+        || (approved() && resource.data.groupKey == myProfile().groupKey)
         || hasAssignedGroup(resource.data.scopeId, resource.data.groupKey);
       allow create, update: if mainAdmin()
         || (hasAssignedGroup(request.resource.data.scopeId, request.resource.data.groupKey)
@@ -307,7 +309,9 @@ service cloud.firestore {
     }
 
     match /group_polls/{pollId} {
-      allow read: if groupRecordAccess(resource.data);
+      allow read: if mainAdmin()
+        || (approved() && resource.data.groupKey == myProfile().groupKey)
+        || hasAssignedGroup(resource.data.scopeId, resource.data.groupKey);
       allow create: if mainAdmin()
         || (hasAssignedGroup(request.resource.data.scopeId, request.resource.data.groupKey)
             && request.resource.data.keys().hasAll([
@@ -346,7 +350,9 @@ service cloud.firestore {
     }
 
     match /group_events/{eventId} {
-      allow read: if groupRecordAccess(resource.data);
+      allow read: if mainAdmin()
+        || (approved() && resource.data.groupKey == myProfile().groupKey)
+        || hasAssignedGroup(resource.data.scopeId, resource.data.groupKey);
       allow create: if mainAdmin()
         || (hasAssignedGroup(request.resource.data.scopeId, request.resource.data.groupKey)
             && request.resource.data.keys().hasAll([

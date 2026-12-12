@@ -53,7 +53,7 @@
 - Student Home के **My Learning Group** कार्ड को दबाने पर उसी Profile Group का workspace खुलता है। इसमें Group जानकारी, केवल-पढ़ने योग्य Members, pinned Announcements और reactions, Group search, इस device पर update-badge mute, Poll voting, Event RSVP और मौजूदा Trade Notes का link है।
 - Instructor/Main Admin चयनित Assigned Group के लिए Announcement pin कर सकता है, Poll/Event publish कर सकता है और Poll बंद / Event cancel कर सकता है। Instructor अपने बनाए Poll/Event को manage करता है; Main Admin सभी manage कर सकता है।
 - Live Chat, audio/video calls, push notifications और group में photo/file upload नहीं जोड़े गए हैं। Trade Notes ऐप के मौजूदा study resources हैं, group-uploaded media नहीं।
-- नया `firestore.indexes.json` deploy करें; इसमें `group_polls` और `group_events` के scoped queries के indexes भी हैं। Rules/indexes publish किए बिना नए cloud flows verify नहीं हैं।
+- Updated `firestore.rules` Firebase Console में Publish करें। `group_polls` और `group_events` की student reads अब single-field `groupKey` query इस्तेमाल करती हैं; Instructor के scoped management queries के लिए ZIP के composite indexes deploy करें।
 
 ## Subjects
 Home और Chapter-wise **Choose Your Subject** में वही सभी Subjects दिखते हैं जो Student Profile में चुनी गई Trade से जुड़े हैं। Student Profile में अलग Subject multi-select नहीं है। COPA में COPA Theory और Employability Skills दोनों शामिल हैं।

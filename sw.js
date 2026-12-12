@@ -1,9 +1,9 @@
 /* ITI MASTER - service worker (offline + faster repeat opens)
    Change VERSION whenever you want every phone to drop its old cache. */
-const VERSION = "v14";
+const VERSION = "v15";
 const SHELL = "iti-master-shell-" + VERSION;
 const LIB = "iti-master-lib-" + VERSION;
-const SHELL_FILES = ["./", "./index.html", "./manifest.json?v=14", "./iti-copa-icon.svg", "./iti_copa_master_icon_192.png", "./iti_copa_master_icon_512.png"];
+const SHELL_FILES = ["./", "./index.html", "./manifest.json?v=15", "./iti-copa-icon.svg", "./iti_copa_master_icon_192.png", "./iti_copa_master_icon_512.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<link rel="manifest" href="./manifest.json?v=14">
+<link rel="manifest" href="./manifest.json?v=15">
 <link rel="icon" type="image/svg+xml" href="./iti-copa-icon.svg">
 <meta name="description" content="ITI MASTER — छह ITI Trades के Theory, Employability Skills, Workshop Calculation & Science और Engineering Drawing MCQ अभ्यास।">
 <meta name="application-name" content="ITI MASTER">
@@ -4923,7 +4923,7 @@ window.setStudentGroupTab=tab=>{
 };
 window.filterStudentGroupContent=()=>{const q=String($('studentGroupSearch')?.value||'').trim().toLowerCase(),root=$('studentGroupWorkspace'),nav=$('studentGroupTabs'),status=$('studentGroupSearchStatus'),empty=$('studentGroupSearchEmpty');if(!root)return;const searching=!!q;if(nav)nav.hidden=searching;if(status)status.hidden=!searching;let matches=0;root.querySelectorAll('.student-group-pane').forEach(pane=>{pane.hidden=!searching&&pane.id!=='studentGroupPane-'+igStudentGroupTab;});root.querySelectorAll('.student-group-searchable').forEach(card=>{const visible=!searching||card.textContent.toLowerCase().includes(q);card.hidden=!visible;if(searching&&visible)matches++;});if(empty)empty.hidden=!searching||matches>0;};
 function igClearStudentGroupWorkspace(){igStudentGroupProfile=null;igStudentGroupAnnouncements=[];igStudentGroupMembers=[];igStudentGroupPolls=[];igStudentGroupEvents=[];const set=(id,value)=>{const el=$(id);if(el)el.textContent=value;},html=(id,value)=>{const el=$(id);if(el)el.innerHTML=value;};set('studentGroupWorkspaceTitle','My Group');set('studentGroupWorkspaceMeta','');set('studentGroupInfoName','My Group');['studentGroupInfoInstitute','studentGroupInfoTrade','studentGroupInfoBatch','studentGroupInfoYear','studentGroupInfoMembers'].forEach(id=>set(id,'—'));set('studentGroupAnnouncementCount','0 updates');set('studentGroupMemberCount','0 students');set('studentGroupCommunityCount','0 items');set('studentGroupResourceCount','Trade notes');html('studentGroupAnnouncementsList','<div class="student-group-empty">Announcements will appear here.</div>');html('studentGroupMembersList','<div class="student-group-empty">Members will appear here.</div>');html('studentGroupPollsList','<div class="student-group-empty">No active polls right now.</div>');html('studentGroupEventsList','<div class="student-group-empty">No upcoming events.</div>');html('studentGroupPinnedPreview','<div class="student-group-empty compact">Pinned announcements will appear here.</div>');html('studentGroupLatestPreview','<div class="student-group-empty compact">Latest group updates will appear here.</div>');html('studentGroupUpcomingPreview','<div class="student-group-empty compact">Upcoming events will appear here.</div>');html('studentGroupResourcesList','<div class="student-group-empty">Trade resources will appear here.</div>');const mute=$('studentGroupMuteBtn');if(mute){mute.textContent='Off';mute.setAttribute('aria-pressed','false');mute.classList.remove('muted');}}
-window.openStudentGroupWorkspace=async()=>{if(!currentUser){show('authGate');return;}igClearStudentGroupWorkspace();show('studentGroupWorkspace');window.setStudentGroupTab('overview');const info=$('studentGroupInfoPanel');if(info)info.hidden=true;const search=$('studentGroupSearch');if(search)search.value='';await window.igLoadStudentGroupWorkspace();};
+window.openStudentGroupWorkspace=async()=>{if(!currentUser){show('authGate');return;}igClearStudentGroupWorkspace();show('studentGroupWorkspace');const info=$('studentGroupInfoPanel');if(info)info.hidden=true;const search=$('studentGroupSearch');if(search)search.value='';window.setStudentGroupTab('overview');await window.igLoadStudentGroupWorkspace();};
 window.closeStudentGroupWorkspace=()=>{show('home');if(!onlineAdmin)window.igLoadStudentHome();};
 function igRenderStudentHomeUpdates(profile,rows){
  const host=$('itiGroupStudentAnnouncements');if(!host)return;const latest=rows.map(x=>igGroupMillis(x.createdAt)).sort((a,b)=>b-a)[0]||0,key=igStudentGroupPrefKey('last_seen',profile);let last=0;
@@ -4972,29 +4972,32 @@ window.igLoadStudentGroupWorkspace=async()=>{
   if(!igGroupProfileReady(profile)||profile.approvalStatus!=='approved'||!(profile.groupScopeId||profile.scopeId)||!profile.groupKey){igClearStudentGroupWorkspace();if(msg)msg.innerHTML=profile.approvalStatus==='rejected'?'Group membership is not active. Please contact your Instructor or Main Admin.':'Group खोलने के लिए approved Student Profile में Institute, Trade, Batch और Year पूरा करें। <button type="button" class="secondary" onclick="showProfile(true)">✏️ Profile खोलें</button>';return;}
   profile.groupScopeId=profile.groupScopeId||profile.scopeId;igStudentGroupProfile=profile;igRenderStudentGroupProfile(profile);if(msg)msg.textContent='';
   const scopeId=profile.groupScopeId,groupKey=profile.groupKey;
-  const read=(name,...extra)=>cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,name),cloudFns.where('scopeId','==',scopeId),cloudFns.where('groupKey','==',groupKey),...extra));
+  // Student queries use the single indexed groupKey field. Scope and active status
+  // are rechecked locally so the Student workspace doesn't depend on new composite indexes.
+  const read=name=>cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,name),cloudFns.where('groupKey','==',groupKey)));
+  const sectionNames=['Announcements','Members','Polls','Events'],sectionFailures=[];
   const results=await Promise.allSettled([
-   read('announcements',cloudFns.where('active','==',true)),
+   read('announcements'),
    read('group_members'),
-   read('group_polls',cloudFns.where('active','==',true)),
-   read('group_events',cloudFns.where('active','==',true))
+   read('group_polls'),
+   read('group_events')
   ]);
-  const getDocsResult=i=>results[i].status==='fulfilled'?results[i].value:{docs:[]};results.forEach((x,i)=>{if(x.status==='rejected')console.warn('Student group section could not load',i,x.reason);});
+  const getDocsResult=i=>results[i].status==='fulfilled'?results[i].value:{docs:[]};results.forEach((x,i)=>{if(x.status==='rejected'){console.warn('Student group section could not load',sectionNames[i],x.reason);sectionFailures.push([sectionNames[i],x.reason]);}});
   let announcements=getDocsResult(0).docs.map(d=>({id:d.id,...(d.data()||{})})).filter(x=>x.scopeId===scopeId&&x.groupKey===groupKey&&x.active===true).sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||igGroupMillis(b.createdAt)-igGroupMillis(a.createdAt)).slice(0,50);
   let members=getDocsResult(1).docs.map(d=>({id:d.id,...(d.data()||{})})).filter(x=>x.scopeId===scopeId&&x.groupKey===groupKey&&x.uid).sort((a,b)=>String(a.name||'Student').localeCompare(String(b.name||'Student'),'en',{sensitivity:'base'}));
   if(!members.some(x=>x.uid===currentUser.uid))members.push({uid:currentUser.uid,name:profile.name||currentUser.displayName||'You',roll:profile.roll||''});
   const polls=getDocsResult(2).docs.map(d=>({id:d.id,...(d.data()||{})})).filter(x=>x.scopeId===scopeId&&x.groupKey===groupKey&&x.active===true).sort((a,b)=>igGroupMillis(b.createdAt)-igGroupMillis(a.createdAt)).slice(0,30);
   const events=getDocsResult(3).docs.map(d=>({id:d.id,...(d.data()||{})})).filter(x=>x.scopeId===scopeId&&x.groupKey===groupKey&&x.active===true).sort((a,b)=>(Number(a.startsAt)||0)-(Number(b.startsAt)||0)).slice(0,30);
-  announcements=await Promise.all(announcements.map(async item=>{try{const rs=await cloudFns.getDocs(cloudFns.collection(db,'announcements',item.id,'reactions')),rows=rs.docs.map(d=>({id:d.id,...(d.data()||{})})),counts={};rows.forEach(r=>{counts[r.reaction]=(counts[r.reaction]||0)+1;});return{...item,reactionCounts:counts,myReaction:rows.find(r=>r.uid===currentUser.uid)?.reaction||''};}catch(e){return{...item,reactionCounts:{},myReaction:''};}}));
-  const pollsWithVotes=await Promise.all(polls.map(async item=>{try{const vs=await cloudFns.getDocs(cloudFns.collection(db,'group_polls',item.id,'votes'));return{...item,votes:vs.docs.map(d=>({id:d.id,...(d.data()||{})}))};}catch(e){return{...item,votes:[]};}}));
-  const eventsWithResponses=await Promise.all(events.map(async item=>{try{const rs=await cloudFns.getDocs(cloudFns.collection(db,'group_events',item.id,'rsvps'));return{...item,responses:rs.docs.map(d=>({id:d.id,...(d.data()||{})}))};}catch(e){return{...item,responses:[]};}}));
+  announcements=await Promise.all(announcements.map(async item=>{try{const rs=await cloudFns.getDocs(cloudFns.collection(db,'announcements',item.id,'reactions')),rows=rs.docs.map(d=>({id:d.id,...(d.data()||{})})),counts={};rows.forEach(r=>{counts[r.reaction]=(counts[r.reaction]||0)+1;});return{...item,reactionCounts:counts,myReaction:rows.find(r=>r.uid===currentUser.uid)?.reaction||''};}catch(e){console.warn('Announcement reactions unavailable',item.id,e);sectionFailures.push(['Reactions',e]);return{...item,reactionCounts:{},myReaction:''};}}));
+  const pollsWithVotes=await Promise.all(polls.map(async item=>{try{const vs=await cloudFns.getDocs(cloudFns.collection(db,'group_polls',item.id,'votes'));return{...item,votes:vs.docs.map(d=>({id:d.id,...(d.data()||{})}))};}catch(e){console.warn('Poll votes unavailable',item.id,e);sectionFailures.push(['Poll votes',e]);return{...item,votes:[]};}}));
+  const eventsWithResponses=await Promise.all(events.map(async item=>{try{const rs=await cloudFns.getDocs(cloudFns.collection(db,'group_events',item.id,'rsvps'));return{...item,responses:rs.docs.map(d=>({id:d.id,...(d.data()||{})}))};}catch(e){console.warn('Event RSVPs unavailable',item.id,e);sectionFailures.push(['Event RSVPs',e]);return{...item,responses:[]};}}));
   if(igStudentGroupProfile?.groupScopeId!==scopeId)return;igStudentGroupAnnouncements=announcements;igStudentGroupMembers=members;igStudentGroupPolls=pollsWithVotes;igStudentGroupEvents=eventsWithResponses;
   igRenderStudentMembers(members);igRenderStudentAnnouncements(announcements);igRenderStudentPolls(pollsWithVotes);igRenderStudentEvents(eventsWithResponses);
   const memberCount=$('studentGroupMemberCount')?.textContent||String(members.length),announcementCount=$('studentGroupAnnouncementCount')?.textContent||String(announcements.length);const pinned=$('studentGroupPinnedPreview');
   if(pinned&& !announcements.some(x=>x.pinned))pinned.innerHTML='<div class="student-group-empty compact">No pinned announcement right now.</div>';
   setStudentGroupTab(igStudentGroupTab||'overview');
   const lastSeen=igStudentGroupPrefKey('last_seen',profile);try{localStorage.setItem(lastSeen,String(Date.now()));}catch(e){}
-  if(msg)msg.textContent=results.some(x=>x.status==='rejected')?'Some group sections could not load. Check the group setup and Firebase indexes.':'';
+  if(msg){const unique=[...new Map(sectionFailures.map(([name,error])=>[name,error])).entries()].slice(0,4),detail=unique.map(([name,error])=>{const code=String(error?.code||''),text=String(error?.message||error||'');if(code.includes('permission-denied'))return `${name}: Firestore Rules denied access; publish the current firestore.rules.`;if(code.includes('failed-precondition')||/index/i.test(text))return `${name}: a Firestore index is missing; deploy firestore.indexes.json.`;return `${name}: ${text.slice(0,115)}`;});msg.textContent=detail.length?'Some group sections could not load. '+detail.join(' '):'';}
  }catch(e){console.error('Student group workspace failed',e);igClearStudentGroupWorkspace();if(msg)msg.textContent='Group load नहीं हुआ: '+(e.message||e);}
 };
 window.igToggleStudentGroupReaction=async(announcementId,emoji)=>{
@@ -5032,7 +5035,7 @@ window.igLoadStudentHome=async()=>{
   u.groupScopeId=u.groupScopeId||u.scopeId;igStudentGroupProfile=u;
   const groupName=`${u.trade} Group`;if(title)title.textContent=groupName;if(meta)meta.textContent=[u.institute,`Batch: ${u.batch}`,u.year].filter(Boolean).join(' · ');if(openBtn)openBtn.disabled=false;
   status.innerHTML=`<span class="group-home-active"><i>✓</i> Active · Automatically enrolled</span><button type="button" class="group-home-profile-edit" onclick="showProfile(true)">✏️ Edit Profile</button>`;
-  const sn=await cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,'announcements'),cloudFns.where('groupKey','==',u.groupKey),cloudFns.where('active','==',true)));
+  const sn=await cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,'announcements'),cloudFns.where('groupKey','==',u.groupKey)));
   const rows=sn.docs.map(d=>({id:d.id,...(d.data()||{})})).filter(x=>x.groupKey===u.groupKey&&x.active===true).sort((a,b)=>(Number(!!b.pinned)-Number(!!a.pinned))||igGroupMillis(b.createdAt)-igGroupMillis(a.createdAt));
   igRenderStudentHomeUpdates(u,rows);
  }catch(e){console.error('Student group home load failed',e);if(status)status.textContent='Group Status लोड नहीं हुआ: '+(e.message||e);if(openBtn)openBtn.disabled=true;}
