@@ -1066,10 +1066,12 @@ body.dark-theme .res-dist-head{color:#edf2ff}
        <input id="subAdminEmail" type="email" placeholder="student@example.com" autocomplete="off">
        <div class="sa-step"><i>2</i>Assigned Trade</div>
        <label class="hidden" for="saTrade">Trade / Course</label><select id="saTrade" aria-label="Assigned Trade"></select>
+       <div class="sa-form-grid"><div><label for="saBatch">Assigned Batch</label><select id="saBatch" aria-label="Assigned Batch"><option value="">Choose Batch</option><option>Batch 1</option><option>Batch 2</option></select></div><div><label for="saYear">Assigned Year</label><select id="saYear" aria-label="Assigned Year"><option value="">Choose Year</option><option>1st Year</option><option>2nd Year</option></select></div></div>
        <div class="sa-step"><i>3</i>Role Preset</div>
        <div class="sa-presets" id="saPresets"></div>
        <div class="sa-step"><i>4</i>Permissions <span id="saPermCount" class="sa-count"></span></div>
        <div id="subAdminPermissionChecks" onchange="saUpdateCount()"></div>
+       <label class="sa-perm" style="margin-top:10px"><input type="checkbox" id="saCanCreateGroups"><span class="sa-perm-tx"><b>Allow Sub Admin to create Groups</b><small>Off रहने पर वह केवल पहले से बने matching Groups manage कर सकेगा।</small></span></label>
        <div class="sa-step"><i>5</i>Access Duration</div>
        <select id="saExpiry"></select>
        <button type="button" class="sa-primary" onclick="saveSubAdminRole()"><span data-ic="check"></span>Save Sub Admin</button>
@@ -1158,11 +1160,12 @@ body.dark-theme .res-dist-head{color:#edf2ff}
          </div>
          <div class="ig-group-tabs" id="igGroupTabs" role="tablist" aria-label="Group sections">
           <button type="button" class="active" role="tab" aria-selected="true" data-group-tab="overview" onclick="igSetGroupTab('overview')">Overview</button>
-          <button type="button" role="tab" aria-selected="false" data-group-tab="students" onclick="igSetGroupTab('students')">Students</button>
-          <button type="button" role="tab" aria-selected="false" data-group-tab="announcements" onclick="igSetGroupTab('announcements')">Announcements</button>
-          <button type="button" role="tab" aria-selected="false" data-group-tab="tests" onclick="igSetGroupTab('tests')">Live Tests</button>
-          <button type="button" role="tab" aria-selected="false" data-group-tab="settings" onclick="igSetGroupTab('settings')">Settings</button>
-          <button type="button" role="tab" aria-selected="false" data-group-tab="community" onclick="igSetGroupTab('community')">Polls &amp; Events</button>
+          <button type="button" role="tab" aria-selected="false" data-group-tab="students" onclick="igSetGroupTab('students')">Members</button>
+          <button type="button" role="tab" aria-selected="false" data-group-tab="tests" onclick="igSetGroupTab('tests')">Live Test</button>
+          <button type="button" role="tab" aria-selected="false" data-group-tab="resources" onclick="igSetGroupTab('resources')">Study Resources</button>
+          <button type="button" role="tab" aria-selected="false" data-group-tab="announcements" onclick="igSetGroupTab('announcements')" hidden>Announcements</button>
+          <button type="button" role="tab" aria-selected="false" data-group-tab="settings" onclick="igSetGroupTab('settings')" hidden>Settings</button>
+          <button type="button" role="tab" aria-selected="false" data-group-tab="community" onclick="igSetGroupTab('community')" hidden>Polls &amp; Events</button>
          </div>
          <select id="igRosterScope" class="hidden" aria-hidden="true"></select>
          <select id="igManualScope" class="hidden" aria-hidden="true"></select>
@@ -1189,6 +1192,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
           <div id="igAnnouncementsList"><div class="sa-empty"><small>Select a group to see announcements.</small></div></div>
           <details class="ig-tool-card" id="igPostAnnouncementCard"><summary><span><i>＋</i><b>Post Announcement</b></span></summary><div class="ig-tool-body"><div class="ig-field"><label for="igAnnouncementText">Announcement</label><textarea id="igAnnouncementText" rows="3" maxlength="1200" placeholder="Write an announcement"></textarea></div><label class="ig-pin-option"><input id="igAnnouncementPinned" type="checkbox"> <span>📌 Pin this announcement for the group</span></label><button type="button" class="sa-primary ig-primary" onclick="igPostAnnouncement()">📢 Send Announcement</button><p id="igAnnouncementMsg" class="sa-msg" role="status" aria-live="polite"></p></div></details>
          </section>
+         <section id="igGroupPane-resources" class="ig-group-pane" role="tabpanel" aria-label="Group study resources" hidden><div class="ig-tool-card"><div class="ig-tool-body"><h3>Study Resources</h3><p>इस Group के Students के लिए उपलब्ध Trade Notes और Study Resources यहाँ से देखें।</p><button type="button" class="sa-primary ig-primary" onclick="show('notesPanel');const g=igCurrentGroup();if(g){const n=document.getElementById('notesTradeSelect');if(n){n.value=g.trade;setNotesTradeFilter(g.trade);}}">Open Study Resources</button></div></div></section>
          <section id="igGroupPane-tests" class="ig-group-pane" role="tabpanel" aria-label="Group live tests" hidden>
           <div class="ig-pane-head"><div><h4>Live Tests</h4><small id="igGroupTestsCount">Tests created for this group</small></div><button type="button" class="sa-ghost" onclick="igLoadGroupLiveTests()">↻ Refresh</button></div>
           <div class="ig-tests-card"><span aria-hidden="true">📝</span><div><h4>Create or manage tests</h4><p>Tests stay scoped to this assigned group. Use the test manager for scheduling, questions, and results.</p></div><button type="button" class="sa-primary ig-primary" onclick="igOpenGroupLiveTests()">Open Test Manager</button></div>
@@ -1838,7 +1842,6 @@ try{
   }
   currentUser=user;
   if(user&&getAdminSessionUid()&&getAdminSessionUid()!==user.uid)clearAdminSession();
-  if(boot)boot.style.display="none";
   if(prevUid!==null&&prevUid!==nextUid){
    if(prevUid)clearQuizState(prevUid);
    accountAdminRole="";
@@ -1857,7 +1860,7 @@ try{
   if(user){
    clearSharedLegacyAccountKeys();
    document.getElementById("authMessage").textContent="";
-   if(adminLoginPending) return;
+   if(adminLoginPending)return;
    await loadStudentCloudProfile();
    if(!onlineAdmin&&typeof window.igAutoEnrollCurrentStudent==='function'){
     try{await window.igAutoEnrollCurrentStudent();}catch(enrollError){console.warn("Automatic student group enrollment failed",enrollError);}
@@ -1871,13 +1874,15 @@ try{
    if(currentScreen==="profilePanel")renderProfileDashboard();
    if(currentScreen==="liveTests")loadLiveTests();
    if(typeof pullCloud === "function") await pullCloud({quiet:true});
+   if(boot)boot.style.display="none";
   }else{
    accountAdminRole="";
    clearAdminSession();
    resetAccountScopedUI();
    if(typeof updateAdminMenu==="function") updateAdminMenu();
-   if(adminLoginPending||preserveAdminLoginScreen)return;
+   if(adminLoginPending||preserveAdminLoginScreen){if(boot)boot.style.display="none";return;}
    if(typeof show==="function") show("authGate");
+   if(boot)boot.style.display="none";
   }
  });
 }catch(e){
@@ -3710,12 +3715,13 @@ window.submitStudentAuth=async()=>{
    explicitAuthInProgress=true;
    earlyAppInstalledSeen=false;
    earlyInstallEventSeen=false;
+   const boot=document.getElementById('authBootScreen');if(boot)boot.style.display='flex';
+   const submit=$('authSubmit');if(submit){submit.disabled=true;submit.textContent='Logging in…';}
    const cred=await cloudFns.signInWithEmailAndPassword(auth,email,password);
    await stampAuthSessionGuard(cred.user.uid);
-   msg.textContent='Login सफल।';
   }
- }catch(e){console.error(e);const map={"auth/email-already-in-use":"यह Email पहले से Registered है।","auth/invalid-email":"Email सही नहीं है।","auth/weak-password":"Password मजबूत रखें (कम-से-कम 6 अक्षर)।","auth/invalid-credential":"Email या Password गलत है।","auth/network-request-failed":"Internet connection जाँचें।"};msg.textContent=map[e.code]||('Login/Signup नहीं हो पाया: '+e.message);}
- finally{explicitAuthInProgress=false;}
+ }catch(e){const boot=document.getElementById('authBootScreen');if(boot)boot.style.display='none';console.error(e);const map={"auth/email-already-in-use":"यह Email पहले से Registered है।","auth/invalid-email":"Email सही नहीं है।","auth/weak-password":"Password मजबूत रखें (कम-से-कम 6 अक्षर)।","auth/invalid-credential":"Email या Password गलत है।","auth/network-request-failed":"Internet connection जाँचें।"};msg.textContent=map[e.code]||('Login/Signup नहीं हो पाया: '+e.message);}
+ finally{explicitAuthInProgress=false;const submit=$('authSubmit');if(submit){submit.disabled=false;submit.textContent=studentAuthMode==='signup'?'Create Account':'Login';}}
 };
 window.resetStudentPassword=async()=>{const email=$('authEmail').value.trim().toLowerCase(),msg=$('authMessage');if(!email){msg.textContent='पहले Registered Email लिखें।';$('authEmail').focus();return;}if(!auth||!cloudFns){msg.textContent='Firebase कनेक्ट नहीं है। Internet और Firebase configuration जाँचें।';return;}try{const appReturnUrl=window.location.origin+window.location.pathname;const actionCodeSettings={url:appReturnUrl,handleCodeInApp:false};await cloudFns.sendPasswordResetEmail(auth,email,actionCodeSettings);msg.textContent='Password reset link भेज दिया गया है। Email खोलें; लिंक से ITI MASTER के Reset Password पेज पर नया Password सेट करें। Inbox और Spam/Junk folder भी जाँचें।';}catch(e){console.error('Password reset email failed',e);const map={'auth/invalid-email':'Email address सही नहीं है।','auth/user-not-found':'इस Email से कोई अकाउंट नहीं मिला।','auth/too-many-requests':'बहुत अधिक प्रयास हुए हैं। कुछ देर बाद दोबारा कोशिश करें।','auth/network-request-failed':'Internet connection जाँचें।','auth/unauthorized-continue-uri':'Firebase Authentication → Settings → Authorized domains में surajksaniya-maker.github.io जोड़ें।'};msg.textContent=map[e.code]||('Reset Email नहीं भेजा गया: '+(e.message||'Unknown error'));}};
 window.submitCustomPasswordReset=async()=>{
@@ -4076,6 +4082,7 @@ window.adminSignIn=async()=>{
  const prevEmail=String(currentUser?.email||"").trim().toLowerCase();
  let adminAuthenticated=false;
  adminLoginPending=true;explicitAuthInProgress=true;preserveAdminLoginScreen=false;earlyAppInstalledSeen=false;earlyInstallEventSeen=false;
+ const authBoot=document.getElementById("authBootScreen");if(authBoot)authBoot.style.display="flex";
  clearAdminSession();updateAdminMenu();msg.textContent="Firebase account verify हो रहा है…";
  try{
   const cred=await cloudFns.signInWithEmailAndPassword(auth,email,password);
@@ -4100,7 +4107,7 @@ window.adminSignIn=async()=>{
   if($("adminPassword"))$("adminPassword").value="";
   $("adminWho").textContent=(cred.user.email||"Admin")+(currentAdminRole==="sub_admin"?" · Sub Admin":" · Main Admin");
   applyAdminPermissions();show("admin");renderAdminQuestions();refreshLiveTopicOptions();
-  msg.textContent=(currentAdminRole==="sub_admin"?"Sub Admin":"Main Admin")+" Login सफल। Dashboard खुल गया है।";
+  msg.textContent="";
   try{await pullCloud();}catch(dataError){console.warn("Admin cloud hydration failed after valid login",dataError);}
   try{if(typeof window.igInit==='function')await window.igInit();}catch(groupError){console.warn("Instructor group panel failed to initialize; Admin session retained",groupError);const roster=$("igRoster");if(roster)roster.textContent="Group details लोड नहीं हुए। Rules/Group Assignment जाँचें और Refresh दबाएँ।";}
   const jobs=[];if(hasAdminPermission("live")||hasAdminPermission("results"))jobs.push(loadAdminLiveTests());if(hasAdminPermission("locks"))jobs.push(loadTestLockManager());
@@ -4111,12 +4118,12 @@ window.adminSignIn=async()=>{
   if(adminAuthenticated){
    updateAdminMenu();
    try{applyAdminPermissions();show("admin");}catch(panelError){console.warn("Admin panel recovery failed",panelError);}
-   msg.textContent=(currentAdminRole==="sub_admin"?"Sub Admin":"Main Admin")+" Login सफल है। कुछ Dashboard data लोड नहीं हुआ; Refresh करके फिर कोशिश करें।";
+   msg.textContent="Dashboard खुल गया है; कुछ data लोड नहीं हुआ। Refresh करके फिर कोशिश करें।";
   }else{
    clearAdminSession();updateAdminMenu();preserveAdminLoginScreen=true;msg.textContent=adminLoginErrorMessage(e);
    if(currentScreen!=="adminLogin")show("adminLogin");
   }
- }finally{adminLoginPending=false;explicitAuthInProgress=false;}
+ }finally{adminLoginPending=false;explicitAuthInProgress=false;const authBoot=document.getElementById("authBootScreen");if(authBoot)authBoot.style.display="none";}
 };
 window.adminSignOut=async()=>{
  const switched=getAdminSessionSwitched();
@@ -4212,16 +4219,16 @@ function saPopulateTradeOptions(selected=""){
  if(value&&!tradeByName(value)){const opt=document.createElement("option");opt.value=value;opt.textContent=value+" (existing assignment)";el.append(opt);}
  el.value=value;
 }
-function saRenderForm(sel,expiresAt,assignedTrade=""){
+function saRenderForm(sel,expiresAt,assignedTrade="",assignedBatch="",assignedYear="",canCreateGroups=false){
  const pc=$("subAdminPermissionChecks");if(pc)pc.innerHTML=subAdminPermissionHTML(sel||{});
  const pr=$("saPresets");if(pr)pr.innerHTML=Object.entries(SA_PRESETS).map(([k,v])=>`<button type="button" class="sa-preset" data-preset="${k}" onclick="applySubAdminPreset('${k}')"><b>${esc(v.n)}</b><small>${esc(v.d)}</small></button>`).join("");
- saPopulateTradeOptions(assignedTrade);saRenderExpiry(expiresAt);saUpdateCount();
+ saPopulateTradeOptions(assignedTrade);if($("saBatch"))$("saBatch").value=assignedBatch||"";if($("saYear"))$("saYear").value=assignedYear||"";if($("saCanCreateGroups"))$("saCanCreateGroups").checked=canCreateGroups===true;saRenderExpiry(expiresAt);saUpdateCount();
 }
 window.resetSubAdminForm=()=>{
  const status=$("subAdminMsg");if(status)status.textContent="";
  const e=$("subAdminEmail");if(e){e.value="";e.readOnly=false}
  if($("saName"))$("saName").value="";
- saRenderForm({groups:true});
+ saRenderForm({groups:true},0,"","","",false);
  $("saFormTitle").textContent="Add Sub Admin";$("saCancelEdit")?.classList.add("hidden");
 };
 function saState(r){if(r.expiresAt&&Number(r.expiresAt)<Date.now())return"expired";return r.status==="active"?"active":"suspended";}
@@ -4241,7 +4248,7 @@ window.renderSubAdminList=()=>{
   const label=st==="active"?"Active":st==="suspended"?"Suspended":"Expired",nm=r.displayName||r.email||r.uid;
   const btn2=st==="expired"?`<button type="button" class="sa-btn" onclick="editSubAdminRole('${u}')">${saIc("renew")}Renew</button>`:`<button type="button" class="sa-btn" onclick="setSubAdminStatus('${u}','${st==="active"?"suspended":"active"}')">${saIc(st==="active"?"pause":"play")}${st==="active"?"Suspend":"Activate"}</button>`;
   return `<article class="sa-item ${st}"><div class="sa-item-top"><div class="sa-avatar ${saAvatarClass(r.email)}">${esc(String(nm).charAt(0).toUpperCase())}</div><div class="sa-item-id"><b>${esc(nm)}</b><small>${r.displayName?esc(r.email||""):"Added "+saDate(r.createdAt)}</small></div><span class="sa-pill ${st}"><i></i>${label}</span></div>
-  <div class="sa-meta"><span>🎓 ${esc(r.assignedTrade||"Trade not set")}</span><span>${saIc("clock")}${esc(saExpiryText(r))}</span><span>${saIc("cal")}Updated ${esc(saAgo(r.updatedAt)||"—")}</span></div>
+  <div class="sa-meta"><span>🎓 ${esc(r.assignedTrade||"Trade not set")}</span><span>📚 ${esc(r.assignedBatch||"Batch not set")} · ${esc(r.assignedYear||"Year not set")}</span><span>＋ ${r.canCreateGroups===true?"Group creation allowed":"Group creation off"}</span><span>${saIc("clock")}${esc(saExpiryText(r))}</span><span>${saIc("cal")}Updated ${esc(saAgo(r.updatedAt)||"—")}</span></div>
   <div class="sa-access"><b>${full?"Full Access":perms.length+" of "+Object.keys(SA_PERMS).length+" sections"}</b><div class="sa-chips">${perms.length?perms.map(k=>`<span>${saIc(SA_PERMS[k].ic)}${esc(SA_PERMS[k].n)}</span>`).join(""):"<span>No permission</span>"}</div></div>
   <div class="sa-actions"><button type="button" class="sa-btn" onclick="editSubAdminRole('${u}')">${saIc("edit")}Edit</button>${btn2}<button type="button" class="sa-btn danger" onclick="removeSubAdminRole('${u}')">${saIc("trash")}Remove</button></div></article>`;
  }).join("");
@@ -4287,10 +4294,11 @@ window.loadSubAdminManagement=async()=>{
 try{saRenderForm({groups:true});saHydrate();}catch(e){}
 window.saveSubAdminRole=async()=>{
  if(!isMainAdmin()||!db||!cloudFns){alert("केवल Main Admin यह बदलाव कर सकता है।");return;}
- const msg=$("subAdminMsg"),email=$("subAdminEmail").value.trim().toLowerCase(),assignedTrade=String($("saTrade")?.value||"").trim();
+ const msg=$("subAdminMsg"),email=$("subAdminEmail").value.trim().toLowerCase(),assignedTrade=String($("saTrade")?.value||"").trim(),assignedBatch=String($("saBatch")?.value||"").trim(),assignedYear=String($("saYear")?.value||"").trim();
  if(!email||!email.includes("@")){msg.textContent="सही Email लिखें।";return;}
  if(isAdminEmail(email)){msg.textContent="Main Admin ईमेल को Sub Admin नहीं बनाया जा सकता।";return;}
  if(!tradeByName(assignedTrade)){msg.textContent="Sub Admin के लिए एक Trade चुनें।";return;}
+ if(!PROFILE_BATCH_OPTIONS.includes(assignedBatch)||!PROFILE_YEAR_OPTIONS.includes(assignedYear)){msg.textContent="Assigned Batch और Year चुनें।";return;}
  const permissions={};document.querySelectorAll(".subadmin-permission").forEach(el=>permissions[el.value]=el.checked);
  if(!Object.values(permissions).some(Boolean)){msg.textContent="कम-से-कम एक Permission चुनें।";return;}
  msg.textContent="Registered Student Account खोज रहे हैं…";
@@ -4301,19 +4309,19 @@ window.saveSubAdminRole=async()=>{
   const uid=found.docs[0].id,existing=await cloudFns.getDoc(cloudFns.doc(db,"admin_roles",uid));
   const ex=existing.exists()?existing.data():{},dv=$("saExpiry")?.value||"0";
   const legacyScopes=(Array.isArray(ex.assignedScopes)?ex.assignedScopes:[]).filter(x=>String(x?.trade||"").trim().toLowerCase()===assignedTrade.toLowerCase()).map(igNormalizeScope);
-  const data={role:"sub_admin",email,status:ex.status||"active",permissions,assignedTrade,assignedScopes:legacyScopes,assignedScopeIds:legacyScopes.map(x=>x.scopeId),assignedGroupKeys:legacyScopes.map(x=>x.groupKey),assignedGroupPairs:legacyScopes.map(x=>({scopeId:x.scopeId,groupKey:x.groupKey})),displayName:($("saName")?.value||"").trim().slice(0,60)||String(found.docs[0].data()?.name||"").trim().slice(0,60),updatedAt:Date.now(),updatedBy:currentUser.uid};
+  const data={role:"sub_admin",email,status:ex.status||"active",permissions,assignedTrade,assignedBatch,assignedYear,canCreateGroups:$("saCanCreateGroups")?.checked===true,assignedScopes:legacyScopes,assignedScopeIds:legacyScopes.map(x=>x.scopeId),assignedGroupKeys:legacyScopes.map(x=>x.groupKey),assignedGroupPairs:legacyScopes.map(x=>({scopeId:x.scopeId,groupKey:x.groupKey})),displayName:($("saName")?.value||"").trim().slice(0,60)||String(found.docs[0].data()?.name||"").trim().slice(0,60),updatedAt:Date.now(),updatedBy:currentUser.uid};
   if(dv==="0")data.expiresAt=null;else if(dv!=="keep")data.expiresAt=Date.now()+Number(dv)*86400000;
   if(!existing.exists())Object.assign(data,{createdAt:Date.now(),createdBy:currentUser.uid});
   await cloudFns.setDoc(cloudFns.doc(db,"admin_roles",uid),data,{merge:true});
   liveOwnerCache.set(uid,{name:data.displayName,email,role:"sub_admin"});
   await cloudFns.addDoc(cloudFns.collection(db,"admin_activity"),{action:existing.exists()?"Updated Sub Admin":"Added Sub Admin",targetEmail:email,actorEmail:currentUser.email,createdAt:Date.now()});
-  const savedMessage="✅ Sub Admin, Trade और permissions सेव हो गए। Group management enabled है तो यह account अपने Trade में groups बना और manage कर सकता है।";resetSubAdminForm();msg.textContent=savedMessage;const formAcc=$("saFormAccordion"),teamAcc=$("saTeamAccordion");if(formAcc)formAcc.open=false;if(teamAcc)teamAcc.open=true;await loadSubAdminManagement();
+  const savedMessage="✅ Sub Admin का Trade, Batch, Year और permissions सेव हो गए। Existing matching Groups अपने-आप उपलब्ध होंगे। Group creation केवल अनुमति ON होने पर होगा।";resetSubAdminForm();msg.textContent=savedMessage;const formAcc=$("saFormAccordion"),teamAcc=$("saTeamAccordion");if(formAcc)formAcc.open=false;if(teamAcc)teamAcc.open=true;await loadSubAdminManagement();
  }catch(e){msg.textContent="Save नहीं हुआ: "+(e.message||e);}
 };
 window.editSubAdminRole=async uid=>{
  if(!isMainAdmin())return;
  try{const snap=await cloudFns.getDoc(cloudFns.doc(db,"admin_roles",uid));if(!snap.exists())return;const r=snap.data();
-  const e=$("subAdminEmail");e.value=r.email||"";e.readOnly=true;$("saName").value=r.displayName||"";const roleTrades=[...new Set((Array.isArray(r.assignedScopes)?r.assignedScopes:[]).map(x=>String(x?.trade||"").trim()).filter(Boolean))];saRenderForm(r.permissions||{},r.expiresAt,r.assignedTrade|| (roleTrades.length===1?roleTrades[0]:""));
+  const e=$("subAdminEmail");e.value=r.email||"";e.readOnly=true;$("saName").value=r.displayName||"";const roleTrades=[...new Set((Array.isArray(r.assignedScopes)?r.assignedScopes:[]).map(x=>String(x?.trade||"").trim()).filter(Boolean))];saRenderForm(r.permissions||{},r.expiresAt,r.assignedTrade|| (roleTrades.length===1?roleTrades[0]:""),r.assignedBatch||"",r.assignedYear||"",r.canCreateGroups===true);
   $("saFormTitle").textContent="Edit Sub Admin";$("saCancelEdit").classList.remove("hidden");
   $("subAdminMsg").textContent="";
   const formAccordion=$("saFormAccordion"),teamAccordion=$("saTeamAccordion");if(formAccordion)formAccordion.open=true;if(teamAccordion)teamAccordion.open=false;
@@ -5022,26 +5030,27 @@ window.igAutoEnrollCurrentStudent=async(profileOverride)=>{
 };
 function igIsInstructor(){return !!(onlineAdmin&&currentUser&&currentAdminRole==='sub_admin'&&currentAdminPermissions.groups===true&&tradeByName(currentAdminAssignedTrade))}
 function igCanManage(){return igIsInstructor()}
+function igCanCreateGroups(role){return isMainAdmin()||(role?.canCreateGroups===true)}
 async function igGetRole(){if(!currentUser||!db||!cloudFns)return null;const s=await cloudFns.getDoc(cloudFns.doc(db,'admin_roles',currentUser.uid));return s.exists()?s.data():null}
 function igRoleTrade(role){const direct=String(role?.assignedTrade||'').trim();if(direct)return direct;const legacy=[...new Set((Array.isArray(role?.assignedScopes)?role.assignedScopes:[]).map(x=>String(x?.trade||'').trim()).filter(Boolean))];return legacy.length===1?legacy[0]:''}
 function igNormalizeScope(x){const data=x&&typeof x==='object'?x:{};return{...data,scopeId:String(data.scopeId||igScopeId(data.institute,data.trade,data.batch,data.year)),groupKey:String(data.groupKey||igGroupKey(data.institute,data.trade,data.batch,data.year))}}
 function igGroupRecord(scope,ownerUid=currentUser?.uid,extra={}){return{scopeId:scope.scopeId,groupKey:scope.groupKey,institute:scope.institute,trade:scope.trade,batch:scope.batch,year:scope.year,ownerUid,groupName:String(extra.groupName||scope.groupName||'').trim(),description:String(extra.description||scope.description||'').trim(),createdAt:extra.createdAt||cloudFns.serverTimestamp(),updatedAt:cloudFns.serverTimestamp()}}
 async function igGetScopes(){
  if(!igCanManage()||!currentUser||!db||!cloudFns)return[];
- const role=await igGetRole(),assignedTrade=igRoleTrade(role);if(!assignedTrade)return[];
- const groupsRef=cloudFns.collection(db,'instructor_groups'),query=cloudFns.query(groupsRef,cloudFns.where('trade','==',assignedTrade));
+ const role=await igGetRole(),assignedTrade=igRoleTrade(role),assignedBatch=String(role?.assignedBatch||'').trim(),assignedYear=String(role?.assignedYear||'').trim();if(!assignedTrade||!assignedBatch||!assignedYear)return[];
+ const groupsRef=cloudFns.collection(db,'instructor_groups'),query=cloudFns.query(groupsRef,cloudFns.where('trade','==',assignedTrade),cloudFns.where('batch','==',assignedBatch),cloudFns.where('year','==',assignedYear));
  const result=await cloudFns.getDocs(query),byId=new Map();
- result.docs.forEach(d=>{const x=igNormalizeScope({id:d.id,...(d.data()||{})});if(x.scopeId&&x.trade===assignedTrade)byId.set(x.scopeId,x);});
+ result.docs.forEach(d=>{const x=igNormalizeScope({id:d.id,...(d.data()||{})});if(x.scopeId&&x.trade===assignedTrade&&x.batch===assignedBatch&&x.year===assignedYear)byId.set(x.scopeId,x);});
  // Older role documents may still contain explicit scopes. Bring missing metadata
  // forward only for the Sub Admin's assigned Trade; existing matching metadata is
  // shared with every active Groups manager for that Trade.
- const legacy=(Array.isArray(role?.assignedScopes)?role.assignedScopes:[]).map(igNormalizeScope).filter(x=>x.scopeId&&String(x.trade||'').trim()===assignedTrade);
+ const legacy=(Array.isArray(role?.assignedScopes)?role.assignedScopes:[]).map(igNormalizeScope).filter(x=>x.scopeId&&String(x.trade||'').trim()===assignedTrade&&String(x.batch||'').trim()===assignedBatch&&String(x.year||'').trim()===assignedYear);
  for(const scope of legacy){
   if(byId.has(scope.scopeId))continue;
   try{
    const ref=cloudFns.doc(db,'instructor_groups',scope.scopeId),snap=await cloudFns.getDoc(ref);
    if(snap.exists()){
-    const data=snap.data()||{};if(data.trade===assignedTrade)byId.set(scope.scopeId,igNormalizeScope({id:snap.id,...data}));
+    const data=snap.data()||{};if(data.trade===assignedTrade&&data.batch===assignedBatch&&data.year===assignedYear)byId.set(scope.scopeId,igNormalizeScope({id:snap.id,...data}));
     continue;
    }
    const data=igGroupRecord(scope,currentUser.uid,{groupName:scope.groupName||'',description:scope.description||''});
@@ -5050,20 +5059,22 @@ async function igGetScopes(){
  }
  return [...byId.values()].sort((a,b)=>String(a.institute||'').localeCompare(String(b.institute||''),'en',{sensitivity:'base'})||String(a.batch||'').localeCompare(String(b.batch||''),'en',{numeric:true})||String(a.year||'').localeCompare(String(b.year||''),'en',{numeric:true}));
 }
-function igPopulateAssignmentDropdowns(assignedTrade=''){
+function igPopulateAssignmentDropdowns(assignedTrade='',assignedBatch='',assignedYear=''){
  const instituteSel=$('igInstitute'),keepInstitute=instituteSel?.value||'';
  const fill=(id,placeholder,values)=>{const el=$(id);if(!el)return;const current=el.value;el.innerHTML=`<option value="">${placeholder}</option>`+values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');if(current&&values.includes(current))el.value=current;};
  fill('igInstitute','Choose institute',ITI_INSTITUTE_OPTIONS);
  if(instituteSel){instituteSel.innerHTML+='<option value="__other__">Other institute</option>';if(keepInstitute&&(ITI_INSTITUTE_OPTIONS.includes(keepInstitute)||keepInstitute==='__other__'))instituteSel.value=keepInstitute;}
  fill('igTrade','—',assignedTrade?[assignedTrade]:[]);const tradeSel=$('igTrade');if(tradeSel){tradeSel.value=assignedTrade||'';tradeSel.disabled=true;}
- fill('igBatch','Choose batch',PROFILE_BATCH_OPTIONS);
- fill('igYear','Choose year',PROFILE_YEAR_OPTIONS);
+ fill('igBatch','Choose batch',assignedBatch?[assignedBatch]:PROFILE_BATCH_OPTIONS);
+ fill('igYear','Choose year',assignedYear?[assignedYear]:PROFILE_YEAR_OPTIONS);
+ const batchSel=$('igBatch'),yearSel=$('igYear');if(batchSel&&assignedBatch){batchSel.value=assignedBatch;batchSel.disabled=true;}if(yearSel&&assignedYear){yearSel.value=assignedYear;yearSel.disabled=true;}
  const otherWrap=$('igInstituteOtherWrap');if(otherWrap)otherWrap.classList.toggle('hidden',instituteSel?.value!=='__other__');
 }
 window.igCreateGroup=async()=>{
  const msg=$('igAssignMsg');if(msg)msg.textContent='';
  if(!igCanManage()||!db||!cloudFns){if(msg)msg.textContent='Group access is not enabled for this account.';return;}
- const role=await igGetRole(),trade=igRoleTrade(role),instituteChoice=String($('igInstitute')?.value||'').trim(),institute=instituteChoice==='__other__'?String($('igInstituteOther')?.value||'').trim():instituteChoice,batch=String($('igBatch')?.value||'').trim(),year=String($('igYear')?.value||'').trim(),name=String($('igGroupName')?.value||'').trim(),description=String($('igGroupDescription')?.value||'').trim();
+ const role=await igGetRole();if(!igCanCreateGroups(role)){if(msg)msg.textContent='Group बनाने की अनुमति Main Admin से enable करवाएँ।';return;}
+ const trade=igRoleTrade(role),instituteChoice=String($('igInstitute')?.value||'').trim(),institute=instituteChoice==='__other__'?String($('igInstituteOther')?.value||'').trim():instituteChoice,batch=String($('igBatch')?.value||'').trim(),year=String($('igYear')?.value||'').trim(),name=String($('igGroupName')?.value||'').trim(),description=String($('igGroupDescription')?.value||'').trim();
  if(!tradeByName(trade)){if(msg)msg.textContent='Main Admin se apna Trade assign karvayen.';return;}
  if(!institute||!batch||!year){if(msg)msg.textContent='Institute, Batch aur Year select karein.';return;}
  if(/[|]/.test(institute+trade+batch+year)){if(msg)msg.textContent='Group details mein | ka istemal na karein.';return;}
@@ -5123,7 +5134,7 @@ function igUpdateGroupCardCount(scopeId,count){
  if(scopeId===igSelectedScopeId){const selected=$('igSelectedGroupCount'),overview=$('igOverviewStudentCount'),stat=$('igStatStudents');if(selected)selected.textContent=`${count} ${count===1?'Student':'Students'}`;if(overview)overview.textContent=String(count);if(stat)stat.textContent=String(count);}
 }
 window.igSetGroupTab=tab=>{
- const allowed=['overview','students','announcements','tests','settings','community'];if(!allowed.includes(tab))tab='overview';const liveTab=document.querySelector('#igGroupTabs [data-group-tab="tests"]');if(liveTab)liveTab.hidden=!hasAdminPermission('live');if(tab==='tests'&&!hasAdminPermission('live'))tab='overview';igCurrentGroupTab=tab;
+ const allowed=['overview','students','tests','resources','announcements','settings','community'];if(!allowed.includes(tab))tab='overview';const liveTab=document.querySelector('#igGroupTabs [data-group-tab="tests"]');if(liveTab)liveTab.hidden=!hasAdminPermission('live');if(tab==='tests'&&!hasAdminPermission('live'))tab='overview';igCurrentGroupTab=tab;
  document.querySelectorAll('#igGroupTabs [data-group-tab]').forEach(btn=>{const active=btn.dataset.groupTab===tab;btn.classList.toggle('active',active);btn.setAttribute('aria-selected',active?'true':'false');btn.tabIndex=active?0:-1;btn.setAttribute('aria-controls','igGroupPane-'+btn.dataset.groupTab);});
  allowed.forEach(name=>{const pane=$('igGroupPane-'+name);if(pane)pane.hidden=name!==tab;});saveAppView();
 };
@@ -5220,7 +5231,7 @@ window.igInit=async()=>{
  if(!igCanManage()){if(groupCard)groupCard.hidden=true;if(!onlineAdmin)await window.igLoadStudentHome();return;}
  if(groupCard){groupCard.hidden=false;groupCard.open=true;}
  let role=null,scopes=[];
- try{role=await igGetRole();const trade=igRoleTrade(role);igPopulateAssignmentDropdowns(trade);const heroTrade=$('igHeroDescription'),statTrade=$('igStatTrade');if(heroTrade)heroTrade.textContent=trade||'Trade not assigned';if(statTrade)statTrade.textContent=trade||'—';const createButton=document.querySelector('#igCreateGroupCard button[onclick="igCreateGroup()"]');if(createButton)createButton.disabled=!tradeByName(trade);const msg=$('igAssignMsg');if(msg)msg.textContent=tradeByName(trade)?'':'Main Admin se apne Sub Admin role par ek Trade assign karvayen.';scopes=await igGetScopes();}
+ try{role=await igGetRole();const trade=igRoleTrade(role),canCreate=igCanCreateGroups(role);const createCard=$('igCreateGroupCard'),createBtn=document.querySelector('.ig-new-group-button');if(createCard)createCard.hidden=!canCreate;if(createBtn)createBtn.hidden=!canCreate;igPopulateAssignmentDropdowns(trade,role?.assignedBatch||'',role?.assignedYear||'');const heroTrade=$('igHeroDescription'),statTrade=$('igStatTrade');if(heroTrade)heroTrade.textContent=trade||'Trade not assigned';if(statTrade)statTrade.textContent=trade||'—';const createButton=document.querySelector('#igCreateGroupCard button[onclick="igCreateGroup()"]');if(createButton)createButton.disabled=!tradeByName(trade);const msg=$('igAssignMsg');if(msg)msg.textContent=tradeByName(trade)?'':'Main Admin se apne Sub Admin role par ek Trade assign karvayen.';scopes=await igGetScopes();}
  catch(e){console.error('Instructor group list could not load',e);const msg=$('igAssignMsg');if(msg)msg.textContent='Groups load nahi hue: '+(e.message||e);}
  igGroupScopes=scopes;
  const groupStat=$('igStatGroups'),studentStat=$('igStatStudents'),roleBadge=$('igRoleBadge');if(groupStat)groupStat.textContent=String(scopes.length);if(studentStat)studentStat.textContent='0';if(roleBadge)roleBadge.textContent='SUB ADMIN · '+(igRoleTrade(role)||'INSTRUCTOR');
