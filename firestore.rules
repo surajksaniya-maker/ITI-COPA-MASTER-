@@ -263,8 +263,15 @@ service cloud.firestore {
     }
 
     match /users/{uid} {
+      // Sub Admin can read only the assigned Trade + Batch + Year cohort.
+      // The query must carry all three equality filters; the client then narrows by Institute.
       allow read: if signed()
-        && (request.auth.uid == uid || mainAdmin() || hasAssignedGroup(resource.data.scopeId, resource.data.groupKey));
+        && (request.auth.uid == uid || mainAdmin()
+          || hasAssignedGroup(resource.data.scopeId, resource.data.groupKey)
+          || (groupManager()
+            && resource.data.trade == myRole().assignedTrade
+            && resource.data.batch == myRole().assignedBatch
+            && resource.data.year == myRole().assignedYear));
 
       // A student can create only their own complete profile. The exact groupKey
       // is tied to their selected Institute/Trade/Batch/Year; no role or group
@@ -302,7 +309,23 @@ service cloud.firestore {
             && request.resource.data.approvalStatus in ["approved", "rejected"]
             && (request.resource.data.approvalStatus != "approved"
                 || (request.resource.data.groupScopeId == resource.data.scopeId
-                    && validGroupProfile(request.resource.data))));
+                    && validGroupProfile(request.resource.data))))
+        // Backfill an older student profile into its exact matching Group.
+        || (groupManager()
+            && resource.data.trade == myRole().assignedTrade
+            && resource.data.batch == myRole().assignedBatch
+            && resource.data.year == myRole().assignedYear
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              "scopeId", "groupScopeId", "groupKey", "approvalStatus", "approvedBy", "approvedAt", "updatedAt"
+            ])
+            && request.resource.data.approvalStatus == "approved"
+            && request.resource.data.scopeId == request.resource.data.groupScopeId
+            && request.resource.data.institute == resource.data.institute
+            && request.resource.data.trade == resource.data.trade
+            && request.resource.data.batch == resource.data.batch
+            && request.resource.data.year == resource.data.year
+            && hasAssignedGroup(request.resource.data.scopeId, request.resource.data.groupKey)
+            && get(instructorGroupPath(request.resource.data.scopeId)).data.institute == resource.data.institute);
 
       allow delete: if mainAdmin();
 

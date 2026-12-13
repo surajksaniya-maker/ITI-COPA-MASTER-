@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<link rel="manifest" href="./manifest.json?v=18">
+<link rel="manifest" href="./manifest.json?v=19">
 <link rel="icon" type="image/svg+xml" href="./iti-copa-icon.svg">
 <meta name="description" content="ITI MASTER — छह ITI Trades के Theory, Employability Skills, Workshop Calculation & Science और Engineering Drawing MCQ अभ्यास।">
 <meta name="application-name" content="ITI MASTER">
@@ -915,19 +915,17 @@ body.dark-theme .res-dist-head{color:#edf2ff}
   <div class="student-group-search"><span aria-hidden="true">⌕</span><input id="studentGroupSearch" type="search" placeholder="Search across your group" aria-label="Search group content" oninput="filterStudentGroupContent()"></div>
   <nav id="studentGroupTabs" class="student-group-tabs" role="tablist" aria-label="Group sections">
    <button type="button" class="active" role="tab" aria-selected="true" data-student-group-tab="overview" onclick="setStudentGroupTab('overview')">Overview</button>
-   <button type="button" role="tab" aria-selected="false" data-student-group-tab="announcements" onclick="setStudentGroupTab('announcements')">Announcements</button>
    <button type="button" role="tab" aria-selected="false" data-student-group-tab="members" onclick="setStudentGroupTab('members')">Members</button>
-   <button type="button" role="tab" aria-selected="false" data-student-group-tab="community" onclick="setStudentGroupTab('community')">Polls &amp; Events</button>
-   <button type="button" role="tab" aria-selected="false" data-student-group-tab="resources" onclick="setStudentGroupTab('resources')">Resources</button>
+   <button type="button" role="tab" aria-selected="false" data-student-group-tab="liveTests" onclick="setStudentGroupTab('liveTests')">Live Test</button>
+   <button type="button" role="tab" aria-selected="false" data-student-group-tab="resources" onclick="setStudentGroupTab('resources')">Study Resources</button>
   </nav>
   <div id="studentGroupSearchStatus" class="student-group-search-status" hidden>SEARCHING ALL GROUP CONTENT</div>
   <div id="studentGroupSearchEmpty" class="student-group-empty" hidden>No matching group content was found.</div>
   <section id="studentGroupPane-overview" class="student-group-pane" role="tabpanel" aria-label="Group overview">
    <div class="student-group-welcome"><div><small>YOUR CLASS SPACE</small><h3>Welcome to your group</h3><p>Updates, classmates, polls and learning resources—all in one place.</p></div><span aria-hidden="true">✨</span></div>
    <div class="student-group-shortcuts">
-    <button type="button" onclick="setStudentGroupTab('announcements')"><span>📢</span><b>Announcements</b><small id="studentGroupAnnouncementCount">0 updates</small></button>
     <button type="button" onclick="setStudentGroupTab('members')"><span>👥</span><b>Members</b><small id="studentGroupMemberCount">0 students</small></button>
-    <button type="button" onclick="setStudentGroupTab('community')"><span>📊</span><b>Polls &amp; Events</b><small id="studentGroupCommunityCount">0 items</small></button>
+    <button type="button" onclick="setStudentGroupTab('liveTests')"><span>🔴</span><b>Live Test</b><small>Group tests</small></button>
     <button type="button" onclick="setStudentGroupTab('resources')"><span>📚</span><b>Study Resources</b><small id="studentGroupResourceCount">Trade notes</small></button>
    </div>
    <div id="studentGroupPinnedPreview" class="student-group-overview-block"></div>
@@ -945,6 +943,11 @@ body.dark-theme .res-dist-head{color:#edf2ff}
   <section id="studentGroupPane-community" class="student-group-pane" role="tabpanel" aria-label="Polls and events" hidden>
    <div class="student-group-community-section"><div class="student-group-section-head"><div><small>HAVE YOUR SAY</small><h3>Polls</h3></div></div><div id="studentGroupPollsList"><div class="student-group-empty">No active polls right now.</div></div></div>
    <div class="student-group-community-section"><div class="student-group-section-head"><div><small>WHAT’S HAPPENING</small><h3>Events</h3></div></div><div id="studentGroupEventsList"><div class="student-group-empty">No upcoming events.</div></div></div>
+  </section>
+  <section id="studentGroupPane-liveTests" class="student-group-pane" role="tabpanel" aria-label="Group live tests" hidden>
+   <div class="student-group-section-head"><div><small>TEST YOUR PREPARATION</small><h3>Group Live Tests</h3></div></div>
+   <p class="muted">आपके Group के Trade, Batch और Year के लिए निर्धारित Live Tests यहाँ खोलें।</p>
+   <button type="button" class="student-group-profile-btn" onclick="openLiveTests()">🔴 Open Group Live Tests</button>
   </section>
   <section id="studentGroupPane-resources" class="student-group-pane" role="tabpanel" aria-label="Study resources" hidden>
    <div class="student-group-section-head"><div><small>LEARN &amp; REVISE</small><h3>Trade Study Resources</h3></div></div>
@@ -1182,7 +1185,8 @@ body.dark-theme .res-dist-head{color:#edf2ff}
           </div>
          </section>
          <section id="igGroupPane-students" class="ig-group-pane" role="tabpanel" aria-label="Group students" hidden>
-          <div class="ig-pane-head"><div><h4>Student Roster</h4><small id="igRosterSummary" class="ig-roster-summary" aria-live="polite"></small></div><button type="button" class="sa-ghost ig-refresh" onclick="igLoadRoster()">↻ Refresh</button></div>
+          <div class="ig-pane-head"><div><h4>Student Roster</h4><small id="igRosterSummary" class="ig-roster-summary" aria-live="polite"></small></div><div class="row" style="flex:0 0 auto;gap:6px"><button type="button" class="sa-ghost" onclick="igSyncMatchingStudents()">↻ Sync existing students</button><button type="button" class="sa-ghost ig-refresh" onclick="igLoadRoster()">Refresh</button></div></div>
+          <p id="igRosterSyncMsg" class="sa-msg" role="status" aria-live="polite"></p>
           <div class="ig-search"><span aria-hidden="true">⌕</span><input id="igRosterSearch" type="search" placeholder="Search name, email, or roll number" oninput="filterIgRoster()" aria-label="Search student roster"></div>
           <div id="igRoster" class="muted small"><div class="sa-empty"><b>Select a group</b><small>Choose a group to view its roster.</small></div></div>
           <details class="ig-tool-card" id="igManualAddCard"><summary><span><i>＋</i><b>Manually Add Student</b></span></summary><div class="ig-tool-body"><div class="ig-field"><label for="igManualStudent">Student Email or Roll Number</label><input id="igManualStudent" placeholder="student@email.com or roll no."></div><button type="button" class="sa-primary ig-primary" onclick="igManualAddStudent()">＋ Add Student</button><p id="igManualMsg" class="sa-msg" role="status" aria-live="polite"></p></div></details>
@@ -2448,17 +2452,23 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data;
     }
 
-    // Group access is Trade-scoped. Any active Sub Admin assigned to that Trade
-    // and enabled for Groups can manage its group directory; no per-group assignment is needed.
+    // Group access is limited to the Sub Admin's assigned Trade + Batch + Year.
     function groupManager() {
       return activeSub()
         && myRole().keys().hasAny(["permissions"])
         && myRole().permissions is map
         && myRole().permissions.keys().hasAny(["groups"])
         && myRole().permissions.groups == true
-        && myRole().keys().hasAny(["assignedTrade"])
-        && myRole().assignedTrade is string
-        && myRole().assignedTrade.size() > 0;
+        && myRole().keys().hasAll(["assignedTrade", "assignedBatch", "assignedYear"])
+        && myRole().assignedTrade is string && myRole().assignedTrade.size() > 0
+        && myRole().assignedBatch is string && myRole().assignedBatch.size() > 0
+        && myRole().assignedYear is string && myRole().assignedYear.size() > 0;
+    }
+
+    function canCreateInstructorGroups() {
+      return mainAdmin() || (groupManager()
+        && myRole().keys().hasAny(["canCreateGroups"])
+        && myRole().canCreateGroups == true);
     }
 
     function instructorGroupPath(scopeId) {
@@ -2470,6 +2480,8 @@ service cloud.firestore {
         && scopeId is string
         && exists(instructorGroupPath(scopeId))
         && get(instructorGroupPath(scopeId)).data.trade == myRole().assignedTrade
+        && get(instructorGroupPath(scopeId)).data.batch == myRole().assignedBatch
+        && get(instructorGroupPath(scopeId)).data.year == myRole().assignedYear
         && get(instructorGroupPath(scopeId)).data.scopeId == scopeId;
     }
 
@@ -2485,7 +2497,7 @@ service cloud.firestore {
     }
 
     function validInstructorGroup(scopeId, data) {
-      return groupManager()
+      return canCreateInstructorGroups()
         && data is map
         && data.keys().hasAll([
           "scopeId", "groupKey", "institute", "trade", "batch", "year",
@@ -2503,9 +2515,11 @@ service cloud.firestore {
         && data.institute.size() > 0
         && data.institute.matches("^[^|]+$")
         && data.trade == myRole().assignedTrade
+        && data.batch == myRole().assignedBatch
         && data.batch is string
         && data.batch.size() > 0
         && data.batch.matches("^[^|]+$")
+        && data.year == myRole().assignedYear
         && data.year is string
         && data.year.size() > 0
         && data.year.matches("^[^|]+$")
@@ -2655,11 +2669,11 @@ service cloud.firestore {
       }
       allow get: if mainAdmin()
         || (groupManager()
-            && (!exists(path()) || resource.data.trade == myRole().assignedTrade))
+            && (!exists(path()) || (resource.data.trade == myRole().assignedTrade && resource.data.batch == myRole().assignedBatch && resource.data.year == myRole().assignedYear)))
         || (approved() && resource.data.scopeId == myProfile().groupScopeId
             && resource.data.groupKey == myProfile().groupKey);
       allow list: if mainAdmin()
-        || (groupManager() && resource.data.trade == myRole().assignedTrade)
+        || (groupManager() && resource.data.trade == myRole().assignedTrade && resource.data.batch == myRole().assignedBatch && resource.data.year == myRole().assignedYear)
         || (approved() && resource.data.scopeId == myProfile().groupScopeId
             && resource.data.groupKey == myProfile().groupKey);
       allow create: if validInstructorGroup(scopeId, request.resource.data);
@@ -2673,8 +2687,15 @@ service cloud.firestore {
     }
 
     match /users/{uid} {
+      // Sub Admin can read only the assigned Trade + Batch + Year cohort.
+      // The query must carry all three equality filters; the client then narrows by Institute.
       allow read: if signed()
-        && (request.auth.uid == uid || mainAdmin() || hasAssignedGroup(resource.data.scopeId, resource.data.groupKey));
+        && (request.auth.uid == uid || mainAdmin()
+          || hasAssignedGroup(resource.data.scopeId, resource.data.groupKey)
+          || (groupManager()
+            && resource.data.trade == myRole().assignedTrade
+            && resource.data.batch == myRole().assignedBatch
+            && resource.data.year == myRole().assignedYear));
 
       // A student can create only their own complete profile. The exact groupKey
       // is tied to their selected Institute/Trade/Batch/Year; no role or group
@@ -2712,7 +2733,23 @@ service cloud.firestore {
             && request.resource.data.approvalStatus in ["approved", "rejected"]
             && (request.resource.data.approvalStatus != "approved"
                 || (request.resource.data.groupScopeId == resource.data.scopeId
-                    && validGroupProfile(request.resource.data))));
+                    && validGroupProfile(request.resource.data))))
+        // Backfill an older student profile into its exact matching Group.
+        || (groupManager()
+            && resource.data.trade == myRole().assignedTrade
+            && resource.data.batch == myRole().assignedBatch
+            && resource.data.year == myRole().assignedYear
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              "scopeId", "groupScopeId", "groupKey", "approvalStatus", "approvedBy", "approvedAt", "updatedAt"
+            ])
+            && request.resource.data.approvalStatus == "approved"
+            && request.resource.data.scopeId == request.resource.data.groupScopeId
+            && request.resource.data.institute == resource.data.institute
+            && request.resource.data.trade == resource.data.trade
+            && request.resource.data.batch == resource.data.batch
+            && request.resource.data.year == resource.data.year
+            && hasAssignedGroup(request.resource.data.scopeId, request.resource.data.groupKey)
+            && get(instructorGroupPath(request.resource.data.scopeId)).data.institute == resource.data.institute);
 
       allow delete: if mainAdmin();
 
@@ -4950,7 +4987,7 @@ window.saveStudentProfile=async()=>{
    if(name&&currentUser.displayName!==name){await cloudFns.updateProfile(currentUser,{displayName:name}).catch(()=>{});}
    const enrollment=await window.igAutoEnrollCurrentStudent({name,institute,trade,batch,year,roll,phone,email:currentUser.email||''});
    if(!enrollment?.ok)throw new Error('Group enrollment पूरा नहीं हुआ। Profile के Institute, Trade, Batch और Year जाँचें।');
-   notice=`✅ Profile Cloud पर सुरक्षित है और ${enrollment.trade} Group में स्वतः जोड़ दिया गया।`;
+   notice=enrollment.enrolled?`✅ Profile Cloud पर सुरक्षित है और ${enrollment.trade} Group में स्वतः जोड़ दिया गया।`:`✅ Profile Cloud पर सुरक्षित है। Matching Group अभी बना नहीं है; Instructor के Group बनाते ही Student जुड़ जाएगा।`;
    if(typeof window.igLoadStudentHome==='function'&&!onlineAdmin)await window.igLoadStudentHome();
    cloudSaved=true;
   }catch(e){
@@ -5008,25 +5045,27 @@ window.igAutoEnrollCurrentStudent=async(profileOverride)=>{
  if(!currentUser||!db||!cloudFns||onlineAdmin)return{ok:false,skipped:true};
  const uid=currentUser.uid,userRef=cloudFns.doc(db,'users',uid);
  let profile=profileOverride&&typeof profileOverride==='object'?{...profileOverride}:null;
- let userSnap=null,userData={};
- if(!profile){userSnap=await cloudFns.getDoc(userRef);userData=userSnap.exists()?(userSnap.data()||{}):{};profile={...userData};}
- else{userSnap=await cloudFns.getDoc(userRef);userData=userSnap.exists()?(userSnap.data()||{}):{};}
- const p={name:String(profile.name||userData.name||currentUser.displayName||'').trim(),institute:String(profile.institute||'').trim(),trade:String(profile.trade||'').trim(),batch:String(profile.batch||'').trim(),year:String(profile.year||'').trim(),roll:String(profile.roll||'').trim(),phone:String(profile.phone||'').trim(),email:String(profile.email||currentUser.email||'').trim()};
+ const userSnap=await cloudFns.getDoc(userRef),userData=userSnap.exists()?(userSnap.data()||{}):{};
+ if(!profile)profile={...userData};
+ const p={name:String(profile.name||userData.name||currentUser.displayName||'').trim(),institute:String(profile.institute||userData.institute||'').trim(),trade:String(profile.trade||userData.trade||'').trim(),batch:String(profile.batch||userData.batch||'').trim(),year:String(profile.year||userData.year||'').trim(),roll:String(profile.roll||userData.roll||'').trim(),phone:String(profile.phone||userData.phone||'').trim(),email:String(profile.email||userData.email||currentUser.email||'').trim()};
  if(!igGroupProfileReady(p))return{ok:false,complete:false};
- const scopeId=igScopeId(p.institute,p.trade,p.batch,p.year),groupKey=igGroupKey(p.institute,p.trade,p.batch,p.year);
- const now=cloudFns.serverTimestamp(),memberRef=cloudFns.doc(db,'group_members',igMemberId(scopeId,uid)),batchWrite=cloudFns.writeBatch(db);
- batchWrite.set(userRef,{...p,scopeId,groupScopeId:scopeId,groupKey,approvalStatus:'approved',updatedAt:now},{merge:true});
- const member={uid,scopeId,groupKey,name:p.name,email:p.email,roll:p.roll,institute:p.institute,trade:p.trade,batch:p.batch,year:p.year,addedBy:uid,createdAt:now,updatedAt:now};
- batchWrite.set(memberRef,member,{merge:true});
- await batchWrite.commit();
+ const scopeId=igScopeId(p.institute,p.trade,p.batch,p.year),groupKey=igGroupKey(p.institute,p.trade,p.batch,p.year),now=cloudFns.serverTimestamp();
+ const profileData={...p,scopeId,groupScopeId:scopeId,groupKey,approvalStatus:'approved',updatedAt:now};
+ if(userSnap.exists())await cloudFns.setDoc(userRef,profileData,{merge:true});
+ else await cloudFns.setDoc(userRef,{...profileData,createdAt:now},{merge:true});
  setAccountProfile(p,uid);
- // A Profile change removes this student's old membership only; other students and groups are untouched.
+ const groupSnap=await cloudFns.getDoc(cloudFns.doc(db,'instructor_groups',scopeId));
+ if(!groupSnap.exists()||String(groupSnap.data()?.groupKey||'')!==groupKey){
+  return{ok:true,enrolled:false,groupMissing:true,scopeId,groupKey,trade:p.trade};
+ }
+ const member={uid,scopeId,groupKey,name:p.name,email:p.email,roll:p.roll,institute:p.institute,trade:p.trade,batch:p.batch,year:p.year,addedBy:uid,createdAt:now,updatedAt:now};
+ await cloudFns.setDoc(cloudFns.doc(db,'group_members',igMemberId(scopeId,uid)),member,{merge:true});
  try{
   const oldMembers=await cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,'group_members'),cloudFns.where('uid','==',uid)));
   const stale=oldMembers.docs.filter(d=>d.id!==igMemberId(scopeId,uid));
   for(let i=0;i<stale.length;i+=400){const cleanup=cloudFns.writeBatch(db);stale.slice(i,i+400).forEach(d=>cleanup.delete(d.ref));await cleanup.commit();}
  }catch(cleanupError){console.warn('Old student group membership cleanup skipped',cleanupError);}
- return{ok:true,scopeId,groupKey,trade:p.trade};
+ return{ok:true,enrolled:true,scopeId,groupKey,trade:p.trade};
 };
 function igIsInstructor(){return !!(onlineAdmin&&currentUser&&currentAdminRole==='sub_admin'&&currentAdminPermissions.groups===true&&tradeByName(currentAdminAssignedTrade))}
 function igCanManage(){return igIsInstructor()}
@@ -5266,6 +5305,33 @@ window.igLoadRoster=async()=>{
   host.innerHTML=(list.length?'<div class="group-roster-list">'+list.map(m=>`<article class="group-roster-member"><span><b>${esc(m.name||'Student')}</b><small>${esc(m.email||'')}${m.roll?' · Roll: '+esc(m.roll):''}</small><small>${esc([m.institute,m.trade,m.batch,m.year].filter(Boolean).join(' · '))}</small></span><span aria-hidden="true">✓</span></article>`).join('')+'</div>':'<div class="sa-empty"><b>No students in this group</b></div>')+partial;window.filterIgRoster();
  }catch(e){console.error('Instructor group roster load failed',e);if(igSelectedScopeId&&igSelectedScopeId!==scope.scopeId)return;if(summary)summary.textContent=`${igScopeLabel(scope)} · Unavailable`;if($('igStatStudents'))$('igStatStudents').textContent='—';const selected=$('igSelectedGroupCount'),overview=$('igOverviewStudentCount');if(selected)selected.textContent='Unavailable';if(overview)overview.textContent='—';host.innerHTML='<div class="sa-empty"><b>Roster load nahi hui</b><small>'+esc(e?.message||'Firestore Rules ya connection check karein.')+'</small></div>';}
 };
+window.igSyncMatchingStudents=async()=>{
+ const scope=igCurrentGroup(),msg=$('igRosterSyncMsg');
+ if(msg)msg.textContent='';
+ if(!igCanManage()||!scope||!db||!cloudFns){if(msg)msg.textContent='पहले अपना Group चुनें।';return;}
+ try{
+  if(msg)msg.textContent='Matching Trade, Batch और Year वाले पुराने Student Accounts खोजे जा रहे हैं…';
+  const snap=await cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,'users'),
+   cloudFns.where('trade','==',scope.trade),cloudFns.where('batch','==',scope.batch),cloudFns.where('year','==',scope.year)));
+  const matches=snap.docs.map(d=>({uid:d.id,...(d.data()||{})})).filter(u=>
+   String(u.institute||'').trim()===String(scope.institute||'').trim() &&
+   String(u.trade||'').trim()===scope.trade && String(u.batch||'').trim()===scope.batch && String(u.year||'').trim()===scope.year &&
+   igGroupProfileReady(u));
+  if(!matches.length){if(msg)msg.textContent='इस Institute + Trade + Batch + Year से मेल खाने वाला कोई पुराना Student Profile नहीं मिला।';await window.igLoadRoster();return;}
+  let added=0;const now=cloudFns.serverTimestamp();
+  for(let i=0;i<matches.length;i+=350){
+   const chunk=matches.slice(i,i+350),batchWrite=cloudFns.writeBatch(db);
+   chunk.forEach(u=>{
+    const scopeId=igScopeId(u.institute,u.trade,u.batch,u.year),groupKey=igGroupKey(u.institute,u.trade,u.batch,u.year);
+    batchWrite.update(cloudFns.doc(db,'users',u.uid),{scopeId,groupScopeId:scopeId,groupKey,approvalStatus:'approved',approvedBy:currentUser.uid,approvedAt:now,updatedAt:now});
+    batchWrite.set(cloudFns.doc(db,'group_members',igMemberId(scopeId,u.uid)),{uid:u.uid,scopeId,groupKey,name:u.name||'',email:u.email||'',roll:u.roll||'',institute:u.institute,trade:u.trade,batch:u.batch,year:u.year,addedBy:currentUser.uid,createdAt:now,updatedAt:now},{merge:true});
+   });
+   await batchWrite.commit();added+=chunk.length;
+  }
+  if(msg)msg.textContent=`✓ ${added} पुराने Student Accounts इस Group में Sync कर दिए गए।`;
+  await window.igLoadRoster();
+ }catch(e){console.error('Existing student group sync failed',e);if(msg)msg.textContent='Sync नहीं हुआ: '+(e.code||'')+' '+(e.message||e)+' — Firestore Rules Publish और Composite Index जाँचें।';}
+};
 window.filterIgRoster=()=>{const q=String($('igRosterSearch')?.value||'').trim().toLowerCase(),host=$('igRoster');if(!host||typeof host.querySelectorAll!=='function')return;host.querySelectorAll('.group-roster-member').forEach(card=>{card.hidden=!!q&&!card.textContent.toLowerCase().includes(q);});};
 function igScopeKeyFromRecord(x){return igGroupKey(x?.institute,x?.trade,x?.batch,x?.year)}
 window.igLoadRequests=async()=>{
@@ -5290,7 +5356,7 @@ window.igApprove=async uid=>{
  if(!igCanManage()||!db||!cloudFns)return;
  try{const ref=cloudFns.doc(db,'student_requests',uid),snap=await cloudFns.getDoc(ref);if(!snap.exists())throw Error('Request नहीं मिली');const r=snap.data(),scopes=await igGetScopes();if(!isMainAdmin()&&!scopes.some(x=>x.scopeId===r.scopeId))throw Error('इस Group की अनुमति नहीं है');
   const groupKey=igGroupKey(r.institute,r.trade,r.batch,r.year),memberRef=cloudFns.doc(db,'group_members',igMemberId(r.scopeId,uid)),now=cloudFns.serverTimestamp();
-  const b=cloudFns.writeBatch(db);b.update(ref,{status:'approved',approvedBy:currentUser.uid,approvedAt:now,updatedAt:now});b.set(cloudFns.doc(db,'users',uid),{approvalStatus:'approved',groupScopeId:r.scopeId,groupKey,approvedBy:currentUser.uid,approvedAt:now,updatedAt:now},{merge:true});b.set(memberRef,{uid,scopeId:r.scopeId,groupKey,name:r.name||'',email:r.email||'',roll:r.roll||'',institute:r.institute||'',trade:r.trade||'',batch:r.batch||'',year:r.year||'',addedBy:currentUser.uid,createdAt:now,updatedAt:now},{merge:true});await b.commit();await window.igLoadRoster();alert('Student Group में Add हो गया।');
+  const b=cloudFns.writeBatch(db);b.update(ref,{status:'approved',approvedBy:currentUser.uid,approvedAt:now,updatedAt:now});b.set(cloudFns.doc(db,'users',uid),{approvalStatus:'approved',scopeId:r.scopeId,groupScopeId:r.scopeId,groupKey,approvedBy:currentUser.uid,approvedAt:now,updatedAt:now},{merge:true});b.set(memberRef,{uid,scopeId:r.scopeId,groupKey,name:r.name||'',email:r.email||'',roll:r.roll||'',institute:r.institute||'',trade:r.trade||'',batch:r.batch||'',year:r.year||'',addedBy:currentUser.uid,createdAt:now,updatedAt:now},{merge:true});await b.commit();await window.igLoadRoster();alert('Student Group में Add हो गया।');
  }catch(e){alert('Student Group में Add नहीं हुआ: '+e.message);}
 };
 window.igReject=async uid=>{if(!igCanManage()||!db||!cloudFns)return;if(!confirm('इस Student Request को Reject करें?'))return;try{const ref=cloudFns.doc(db,'student_requests',uid),s=await cloudFns.getDoc(ref);if(!s.exists())return;const scopes=await igGetScopes();if(!isMainAdmin()&&!scopes.some(x=>x.scopeId===s.data().scopeId))throw Error('Access denied');await cloudFns.updateDoc(ref,{status:'rejected',rejectedBy:currentUser.uid,rejectedAt:cloudFns.serverTimestamp()});await cloudFns.setDoc(cloudFns.doc(db,'users',uid),{approvalStatus:'rejected',updatedAt:cloudFns.serverTimestamp()},{merge:true});await window.igLoadRequests();}catch(e){alert('Reject नहीं हुआ: '+e.message);}};
@@ -5309,7 +5375,7 @@ window.igManualAddStudent=async()=>{
   if(igScopeId(u.institute,u.trade,u.batch,u.year)!==scopeId||groupKey!==sc.groupKey)throw Error("Student का Institute/Trade/Batch/Year इस Group से Match नहीं करता।");
   const now=cloudFns.serverTimestamp(),uid=found.id;
   const batch=cloudFns.writeBatch(db);
-  batch.set(cloudFns.doc(db,"users",uid),{approvalStatus:"approved",groupScopeId:scopeId,groupKey,approvedBy:currentUser.uid,approvedAt:now,updatedAt:now},{merge:true});
+  batch.set(cloudFns.doc(db,"users",uid),{approvalStatus:"approved",scopeId,groupScopeId:scopeId,groupKey,approvedBy:currentUser.uid,approvedAt:now,updatedAt:now},{merge:true});
   batch.set(cloudFns.doc(db,"group_members",igMemberId(scopeId,uid)),{uid,scopeId,groupKey,name:u.name||"",email:u.email||"",roll:u.roll||"",institute:u.institute||sc.institute,trade:u.trade||sc.trade,batch:u.batch||sc.batch,year:u.year||sc.year,addedBy:currentUser.uid,createdAt:now,updatedAt:now},{merge:true});
   // Creating an already-approved request is forbidden: a student creates their own pending request.
   await batch.commit();
@@ -5344,13 +5410,13 @@ function igSetStudentGroupMuteUI(){const btn=$('studentGroupMuteBtn');if(!btn)re
 window.toggleStudentGroupMute=()=>{if(!igStudentGroupProfile)return;try{const muted=!igStudentGroupMuted();localStorage.setItem(igStudentGroupPrefKey('muted'),muted?'1':'0');igSetStudentGroupMuteUI();window.igLoadStudentHome();}catch(e){console.warn('Could not save local group notification preference',e);}};
 window.toggleStudentGroupInfo=force=>{const panel=$('studentGroupInfoPanel');if(!panel)return;panel.hidden=typeof force==='boolean'?!force:!panel.hidden;};
 window.setStudentGroupTab=tab=>{
- const allowed=['overview','announcements','members','community','resources'];if(!allowed.includes(tab))tab='overview';igStudentGroupTab=tab;
+ const allowed=['overview','members','liveTests','resources'];if(!allowed.includes(tab))tab='overview';igStudentGroupTab=tab;
  document.querySelectorAll('#studentGroupTabs [data-student-group-tab]').forEach(btn=>{const active=btn.dataset.studentGroupTab===tab;btn.classList.toggle('active',active);btn.setAttribute('aria-selected',active?'true':'false');btn.tabIndex=active?0:-1;btn.setAttribute('aria-controls','studentGroupPane-'+btn.dataset.studentGroupTab);});
  allowed.forEach(name=>{const pane=$('studentGroupPane-'+name);if(pane)pane.hidden=name!==tab;});window.filterStudentGroupContent();saveAppView({studentGroupTab:tab});
 };
-window.filterStudentGroupContent=()=>{const q=String($('studentGroupSearch')?.value||'').trim().toLowerCase(),root=$('studentGroupWorkspace'),nav=$('studentGroupTabs'),status=$('studentGroupSearchStatus'),empty=$('studentGroupSearchEmpty');if(!root)return;const searching=!!q;if(nav)nav.hidden=searching;if(status)status.hidden=!searching;let matches=0;root.querySelectorAll('.student-group-pane').forEach(pane=>{pane.hidden=!searching&&pane.id!=='studentGroupPane-'+igStudentGroupTab;});root.querySelectorAll('.student-group-searchable').forEach(card=>{const visible=!searching||card.textContent.toLowerCase().includes(q);card.hidden=!visible;if(searching&&visible)matches++;});if(empty)empty.hidden=!searching||matches>0;};
+window.filterStudentGroupContent=()=>{const q=String($('studentGroupSearch')?.value||'').trim().toLowerCase(),root=$('studentGroupWorkspace'),nav=$('studentGroupTabs'),status=$('studentGroupSearchStatus'),empty=$('studentGroupSearchEmpty');if(!root)return;const searching=!!q,allowed=new Set(['overview','members','liveTests','resources']);if(nav)nav.hidden=searching;if(status)status.hidden=!searching;let matches=0;root.querySelectorAll('.student-group-pane').forEach(pane=>{const tab=pane.id.replace('studentGroupPane-','');pane.hidden=!allowed.has(tab)||(!searching&&tab!==igStudentGroupTab);});root.querySelectorAll('.student-group-searchable').forEach(card=>{const visible=!searching||card.textContent.toLowerCase().includes(q);card.hidden=!visible;if(searching&&visible)matches++;});if(empty)empty.hidden=!searching||matches>0;};
 function igClearStudentGroupWorkspace(){igStudentGroupProfile=null;igStudentGroupAnnouncements=[];igStudentGroupMembers=[];igStudentGroupPolls=[];igStudentGroupEvents=[];const set=(id,value)=>{const el=$(id);if(el)el.textContent=value;},html=(id,value)=>{const el=$(id);if(el)el.innerHTML=value;};set('studentGroupWorkspaceTitle','My Group');set('studentGroupWorkspaceMeta','');set('studentGroupInfoName','My Group');['studentGroupInfoInstitute','studentGroupInfoTrade','studentGroupInfoBatch','studentGroupInfoYear','studentGroupInfoMembers'].forEach(id=>set(id,'—'));set('studentGroupAnnouncementCount','0 updates');set('studentGroupMemberCount','0 students');set('studentGroupCommunityCount','0 items');set('studentGroupResourceCount','Trade notes');html('studentGroupAnnouncementsList','<div class="student-group-empty">Announcements will appear here.</div>');html('studentGroupMembersList','<div class="student-group-empty">Members will appear here.</div>');html('studentGroupPollsList','<div class="student-group-empty">No active polls right now.</div>');html('studentGroupEventsList','<div class="student-group-empty">No upcoming events.</div>');html('studentGroupPinnedPreview','<div class="student-group-empty compact">Pinned announcements will appear here.</div>');html('studentGroupLatestPreview','<div class="student-group-empty compact">Latest group updates will appear here.</div>');html('studentGroupUpcomingPreview','<div class="student-group-empty compact">Upcoming events will appear here.</div>');html('studentGroupResourcesList','<div class="student-group-empty">Trade resources will appear here.</div>');const mute=$('studentGroupMuteBtn');if(mute){mute.textContent='Off';mute.setAttribute('aria-pressed','false');mute.classList.remove('muted');}}
-window.openStudentGroupWorkspace=async(initialTab='')=>{if(!currentUser){show('authGate');return;}igClearStudentGroupWorkspace();show('studentGroupWorkspace');const info=$('studentGroupInfoPanel');if(info)info.hidden=true;const search=$('studentGroupSearch');if(search)search.value='';const allowed=['overview','announcements','members','community','resources'],saved=readSavedAppView(currentUser.uid),tab=allowed.includes(initialTab)?initialTab:(saved?.screen==='studentGroupWorkspace'&&allowed.includes(saved.studentGroupTab)?saved.studentGroupTab:'overview');window.setStudentGroupTab(tab);await window.igLoadStudentGroupWorkspace();};
+window.openStudentGroupWorkspace=async(initialTab='')=>{if(!currentUser){show('authGate');return;}igClearStudentGroupWorkspace();show('studentGroupWorkspace');const info=$('studentGroupInfoPanel');if(info)info.hidden=true;const search=$('studentGroupSearch');if(search)search.value='';const allowed=['overview','members','liveTests','resources'],saved=readSavedAppView(currentUser.uid),tab=allowed.includes(initialTab)?initialTab:(saved?.screen==='studentGroupWorkspace'&&allowed.includes(saved.studentGroupTab)?saved.studentGroupTab:'overview');window.setStudentGroupTab(tab);await window.igLoadStudentGroupWorkspace();};
 window.closeStudentGroupWorkspace=()=>{show('home');if(!onlineAdmin)window.igLoadStudentHome();};
 function igRenderStudentHomeUpdates(profile,rows){
  const host=$('itiGroupStudentAnnouncements');if(!host)return;const latest=rows.map(x=>igGroupMillis(x.createdAt)).sort((a,b)=>b-a)[0]||0,key=igStudentGroupPrefKey('last_seen',profile);let last=0;
@@ -5395,9 +5461,14 @@ window.igLoadStudentGroupWorkspace=async()=>{
  const msg=$('studentGroupWorkspaceMsg');if(!currentUser||!db||!cloudFns){if(msg)msg.textContent='Group खोलने के लिए Login और Internet जरूरी है।';return;}
  if(msg)msg.textContent='Group details लोड हो रही हैं…';
  try{
-  const userSnap=await cloudFns.getDoc(cloudFns.doc(db,'users',currentUser.uid)),profile=userSnap.exists()?(userSnap.data()||{}):getAccountProfile();
+  const userSnap=await cloudFns.getDoc(cloudFns.doc(db,'users',currentUser.uid));let profile=userSnap.exists()?(userSnap.data()||{}):getAccountProfile();
+  const enrollment=await window.igAutoEnrollCurrentStudent(profile);
+  if(enrollment?.ok){const refreshed=await cloudFns.getDoc(cloudFns.doc(db,'users',currentUser.uid));if(refreshed.exists())profile=refreshed.data()||profile;}
   if(!igGroupProfileReady(profile)||profile.approvalStatus!=='approved'||!(profile.groupScopeId||profile.scopeId)||!profile.groupKey){igClearStudentGroupWorkspace();if(msg)msg.innerHTML=profile.approvalStatus==='rejected'?'Group membership is not active. Please contact your Instructor or Main Admin.':'Group खोलने के लिए approved Student Profile में Institute, Trade, Batch और Year पूरा करें। <button type="button" class="secondary" onclick="showProfile(true)">✏️ Profile खोलें</button>';return;}
-  profile.groupScopeId=profile.groupScopeId||profile.scopeId;igStudentGroupProfile=profile;igRenderStudentGroupProfile(profile);if(msg)msg.textContent='';
+  profile.groupScopeId=profile.groupScopeId||profile.scopeId;igStudentGroupProfile=profile;
+  const groupDoc=await cloudFns.getDoc(cloudFns.doc(db,'instructor_groups',profile.groupScopeId));
+  if(!groupDoc.exists()||String(groupDoc.data()?.groupKey||'')!==String(profile.groupKey||'')){if(msg)msg.textContent='इस Institute + Trade + Batch + Year के लिए Group अभी बनाया नहीं गया है। Instructor से Group बनवाएँ।';return;}
+  igRenderStudentGroupProfile(profile);if(msg)msg.textContent='';
   const scopeId=profile.groupScopeId,groupKey=profile.groupKey;
   // Student queries use the single indexed groupKey field. Scope and active status
   // are rechecked locally so the Student workspace doesn't depend on new composite indexes.
@@ -5452,15 +5523,15 @@ window.igLoadStudentHome=async()=>{
    snap=await cloudFns.getDoc(cloudFns.doc(db,'users',currentUser.uid));
   }
   let u=snap.data()||{};
-  if(!igGroupProfileReady(u)||u.approvalStatus!=='approved'||!(u.groupScopeId||u.scopeId)||!u.groupKey){
-   const joined=await window.igAutoEnrollCurrentStudent(u);
-   if(joined.ok){snap=await cloudFns.getDoc(cloudFns.doc(db,'users',currentUser.uid));u=snap.data()||u;}
-  }
+  const enrollment=await window.igAutoEnrollCurrentStudent(u);
+  if(enrollment.ok){snap=await cloudFns.getDoc(cloudFns.doc(db,'users',currentUser.uid));u=snap.data()||u;}
   if(!igGroupProfileReady(u)||u.approvalStatus!=='approved'||!(u.groupScopeId||u.scopeId)||!u.groupKey){
    if(title)title.textContent='Subject Group';if(meta)meta.textContent='Profile पूरा करके अपना Group खोलें';status.innerHTML='<b>Group में स्वतः जुड़ने के लिए Profile पूरी करें</b><br>Student Profile में Institute, Trade, Batch और Year चुनकर Save करें। <button type="button" class="secondary" onclick="showProfile(true)">✏️ Profile पूरी करें</button>';if(ann)ann.innerHTML='';return;
   }
   u.groupScopeId=u.groupScopeId||u.scopeId;igStudentGroupProfile=u;
-  const groupName=`${u.trade} Group`;if(title)title.textContent=groupName;if(meta)meta.textContent=[u.institute,`Batch: ${u.batch}`,u.year].filter(Boolean).join(' · ');if(openBtn)openBtn.disabled=false;
+  const groupName=`${u.trade} Group`;if(title)title.textContent=groupName;if(meta)meta.textContent=[u.institute,`Batch: ${u.batch}`,u.year].filter(Boolean).join(' · ');
+  if(enrollment?.groupMissing){if(openBtn)openBtn.disabled=true;status.innerHTML='<span class="muted">आपकी Profile सही है, लेकिन इस Institute + Trade + Batch + Year का Group अभी Instructor ने नहीं बनाया है।</span><button type="button" class="group-home-profile-edit" onclick="showProfile(true)">✏️ Edit Profile</button>';return;}
+  if(openBtn)openBtn.disabled=false;
   status.innerHTML=`<span class="group-home-active"><i>✓</i> Active · Automatically enrolled</span><button type="button" class="group-home-profile-edit" onclick="showProfile(true)">✏️ Edit Profile</button>`;
   const sn=await cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,'announcements'),cloudFns.where('groupKey','==',u.groupKey)));
   const rows=sn.docs.map(d=>({id:d.id,...(d.data()||{})})).filter(x=>x.groupKey===u.groupKey&&x.active===true).sort((a,b)=>(Number(!!b.pinned)-Number(!!a.pinned))||igGroupMillis(b.createdAt)-igGroupMillis(a.createdAt));

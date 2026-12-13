@@ -1,6 +1,70 @@
 {
   "indexes": [
     {
+      "collectionGroup": "instructor_groups",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "trade",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "batch",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "year",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "users",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "trade",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "batch",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "year",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "users",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "scopeId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "groupKey",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "group_members",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "scopeId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "groupKey",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
       "collectionGroup": "liveTests",
       "queryScope": "COLLECTION",
       "fields": [
@@ -37,99 +101,7 @@
       ]
     },
     {
-      "collectionGroup": "group_members",
-      "queryScope": "COLLECTION",
-      "fields": [
-        {
-          "fieldPath": "scopeId",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "groupKey",
-          "order": "ASCENDING"
-        }
-      ]
-    },
-    {
-      "collectionGroup": "users",
-      "queryScope": "COLLECTION",
-      "fields": [
-        {
-          "fieldPath": "scopeId",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "groupKey",
-          "order": "ASCENDING"
-        }
-      ]
-    },
-    {
       "collectionGroup": "announcements",
-      "queryScope": "COLLECTION",
-      "fields": [
-        {
-          "fieldPath": "groupKey",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "active",
-          "order": "ASCENDING"
-        }
-      ]
-    },
-    {
-      "collectionGroup": "liveTests",
-      "queryScope": "COLLECTION",
-      "fields": [
-        {
-          "fieldPath": "scopeId",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "groupKey",
-          "order": "ASCENDING"
-        }
-      ]
-    },
-    {
-      "collectionGroup": "announcements",
-      "queryScope": "COLLECTION",
-      "fields": [
-        {
-          "fieldPath": "scopeId",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "groupKey",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "active",
-          "order": "ASCENDING"
-        }
-      ]
-    },
-    {
-      "collectionGroup": "group_polls",
-      "queryScope": "COLLECTION",
-      "fields": [
-        {
-          "fieldPath": "scopeId",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "groupKey",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "active",
-          "order": "ASCENDING"
-        }
-      ]
-    },
-    {
-      "collectionGroup": "group_events",
       "queryScope": "COLLECTION",
       "fields": [
         {
