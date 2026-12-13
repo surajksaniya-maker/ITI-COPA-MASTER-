@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<link rel="manifest" href="./manifest.json?v=17">
+<link rel="manifest" href="./manifest.json?v=18">
 <link rel="icon" type="image/svg+xml" href="./iti-copa-icon.svg">
 <meta name="description" content="ITI MASTER — छह ITI Trades के Theory, Employability Skills, Workshop Calculation & Science और Engineering Drawing MCQ अभ्यास।">
 <meta name="application-name" content="ITI MASTER">
@@ -858,7 +858,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
    </div>
    <div class="signup-info-grid">
     <div class="signup-field"><label for="signupInstitute">ITI / Institute Name <span class="req">*</span></label><select id="signupInstitute" required onchange="toggleInstituteOther('signupInstitute','signupInstituteOtherWrap','signupInstituteOther')"><option value="">Institute चुनें…</option></select></div>
-    <div class="signup-field"><label for="signupRoll">Roll / Reg. No. <span class="req">*</span></label><input id="signupRoll" maxlength="30" placeholder="जैसे 25010042"></div>
+    <div class="signup-field"><label for="signupRoll">Roll / Reg. No. (वैकल्पिक)</label><input id="signupRoll" maxlength="30" placeholder="नंबर मिला हो तो लिखें, नहीं तो खाली छोड़ें"></div>
     <div id="signupInstituteOtherWrap" class="signup-field full hidden"><label for="signupInstituteOther">अपना Institute Name लिखें <span class="req">*</span></label><input id="signupInstituteOther" maxlength="80" placeholder="ITI का पूरा नाम लिखें"></div>
    </div>
    <label for="signupPhone">Mobile Number <span class="req">*</span></label>
@@ -1410,8 +1410,8 @@ body.dark-theme .res-dist-head{color:#edf2ff}
     <input id="studentInstituteOther" maxlength="80" placeholder="ITI का पूरा नाम लिखें">
    </div>
    <div class="pf-field">
-    <label for="studentRoll">Roll / Reg. No. <span class="req">*</span></label>
-    <input id="studentRoll" maxlength="30" placeholder="जैसे 25010042">
+    <label for="studentRoll">Roll / Reg. No. (वैकल्पिक)</label>
+    <input id="studentRoll" maxlength="30" placeholder="नंबर मिला हो तो लिखें, नहीं तो खाली छोड़ें">
    </div>
    <div class="pf-field">
     <label for="studentPhone">Mobile Number <span class="req">*</span></label>
@@ -3692,7 +3692,6 @@ window.submitStudentAuth=async()=>{
    if(!PROFILE_YEAR_OPTIONS.includes(year)){msg.textContent='Year सूची में से चुनें।';$('signupYear')?.focus();return;}
    if(!institute){msg.textContent=instituteChoice==='__other__'?'अपना ITI / Institute Name लिखें।':'सूची में से अपना ITI / Institute Name चुनें।';$(instituteChoice==='__other__'?'signupInstituteOther':'signupInstitute')?.focus();return;}
    if(/[|]/.test(institute+trade+batch+year)){msg.textContent='Institute / Trade / Batch / Year में | चिह्न इस्तेमाल न करें।';$('signupInstituteOther')?.focus();return;}
-   if(!roll){msg.textContent='अपना Roll / Registration Number लिखें।';$('signupRoll')?.focus();return;}
    if(!/^\d{10}$/.test(phone)){msg.textContent='सही 10 अंकों का Mobile Number लिखें।';$('signupPhone')?.focus();return;}
    if(password!==$('authConfirm').value){msg.textContent='दोनों Password एक जैसे नहीं हैं।';$('authConfirm')?.focus();return;}
    explicitAuthInProgress=true;
@@ -4933,7 +4932,6 @@ window.saveStudentProfile=async()=>{
  if(!PROFILE_YEAR_OPTIONS.includes(year)){if(msg)msg.textContent='Year सूची में से चुनें।';$('studentYearSelect')?.focus();return;}
  if(!institute){if(msg)msg.textContent=instituteChoice==='__other__'?'अपना ITI / Institute Name लिखें।':'सूची में से अपना ITI / Institute Name चुनें।';$(instituteChoice==='__other__'?'studentInstituteOther':'studentInstitute')?.focus();return;}
  if(/[|]/.test(institute+trade+batch+year)){if(msg)msg.textContent='Institute / Trade / Batch / Year में | चिह्न इस्तेमाल न करें।';$('studentInstituteOther')?.focus();return;}
- if(!roll){if(msg)msg.textContent='अपना Roll / Reg. No. लिखें।';$('studentRoll')?.focus();return;}
  if(!/^\d{10}$/.test(phone)){if(msg)msg.textContent='सही 10 अंकों का Mobile Number लिखें।';$('studentPhone')?.focus();return;}
  setAccountProfile({name,institute,trade,batch,year,roll,phone});
  renderHomePersonalization();
