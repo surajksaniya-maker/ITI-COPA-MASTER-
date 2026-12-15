@@ -1855,7 +1855,7 @@ function refreshLiveTradeOptions(){
  sel.disabled=subRole;sel.innerHTML='<option value="">Trade चुनें…</option>'+list.map(t=>`<option value="${esc(t.name)}">${esc(t.name)}</option>`).join("");
  if(list.some(t=>normBatchVal(t.name)===normBatchVal(keep)))sel.value=list.find(t=>normBatchVal(t.name)===normBatchVal(keep)).name;
  else if(subRole&&assigned)sel.value=assigned;else if(list.length)sel.value=list[0].name;
- refreshLiveSubjectOptions();
+ if(typeof window.refreshLiveSubjectOptions==="function")window.refreshLiveSubjectOptions();
 }
 function populateTargetPickers(){
  const host=$("liveTargetPickers");if(!host)return;
@@ -3633,8 +3633,9 @@ window.refreshLiveTopicOptions=()=>{
  const topics=[...new Set(questions.filter(q=>liveQuestionBelongsToTrade(q,tradeName)&&questionMatchesSubjectKey(q,sub)).map(q=>String(q.chapter||q.topic||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:"base"}));
  sel.innerHTML=topics.length?topics.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join(""):'<option value="">इस Subject में प्रश्न नहीं हैं</option>';
 };
-$("liveAdminTrade")?.addEventListener("change",refreshLiveSubjectOptions);
-$("liveAdminSubject")?.addEventListener("change",refreshLiveTopicOptions);
+$("liveAdminTrade")?.addEventListener("change",()=>window.refreshLiveSubjectOptions());
+$("liveAdminSubject")?.addEventListener("change",()=>window.refreshLiveTopicOptions());
+window.refreshLiveSubjectOptions();
 function setLiveTestDateDefaults(){const n=new Date();if($("liveAdminStart")&&!$("liveAdminStart").value)$("liveAdminStart").value=localDateTimeValue(new Date(n.getTime()+5*60000));if($("liveAdminEnd")&&!$("liveAdminEnd").value)$("liveAdminEnd").value=localDateTimeValue(new Date(n.getTime()+24*60*60000));}
 $("liveAdminMode")?.addEventListener("change",()=>{const n=new Date();if($("liveAdminMode").value==="instant"){$("liveAdminStart").value=localDateTimeValue(n);$("liveAdminEnd").value=localDateTimeValue(new Date(n.getTime()+86400000))}else{$("liveAdminStart").value="";$("liveAdminEnd").value="";setLiveTestDateDefaults()}});
 setLiveTestDateDefaults();

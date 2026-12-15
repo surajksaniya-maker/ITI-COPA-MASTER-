@@ -18,7 +18,7 @@ ITI MASTER is an online/offline MCQ practice app for COPA, Stenographer (English
 - Live Tests can target Allowed Trade, Batch, and Year. Student eligibility is based on the saved Student Profile fields Trade, Batch, and Year—not group membership or approval fields.
 - Students have separate Live Tests and Live Test History views. History includes published, ended tests matching their Trade / Batch / Year and shows the saved attempt result or **Not attempted**.
 - Roll / Registration Number remains optional in Student signup and Profile.
-- The `sw.js` cache version is `v19` so installed copies fetch the updated app.
+- The `sw.js` cache version is `v20` so installed copies fetch the updated app.
 
 ## Firebase setup and deployment status
 1. Review the target Firebase project and back up any data you may want to keep.
