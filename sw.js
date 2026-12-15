@@ -1,9 +1,10 @@
 /* ITI MASTER - service worker (offline + faster repeat opens)
-   Increment VERSION whenever the app shell changes so devices discard old cached files. */
+   Change VERSION whenever you want every phone to drop its old cache. */
 const VERSION = "v19";
 const SHELL = "iti-master-shell-" + VERSION;
 const LIB = "iti-master-lib-" + VERSION;
 const SHELL_FILES = ["./", "./index.html", "./manifest.json?v=19", "./iti-copa-icon.svg", "./iti_copa_master_icon_192.png", "./iti_copa_master_icon_512.png"];
+
 self.addEventListener("install", e => {
   e.waitUntil(
     caches.open(SHELL)
@@ -11,6 +12,7 @@ self.addEventListener("install", e => {
       .then(() => self.skipWaiting())
   );
 });
+
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
@@ -18,12 +20,15 @@ self.addEventListener("activate", e => {
       .then(() => self.clients.claim())
   );
 });
+
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  // Never intercept Firebase database / login calls: they must always be live.
+
+  // Never touch Firebase database / login calls: they must always be live.
   if (/firestore\.googleapis\.com|identitytoolkit|securetoken/.test(url.hostname + url.pathname)) return;
+
   // Firebase SDK files: keep a copy so the app can open offline.
   if (url.hostname === "www.gstatic.com") {
     e.respondWith(
@@ -35,7 +40,9 @@ self.addEventListener("fetch", e => {
     );
     return;
   }
+
   if (url.origin !== location.origin) return;
+
   // App page: network first (updates show immediately), cache only as offline fallback.
   if (req.mode === "navigate") {
     e.respondWith(
@@ -45,6 +52,7 @@ self.addEventListener("fetch", e => {
     );
     return;
   }
+
   // Other own files (icons, manifest): network first, cache fallback.
   e.respondWith(
     fetch(req)

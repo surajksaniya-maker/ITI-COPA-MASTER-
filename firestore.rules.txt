@@ -6,463 +6,248 @@ service cloud.firestore {
     }
 
     function mainAdmin() {
-      return signed() && request.auth.token.email in [
+      return signed() && request.auth.token.get("email", "") in [
         "surajksaniya@gmail.com",
         "pmaheshwari148@gmail.com"
       ];
     }
 
+    function rolePath(uid) {
+      return /databases/$(database)/documents/admin_roles/$(uid);
+    }
+
     function activeSub() {
       return signed()
-        && exists(/databases/$(database)/documents/admin_roles/$(request.auth.uid))
-        && get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.role == "sub_admin"
-        && get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.status == "active"
-        && (!get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.keys().hasAny(["expiresAt"])
-            || get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.expiresAt == null
-            || get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.expiresAt == 0
-            || (get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.expiresAt is int
-                && get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data.expiresAt >= request.time.toMillis()));
+        && exists(rolePath(request.auth.uid))
+        && get(rolePath(request.auth.uid)).data.role == "sub_admin"
+        && get(rolePath(request.auth.uid)).data.status == "active"
+        && (!get(rolePath(request.auth.uid)).data.keys().hasAny(["expiresAt"])
+            || get(rolePath(request.auth.uid)).data.expiresAt == null
+            || get(rolePath(request.auth.uid)).data.expiresAt == 0
+            || (get(rolePath(request.auth.uid)).data.expiresAt is int
+                && get(rolePath(request.auth.uid)).data.expiresAt >= request.time.toMillis()));
     }
 
     function myRole() {
-      return get(/databases/$(database)/documents/admin_roles/$(request.auth.uid)).data;
+      return get(rolePath(request.auth.uid)).data;
     }
 
-    // Group access is Trade-scoped. Any active Sub Admin assigned to that Trade
-    // and enabled for Groups can manage its group directory; no per-group assignment is needed.
-    function groupManager() {
+    function hasAssignedTrade() {
       return activeSub()
-        && myRole().keys().hasAny(["permissions"])
-        && myRole().permissions is map
-        && myRole().permissions.keys().hasAny(["groups"])
-        && myRole().permissions.groups == true
         && myRole().keys().hasAny(["assignedTrade"])
         && myRole().assignedTrade is string
         && myRole().assignedTrade.size() > 0;
     }
 
-    function instructorGroupPath(scopeId) {
-      return /databases/$(database)/documents/instructor_groups/$(scopeId);
+    function subLive() {
+      return activeSub() && myRole().get("permissions", {}).get("live", false) == true;
     }
 
-    function managesInstructorGroup(scopeId) {
-      return groupManager()
-        && scopeId is string
-        && exists(instructorGroupPath(scopeId))
-        && get(instructorGroupPath(scopeId)).data.trade == myRole().assignedTrade
-        && get(instructorGroupPath(scopeId)).data.scopeId == scopeId;
+    function subLocks() {
+      return activeSub() && myRole().get("permissions", {}).get("locks", false) == true;
     }
 
-    function hasScope(scopeId) {
-      return managesInstructorGroup(scopeId);
+    function subResults() {
+      return activeSub() && myRole().get("permissions", {}).get("results", false) == true;
     }
 
-    function hasAssignedGroup(scopeId, groupKey) {
-      return managesInstructorGroup(scopeId)
-        && groupKey is string
-        && groupKey.size() > 0
-        && get(instructorGroupPath(scopeId)).data.groupKey == groupKey;
+    function subQuestions() {
+      return activeSub() && myRole().get("permissions", {}).get("ques", false) == true;
     }
 
-    function validInstructorGroup(scopeId, data) {
-      return groupManager()
+    function roleCanAccessTest(test) {
+      return signed()
+        && test.createdBy == request.auth.uid
+        && hasAssignedTrade()
+        && test.trade == myRole().assignedTrade
+        && (subLive() || subLocks() || subResults());
+    }
+
+    function ownsAssignedTest(test) {
+      return signed()
+        && test.createdBy == request.auth.uid
+        && hasAssignedTrade()
+        && test.trade == myRole().assignedTrade;
+    }
+
+    function testPath(testId) {
+      return /databases/$(database)/documents/liveTests/$(testId);
+    }
+
+    function parentTest(testId) {
+      return get(testPath(testId)).data;
+    }
+
+    function assignedTradeTargetIsValidFor(data, trade) {
+      return data.trade is string
+        && data.trade == trade
+        && ((!data.keys().hasAny(["allowedTrade"]))
+            || data.get("allowedTrade", "") == ""
+            || data.get("allowedTrade", "") == trade)
+        && ((data.keys().hasAny(["eligibleTrades"])
+              && data.eligibleTrades is list
+              && data.eligibleTrades.size() == 1
+              && data.eligibleTrades[0] == trade)
+            || (!data.keys().hasAny(["eligibleTrades"])));
+    }
+
+    function assignedTradeTargetIsValid(data) {
+      return hasAssignedTrade()
+        && assignedTradeTargetIsValidFor(data, myRole().assignedTrade);
+    }
+
+    function validLiveTestCreate(data) {
+      return activeSub()
+        && subLive()
         && data is map
-        && data.keys().hasAll([
-          "scopeId", "groupKey", "institute", "trade", "batch", "year",
-          "ownerUid", "groupName", "description", "createdAt", "updatedAt"
-        ])
-        && data.keys().hasOnly([
-          "scopeId", "groupKey", "institute", "trade", "batch", "year",
-          "ownerUid", "groupName", "description", "createdAt", "updatedAt"
-        ])
-        && scopeId == data.scopeId
-        && data.scopeId is string
-        && data.scopeId.size() > 0
-        && data.ownerUid == request.auth.uid
-        && data.institute is string
-        && data.institute.size() > 0
-        && data.institute.matches("^[^|]+$")
-        && data.trade == myRole().assignedTrade
-        && data.batch is string
-        && data.batch.size() > 0
-        && data.batch.matches("^[^|]+$")
-        && data.year is string
-        && data.year.size() > 0
-        && data.year.matches("^[^|]+$")
-        && data.groupKey == data.institute + "|" + data.trade + "|" + data.batch + "|" + data.year
-        && data.groupName is string
-        && data.groupName.size() <= 80
-        && data.description is string
-        && data.description.size() <= 400;
+        && data.createdBy == request.auth.uid
+        && data.questionStorage == "subcollection"
+        && !data.keys().hasAny(["scopeId", "groupKey"])
+        && assignedTradeTargetIsValid(data);
     }
 
-    function validGroupProfile(data) {
-      return data is map
-        && data.keys().hasAll([
-          "institute", "trade", "batch", "year", "scopeId", "groupScopeId", "groupKey"
-        ])
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function myStudentProfile() {
+      return get(userPath(request.auth.uid)).data;
+    }
+
+    function studentAccount() {
+      return signed() && !exists(rolePath(request.auth.uid));
+    }
+
+    function hasStudentTestProfile() {
+      return studentAccount()
+        && exists(userPath(request.auth.uid))
+        && myStudentProfile().keys().hasAll(["trade", "batch", "year"])
+        && myStudentProfile().trade is string
+        && myStudentProfile().trade.size() > 0
+        && myStudentProfile().batch is string
+        && myStudentProfile().batch.size() > 0
+        && myStudentProfile().year is string
+        && myStudentProfile().year.size() > 0;
+    }
+
+    function testAllowsTrade(test) {
+      return hasStudentTestProfile()
+        && ((test.keys().hasAny(["eligibleTrades"])
+              && test.eligibleTrades is list
+              && (test.eligibleTrades.size() == 0
+                  || myStudentProfile().trade in test.eligibleTrades))
+            || (!test.keys().hasAny(["eligibleTrades"])
+                && (!test.keys().hasAny(["allowedTrade"])
+                    || test.allowedTrade == ""
+                    || test.allowedTrade == myStudentProfile().trade)));
+    }
+
+    function testAllowsBatch(test) {
+      return hasStudentTestProfile()
+        && ((test.keys().hasAny(["eligibleBatches"])
+              && test.eligibleBatches is list
+              && (test.eligibleBatches.size() == 0
+                  || myStudentProfile().batch in test.eligibleBatches))
+            || (!test.keys().hasAny(["eligibleBatches"])
+                && (!test.keys().hasAny(["allowedBatch"])
+                    || test.allowedBatch == ""
+                    || myStudentProfile().batch == test.allowedBatch)));
+    }
+
+    function testAllowsYear(test) {
+      return hasStudentTestProfile()
+        && ((test.keys().hasAny(["eligibleYears"])
+              && test.eligibleYears is list
+              && (test.eligibleYears.size() == 0
+                  || myStudentProfile().year in test.eligibleYears))
+            || (!test.keys().hasAny(["eligibleYears"])
+                && (!test.keys().hasAny(["allowedYear"])
+                    || test.allowedYear == ""
+                    || myStudentProfile().year == test.allowedYear)));
+    }
+
+    function liveTestEligible(test) {
+      return testAllowsTrade(test)
+        && testAllowsBatch(test)
+        && testAllowsYear(test);
+    }
+
+    function liveTestWindowOpen(test) {
+      return test.published == true
+        && test.locked != true
+        && (!test.keys().hasAny(["startAt"])
+            || (test.startAt is int && request.time.toMillis() >= test.startAt))
+        && (!test.keys().hasAny(["endAt"])
+            || (test.endAt is int && request.time.toMillis() <= test.endAt));
+    }
+
+    function canStudentSubmitResult(testId) {
+      let test = parentTest(testId);
+      return studentAccount()
+        && liveTestWindowOpen(test)
+        && liveTestEligible(test);
+    }
+
+    function validUserProfileCreate(data) {
+      return data.keys().hasAll(["name", "email", "institute", "trade", "batch", "year", "phone"])
+        && data.name is string
+        && data.name.size() > 0
+        && data.name.size() <= 60
+        && data.email is string
+        && data.email.size() > 0
         && data.institute is string
         && data.institute.size() > 0
-        && data.institute.matches("^[^|]+$")
+        && data.institute.size() <= 80
         && data.trade is string
         && data.trade.size() > 0
-        && data.trade.matches("^[^|]+$")
+        && data.trade.size() <= 40
         && data.batch is string
         && data.batch.size() > 0
-        && data.batch.matches("^[^|]+$")
+        && data.batch.size() <= 30
         && data.year is string
         && data.year.size() > 0
-        && data.year.matches("^[^|]+$")
-        && data.scopeId is string
-        && data.scopeId.size() > 0
-        && data.groupScopeId == data.scopeId
-        && data.groupKey is string
-        && data.groupKey == data.institute + "|" + data.trade + "|" + data.batch + "|" + data.year;
+        && data.phone is string
+        && data.phone.matches("^[0-9]{10}$")
+        && (!data.keys().hasAny(["roll"])
+            || (data.roll is string && data.roll.size() <= 30));
     }
 
-    function approved() {
-      return signed()
-        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.approvalStatus == "approved"
-        && validGroupProfile(get(/databases/$(database)/documents/users/$(request.auth.uid)).data);
+    function allowedUserKeys() {
+      return [
+        "name", "email", "phone", "institute", "trade", "batch", "year", "roll",
+        "createdAt", "updatedAt", "streakCount", "streakLastDay", "xp", "xpTests",
+        "xpBest", "xpMaxStreak", "xpLast"
+      ];
     }
 
-    function myProfile() {
-      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    function allowedProgressKeys() {
+      return ["streakCount", "streakLastDay", "xp", "xpTests", "xpBest", "xpMaxStreak", "xpLast", "updatedAt"];
     }
 
-    function studentInGroup(scopeId, groupKey) {
-      return approved()
-        && myProfile().groupScopeId == scopeId
-        && myProfile().groupKey == groupKey;
-    }
-
-    function groupRecordAccess(data) {
-      return mainAdmin()
-        || studentInGroup(data.scopeId, data.groupKey)
-        || hasAssignedGroup(data.scopeId, data.groupKey);
-    }
-
-    function pollGroupAccess(pollId) {
-      let poll = get(/databases/$(database)/documents/group_polls/$(pollId)).data;
-      return mainAdmin()
-        || (approved() && poll.groupKey == myProfile().groupKey)
-        || hasAssignedGroup(poll.scopeId, poll.groupKey);
-    }
-
-    function pollVoteAllowed(pollId, uid, data) {
-      let poll = get(/databases/$(database)/documents/group_polls/$(pollId)).data;
-      return signed()
-        && approved()
-        && uid == request.auth.uid
-        && data is map
-        && data.keys().hasOnly(["uid", "optionIndex", "createdAt", "updatedAt"])
-        && data.uid == request.auth.uid
-        && data.optionIndex is int
-        && data.optionIndex >= 0
-        && poll.active == true
-        && poll.groupKey == myProfile().groupKey
-        && data.optionIndex < poll.options.size();
-    }
-
-    function eventGroupAccess(eventId) {
-      let event = get(/databases/$(database)/documents/group_events/$(eventId)).data;
-      return mainAdmin()
-        || (approved() && event.groupKey == myProfile().groupKey)
-        || hasAssignedGroup(event.scopeId, event.groupKey);
-    }
-
-    function eventRsvpAllowed(eventId, uid, data) {
-      let event = get(/databases/$(database)/documents/group_events/$(eventId)).data;
-      return signed()
-        && approved()
-        && uid == request.auth.uid
-        && data is map
-        && data.keys().hasOnly(["uid", "response", "createdAt", "updatedAt"])
-        && data.uid == request.auth.uid
-        && data.response in ["going", "maybe", "not-going"]
-        && event.active == true
-        && event.groupKey == myProfile().groupKey;
-    }
-
-    function selfGroupMemberWrite(memberId, data) {
-      let userPath = /databases/$(database)/documents/users/$(request.auth.uid);
-      let profile = getAfter(userPath).data;
-      return signed()
-        && data is map
-        && data.keys().hasAll([
-          "uid", "scopeId", "groupKey", "name", "email", "roll",
-          "institute", "trade", "batch", "year"
-        ])
-        && data.keys().hasOnly([
-          "uid", "scopeId", "groupKey", "name", "email", "roll",
-          "institute", "trade", "batch", "year", "addedBy", "createdAt", "updatedAt"
-        ])
-        && data.uid == request.auth.uid
-        && memberId == data.scopeId + "_" + request.auth.uid
-        && validGroupProfile(profile)
-        && profile.approvalStatus == "approved"
-        && data.scopeId == profile.groupScopeId
-        && data.groupKey == profile.groupKey
-        && data.institute == profile.institute
-        && data.trade == profile.trade
-        && data.batch == profile.batch
-        && data.year == profile.year
-        && data.name == profile.name
-        && data.email == profile.email
-        && data.roll == profile.roll;
-    }
-
-    function validPollOption(option) {
-      return option is string && option.size() > 0 && option.size() <= 80;
-    }
-
-    function validPollOptions(options) {
-      return options is list
-        && options.size() >= 2
-        && options.size() <= 6
-        && validPollOption(options[0])
-        && validPollOption(options[1])
-        && (options.size() < 3 || validPollOption(options[2]))
-        && (options.size() < 4 || validPollOption(options[3]))
-        && (options.size() < 5 || validPollOption(options[4]))
-        && (options.size() < 6 || validPollOption(options[5]));
-    }
-
-    match /instructor_groups/{scopeId} {
-      function path() {
-        return /databases/$(database)/documents/instructor_groups/$(scopeId);
-      }
-      allow get: if mainAdmin()
-        || (groupManager()
-            && (!exists(path()) || resource.data.trade == myRole().assignedTrade))
-        || (approved() && resource.data.scopeId == myProfile().groupScopeId
-            && resource.data.groupKey == myProfile().groupKey);
-      allow list: if mainAdmin()
-        || (groupManager() && resource.data.trade == myRole().assignedTrade)
-        || (approved() && resource.data.scopeId == myProfile().groupScopeId
-            && resource.data.groupKey == myProfile().groupKey);
-      allow create: if validInstructorGroup(scopeId, request.resource.data);
-      allow update: if managesInstructorGroup(scopeId)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["groupName", "description", "updatedAt"])
-        && request.resource.data.groupName is string
-        && request.resource.data.groupName.size() <= 80
-        && request.resource.data.description is string
-        && request.resource.data.description.size() <= 400;
-      allow delete: if mainAdmin();
+    function progressOnlyCreate(data) {
+      return data.keys().hasOnly(allowedProgressKeys())
+        && data.keys().hasAny(["streakCount", "streakLastDay", "xp", "xpTests", "xpBest", "xpMaxStreak", "xpLast"]);
     }
 
     match /users/{uid} {
-      allow read: if signed()
-        && (request.auth.uid == uid || mainAdmin() || hasAssignedGroup(resource.data.scopeId, resource.data.groupKey));
+      allow get, list: if signed() && (request.auth.uid == uid || mainAdmin());
 
-      // A student can create only their own complete profile. The exact groupKey
-      // is tied to their selected Institute/Trade/Batch/Year; no role or group
-      // assignment document can be written through this path.
       allow create: if mainAdmin()
         || (signed()
             && request.auth.uid == uid
-            && request.resource.data.approvalStatus == "approved"
-            && validGroupProfile(request.resource.data)
-            && request.resource.data.keys().hasOnly([
-              "name", "email", "phone", "institute", "trade", "batch", "year", "roll",
-              "scopeId", "groupScopeId", "groupKey", "approvalStatus", "createdAt", "updatedAt",
-              "streakCount", "streakLastDay", "xp", "xpTests", "xpBest", "xpMaxStreak", "xpLast"
-            ]));
+            && request.resource.data.keys().hasOnly(allowedUserKeys())
+            && (validUserProfileCreate(request.resource.data)
+                || progressOnlyCreate(request.resource.data)));
 
       allow update: if mainAdmin()
         || (signed()
             && request.auth.uid == uid
-            && request.resource.data.approvalStatus == "approved"
-            && validGroupProfile(request.resource.data)
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              "name", "institute", "trade", "batch", "year", "roll", "phone", "email",
-              "updatedAt", "scopeId", "groupScopeId", "groupKey", "approvalStatus"
-            ]))
-        || (signed()
-            && request.auth.uid == uid
-            && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
-              "approvalStatus", "groupScopeId", "approvedBy", "approvedAt", "scopeId", "groupKey",
-              "institute", "trade", "batch", "year"
-            ]))
-        || (hasAssignedGroup(resource.data.scopeId, resource.data.groupKey)
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              "approvalStatus", "groupScopeId", "groupKey", "approvedBy", "approvedAt", "updatedAt"
-            ])
-            && request.resource.data.approvalStatus in ["approved", "rejected"]
-            && (request.resource.data.approvalStatus != "approved"
-                || (request.resource.data.groupScopeId == resource.data.scopeId
-                    && validGroupProfile(request.resource.data))));
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(allowedUserKeys()));
 
       allow delete: if mainAdmin();
 
       match /testHistory/{id} {
         allow read, write: if signed() && request.auth.uid == uid;
-      }
-    }
-
-    match /student_requests/{uid} {
-      // Kept for existing deployments; the updated app no longer requires a
-      // request or Instructor approval for automatic group enrollment.
-      allow create: if signed()
-        && request.auth.uid == uid
-        && request.resource.data.status == "pending"
-        && request.resource.data.scopeId is string;
-
-      allow read: if mainAdmin()
-        || (signed() && request.auth.uid == uid)
-        || hasScope(resource.data.scopeId);
-
-      allow update: if mainAdmin()
-        || (signed()
-            && request.auth.uid == uid
-            && resource.data.status == "pending"
-            && request.resource.data.status == "pending"
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              "name", "email", "phone", "institute", "trade", "batch", "year", "roll", "scopeId", "updatedAt"
-            ]))
-        || (hasScope(resource.data.scopeId)
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              "status", "approvedBy", "approvedAt", "rejectedBy", "rejectedAt", "updatedAt"
-            ])
-            && request.resource.data.status in ["approved", "rejected"]
-            && ((request.resource.data.status == "approved" && request.resource.data.approvedBy == request.auth.uid)
-                || (request.resource.data.status == "rejected" && request.resource.data.rejectedBy == request.auth.uid)));
-
-      allow delete: if mainAdmin();
-    }
-
-    match /group_members/{id} {
-      allow read: if mainAdmin()
-        || (signed() && resource.data.uid == request.auth.uid)
-        || (approved() && resource.data.groupKey == myProfile().groupKey)
-        || hasAssignedGroup(resource.data.scopeId, resource.data.groupKey);
-      allow create, update: if mainAdmin()
-        || (hasAssignedGroup(request.resource.data.scopeId, request.resource.data.groupKey)
-            && request.resource.data.uid is string)
-        || selfGroupMemberWrite(id, request.resource.data);
-      allow delete: if mainAdmin()
-        || hasAssignedGroup(resource.data.scopeId, resource.data.groupKey)
-        || (signed() && resource.data.uid == request.auth.uid);
-    }
-
-    match /announcements/{id} {
-      allow read: if mainAdmin()
-        || (approved() && resource.data.groupKey == myProfile().groupKey)
-        || hasAssignedGroup(resource.data.scopeId, resource.data.groupKey);
-      allow create: if mainAdmin()
-        || (hasAssignedGroup(request.resource.data.scopeId, request.resource.data.groupKey)
-            && request.resource.data.createdBy == request.auth.uid);
-      allow update: if mainAdmin()
-        || (hasAssignedGroup(resource.data.scopeId, resource.data.groupKey)
-            && resource.data.createdBy == request.auth.uid
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["pinned", "pinnedBy", "pinnedAt", "updatedAt"])
-            && request.resource.data.pinned is bool
-            && request.resource.data.pinnedBy == request.auth.uid);
-      allow delete: if mainAdmin();
-
-      match /reactions/{uid} {
-        function parentAnnouncement() {
-          return get(/databases/$(database)/documents/announcements/$(id)).data;
-        }
-        allow read: if mainAdmin()
-          || studentInGroup(parentAnnouncement().scopeId, parentAnnouncement().groupKey)
-          || hasAssignedGroup(parentAnnouncement().scopeId, parentAnnouncement().groupKey);
-        allow create, update: if uid == request.auth.uid
-          && request.resource.data is map
-          && request.resource.data.keys().hasOnly(["uid", "reaction", "createdAt", "updatedAt"])
-          && request.resource.data.uid == request.auth.uid
-          && request.resource.data.reaction in ["👍", "❤️", "👏", "🎉"]
-          && parentAnnouncement().active == true
-          && studentInGroup(parentAnnouncement().scopeId, parentAnnouncement().groupKey);
-        allow delete: if signed() && uid == request.auth.uid
-          && studentInGroup(parentAnnouncement().scopeId, parentAnnouncement().groupKey);
-      }
-    }
-
-    match /group_polls/{pollId} {
-      allow read: if mainAdmin()
-        || (approved() && resource.data.groupKey == myProfile().groupKey)
-        || hasAssignedGroup(resource.data.scopeId, resource.data.groupKey);
-      allow create: if mainAdmin()
-        || (hasAssignedGroup(request.resource.data.scopeId, request.resource.data.groupKey)
-            && request.resource.data.keys().hasAll([
-              "scopeId", "groupKey", "institute", "trade", "batch", "year",
-              "question", "options", "createdBy", "createdByName", "createdAt", "active"
-            ])
-            && request.resource.data.keys().hasOnly([
-              "scopeId", "groupKey", "institute", "trade", "batch", "year",
-              "question", "options", "createdBy", "createdByName", "createdAt", "active"
-            ])
-            && request.resource.data.institute is string
-            && request.resource.data.trade is string
-            && request.resource.data.batch is string
-            && request.resource.data.year is string
-            && request.resource.data.createdBy == request.auth.uid
-            && request.resource.data.createdByName is string
-            && request.resource.data.question is string
-            && request.resource.data.question.size() > 0
-            && request.resource.data.question.size() <= 240
-            && validPollOptions(request.resource.data.options)
-            && request.resource.data.active == true);
-      allow update: if mainAdmin()
-        || (hasAssignedGroup(resource.data.scopeId, resource.data.groupKey)
-            && resource.data.createdBy == request.auth.uid
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["active", "closedAt", "updatedAt"])
-            && request.resource.data.active is bool);
-      allow delete: if mainAdmin()
-        || (hasAssignedGroup(resource.data.scopeId, resource.data.groupKey)
-            && resource.data.createdBy == request.auth.uid);
-
-      match /votes/{uid} {
-        allow read: if pollGroupAccess(pollId);
-        allow create, update: if pollVoteAllowed(pollId, uid, request.resource.data);
-        allow delete: if signed() && uid == request.auth.uid && pollGroupAccess(pollId);
-      }
-    }
-
-    match /group_events/{eventId} {
-      allow read: if mainAdmin()
-        || (approved() && resource.data.groupKey == myProfile().groupKey)
-        || hasAssignedGroup(resource.data.scopeId, resource.data.groupKey);
-      allow create: if mainAdmin()
-        || (hasAssignedGroup(request.resource.data.scopeId, request.resource.data.groupKey)
-            && request.resource.data.keys().hasAll([
-              "scopeId", "groupKey", "institute", "trade", "batch", "year",
-              "title", "startsAt", "location", "description", "createdBy", "createdByName", "createdAt", "active"
-            ])
-            && request.resource.data.keys().hasOnly([
-              "scopeId", "groupKey", "institute", "trade", "batch", "year",
-              "title", "startsAt", "location", "description", "createdBy", "createdByName", "createdAt", "active"
-            ])
-            && request.resource.data.institute is string
-            && request.resource.data.trade is string
-            && request.resource.data.batch is string
-            && request.resource.data.year is string
-            && request.resource.data.createdBy == request.auth.uid
-            && request.resource.data.createdByName is string
-            && request.resource.data.title is string
-            && request.resource.data.title.size() > 0
-            && request.resource.data.title.size() <= 120
-            && request.resource.data.startsAt is int
-            && request.resource.data.location is string
-            && request.resource.data.location.size() <= 120
-            && request.resource.data.description is string
-            && request.resource.data.description.size() <= 600
-            && request.resource.data.active == true);
-      allow update: if mainAdmin()
-        || (hasAssignedGroup(resource.data.scopeId, resource.data.groupKey)
-            && resource.data.createdBy == request.auth.uid
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["active", "cancelledAt", "updatedAt"])
-            && request.resource.data.active is bool);
-      allow delete: if mainAdmin()
-        || (hasAssignedGroup(resource.data.scopeId, resource.data.groupKey)
-            && resource.data.createdBy == request.auth.uid);
-
-      match /rsvps/{uid} {
-        allow read: if eventGroupAccess(eventId);
-        allow create, update: if eventRsvpAllowed(eventId, uid, request.resource.data);
-        allow delete: if signed() && uid == request.auth.uid && eventGroupAccess(eventId);
       }
     }
 
@@ -483,49 +268,117 @@ service cloud.firestore {
 
     match /questions/{id} {
       allow read: if signed();
-      allow write: if mainAdmin() || (activeSub() && myRole().permissions.ques == true);
+      allow write: if mainAdmin() || (subQuestions());
+    }
+
+    function canReadTopicLock(data) {
+      return mainAdmin()
+        || (signed() && (!exists(rolePath(request.auth.uid)) || !activeSub()))
+        || (activeSub()
+            && hasAssignedTrade()
+            && data.get("trade", "") == myRole().assignedTrade);
+    }
+
+    function validTopicLockCreate(data, trade) {
+      return data is map
+        && data.keys().hasAll(["trade", "subject", "topic", "locked", "updatedBy"])
+        && data.keys().hasOnly(["trade", "subject", "topic", "locked", "updatedAt", "updatedBy"])
+        && data.trade == trade
+        && data.subject is string
+        && data.subject.size() > 0
+        && data.subject.size() <= 120
+        && data.topic is string
+        && data.topic.size() > 0
+        && data.topic.size() <= 160
+        && data.locked is bool
+        && (!data.keys().hasAny(["updatedAt"]) || data.updatedAt is int)
+        && data.updatedBy == request.auth.uid;
+    }
+
+    function validTopicLockUpdate(oldData, data, trade) {
+      return oldData.get("trade", "") == trade
+        && data.get("trade", "") == trade
+        && data.get("subject", "") == oldData.get("subject", "")
+        && data.get("topic", "") == oldData.get("topic", "")
+        && data.diff(oldData).affectedKeys().hasOnly(["locked", "updatedAt", "updatedBy"])
+        && data.locked is bool
+        && data.updatedAt is int
+        && data.updatedBy == request.auth.uid;
     }
 
     match /topicLocks/{id} {
-      allow read: if signed();
-      allow write: if mainAdmin() || (activeSub() && myRole().permissions.locks == true);
+      // Student-facing lock state remains readable; active Sub Admins are Trade-scoped.
+      allow get, list: if canReadTopicLock(resource.data);
+      allow create: if mainAdmin()
+        || (subLocks()
+            && hasAssignedTrade()
+            && validTopicLockCreate(request.resource.data, myRole().assignedTrade));
+      allow update: if mainAdmin()
+        || (subLocks()
+            && hasAssignedTrade()
+            && validTopicLockUpdate(resource.data, request.resource.data, myRole().assignedTrade));
+      allow delete: if mainAdmin();
     }
 
     match /liveTests/{testId} {
-      allow read: if mainAdmin()
-        || (approved() && resource.data.groupKey == myProfile().groupKey)
-        || (activeSub() && resource.data.createdBy == request.auth.uid && hasAssignedGroup(resource.data.scopeId, resource.data.groupKey));
-      allow create: if mainAdmin()
-        || (hasAssignedGroup(request.resource.data.scopeId, request.resource.data.groupKey)
-            && request.resource.data.createdBy == request.auth.uid);
-      allow update, delete: if mainAdmin()
-        || (hasAssignedGroup(resource.data.scopeId, resource.data.groupKey)
-            && resource.data.createdBy == request.auth.uid);
+      // Published metadata for subcollection-backed tests is intentionally listable
+      // so students can filter eligibility and history in the client. Question
+      // documents remain protected by Trade / Batch / Year Rules below.
+      allow get, list: if mainAdmin()
+        || roleCanAccessTest(resource.data)
+        || (studentAccount()
+            && resource.data.published == true
+            && resource.data.questionStorage == "subcollection");
+
+      allow create: if mainAdmin() || validLiveTestCreate(request.resource.data);
+
+      allow update: if mainAdmin()
+        || (ownsAssignedTest(resource.data)
+            && ((subLive()
+                && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                  "title", "instructions", "duration", "startAt", "endAt", "questionCount",
+                  "allowedTrade", "allowedBatch", "allowedYear", "allowedBatches",
+                  "eligibleTrades", "eligibleBatches", "eligibleYears", "shuffleOptions",
+                  "proctorGuard", "fullscreenMode", "published", "passcodeProtected",
+                  "passcodeSalt", "passcodeHash", "serverProtected", "editedAt", "editedBy"
+                ])
+                && request.resource.data.createdBy == resource.data.createdBy
+                && request.resource.data.questionStorage == "subcollection"
+                && assignedTradeTargetIsValidFor(request.resource.data, myRole().assignedTrade))
+              || (subLocks()
+                && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                  "locked", "lockUpdatedAt", "lockUpdatedBy"
+                ])
+                && request.resource.data.locked is bool
+                && request.resource.data.lockUpdatedBy == request.auth.uid)));
+
+      allow delete: if mainAdmin() || (ownsAssignedTest(resource.data) && subLive());
 
       match /questions/{qId} {
         allow read: if mainAdmin()
-          || (approved()
-              && get(/databases/$(database)/documents/liveTests/$(testId)).data.groupKey == myProfile().groupKey
-              && resource.data.serverOnly != true)
-          || (activeSub()
-              && get(/databases/$(database)/documents/liveTests/$(testId)).data.createdBy == request.auth.uid
-              && hasAssignedGroup(get(/databases/$(database)/documents/liveTests/$(testId)).data.scopeId, get(/databases/$(database)/documents/liveTests/$(testId)).data.groupKey));
+          || (ownsAssignedTest(parentTest(testId)) && subLive())
+          || (studentAccount()
+              && liveTestWindowOpen(parentTest(testId))
+              && liveTestEligible(parentTest(testId))
+              && (!resource.data.keys().hasAny(["serverOnly"])
+                  || resource.data.serverOnly != true));
         allow write: if mainAdmin()
-          || (activeSub()
-              && get(/databases/$(database)/documents/liveTests/$(testId)).data.createdBy == request.auth.uid
-              && hasAssignedGroup(get(/databases/$(database)/documents/liveTests/$(testId)).data.scopeId, get(/databases/$(database)/documents/liveTests/$(testId)).data.groupKey));
+          || (ownsAssignedTest(parentTest(testId)) && subLive());
       }
 
       match /results/{uid} {
         allow read: if mainAdmin()
           || (signed() && request.auth.uid == uid)
-          || (activeSub()
-              && get(/databases/$(database)/documents/liveTests/$(testId)).data.createdBy == request.auth.uid
-              && hasAssignedGroup(get(/databases/$(database)/documents/liveTests/$(testId)).data.scopeId, get(/databases/$(database)/documents/liveTests/$(testId)).data.groupKey));
-        allow create, update: if signed()
+          || (ownsAssignedTest(parentTest(testId)) && subResults());
+
+        allow create: if signed()
           && request.auth.uid == uid
-          && approved()
-          && get(/databases/$(database)/documents/liveTests/$(testId)).data.groupKey == myProfile().groupKey;
+          && request.resource.data.uid == request.auth.uid
+          && canStudentSubmitResult(testId);
+
+        allow update: if mainAdmin()
+          || (ownsAssignedTest(parentTest(testId)) && subResults());
+
         allow delete: if mainAdmin();
       }
     }
