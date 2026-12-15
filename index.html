@@ -1075,7 +1075,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
   </div>
  </details>
 </div>
-  <div class="adm-pane" id="admPane-locks" role="tabpanel"><div class="admin-subcard" id="testLockPanel"><div id="lkRoot"><p class="muted">लोड हो रहा है...</p></div><p id="testLockMsg" class="muted small" role="status"></p></div></div>
+  <div class="adm-pane" id="admPane-locks" role="tabpanel"><details class="adm-acc" id="testLockAccordion"><summary><span>🔒 Test Lock / Unlock</span><small class="lk-accordion-hint">Chapter और Topic की access control</small></summary><div class="adm-acc-body"><div class="admin-subcard" id="testLockPanel"><div id="lkRoot"><p class="muted">लोड हो रहा है...</p></div><p id="testLockMsg" class="muted small" role="status"></p></div></div></details></div>
   <div class="adm-pane" id="admPane-ques" role="tabpanel">
  <details class="adm-acc" id="admBankAcc"><summary>📚 Question Bank</summary><div class="adm-acc-body">  <div class="admin-subcard" id="questionBankPanel"><h3 class="admin-section-title">📚 Question Bank</h3><p class="admin-hint">प्रश्न खोजें, चुनें, Duplicate करें या Delete करें। Select All केवल उपलब्ध प्रश्नों पर सक्रिय होगा।</p>
    <input id="adminQuestionSearch" class="admin-search" type="search" placeholder="प्रश्न / Subject / Topic खोजें..." oninput="renderAdminQuestions()">
@@ -4951,6 +4951,7 @@ body.dark-theme .bottom-nav button.active{background:#263b5d!important;color:#9f
 
 <style id="admin-tabs-ui">
 /* Admin panel: tabs, accordions, badges */
+#testLockAccordion>summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#testLockAccordion>summary>span{font-size:15px}#testLockAccordion .lk-accordion-hint{margin-left:auto;font-size:11px;font-weight:600;color:var(--muted);background:#edf3ff;padding:5px 9px;border-radius:999px}#testLockAccordion[open]>summary{color:#245db5}#testLockAccordion #lkRoot>h3{display:none}body.dark-theme #testLockAccordion .lk-accordion-hint{background:#263b5d;color:#c4d2ed}
 #admin .adm-tabs{position:sticky;top:0;z-index:40;display:flex;gap:7px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -6px 12px;padding:9px 6px;background:var(--card);border-bottom:1px solid var(--line)}
 #admin .adm-tabs::-webkit-scrollbar{display:none}
 .lk-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card,#fff);color:inherit;border:1px solid var(--line,#e3e8f3);border-radius:14px;padding:12px;margin:0 0 10px;box-shadow:none;font-weight:400}
