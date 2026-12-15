@@ -1038,6 +1038,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
   <div class="adm-pane" id="admPane-live" role="tabpanel">
  <details class="adm-acc" id="admCreateAcc"><summary>＋ Create New Live Test</summary><div class="adm-acc-body"><div id="liveTestAdminPanel">
     <label for="liveAdminTrade">Trade</label><select id="liveAdminTrade"><option value="">Trade चुनें…</option></select>
+    <div class="live-audience-section"><div class="live-audience-title">🎯 Test Audience</div><div id="liveTargetPickers" class="live-target-pickers"></div></div>
     <label for="liveAdminSubject">Subject</label><select id="liveAdminSubject"><option value="">Trade चुनें…</option></select>
     <label for="liveAdminTopic">Topic / Chapter</label><select id="liveAdminTopic"><option value="">Subject चुनें…</option></select>
     <label for="liveAdminMode">Test Mode</label><select id="liveAdminMode"><option value="scheduled">Scheduled</option><option value="instant">Instant</option></select>
@@ -1049,10 +1050,6 @@ body.dark-theme .res-dist-head{color:#edf2ff}
     <label for="liveAdminCount">Questions</label><select id="liveAdminCount"><option value="10">10 Questions</option><option value="20">20 Questions</option><option value="25">25 Questions</option><option value="50">50 Questions</option><option value="all">All available questions</option></select>
     <label for="liveAdminPasscode">Test Password / Passcode (Optional)</label>
     <div class="row" style="gap:8px;align-items:stretch"><input id="liveAdminPasscode" type="text" maxlength="32" autocomplete="off" placeholder="Optional" style="margin:5px 0 12px"><button type="button" class="secondary" style="flex:0 0 auto;margin:5px 0 12px;padding:0 14px" onclick="generateLivePasscode('liveAdminPasscode')">🎲 Auto</button></div>
-    <details class="live-target-details" id="liveTargetDetails">
-     <summary><span>🎯 Allowed Trade / Batch / Year</span><i aria-hidden="true">⌄</i></summary>
-     <div class="live-target-grid"><div id="liveTargetPickers" class="live-target-pickers"></div></div>
-    </details>
     <details class="live-target-details live-security-details" id="liveSecurityDetails">
      <summary><span>🛡️ Exam Security &amp; Anti-Cheat</span><i aria-hidden="true">⌄</i></summary>
      <div class="live-security-options">
@@ -5630,7 +5627,12 @@ body.dark-theme .live-history-result span,body.dark-theme .live-history-result s
 body.dark-theme .live-history-not-attempted{border-color:#344663;background:#1b293d;color:#c0ccdc}
 @media(max-width:540px){.live-student-tabs button{font-size:10px;padding:7px 5px}}
 
-/* Compact multi-select accordions for Live Test Trade / Batch / Year targeting. */
+/* Visible audience filters immediately after the question-bank Trade selector. */
+.live-audience-section{margin:8px 0 12px;padding:10px 12px 2px;border:1px solid var(--border,#dbe2ee);border-radius:13px;background:var(--surface-2,#f7f9fd)}
+.live-audience-title{font-size:12px;font-weight:850;color:var(--ink,#24365e)}
+.live-audience-section .live-target-pickers{margin:4px 0 8px}
+body.dark-theme .live-audience-section{background:#162235;border-color:#344663}
+body.dark-theme .live-audience-title{color:#edf2ff}
 .live-target-pickers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 12px}
 .multi-choice-field{position:relative;min-width:0}
 .multi-choice-field>label{display:block;margin:4px 0 5px;font-size:11.5px;font-weight:800;color:#435273}
