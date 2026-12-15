@@ -666,11 +666,12 @@ body.dark-theme .res-dist-head{color:#edf2ff}
  </div>
  <div style="margin-top:6px">
   <div style="font-size:24px;font-weight:900;letter-spacing:.6px;color:#ffffff">ITI MASTER</div>
-  <div style="font-size:12.5px;font-weight:650;color:#cfe0ff;margin-top:3px">Smart MCQ &amp; CBT Learning Platform</div>
  </div>
  <div style="width:28px;height:28px;border:3px solid rgba(255,255,255,.24);border-top-color:#f5b800;border-radius:50%;animation:authBootSpin .75s linear infinite;margin-top:4px"></div>
+ <div id="authBootMessage" style="font-size:12px;color:#cfe0ff">Loading your account…</div>
 </div>
 <style>@keyframes authBootSpin{to{transform:rotate(360deg)}}</style>
+<script>window.setTimeout(()=>{const b=document.getElementById("authBootScreen"),m=document.getElementById("authBootMessage");if(b&&b.style.display!=="none"&&m)m.textContent="Still checking your session. Check your connection and wait…"},12000)</script>
 <section id="inAppChangePasswordModal" role="dialog" aria-modal="true" aria-labelledby="cpTitle" style="display:none;position:fixed;inset:0;z-index:6500;align-items:center;justify-content:center;padding:18px;background:#0f172acc;overflow:auto;font-family:Arial,'Noto Sans Devanagari',sans-serif">
  <div style="width:100%;max-width:400px;background:#fff;color:#1e293b;border-radius:18px;padding:22px;box-shadow:0 18px 50px #0006">
   <h2 id="cpTitle" style="font-size:19px;margin:0 0 6px;text-align:center">🔒 Change Password</h2>
@@ -725,18 +726,9 @@ body.dark-theme .res-dist-head{color:#edf2ff}
   <div class="sup-modal-head">
    <div>
     <h2 id="supTitle">🛟 Help &amp; Support</h2>
-    <p>सहायता माँगें या ऐप Glitch की शिकायत सीधे Main Admin को भेजें</p>
    </div>
    <button type="button" class="secondary sup-close-btn" onclick="closeSupportModal()" aria-label="Close">✕</button>
   </div>
-  <details class="sup-faq">
-   <summary>💡 सामान्य सवाल (Quick Help)</summary>
-   <ul>
-    <li><b>Live Test नहीं दिख रहा?</b> Student Profile → Edit में जाकर सही Trade और Batch/Year सेव करें।</li>
-    <li><b>Data Cloud पर सेव नहीं हो रहा?</b> Admin को Firebase Console में Firestore Rules पब्लिश करनी होंगी।</li>
-    <li><b>Password भूल गए?</b> Login स्क्रीन पर <i>Forgot Password?</i> से ईमेल रिसेट लिंक लें।</li>
-   </ul>
-  </details>
   <div class="sup-form">
    <label for="supType">समस्या का प्रकार / Category <span class="req">*</span></label>
    <select id="supType">
@@ -747,11 +739,11 @@ body.dark-theme .res-dist-head{color:#edf2ff}
     <option value="Suggestion / Other">💡 सुझाव / अन्य सहायता</option>
    </select>
    <label for="supPhone">Mobile Number (संपर्क हेतु)</label>
-   <input id="supPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंकों का Mobile Number">
+   <input id="supPhone" type="tel" inputmode="numeric" maxlength="10">
    <label for="supSubject">संक्षिप्त शीर्षक / Subject <span class="req">*</span></label>
-   <input id="supSubject" maxlength="90" placeholder="जैसे: Profile cloud save नहीं हो रही / Quiz glitch">
+   <input id="supSubject" maxlength="90">
    <label for="supMessage">पूरी समस्या लिखें / Details <span class="req">*</span></label>
-   <textarea id="supMessage" maxlength="1200" rows="4" placeholder="कृपया बताएं किस स्क्रीन पर क्या दिक्कत आ रही है ताकि Main Admin तुरंत समाधान कर सकें..."></textarea>
+   <textarea id="supMessage" maxlength="1200" rows="4"></textarea>
    <div id="supSenderMeta" class="sup-sender-meta"></div>
    <p id="supStatus" class="sup-status" role="status"></p>
    <button id="supSubmitBtn" type="button" onclick="submitSupportTicket()" style="width:100%">📨 सीधे Main Admin को भेजें</button>
@@ -780,10 +772,8 @@ body.dark-theme .res-dist-head{color:#edf2ff}
   <p id="resetPageMessage" role="alert" style="display:none;padding:11px;border-radius:9px;background:#fff1f0;color:#b42318;font-size:13px;line-height:1.5"></p>
   <div id="resetPageSuccess" hidden style="text-align:center;padding:10px 0">
    <div style="font-size:34px">✅</div><h3 style="color:#13845b;margin:8px 0">Password सफलतापूर्वक बदल गया!</h3>
-   <p style="font-size:13px;color:#64748b">अब नए Password से ITI MASTER में Login करें।</p>
    <a href="./" style="display:block;text-decoration:none;text-align:center;padding:13px;border-radius:10px;background:#3157d5;color:white;font-weight:700">Back to Login</a>
   </div>
-  <p style="font-size:11px;color:#94a3b8;text-align:center;margin:18px 0 0">आपका Password Firebase Authentication द्वारा सुरक्षित रखा जाता है।</p>
  </div>
 </section>
 <header class="app-header"><button id="globalBackBtn" class="global-back-btn hidden" type="button" onclick="globalGoBack()" aria-label="Back" title="Back">←</button><div class="brand"><span class="brand-mark" aria-hidden="true">🎓</span><div class="brand-text"><h1>ITI MASTER</h1><p>Smart MCQ Practice Platform</p></div></div><div class="menu-wrap"><button class="menu-trigger" aria-label="More options" aria-expanded="false" onclick="toggleMoreMenu(event)">⋮</button><div id="moreMenu" class="more-menu hidden" role="menu">
@@ -828,10 +818,10 @@ body.dark-theme .res-dist-head{color:#edf2ff}
 <main>
 <section id="authGate" class="screen">
  <div class="auth-wrap"><div class="auth-card">
-  <div class="auth-brand"><span class="brand-mark big" aria-hidden="true">🎓</span><h2>ITI MASTER</h2><p class="muted">अपना विद्यार्थी अकाउंट बनाएँ या Login करें</p></div>
+  <div class="auth-brand"><span class="brand-mark big" aria-hidden="true">🎓</span><h2>ITI MASTER</h2></div>
   <div class="auth-tabs"><button id="loginTab" class="active" type="button" onclick="setAuthMode('login')">Login</button><button id="signupTab" type="button" onclick="setAuthMode('signup')">Sign Up</button></div>
   <div id="signupNameWrap" class="hidden">
-   <div class="auth-sec-label">Student Details (सभी जानकारी भरना ज़रूरी है)</div>
+   <div class="auth-sec-label">Student Details</div>
    <label for="signupName">पूरा नाम / Full Name <span class="req">*</span></label>
    <input id="signupName" autocomplete="name" maxlength="60" placeholder="अपना पूरा नाम लिखें">
    <div class="signup-course-grid">
@@ -858,7 +848,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
    </div>
    <div class="signup-info-grid">
     <div class="signup-field"><label for="signupInstitute">ITI / Institute Name <span class="req">*</span></label><select id="signupInstitute" required onchange="toggleInstituteOther('signupInstitute','signupInstituteOtherWrap','signupInstituteOther')"><option value="">Institute चुनें…</option></select></div>
-    <div class="signup-field"><label for="signupRoll">Roll / Reg. No. (वैकल्पिक)</label><input id="signupRoll" maxlength="30" placeholder="नंबर मिला हो तो लिखें, नहीं तो खाली छोड़ें"></div>
+    <div class="signup-field"><label for="signupRoll">Roll / Reg. No. (वैकल्पिक)</label><input id="signupRoll" maxlength="30"></div>
     <div id="signupInstituteOtherWrap" class="signup-field full hidden"><label for="signupInstituteOther">अपना Institute Name लिखें <span class="req">*</span></label><input id="signupInstituteOther" maxlength="80" placeholder="ITI का पूरा नाम लिखें"></div>
    </div>
    <label for="signupPhone">Mobile Number <span class="req">*</span></label>
@@ -874,12 +864,11 @@ body.dark-theme .res-dist-head{color:#edf2ff}
  </div></div>
 </section>
 <section id="home" class="screen hidden">
- <div class="welcome-line"><div><div class="welcome-title">ITI MASTER</div><div class="welcome-sub" data-i18n="tagline">Upgrade your level &amp; learn from your mistakes</div></div><span class="streak-pill" data-i18n="streak">Streak: 5 days</span></div>
+ <div class="welcome-line"><div><div class="welcome-title">ITI MASTER</div><div class="welcome-sub hidden" aria-live="polite"></div></div><span class="streak-pill" data-i18n="streak">Streak: 5 days</span></div>
  <div class="daily-card"><div><h2 data-i18n="dailyQuiz">Daily Quiz</h2><p data-i18n="dailyMeta">10 questions · 10 minutes</p></div><button onclick="startDailyQuiz()" class="daily-start" data-i18n="start">Start</button></div>
- <button type="button" class="live-banner" onclick="openLiveTests()" aria-label="Live Test"><span class="lb-icon" aria-hidden="true"></span><span class="lb-text"><b>Live Test</b><small>Scheduled test में भाग लें और Rank देखें</small></span><span class="lb-go" aria-hidden="true">›</span></button>
- <button type="button" class="live-history-home-link" onclick="openLiveTestHistory()">🕘 Live Test History</button>
+ <button type="button" class="live-banner" onclick="openLiveTests()" aria-label="Live Test"><span class="lb-icon" aria-hidden="true"></span><span class="lb-text"><b>Live Test</b></span><span class="lb-go" aria-hidden="true">›</span></button>
  <div class="trade-heading-row">
-  <div><h2 class="section-heading" data-i18n="chooseSubject">Choose Your Subject</h2><p class="trade-heading-help" data-i18n="chooseSubjectHelp">Student Profile में चुनी गई Trade के Subjects यहाँ दिखेंगे।</p></div>
+  <div><h2 class="section-heading" data-i18n="chooseSubject">Choose Your Subject</h2></div>
  </div>
  <div class="subject-grid catalog-subject-grid" id="homeSubjectGrid" aria-label="Choose your subject"></div>
  <h2 class="section-heading practice-heading" data-i18n="practice">Practice</h2>
@@ -895,7 +884,6 @@ body.dark-theme .res-dist-head{color:#edf2ff}
  <div class="card" id="subjectPickerCard">
   <button type="button" id="subjectPickerBack" class="secondary picker-back-btn hidden" onclick="showProfile(true)">✏️ Profile में Trade बदलें</button>
   <h2 id="subjectPickerTitle">Choose Your Subject</h2>
-  <p id="subjectPickerDescription" class="muted">Student Profile में चुनी गई Trade के Subjects यहाँ दिखेंगे।</p>
   <div id="subjectCards" class="trade-grid" aria-live="polite"></div>
   <div class="picker-quick-row">
    <button type="button" class="secondary" onclick="openLiveTests()">🔴 Live Scheduled Tests</button>
@@ -910,7 +898,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
   <div id="topicList"></div></div>
  <div class="card"><h3 data-i18n="testSettings">Test Settings</h3>
  
- <label>Test Duration / समय (मिनट)</label><input id="testTime" type="number" value="20" min="1" max="300"><p class="muted small">टेस्ट शुरू करने से पहले समय मिनट में सेट करें।</p>
+ <label>Test Duration / समय (मिनट)</label><input id="testTime" type="number" value="20" min="1" max="300">
  </div>
 </section>
 
@@ -930,11 +918,11 @@ body.dark-theme .res-dist-head{color:#edf2ff}
  <div id="review" class="answer-review"></div></div>
  <div class="result-actions"><button onclick="reviewWrongAnswers()" data-i18n="reviewWrong">Review all questions</button><button class="secondary" onclick="show('home')" data-i18n="backHome">Back to Home</button><button class="text-action" onclick="showHistory()" data-i18n="testHistory">Test History</button></div>
 </section>
-<section id="history" class="screen hidden"><div class="history-page"><div id="historyProHero"><div class="history-hero"><div class="history-hero-icon">🏆</div><div><div class="history-kicker">YOUR PERFORMANCE</div><h2>Results &amp; Analytics</h2><p>अपनी तैयारी, ग्राफ और पिछला प्रदर्शन देखें</p></div></div></div><div id="historySummary" class="history-summary"></div><div id="historyAnalytics"></div><div class="history-section-head"><div><h2>Test Records</h2><p>आपके इस अकाउंट के सभी सेव किए गए टेस्ट</p></div><span id="historyCount" class="history-count">0 Tests</span></div><div id="historyToolbar" class="res-toolbar hidden"><input id="historySearch" type="search" placeholder="टॉपिक, विषय या टेस्ट नाम खोजें..." oninput="renderHistoryList()"><div class="res-toolbar-row"><div class="res-chips" id="historyFilterChips"><button type="button" class="res-chip on" onclick="setHistoryFilter('all',this)">All</button><button type="button" class="res-chip" onclick="setHistoryFilter('live',this)">🔴 Live</button><button type="button" class="res-chip" onclick="setHistoryFilter('high',this)">⭐ 80%+</button><button type="button" class="res-chip" onclick="setHistoryFilter('low',this)">⚠️ &lt;50%</button></div><select id="historySort" aria-label="Sort results" onchange="renderHistoryList()"><option value="newest">Newest</option><option value="highest">Highest %</option><option value="lowest">Lowest %</option></select></div></div><div id="historyList" class="history-list"></div></div></section>
+<section id="history" class="screen hidden"><div class="history-page"><div id="historyProHero"><div class="history-hero"><div class="history-hero-icon">🏆</div><div><div class="history-kicker">YOUR PERFORMANCE</div><h2>Results &amp; Analytics</h2></div></div></div><div id="historySummary" class="history-summary"></div><div id="historyAnalytics"></div><div class="history-section-head"><div><h2>Test Records</h2></div><span id="historyCount" class="history-count">0 Tests</span></div><div id="historyToolbar" class="res-toolbar hidden"><input id="historySearch" type="search" placeholder="टॉपिक, विषय या टेस्ट नाम खोजें..." oninput="renderHistoryList()"><div class="res-toolbar-row"><div class="res-chips" id="historyFilterChips"><button type="button" class="res-chip on" onclick="setHistoryFilter('all',this)">All</button><button type="button" class="res-chip" onclick="setHistoryFilter('live',this)">🔴 Live</button><button type="button" class="res-chip" onclick="setHistoryFilter('high',this)">⭐ 80%+</button><button type="button" class="res-chip" onclick="setHistoryFilter('low',this)">⚠️ &lt;50%</button></div><select id="historySort" aria-label="Sort results" onchange="renderHistoryList()"><option value="newest">Newest</option><option value="highest">Highest %</option><option value="lowest">Lowest %</option></select></div></div><div id="historyList" class="history-list"></div></div></section>
 <section id="historyReview" class="screen hidden"><div class="history-review-page"><div id="historyReviewContent"></div><button class="secondary" style="width:100%;margin-top:10px" onclick="showHistory()">← वापस Test History पर जाएँ</button></div></section>
 
 <section id="liveTests" class="screen hidden"><div class="card">
- <h2>🔴 Live Test</h2><p class="muted">आपकी Profile के Allowed Trade / Batch / Year से मेल खाने वाले प्रकाशित टेस्ट और उनका इतिहास।</p>
+ <h2>🔴 Live Test</h2>
  <div class="live-student-tabs" role="tablist" aria-label="Live Test sections">
   <button type="button" id="liveStudentTab-available" class="active" role="tab" aria-selected="true" onclick="setLiveStudentTab('available')">Live Tests</button>
   <button type="button" id="liveStudentTab-history" role="tab" aria-selected="false" onclick="setLiveStudentTab('history')">🕘 Live Test History</button>
@@ -954,7 +942,6 @@ body.dark-theme .res-dist-head{color:#edf2ff}
    <div>
     <div class="notes-kicker">STUDY &amp; REVISION</div>
     <h2>Study Notes &amp; Key Points</h2>
-    <p>Chapter-wise सभी महत्वपूर्ण प्रश्न, सही उत्तर और व्याख्या पढ़ें</p>
    </div>
   </div>
   <div class="notes-toolbar">
@@ -967,7 +954,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
   <div id="notesChapterList" class="notes-list"></div>
  </div>
 </section>
-<section id="adminLogin" class="screen hidden"><div class="card role-admin-auth"><div class="role-admin-auth-mark" aria-hidden="true">🛡️</div><h2 id="adminLoginHeading" data-i18n="adminLoginTitle">Admin Login</h2><p id="adminLoginDescription" class="muted">Firebase Email/Password से अपने अधिकृत Admin Account की पुष्टि करें।</p><label for="adminEmail">Registered Account Email</label><input id="adminEmail" type="email" placeholder="पहले अपना Account Login करें" autocomplete="username" readonly><p id="adminLoginHint" class="muted small">केवल Main Admin और सक्रिय Sub Admin को प्रवेश मिलेगा।</p><label for="adminPassword">Firebase Password</label><div class="password-field"><input id="adminPassword" type="password" placeholder="Firebase account password" autocomplete="current-password"><button class="secondary" type="button" onclick="togglePasswordVisibility('adminPassword',this)">Show</button></div><button type="button" class="role-admin-submit" onclick="adminSignIn()">Continue to Admin Panel</button><p id="loginMsg" class="muted" role="status" aria-live="polite"></p><button type="button" id="adminVerifyEmailBtn" class="secondary role-admin-verify hidden" hidden onclick="resendAdminVerificationEmail()">✉️ Send / Resend Verification Email</button><button type="button" class="text-action" onclick="show('home')">← Back to Home</button></div></section>
+<section id="adminLogin" class="screen hidden"><div class="card role-admin-auth"><div class="role-admin-auth-mark" aria-hidden="true">🛡️</div><h2 id="adminLoginHeading" data-i18n="adminLoginTitle">Admin Login</h2><label for="adminEmail">Registered Account Email</label><input id="adminEmail" type="email" placeholder="पहले अपना Account Login करें" autocomplete="username" readonly><label for="adminPassword">Firebase Password</label><div class="password-field"><input id="adminPassword" type="password" placeholder="Firebase account password" autocomplete="current-password"><button class="secondary" type="button" onclick="togglePasswordVisibility('adminPassword',this)">Show</button></div><button type="button" class="role-admin-submit" onclick="adminSignIn()">Continue to Admin Panel</button><p id="loginMsg" class="muted" role="status" aria-live="polite"></p><button type="button" id="adminVerifyEmailBtn" class="secondary role-admin-verify hidden" hidden onclick="resendAdminVerificationEmail()">✉️ Send / Resend Verification Email</button><button type="button" class="text-action" onclick="show('home')">← Back to Home</button></div></section>
 
 <section id="admin" class="screen hidden">
  <div class="card">
@@ -1049,39 +1036,38 @@ body.dark-theme .res-dist-head{color:#edf2ff}
   </div>
   
   <div class="adm-pane" id="admPane-live" role="tabpanel">
- <details class="adm-acc" id="admCreateAcc"><summary>＋ Create New Live Test</summary><div class="adm-acc-body"><div id="liveTestAdminPanel">    <p class="admin-hint">Question Bank में मौजूद प्रश्न चुनकर Scheduled या Instant Live Test बनाएँ।</p>
-    <label>Test Title / टेस्ट का नाम</label><input id="liveAdminTitle" placeholder="जैसे COPA Computer Fundamentals Live Test">
+ <details class="adm-acc" id="admCreateAcc"><summary>＋ Create New Live Test</summary><div class="adm-acc-body"><div id="liveTestAdminPanel">
     <label for="liveAdminTrade">Trade</label><select id="liveAdminTrade"><option value="">Trade चुनें…</option></select>
-    <label for="liveAdminSubject">Subject</label><select id="liveAdminSubject"><option value="">पहले Trade चुनें</option></select>
-    <label for="liveAdminTopic">Topic / Chapter</label><select id="liveAdminTopic"><option value="">पहले Subject चुनें</option></select>
+    <label for="liveAdminSubject">Subject</label><select id="liveAdminSubject"><option value="">Trade चुनें…</option></select>
+    <label for="liveAdminTopic">Topic / Chapter</label><select id="liveAdminTopic"><option value="">Subject चुनें…</option></select>
     <label for="liveAdminMode">Test Mode</label><select id="liveAdminMode"><option value="scheduled">Scheduled</option><option value="instant">Instant</option></select>
     <div class="row" style="gap:10px;flex-wrap:wrap">
-     <div style="flex:1;min-width:150px"><label for="liveAdminStart">Start Date &amp; Time</label><input id="liveAdminStart" type="datetime-local"></div>
-     <div style="flex:1;min-width:150px"><label for="liveAdminEnd">End Date &amp; Time</label><input id="liveAdminEnd" type="datetime-local"></div>
+     <div style="flex:1;min-width:130px"><label for="liveAdminStart">Start Time (Today)</label><input id="liveAdminStart" type="time"></div>
+     <div style="flex:1;min-width:130px"><label for="liveAdminEnd">End Time (Today)</label><input id="liveAdminEnd" type="time"></div>
     </div>
     <label for="liveAdminDuration">Duration (Minutes)</label><input id="liveAdminDuration" type="number" min="1" max="240" value="30">
     <label for="liveAdminCount">Questions</label><select id="liveAdminCount"><option value="10">10 Questions</option><option value="20">20 Questions</option><option value="25">25 Questions</option><option value="50">50 Questions</option><option value="all">All available questions</option></select>
     <label for="liveAdminPasscode">Test Password / Passcode (Optional)</label>
-    <div class="row" style="gap:8px;align-items:stretch"><input id="liveAdminPasscode" type="text" maxlength="32" autocomplete="off" placeholder="खाली छोड़ें = बिना Password (सभी के लिए खुला)" style="margin:5px 0 12px"><button type="button" class="secondary" style="flex:0 0 auto;margin:5px 0 12px;padding:0 14px" onclick="generateLivePasscode('liveAdminPasscode')">🎲 Auto</button></div>
+    <div class="row" style="gap:8px;align-items:stretch"><input id="liveAdminPasscode" type="text" maxlength="32" autocomplete="off" placeholder="Optional" style="margin:5px 0 12px"><button type="button" class="secondary" style="flex:0 0 auto;margin:5px 0 12px;padding:0 14px" onclick="generateLivePasscode('liveAdminPasscode')">🎲 Auto</button></div>
     <details class="live-target-details" id="liveTargetDetails">
      <summary><span>🎯 Allowed Trade / Batch / Year</span><i aria-hidden="true">⌄</i></summary>
      <div class="live-target-grid"><div id="liveTargetPickers" class="live-target-pickers"></div></div>
     </details>
-    <div style="margin:6px 0 12px;padding:11px 12px;border:1px solid rgba(148,163,184,0.35);border-radius:12px;background:rgba(148,163,184,0.08)">
-     <div style="font-size:12px;font-weight:800;margin-bottom:6px">🛡️ Exam Security &amp; Anti-Cheat Options</div>
-     <label class="adm-check-row"><input type="checkbox" id="liveAdminShuffle" checked> 🔀 Questions और Options (A/B/C/D) Shuffle करें</label>
-     <label class="adm-check-row"><input type="checkbox" id="liveAdminProctor" checked> 👁️ Tab / App Switch Guard (3 बार बदलने पर Auto-Submit)</label>
-     <label class="adm-check-row"><input type="checkbox" id="liveAdminFullscreen" checked> 🖥️ Fullscreen Exam Mode (टेस्ट के समय Fullscreen)</label>
-     <label class="adm-check-row" id="liveAdminServerRow" style="display:none"><input type="checkbox" id="liveAdminServerMode"> ☁️ Cloud Functions Server Grading (Deploy के बाद चालू करें)</label>
-    </div>
-    <label>Instructions (Optional)</label><textarea id="liveAdminInstructions" rows="3" placeholder="टेस्ट शुरू करने से पहले निर्देश..."></textarea>
-    <p class="muted small">Settings: 1 attempt · 2 marks per correct answer · Result &amp; Live Rank after submission · Leaderboard ON.</p>
+    <details class="live-target-details live-security-details" id="liveSecurityDetails">
+     <summary><span>🛡️ Exam Security &amp; Anti-Cheat</span><i aria-hidden="true">⌄</i></summary>
+     <div class="live-security-options">
+      <label class="adm-check-row"><input type="checkbox" id="liveAdminShuffle" checked> 🔀 Shuffle Questions &amp; Options</label>
+      <label class="adm-check-row"><input type="checkbox" id="liveAdminProctor" checked> 👁️ Tab / App Switch Guard · 3 switches = auto-submit</label>
+      <label class="adm-check-row"><input type="checkbox" id="liveAdminFullscreen" checked> 🖥️ Fullscreen Exam Mode</label>
+      <label class="adm-check-row" id="liveAdminServerRow" style="display:none"><input type="checkbox" id="liveAdminServerMode"> ☁️ Server-side Grading</label>
+     </div>
+    </details>
     <button class="success" onclick="createLiveTest()">＋ Create &amp; Publish Live Test</button><p id="liveAdminMsg" class="muted small" role="status"></p></div></div></details>
  <details class="adm-acc live-history-accordion" id="admLiveHistoryAcc">
   <summary><span>🕘 Live Test History</span></summary>
   <div class="adm-acc-body">
    <div class="adm-sec-head" style="margin:0 0 12px"><p class="admin-hint" style="margin:0">सभी बनाए गए Live Tests, उनकी स्थिति और actions</p><button type="button" class="secondary" onclick="loadAdminLiveTests()">↻ Refresh</button></div>
-   <div id="adminLiveTestList"><div class="adm-empty">Live Test History लोड करने के लिए Refresh दबाएँ।</div></div>
+   <div id="adminLiveTestList"><div class="adm-empty">No Live Tests</div></div>
   </div>
  </details>
 </div>
@@ -1132,14 +1118,14 @@ body.dark-theme .res-dist-head{color:#edf2ff}
     <button class="secondary" onclick="exportLiveResultsCSV()">⬇ Download Results CSV</button>
 </div></div>
   <div class="adm-pane" id="admPane-settings" role="tabpanel">
-   <div class="admin-subcard"><h3 class="admin-section-title">🛡️ Backup, Restore & History</h3><p class="admin-hint">महत्वपूर्ण बदलाव से पहले अपने प्रश्नों का Backup रखें। हटाने और Restore से पहले History Snapshot बनाया जाता है।</p>
+   <div class="admin-subcard"><h3 class="admin-section-title">🛡️ Backup, Restore & History</h3><p id="adminBackupSafetyWarning" class="admin-hint essential-warning" role="note">Data loss से बचने के लिए destructive changes से पहले Question Bank का Backup लें।</p>
    <div class="admin-tools"><button class="secondary" onclick="exportBackup()">⬇ Export Backup</button><button class="secondary" onclick="document.getElementById('restoreBackupFile').click()">⬆ Restore Backup</button><button class="secondary" onclick="showAdminHistory()">🕘 History / Restore</button><button class="secondary" onclick="syncNow()">☁ Sync Cloud</button></div>
    <input type="file" id="restoreBackupFile" accept=".json,application/json" style="display:none" onchange="importBackupFile(event)">
    <div id="adminHistoryPanel" class="hidden"><h3>Recent History</h3><div id="adminHistoryList"></div></div>
   </div>
   <div class="admin-subcard" id="serverSecuritySettingsCard">
    <h3 class="admin-section-title">🔐 Server-Side Security &amp; Cloud Functions</h3>
-   <p class="admin-hint">High-security परीक्षा के लिए Firebase Cloud Functions + Firestore Security Rules सेट कर सकते हैं ताकि Passcode, Answer Key और Grading पूरी तरह Server पर सुरक्षित रहे।</p>
+   <p id="adminHighSecurityWarning" class="admin-hint essential-warning" role="note">उच्च-सुरक्षा परीक्षा के लिए पहले Firebase Cloud Functions और Firestore Security Rules deploy करें। Server-side mode तभी चालू करें जब required Functions deploy हों; इससे Passcode, Answer Key और Grading server पर सुरक्षित रहते हैं।</p>
    <label class="adm-check-row"><input type="checkbox" id="useCloudFunctionsSecurity" onchange="toggleServerSecurityMode(this.checked)"> ☁️ Cloud Functions Mode सक्षम करें (केवल तब ऑन करें जब नीचे दिए Functions deploy हों)</label>
    <div class="admin-tools" style="margin-top:8px">
     <button type="button" class="secondary" onclick="copySecurityTemplate('rules')">📋 Copy firestore.rules</button>
@@ -1182,7 +1168,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
 
  <div class="profile-panel-card" id="profileDetailsCard">
   <div class="profile-card-heading">
-   <div><h3>Student Details</h3><p>आपकी रजिस्टर्ड विद्यार्थी जानकारी</p></div>
+   <div><h3>Student Details</h3></div>
    <button type="button" class="profile-inline-edit-btn" onclick="openProfileEdit(true)">✏️ Edit</button>
   </div>
   <div class="profile-details-grid">
@@ -1200,7 +1186,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
 
  <div class="profile-panel-card hidden" id="profileEditCard">
   <div class="profile-card-heading">
-   <div><h3>Edit Student Details</h3><p>सही Trade और Batch सेट करें ताकि Live Tests दिखें</p></div>
+   <div><h3>Edit Student Details</h3></div>
    <button type="button" class="secondary profile-cancel-x" onclick="openProfileEdit(false)">✕ Close</button>
   </div>
   <div class="profile-form-grid">
@@ -1227,7 +1213,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
    </div>
    <div class="pf-field">
     <label for="studentRoll">Roll / Reg. No. (वैकल्पिक)</label>
-    <input id="studentRoll" maxlength="30" placeholder="नंबर मिला हो तो लिखें, नहीं तो खाली छोड़ें">
+    <input id="studentRoll" maxlength="30">
    </div>
    <div class="pf-field">
     <label for="studentPhone">Mobile Number <span class="req">*</span></label>
@@ -1246,18 +1232,17 @@ body.dark-theme .res-dist-head{color:#edf2ff}
  </div>
 
  <div class="profile-panel-card">
-  <div class="profile-card-heading"><div><h3>Account Security</h3><p>अपने अकाउंट को सुरक्षित रखें</p></div><span>🔐</span></div>
-  <button type="button" class="profile-action-row" onclick="openInAppChangePassword()"><span>🔒</span><span><b>Change Password (ऐप में ही)</b><small>पुराना Password डालकर नया Password सेट करें</small></span><i>›</i></button>
-  <button type="button" class="profile-action-row" onclick="profileChangePassword()"><span>🔑</span><span><b>Forgot Password? Reset Link</b><small>Registered email पर Password reset link भेजें</small></span><i>›</i></button>
+  <div class="profile-card-heading"><div><h3>Account Security</h3></div><span>🔐</span></div>
+  <button type="button" class="profile-action-row" onclick="openInAppChangePassword()"><span>🔒</span><span><b>Change Password (ऐप में ही)</b></span><i>›</i></button>
+  <button type="button" class="profile-action-row" onclick="profileChangePassword()"><span>🔑</span><span><b>Forgot Password? Reset Link</b></span><i>›</i></button>
  </div>
 
  <div class="profile-panel-card">
-  <div class="profile-card-heading"><div><h3>Help &amp; Support</h3><p>किसी Glitch या समस्या की शिकायत सीधे Main Admin को भेजें</p></div><span>🛟</span></div>
-  <button type="button" class="profile-action-row" onclick="openSupportModal()"><span>📩</span><span><b>Report Glitch / Ask for Help</b><small>सीधे Main Admin के Email पर संदेश भेजें</small></span><i>›</i></button>
+  <div class="profile-card-heading"><div><h3>Help &amp; Support</h3></div><span>🛟</span></div>
+  <button type="button" class="profile-action-row" onclick="openSupportModal()"><span>📩</span><span><b>Report Glitch / Ask for Help</b></span><i>›</i></button>
  </div>
 
  <button type="button" class="profile-logout-btn" onclick="profileLogout()">↪ &nbsp; Logout</button>
- <p class="profile-version">ITI MASTER · Version 1.0</p>
 </div></section>
 <section id="settingsPanel" class="screen hidden"><div class="card settings-card"><h2 data-i18n="settingsTitle">⚙️ Settings &amp; Appearance</h2>
  <div class="settings-block">
@@ -1270,10 +1255,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
     <button type="button" class="secondary" onclick="changeFont(1)">A+ बड़ा</button>
    </div>
    <input id="fontSizeSlider" type="range" min="12" max="21" step="1" value="15" aria-label="Font size slider" oninput="setFontSize(this.value)">
-   <p class="muted small" id="fontStatus" style="margin:4px 0 8px">Current font size: 15px (100%)</p>
-   <div id="fontPreviewBox" class="font-preview-box">
-    <b>Sample Preview:</b> ITI MASTER प्रश्न, विकल्प और नोट्स इस साइज में दिखेंगे।
-   </div>
+   <div id="fontPreviewBox" class="font-preview-box">Aa · ITI MASTER · प्रश्न</div>
   </div>
   <label data-i18n="appTheme" style="margin-top:12px">App Theme</label>
   <button type="button" id="settingsThemeBtn" class="secondary" style="width:100%" onclick="toggleTheme()">🌙 Dark / Light Theme बदलें</button>
@@ -1294,7 +1276,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
    <button class="secondary" onclick="menuAction('help')">❓ Help &amp; Support</button>
   </div>
  </div>
- <p class="muted small" style="margin:6px 0 0">सेटिंग इस मोबाइल में सेव रहेगी।</p></div></section>
+ </div></section>
 
 
  <nav class="bottom-nav" aria-label="Main navigation">
@@ -1308,7 +1290,7 @@ body.dark-theme .res-dist-head{color:#edf2ff}
 <div id="topicStartBar" class="topic-start-bar" aria-label="Start selected test">
  <button type="button" onclick="startTopic()" data-i18n="startTest">Start Selected Test</button>
 </div>
-<footer class="app-footer">ITI MASTER • Version 1.0 • Learning made easier</footer>
+<footer class="app-footer">ITI MASTER</footer>
 <script type="module">
 /* Firebase Web configuration for ITI MASTER */
 const firebaseConfig = {
@@ -1650,7 +1632,6 @@ try{
   }
   currentUser=user;
   if(user&&getAdminSessionUid()&&getAdminSessionUid()!==user.uid)clearAdminSession();
-  if(boot)boot.style.display="none";
   if(prevUid!==null&&prevUid!==nextUid){
    if(prevUid)clearQuizState(prevUid);
    accountAdminRole="";
@@ -1669,23 +1650,22 @@ try{
   if(user){
    clearSharedLegacyAccountKeys();
    document.getElementById("authMessage").textContent="";
-   if(adminLoginPending) return;
+   if(adminLoginPending){if(boot)boot.style.display="none";return;}
+   if(typeof paintScreen==="function")paintScreen("home");else if(typeof show==="function")show("home");
+   if(boot)boot.style.display="none";
    await loadStudentCloudProfile();
    await syncUserCloudHistory();
-   await restoreLastAppView(user);
    renderStreak();
    window.__refreshXP&&window.__refreshXP();
-   if(currentScreen==="history")showHistory();
-   if(currentScreen==="profilePanel")renderProfileDashboard();
-   if(currentScreen==="liveTests")loadLiveTests();
    if(typeof pullCloud === "function") await pullCloud({quiet:true});
   }else{
    accountAdminRole="";
    clearAdminSession();
    resetAccountScopedUI();
    if(typeof updateAdminMenu==="function") updateAdminMenu();
-   if(adminLoginPending||preserveAdminLoginScreen)return;
+   if(adminLoginPending||preserveAdminLoginScreen){if(boot)boot.style.display="none";return;}
    if(typeof show==="function") show("authGate");
+   if(boot)boot.style.display="none";
   }
  });
 }catch(e){
@@ -2813,15 +2793,6 @@ window.openBottomTabByIndex=(tabIndex,{resetHistory=false}={})=>{
  },{passive:true});
  document.addEventListener("touchcancel",()=>{start=null;},{passive:true});
 })();
-// Safety fallback: if Firebase cannot initialize on this device, reveal Login
-// instead of leaving the startup screen stuck forever.
-setTimeout(()=>{
- const boot=document.getElementById("authBootScreen");
- if(boot&&boot.style.display!=="none"){
-  boot.style.display="none";
-  if(!currentUser)show("authGate");
- }
-},12000);
 window.globalGoBack=()=>{
  if(currentScreen==="home")return;
  if(currentScreen==="quiz"){exitTest();return;}
@@ -2898,11 +2869,10 @@ window.startMockTest=()=>{const pool=questionsForProfileTrade();if(!pool)return;
 window.renderHomePersonalization=()=>{
  const prof=getAccountProfile();
  const tEl=document.querySelector("#home .welcome-title"),sEl=document.querySelector("#home .welcome-sub");
- if(sEl&&!sEl.dataset.defaultTag)sEl.dataset.defaultTag=sEl.textContent||"Upgrade your level & learn from your mistakes";
  const first=(prof.name||currentUser?.displayName||"").trim().split(/\s+/).filter(Boolean)[0]||"";
  if(tEl)tEl.textContent=first?`नमस्ते, ${first} 👋`:"ITI MASTER";
  const meta=[prof.trade,prof.batch?"Batch: "+prof.batch:"",prof.year?"Year: "+prof.year:"",prof.institute].map(x=>String(x||"").trim()).filter(Boolean).join(" · ");
- if(sEl)sEl.textContent=meta||(sEl.dataset.defaultTag||"Upgrade your level & learn from your mistakes");
+ if(sEl){sEl.textContent=meta;sEl.classList.toggle("hidden",!meta);}
  if(typeof renderHomeSubjectCards==="function")renderHomeSubjectCards();
 };
 window.setNotesSubject=(sub)=>{notesSubjectFilter=sub||"all";renderNotesTab()};
@@ -3195,7 +3165,7 @@ function renderHomeSubjectCards(){
 }
 function catalogSubjectCardMarkup(trade,sub){
  const count=catalogSubjectCount(sub.key),status=count?`${count} प्रश्न उपलब्ध`:`Question Bank में जल्द उपलब्ध होगा`;
- return `<button type="button" class="subject-card catalog-subject-card" data-subject="${esc(sub.key)}" onclick="openCatalogSubject(this.dataset.subject)" aria-label="${esc(trade.name)} — ${esc(sub.label)} खोलें"><span class="subject-icon catalog-subject-icon" aria-hidden="true">${sub.icon}</span><span class="catalog-subject-copy"><b>${esc(sub.label)}</b><small>${esc(sub.hint)}</small><small class="catalog-subject-count">${status}</small></span><span class="catalog-subject-arrow" aria-hidden="true">›</span></button>`;
+ return `<button type="button" class="subject-card catalog-subject-card" data-subject="${esc(sub.key)}" onclick="openCatalogSubject(this.dataset.subject)" aria-label="${esc(trade.name)} — ${esc(sub.label)} खोलें"><span class="subject-icon catalog-subject-icon" aria-hidden="true">${sub.icon}</span><span class="catalog-subject-copy"><b>${esc(sub.label)}</b><small class="catalog-subject-count">${status}</small></span><span class="catalog-subject-arrow" aria-hidden="true">›</span></button>`;
 }
 window.openCatalogSubject=key=>openSubject(String(key||""));
 window.openTradeSubjects=(tradeRef,kind)=>{
@@ -3259,7 +3229,7 @@ window.openMonthlyTests=()=>{subject="Monthly Test";topic="";const trade=tradeBy
 window.startTopic=async()=>{if(!currentUser){show("authGate");alert("टेस्ट शुरू करने से पहले Login करें।");return}let r=document.querySelector('input[name="topic"]:checked');if(!r){alert("कृपया Topic/Chapter चुनें");return}topic=r.value;if(!db||!cloudFns||!online()){alert("Test Lock की स्थिति जाँचने के लिए Internet जरूरी है। कृपया Online होकर दोबारा कोशिश करें।");return}const chapterMode=window.subjectChooserKind==="chapter";const lock=await getTopicLock(subject,topic);if(lock.readError){alert("Test की स्थिति जाँची नहीं जा सकी। कृपया बाद में कोशिश करें।");return}if(lock.locked){alert("यह "+(chapterMode?"Chapter":"Topic")+" Admin द्वारा Lock किया गया है। कृपया Admin की अनुमति की प्रतीक्षा करें।");return}let pool=questions.filter(q=>admSubj(subject,q)&&topicTradeMatch(q)&&(chapterMode?(q.chapter||q.topic):(q.topic||q.chapter))===topic);begin(pool)};
 window.startQuick=()=>{if(!currentUser){show("authGate");alert("टेस्ट शुरू करने से पहले Login करें।");return}const pool=questionsForProfileTrade();if(!pool)return;subject="Quick Test";topic="Quick Test";begin(pool,MOCK_TEST_LIMIT)};
 function begin(pool,limit=null){if(!currentUser){show("authGate");alert("टेस्ट शुरू करने से पहले Login करें।");return}stopLiveProctor();activeLiveTest=null;activeAnswerVault.clear();const lbBox=$("liveLeaderboardBox");if(lbBox){lbBox.classList.add("hidden");lbBox.innerHTML=""}if(!pool.length){alert("इस Topic में प्रश्न उपलब्ध नहीं हैं।");return}testOriginScreen=currentScreen;quiz=shuffle([...pool]).slice(0,limit===null?pool.length:Math.min(limit,pool.length));answers={};index=0;finished=false;finalResult=null;mode="exam";seconds=Math.max(1,Number($("testTime")?.value||20))*60;renderQuestion();show("quiz");clearInterval(timerId);if(seconds>0){timerId=setInterval(()=>{seconds--; $("timer").textContent=formatTime(seconds);saveQuizState();if(seconds<=0)finishTest()},1000)}else $("timer").textContent="No timer"}
-function renderQuestion(){let q=quiz[index];if(!q)return;if($("prevQuestionBtn"))$("prevQuestionBtn").disabled=index===0;$("quizTopSubject").textContent=subjectDisplayName(subject);$("qNo").textContent=`Question ${index+1} of ${quiz.length}`;$("percentDone").textContent=Math.round((index+1)/quiz.length*100)+"%";$("qText").textContent=q.question;const imgWrap=$("qImageWrap"),imgUrl=safeImageUrl(q.imageUrl);if(imgWrap){if(imgUrl){imgWrap.classList.remove("hidden");imgWrap.innerHTML=`<img src="${esc(imgUrl)}" alt="Question diagram" onclick="openImageZoom(this.src)"><span class="q-img-hint">🔍 Image बड़ा देखने के लिए टैप करें</span>`}else{imgWrap.classList.add("hidden");imgWrap.innerHTML=""}}$("progress").style.width=((index+1)/quiz.length*100)+"%";$("options").innerHTML=q.options.map((o,i)=>`<button data-letter="${"ABCD"[i]}" class="option ${answers[index]===i?"selected":""}" onclick="choose(${i})" ${finished?"disabled":""}>${esc(o)}</button>`).join("");$("feedback").textContent="";$("timer").textContent=mode==="exam"&&seconds>0?formatTime(seconds):"Practice";saveQuizState()}
+function renderQuestion(){let q=quiz[index];if(!q)return;if($("prevQuestionBtn"))$("prevQuestionBtn").disabled=index===0;$("quizTopSubject").textContent=subjectDisplayName(subject);$("qNo").textContent=`Question ${index+1} of ${quiz.length}`;$("percentDone").textContent=Math.round((index+1)/quiz.length*100)+"%";$("qText").textContent=q.question;const imgWrap=$("qImageWrap"),imgUrl=safeImageUrl(q.imageUrl);if(imgWrap){if(imgUrl){imgWrap.classList.remove("hidden");imgWrap.innerHTML=`<img src="${esc(imgUrl)}" alt="Question diagram" onclick="openImageZoom(this.src)">`}else{imgWrap.classList.add("hidden");imgWrap.innerHTML=""}}$("progress").style.width=((index+1)/quiz.length*100)+"%";$("options").innerHTML=q.options.map((o,i)=>`<button data-letter="${"ABCD"[i]}" class="option ${answers[index]===i?"selected":""}" onclick="choose(${i})" ${finished?"disabled":""}>${esc(o)}</button>`).join("");$("feedback").textContent="";$("timer").textContent=mode==="exam"&&seconds>0?formatTime(seconds):"Practice";saveQuizState()}
 // परीक्षा या अभ्यास—किसी भी मोड में सही/गलत उत्तर Submit Test के बाद ही दिखेंगे।
 window.choose=i=>{if(finished)return;answers[index]=i;renderQuestion()};
 window.nextQuestion=()=>{if(index<quiz.length-1){index++;renderQuestion()}else alert("यह अंतिम प्रश्न है। Submit Test दबाएँ।")};
@@ -3610,7 +3580,8 @@ window.submitLivePasscode=async()=>{
   input?.select();
  }finally{if(btn&&livePassPrompt){btn.disabled=false;btn.textContent="Verify & Start Test"}}
 };
-function localDateTimeValue(d){const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,16)}
+function localTimeValue(d){const x=new Date(d);return String(x.getHours()).padStart(2,"0")+":"+String(x.getMinutes()).padStart(2,"0")}
+function dateForLocalTime(value,baseDate=new Date()){const m=/^(\d{2}):(\d{2})$/.exec(String(value||""));if(!m)return new Date(NaN);const hour=Number(m[1]),minute=Number(m[2]);if(hour>23||minute>59)return new Date(NaN);const base=new Date(baseDate);if(!Number.isFinite(base.getTime()))return new Date(NaN);return new Date(base.getFullYear(),base.getMonth(),base.getDate(),hour,minute,0,0)}
 window.openLiveTests=async()=>{show("liveTests");window.setLiveStudentTab("available");await loadLiveTests()};
 window.openLiveTestHistory=async()=>{show("liveTests");window.setLiveStudentTab("history");await loadLiveTests()};
 window.setLiveStudentTab=tab=>{
@@ -3636,10 +3607,19 @@ window.refreshLiveTopicOptions=()=>{
 $("liveAdminTrade")?.addEventListener("change",()=>window.refreshLiveSubjectOptions());
 $("liveAdminSubject")?.addEventListener("change",()=>window.refreshLiveTopicOptions());
 window.refreshLiveSubjectOptions();
-function setLiveTestDateDefaults(){const n=new Date();if($("liveAdminStart")&&!$("liveAdminStart").value)$("liveAdminStart").value=localDateTimeValue(new Date(n.getTime()+5*60000));if($("liveAdminEnd")&&!$("liveAdminEnd").value)$("liveAdminEnd").value=localDateTimeValue(new Date(n.getTime()+24*60*60000));}
-$("liveAdminMode")?.addEventListener("change",()=>{const n=new Date();if($("liveAdminMode").value==="instant"){$("liveAdminStart").value=localDateTimeValue(n);$("liveAdminEnd").value=localDateTimeValue(new Date(n.getTime()+86400000))}else{$("liveAdminStart").value="";$("liveAdminEnd").value="";setLiveTestDateDefaults()}});
+function setLiveTestDateDefaults(force=false){
+ const startEl=$("liveAdminStart"),endEl=$("liveAdminEnd");if(!startEl||!endEl)return;
+ const now=new Date(),instant=$("liveAdminMode")?.value==="instant",todayEnd=new Date(now);todayEnd.setHours(23,59,0,0);
+ let start=instant?now:new Date(now.getTime()+5*60000);
+ if(!instant&&start.toDateString()!==now.toDateString())start=null;
+ const end=instant?todayEnd:new Date(Math.min(todayEnd.getTime(),(start?start.getTime():now.getTime())+60*60000));
+ if(force||!startEl.value)startEl.value=start?localTimeValue(start):"";
+ if(force||!endEl.value)endEl.value=localTimeValue(end);
+ startEl.disabled=instant;
+}
+$("liveAdminMode")?.addEventListener("change",()=>setLiveTestDateDefaults(true));
 setLiveTestDateDefaults();
-function liveTestCard(t,id,attempted=false){const n=Date.now(),st=Number(t.startAt||t.createdAt||n),en=Number(t.endAt||n+86400000),state=n<st?"UPCOMING":n>en?"COMPLETED":"LIVE NOW",targetLbl=formatTestTargetLabel(t),batchOk=matchesAllowedBatches(t),can=n>=st&&n<=en&&!attempted&&batchOk;return `<article class="admin-question-card" style="margin:10px 0"><div class="row" style="justify-content:space-between;align-items:flex-start"><b>${esc(t.title||"Live Test")}</b><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${t.passcodeProtected?'<span class="adm-badge lock">🔑 Passcode</span>':''}${targetLbl?`<span class="adm-badge pub">🎓 ${esc(targetLbl)}</span>`:''}${state==="LIVE NOW"?'<span class="adm-badge live pulse">🟢 LIVE NOW</span>':state==="UPCOMING"?'<span class="adm-badge up">🟡 UPCOMING</span>':'<span class="adm-badge done">⚫ COMPLETED</span>'}</div></div><p class="muted small">${esc(t.trade||"")} · ${esc(subjectDisplayName(t.subject||""))} · ${esc(t.topic||"")} · ${Number(t.questionCount||0)} प्रश्न · ${Number(t.duration||0)} मिनट${t.proctorGuard!==false?" · 🛡️ Anti-Cheat ON":""}</p><p class="muted small">Start: ${esc(new Date(st).toLocaleString())} · End: ${esc(new Date(en).toLocaleString())}</p>${state==="UPCOMING"?`<p class="live-cd small" data-start="${st}"></p>`:""}${t.instructions?`<p class="small">${esc(t.instructions)}</p>`:""}${t.locked?'<p class="muted small">🔒 Admin ने यह Test Lock किया है।</p>':attempted?`<p class="muted small">✅ आप यह टेस्ट पहले दे चुके हैं।</p>${t.leaderboard!==false?`<button type="button" class="secondary" onclick="openLiveLeaderboardModal('${id}','${esc(String(t.title||"Live Test").replace(/'/g,""))}')">🏆 Rank &amp; Leaderboard देखें</button>`:""}`:can?`<button onclick="startLiveTest('${id}')">${t.passcodeProtected?"🔑 Start Live Test":"Start Live Test"}</button>`:state==="UPCOMING"?'<button disabled class="secondary">अभी शुरू नहीं हुआ</button>':`<button disabled class="secondary">समय समाप्त</button>`}</article>`}
+function liveTestCard(t,id,attempted=false){const n=Date.now(),st=Number(t.startAt||t.createdAt||n),en=Number(t.endAt||n+86400000),state=n<st?"UPCOMING":n>en?"COMPLETED":"LIVE NOW",targetLbl=formatTestTargetLabel(t),batchOk=matchesAllowedBatches(t),can=n>=st&&n<=en&&!attempted&&batchOk;return `<article class="admin-question-card" style="margin:10px 0"><div class="row" style="justify-content:space-between;align-items:flex-start"><b>${esc(t.title||"Live Test")}</b><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${t.passcodeProtected?'<span class="adm-badge lock">🔑 Passcode</span>':''}${targetLbl?`<span class="adm-badge pub">🎓 ${esc(targetLbl)}</span>`:''}${state==="LIVE NOW"?'<span class="adm-badge live pulse">🟢 LIVE NOW</span>':state==="UPCOMING"?'<span class="adm-badge up">🟡 UPCOMING</span>':'<span class="adm-badge done">⚫ COMPLETED</span>'}</div></div><p class="muted small">${esc(t.trade||"")} · ${esc(subjectDisplayName(t.subject||""))} · ${esc(t.topic||"")} · ${Number(t.questionCount||0)} प्रश्न · ${Number(t.duration||0)} मिनट${t.proctorGuard!==false?" · 🛡️ Anti-Cheat ON":""}</p><p class="muted small">Start: ${esc(localTimeValue(new Date(st)))} · End: ${esc(localTimeValue(new Date(en)))}</p>${state==="UPCOMING"?`<p class="live-cd small" data-start="${st}"></p>`:""}${t.locked?'<p class="muted small">🔒 Admin ने यह Test Lock किया है।</p>':attempted?`<p class="muted small">✅ आप यह टेस्ट पहले दे चुके हैं।</p>${t.leaderboard!==false?`<button type="button" class="secondary" onclick="openLiveLeaderboardModal('${id}','${esc(String(t.title||"Live Test").replace(/'/g,""))}')">🏆 Rank &amp; Leaderboard देखें</button>`:""}`:can?`<button onclick="startLiveTest('${id}')">${t.passcodeProtected?"🔑 Start Live Test":"Start Live Test"}</button>`:state==="UPCOMING"?'<button disabled class="secondary">अभी शुरू नहीं हुआ</button>':`<button disabled class="secondary">समय समाप्त</button>`}</article>`}
 function liveHistoryCard(t,result){
  const attempted=!!result,score=Number(result?.score)||0,max=Number(result?.maxScore)||0,pct=Number(result?.accuracy??result?.pct)||0;
  const endAt=Number(t.endAt)||0,submitted=Number(result?.submittedAt)||Date.parse(result?.date||"")||0;
@@ -3648,22 +3628,22 @@ function liveHistoryCard(t,result){
 async function fetchMyLiveResult(testId){try{const snap=await cloudFns.getDoc(cloudFns.doc(db,"liveTests",testId,"results",currentUser.uid));return snap.exists()?snap.data():null}catch(e){console.warn("Live Test History result could not be read",testId,e);return{__error:true};}}
 window.loadLiveTests=async()=>{
  const list=$("liveTestList"),historyList=$("liveHistoryList"),status=$("liveTestStatus"),historyStatus=$("liveHistoryStatus"),bar=$("liveStudentBatchBar");if(!list||!historyList)return;
- if(!currentUser||!db||!cloudFns){if(bar)bar.classList.add("hidden");list.innerHTML="<p class='muted'>Live Test के लिए Login और Internet जरूरी है।</p>";historyList.innerHTML="<p class='muted'>Login और Internet के बाद Live Test History दिखेगी।</p>";return;}
+ if(!currentUser||!db||!cloudFns){if(bar)bar.classList.add("hidden");list.innerHTML="<p class='muted'>Login required</p>";historyList.innerHTML="<p class='muted'>Login required</p>";return;}
  if(status)status.textContent="Loading...";if(historyStatus)historyStatus.textContent="";
  try{
   await loadStudentCloudProfile();const stu=studentBatchTokens();
-  if(bar){const complete=Boolean(stu.trade&&stu.batch&&stu.year);bar.classList.remove("hidden");bar.innerHTML=complete?`<span>🎓 आपकी Profile: <b>${esc([stu.trade,"Batch: "+stu.batch,stu.year].join(" · "))}</b></span><button type="button" class="secondary" onclick="showProfile(true)">बदलें</button>`:`<span>⚠️ Live Test और History के लिए Profile में Trade, Batch और Year पूरा करें। Roll / Registration Number optional है।</span><button type="button" class="secondary" onclick="showProfile(true)">Profile पूरी करें</button>`;}
-  if(!stu.trade||!stu.batch||!stu.year){list.innerHTML="<p class='muted'>Live Tests देखने के लिए Student Profile में Trade, Batch और Year पूरा करें।</p>";historyList.innerHTML="<p class='muted'>Profile में Trade, Batch और Year पूरा होने के बाद matching ended tests और attempt status यहाँ दिखेंगे।</p>";if(status)status.textContent="Profile incomplete";if(historyStatus)historyStatus.textContent="Profile incomplete";return;}
+  if(bar)bar.classList.add("hidden");
+  if(!stu.trade||!stu.batch||!stu.year){list.innerHTML="<div class='adm-empty'>Profile incomplete <button type='button' class='secondary' onclick='showProfile(true)'>Complete Profile</button></div>";historyList.innerHTML="<div class='adm-empty'>Profile incomplete</div>";if(status)status.textContent="Profile incomplete";if(historyStatus)historyStatus.textContent="Profile incomplete";return;}
   const snap=await cloudFns.getDocs(cloudFns.query(cloudFns.collection(db,"liveTests"),cloudFns.where("published","==",true),cloudFns.where("questionStorage","==","subcollection")));
   const now=Date.now(),published=snap.docs.map(d=>({id:d.id,...d.data()})).filter(t=>t.published===true&&t.questionStorage==="subcollection"&&Number(t.endAt)>0&&matchesAllowedBatches(t));
   const active=published.filter(t=>Number(t.endAt)>now).sort((a,b)=>{const as=Number(a.startAt)||0,bs=Number(b.startAt)||0,ab=now<as?0:1,bb=now<bs?0:1;return ab-bb||(ab===0?as-bs:bs-as)||(Number(b.createdAt)||0)-(Number(a.createdAt)||0);});
   const ended=published.filter(t=>Number(t.endAt)<=now).sort((a,b)=>(Number(b.endAt)||0)-(Number(a.endAt)||0)||(Number(b.createdAt)||0)-(Number(a.createdAt)||0));
   const activeResults=await Promise.all(active.map(t=>fetchMyLiveResult(t.id)));
-  list.innerHTML=active.length?active.map((t,i)=>liveTestCard(t,t.id,!!activeResults[i]&&!activeResults[i].__error)).join(""):"<div class='adm-empty'>अभी आपके Trade / Batch / Year के लिए कोई आने वाला या Live Test नहीं है।</div>";
+  list.innerHTML=active.length?active.map((t,i)=>liveTestCard(t,t.id,!!activeResults[i]&&!activeResults[i].__error)).join(""):"<div class='adm-empty'>No Live Tests</div>";
   if(status)status.textContent=active.length?active.length+" tests":"0 tests";
   const pastResults=[];
   for(let i=0;i<ended.length;i+=20){pastResults.push(...await Promise.all(ended.slice(i,i+20).map(t=>fetchMyLiveResult(t.id))));}
-  historyList.innerHTML=ended.length?ended.map((t,i)=>pastResults[i]?.__error?`<article class="admin-question-card live-history-card"><b>${esc(t.title||"Live Test")}</b><p class="muted small">${esc(t.trade||"")} · ${esc(subjectDisplayName(t.subject||""))} · ${esc(t.topic||"")}</p><div class="live-history-error">Result could not be loaded. Please refresh.</div></article>`:liveHistoryCard(t,pastResults[i])).join(""):"<div class='adm-empty'>अभी कोई ended Live Test History उपलब्ध नहीं है।</div>";
+  historyList.innerHTML=ended.length?ended.map((t,i)=>pastResults[i]?.__error?`<article class="admin-question-card live-history-card"><b>${esc(t.title||"Live Test")}</b><p class="muted small">${esc(t.trade||"")} · ${esc(subjectDisplayName(t.subject||""))} · ${esc(t.topic||"")}</p><div class="live-history-error">Result could not be loaded. Please refresh.</div></article>`:liveHistoryCard(t,pastResults[i])).join(""):"<div class='adm-empty'>No Live Test History</div>";
   if(historyStatus)historyStatus.textContent=ended.length?ended.length+" ended tests":"0 ended tests";
  }catch(e){
   const err=esc(e.code||e.message||"Firestore Rules");list.innerHTML=`<p class='muted'>Live Tests लोड नहीं हुए। ${err}</p>`;historyList.innerHTML=`<p class='muted'>Live Test History लोड नहीं हुई। ${err}</p>`;if(status)status.textContent="Error";if(historyStatus)historyStatus.textContent="Error";
@@ -3672,32 +3652,33 @@ window.loadLiveTests=async()=>{
 window.createLiveTest=async()=>{
  if(!requireAdmin("live"))return;const msg=$("liveAdminMsg"),btn=document.querySelector('#liveTestAdminPanel button.success[onclick="createLiveTest()"]');
  if(!db||!cloudFns){msg.textContent="Firebase connection उपलब्ध नहीं है। Admin को Online Login करना होगा।";return}
- const title=$("liveAdminTitle").value.trim(),tradeName=String($("liveAdminTrade")?.value||"").trim(),sub=String($("liveAdminSubject")?.value||"").trim(),top=String($("liveAdminTopic")?.value||"").trim(),dur=Math.max(1,Math.min(240,Number($("liveAdminDuration").value)||30)),modeVal=$("liveAdminMode").value,count=$("liveAdminCount").value;
- if(!title||!tradeName||!sub||!top){msg.textContent="Test Title, Trade, Subject और Topic चुनें।";return}
+ const tradeName=String($("liveAdminTrade")?.value||"").trim(),sub=String($("liveAdminSubject")?.value||"").trim(),top=String($("liveAdminTopic")?.value||"").trim(),title=top,dur=Math.max(1,Math.min(240,Number($("liveAdminDuration").value)||30)),modeVal=$("liveAdminMode").value,count=$("liveAdminCount").value;
+ if(!tradeName||!sub||!top){msg.textContent="Trade, Subject और Topic / Chapter चुनें।";return}
  const trade=liveTradeByName(tradeName);if(!trade){msg.textContent="Trade उपलब्ध नहीं है। Question Bank Sync करें।";return}
  if(currentAdminRole==="sub_admin"&&normBatchVal(tradeName)!==normBatchVal(currentAdminAssignedTrade)){msg.textContent="Sub Admin केवल अपने Assigned Trade में Test बना सकता है।";return}
  if(!trade.subjects.some(x=>x.key===sub)){msg.textContent="चुना हुआ Subject इस Trade का नहीं है।";return}
  const poolAll=questions.filter(q=>liveQuestionBelongsToTrade(q,tradeName)&&questionMatchesSubjectKey(q,sub)&&String(q.chapter||q.topic||"").trim()===top);
  if(!poolAll.length){msg.textContent="इस Trade / Subject / Topic में प्रश्न नहीं मिले। पहले Question Bank Sync करें।";return}
  let pool=shuffle([...poolAll]);if(count!=="all")pool=pool.slice(0,Math.min(pool.length,Math.max(1,Number(count)||10)));
- const now=new Date();setLiveTestDateDefaults();const start=modeVal==="instant"?now:new Date($("liveAdminStart").value),end=modeVal==="instant"?new Date(now.getTime()+86400000):new Date($("liveAdminEnd").value);
- if(!Number.isFinite(start.getTime())||!Number.isFinite(end.getTime())||end<=start){msg.textContent="Start और End Date/Time सही भरें। End time, Start time से आगे होना चाहिए।";return}
- if(modeVal==="scheduled"&&start<now){msg.textContent="Scheduled Test का Start Time भविष्य में रखें।";return}
+ const now=new Date();setLiveTestDateDefaults();const start=modeVal==="instant"?now:dateForLocalTime($("liveAdminStart").value,now),end=dateForLocalTime($("liveAdminEnd").value,now);
+ if(!Number.isFinite(start.getTime())||!Number.isFinite(end.getTime())){msg.textContent="Start Time और End Time चुनें।";return}
+ if(end<=start){msg.textContent="End Time आज ही Start Time के बाद होना चाहिए।";return}
+ if(modeVal==="scheduled"&&start<=now){msg.textContent="Scheduled Test का Start Time आगे का रखें।";return}
  const rawPasscode=($("liveAdminPasscode")?.value||"").trim(),passcodeSalt=rawPasscode?makeLiveSalt():"",passcodeHash=rawPasscode?await hashLivePasscode(passcodeSalt,rawPasscode):"";
  const allowedTrade=($("liveAdminAllowedTrade")?.value||"").trim(),allowedBatch=($("liveAdminAllowedBatch")?.value||"").trim(),allowedYear=($("liveAdminAllowedYear")?.value||"").trim();
  const allowedBatches=[allowedTrade,allowedBatch,allowedYear].filter(Boolean).join(", "),eligibility=liveEligibilityFields(allowedTrade,allowedBatch,allowedYear);
  const shuffleOptions=$("liveAdminShuffle")?$("liveAdminShuffle").checked:true,proctorGuard=$("liveAdminProctor")?$("liveAdminProctor").checked:true,fullscreenMode=$("liveAdminFullscreen")?$("liveAdminFullscreen").checked:true;
  const serverProtected=!!($("liveAdminServerMode")?.checked&&isServerSecurityEnabled()),creatorName=String(currentAdminName||currentUser.displayName||getAccountProfile().name||"").trim();
- const data={title,trade:tradeName,subject:sub,topic:top,duration:dur,mode:modeVal,startAt:start.getTime(),endAt:end.getTime(),questionCount:pool.length,instructions:$("liveAdminInstructions").value.trim(),attempts:1,marksPerQuestion:2,negativeMarking:0,resultMode:"after",leaderboard:true,lateEntry:true,published:true,locked:false,passcodeProtected:!!rawPasscode,passcodeSalt,passcodeHash,allowedTrade,allowedBatch,allowedYear,allowedBatches,...eligibility,shuffleOptions,proctorGuard,fullscreenMode,serverProtected,questionStorage:"subcollection",createdBy:currentUser.uid,createdByEmail:currentUser.email||"",createdByName:creatorName,createdByRole:currentAdminRole,createdAt:Date.now()};
+ const data={title,trade:tradeName,subject:sub,topic:top,duration:dur,mode:modeVal,startAt:start.getTime(),endAt:end.getTime(),questionCount:pool.length,attempts:1,marksPerQuestion:2,negativeMarking:0,resultMode:"after",leaderboard:true,lateEntry:true,published:true,locked:false,passcodeProtected:!!rawPasscode,passcodeSalt,passcodeHash,allowedTrade,allowedBatch,allowedYear,allowedBatches,...eligibility,shuffleOptions,proctorGuard,fullscreenMode,serverProtected,questionStorage:"subcollection",createdBy:currentUser.uid,createdByEmail:currentUser.email||"",createdByName:creatorName,createdByRole:currentAdminRole,createdAt:Date.now()};
  if(btn){btn.disabled=true;btn.textContent="Saving Test..."}msg.textContent=`${pool.length} प्रश्नों वाला Live Test बनाया जा रहा है...`;
  let createdRef=null;try{createdRef=await cloudFns.addDoc(cloudFns.collection(db,"liveTests"),data);
   for(let i=0;i<pool.length;i+=400){const batch=cloudFns.writeBatch(db);pool.slice(i,i+400).forEach(q=>{const qref=cloudFns.doc(cloudFns.collection(db,"liveTests",createdRef.id,"questions"));batch.set(qref,{id:qref.id,question:q.question,options:q.options,correct:Number(q.correct),explanation:q.explanation||"",imageUrl:q.imageUrl||"",topic:q.topic||q.chapter||top,subject:q.subject||sub,serverOnly:serverProtected})});await batch.commit()}
   msg.textContent=`Live Test सफलतापूर्वक Publish हुआ${rawPasscode?" (🔑 Passcode)":""}${allowedBatches?" ("+allowedBatches+")":""}। ${pool.length} प्रश्न सेव हुए। ID: ${createdRef.id}`;
-  $("liveAdminTitle").value="";$("liveAdminInstructions").value="";if($("liveAdminPasscode"))$("liveAdminPasscode").value="";["liveAdminAllowedTrade","liveAdminAllowedBatch","liveAdminAllowedYear"].forEach(clearMultiChoicePicker);
+  if($("liveAdminPasscode"))$("liveAdminPasscode").value="";["liveAdminAllowedTrade","liveAdminAllowedBatch","liveAdminAllowedYear"].forEach(clearMultiChoicePicker);
   await loadAdminLiveTests();if(hasAdminPermission("locks"))loadTestLockManager();
  }catch(e){console.error("Create Live Test failed",e);msg.textContent="Live Test सेव नहीं हुआ: "+(e.code?e.code+" — ":"")+e.message+(createdRef?" (Test ID: "+createdRef.id+"; Questions save अधूरा हो सकता है।)":"")}finally{if(btn){btn.disabled=false;btn.textContent="＋ Create & Publish Live Test"}}
 };
-window.startLiveTest=async id=>{if(!currentUser||!db||!cloudFns){alert("पहले Login करें।");return}try{const sn=await cloudFns.getDoc(cloudFns.doc(db,"liveTests",id));if(!sn.exists()){alert("Test उपलब्ध नहीं है।");return}const t=sn.data(),n=Date.now();if(!t.published||t.locked||n<t.startAt||n>t.endAt){alert(t.locked?"यह Live Test Admin द्वारा Lock किया गया है।":"यह टेस्ट अभी उपलब्ध नहीं है।");return}if(!matchesAllowedBatches(t)){alert(`यह Live Test केवल "${formatTestTargetLabel(t)}" के विद्यार्थियों के लिए है। कृपया Student Profile में अपना Trade और Batch अपडेट करें।`);return}const rr=cloudFns.doc(db,"liveTests",id,"results",currentUser.uid);const old=await cloudFns.getDoc(rr);if(old.exists()){alert("आप यह टेस्ट पहले दे चुके हैं।");return}let enteredPass="";if(t.passcodeProtected&&(t.passcodeHash||t.serverProtected)){if(t.serverProtected){enteredPass=prompt("Admin द्वारा दिया गया Test Password लिखें:")||"";if(!enteredPass.trim())return;}else{const verified=await promptLivePasscode(t);if(!verified)return;}}let testQuestions=[];if(t.serverProtected){try{const fn=await getCloudCallable("startLiveTestSecure");const out=await fn({testId:id,passcode:enteredPass});testQuestions=Array.isArray(out?.data?.questions)?out.data.questions:[];}catch(err){alert("Server test start failed: "+(err.message||"Cloud Function उपलब्ध नहीं है।"));return;}}else{testQuestions=Array.isArray(t.questions)?t.questions:[];if(!testQuestions.length&&t.questionStorage==="subcollection"){const qs=await cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"questions"));testQuestions=qs.docs.map(d=>d.data());}}if(!testQuestions.length){alert("प्रश्न उपलब्ध नहीं हैं।");return}const rulesMsg=(t.instructions?t.instructions+"\n\n":"")+(t.proctorGuard!==false?"🛡️ ध्यान दें: टेस्ट के दौरान App/Tab न बदलें (3 बार बदलने पर Auto-Submit हो जाएगा)।\n\n":"")+"टेस्ट शुरू करें?";if(!confirm(rulesMsg))return;if(t.fullscreenMode&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{});}const nowStart=Date.now();const safeTestMeta={...t};delete safeTestMeta.passcodeHash;delete safeTestMeta.passcodeSalt;activeLiveTest={id,...safeTestMeta,startedAt:nowStart,tabSwitchCount:0,autoSubmittedReason:""};subject=t.subject;topic=t.topic;const doShuffle=t.shuffleOptions!==false;let prepared=doShuffle?shuffle([...testQuestions]):[...testQuestions];activeAnswerVault.clear();if(doShuffle){prepared=prepared.map(q=>shuffleQuestionWithOptions(q));}quiz=prepared.map((q,idx)=>{if(!t.serverProtected){activeAnswerVault.set(idx,{correct:Number(q.correct),explanation:q.explanation||""});}const clean={...q};delete clean.correct;delete clean.explanation;return clean;});answers={};index=0;finished=false;finalResult=null;seconds=Math.max(1,Math.floor(Math.min(Number(t.duration)*60000,Number(t.endAt)-nowStart)/1000));const lbBox=$("liveLeaderboardBox");if(lbBox){lbBox.classList.add("hidden");lbBox.innerHTML=""}testOriginScreen="liveTests";renderQuestion();show("quiz");startLiveProctor({enabled:t.proctorGuard!==false});clearInterval(timerId);timerId=setInterval(()=>{seconds--;if($("timer"))$("timer").textContent=formatTime(seconds);saveQuizState();if(seconds<=0)finishTest()},1000)}catch(e){alert("Test start error: "+e.message)}};
+window.startLiveTest=async id=>{if(!currentUser||!db||!cloudFns){alert("पहले Login करें।");return}try{const sn=await cloudFns.getDoc(cloudFns.doc(db,"liveTests",id));if(!sn.exists()){alert("Test उपलब्ध नहीं है।");return}const t=sn.data(),n=Date.now();if(!t.published||t.locked||n<t.startAt||n>t.endAt){alert(t.locked?"यह Live Test Admin द्वारा Lock किया गया है।":"यह टेस्ट अभी उपलब्ध नहीं है।");return}if(!matchesAllowedBatches(t)){alert(`यह Live Test केवल "${formatTestTargetLabel(t)}" के विद्यार्थियों के लिए है। कृपया Student Profile में अपना Trade और Batch अपडेट करें।`);return}const rr=cloudFns.doc(db,"liveTests",id,"results",currentUser.uid);const old=await cloudFns.getDoc(rr);if(old.exists()){alert("आप यह टेस्ट पहले दे चुके हैं।");return}let enteredPass="";if(t.passcodeProtected&&(t.passcodeHash||t.serverProtected)){if(t.serverProtected){enteredPass=prompt("Admin द्वारा दिया गया Test Password लिखें:")||"";if(!enteredPass.trim())return;}else{const verified=await promptLivePasscode(t);if(!verified)return;}}let testQuestions=[];if(t.serverProtected){try{const fn=await getCloudCallable("startLiveTestSecure");const out=await fn({testId:id,passcode:enteredPass});testQuestions=Array.isArray(out?.data?.questions)?out.data.questions:[];}catch(err){alert("Server test start failed: "+(err.message||"Cloud Function उपलब्ध नहीं है।"));return;}}else{testQuestions=Array.isArray(t.questions)?t.questions:[];if(!testQuestions.length&&t.questionStorage==="subcollection"){const qs=await cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"questions"));testQuestions=qs.docs.map(d=>d.data());}}if(!testQuestions.length){alert("प्रश्न उपलब्ध नहीं हैं।");return}const rulesMsg=(t.proctorGuard!==false?"🛡️ App/Tab बदलने पर Test auto-submit हो सकता है।\n\n":"")+"टेस्ट शुरू करें?";if(!confirm(rulesMsg))return;if(t.fullscreenMode&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{});}const nowStart=Date.now();const safeTestMeta={...t};delete safeTestMeta.passcodeHash;delete safeTestMeta.passcodeSalt;activeLiveTest={id,...safeTestMeta,startedAt:nowStart,tabSwitchCount:0,autoSubmittedReason:""};subject=t.subject;topic=t.topic;const doShuffle=t.shuffleOptions!==false;let prepared=doShuffle?shuffle([...testQuestions]):[...testQuestions];activeAnswerVault.clear();if(doShuffle){prepared=prepared.map(q=>shuffleQuestionWithOptions(q));}quiz=prepared.map((q,idx)=>{if(!t.serverProtected){activeAnswerVault.set(idx,{correct:Number(q.correct),explanation:q.explanation||""});}const clean={...q};delete clean.correct;delete clean.explanation;return clean;});answers={};index=0;finished=false;finalResult=null;seconds=Math.max(1,Math.floor(Math.min(Number(t.duration)*60000,Number(t.endAt)-nowStart)/1000));const lbBox=$("liveLeaderboardBox");if(lbBox){lbBox.classList.add("hidden");lbBox.innerHTML=""}testOriginScreen="liveTests";renderQuestion();show("quiz");startLiveProctor({enabled:t.proctorGuard!==false});clearInterval(timerId);timerId=setInterval(()=>{seconds--;if($("timer"))$("timer").textContent=formatTime(seconds);saveQuizState();if(seconds<=0)finishTest()},1000)}catch(e){alert("Test start error: "+e.message)}};
 async function saveLiveTestResult(r,serverRes=null){if(!activeLiveTest||!currentUser||!db||!cloudFns)return;const t=activeLiveTest,stu=studentBatchTokens(),prof=getAccountProfile(),data={uid:currentUser.uid,email:currentUser.email||"",name:($("studentName")?.value||prof.name||currentUser.displayName||currentUser.email||"Student").trim(),trade:stu.trade,batch:stu.batch,year:stu.year,roll:prof.roll||"",subject:t.subject,topic:t.topic,title:t.title,score:r.score,maxScore:r.maxScore,correct:r.correct,wrong:r.wrong,unanswered:r.unanswered,pct:r.pct,accuracy:r.accuracy,date:new Date().toISOString(),startedAt:t.startedAt,submittedAt:Date.now(),durationSeconds:Math.floor((Date.now()-t.startedAt)/1000),tabSwitchCount:Number(t.tabSwitchCount)||0,autoSubmittedReason:String(t.autoSubmittedReason||""),serverGraded:!!serverRes,reviewItems:r.reviewItems};activeLiveTest=null;try{await cloudFns.setDoc(cloudFns.doc(db,"liveTests",t.id,"results",currentUser.uid),data);$("resultHeading").textContent=data.autoSubmittedReason?"Auto-Submitted (Proctor Limit)":"Live Test Submitted";$("resultText").textContent=t.title+" · Result Saved";const lbBox=$("liveLeaderboardBox");if(lbBox&&t.leaderboard!==false){await renderLiveLeaderboard(t.id,lbBox);}}catch(e){console.error(e);if($("resultText"))$("resultText").textContent=t.title+" · Result local में दिखाया गया; Cloud save असफल";const lbBox=$("liveLeaderboardBox");if(lbBox)lbBox.innerHTML='<p class="muted small">Result Cloud पर सेव नहीं हुआ, इसलिए Rank लोड नहीं हो सकी।</p>';}}
 window.loadAdminLiveTests=async()=>{
  if(!(hasAdminPermission("live")||hasAdminPermission("results"))||!db||!cloudFns){alert("Live Tests या Results Permission जरूरी है।");return;}
@@ -3707,7 +3688,7 @@ window.loadAdminLiveTests=async()=>{
   const sn=isMainAdmin()?await cloudFns.getDocs(liveCollection):await cloudFns.getDocs(cloudFns.query(liveCollection,cloudFns.where("createdBy","==",currentUser.uid),cloudFns.where("trade","==",currentAdminAssignedTrade)));
   let ts=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));if(!isMainAdmin()&&currentAdminRole==="sub_admin"&&currentUser)ts=ts.filter(t=>t.createdBy===currentUser.uid&&normBatchVal(t.trade)===normBatchVal(currentAdminAssignedTrade));
   if(isMainAdmin())await hydrateLiveOwners(ts);window.__liveStats&&window.__liveStats(ts);
-  box.innerHTML=ts.length?ts.map(t=>{const tgt=formatTestTargetLabel(t);return `<div class="admin-question-card adm-test"><div class="adm-test-head"><b>${esc(t.title)}</b>${admStateBadge(t)}</div><div class="adm-badges">${t.published?'<span class="adm-badge pub">Published</span>':'<span class="adm-badge unpub">Unpublished</span>'}${t.locked?'<span class="adm-badge lock">🔒 Locked</span>':''}${t.passcodeProtected?'<span class="adm-badge lock">🔑 Passcode</span>':''}${tgt?`<span class="adm-badge pub">🎯 ${esc(tgt)}</span>`:''}${t.proctorGuard!==false?'<span class="adm-badge live">🛡️ Anti-Cheat</span>':''}${liveOwnerChip(t)}</div><p class="muted small">${esc(t.trade||"")} · ${esc(subjectDisplayName(t.subject))} · ${esc(t.topic)} · ${t.questionCount} प्रश्न · ${Number(t.duration)||0} मिनट</p><p class="muted small">🕒 ${esc(new Date(Number(t.startAt)).toLocaleString())} → ${esc(new Date(Number(t.endAt)).toLocaleString())}</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="secondary" onclick="toggleLivePublish('${t.id}',${!t.published})">${t.published?"Unpublish":"Publish"}</button>${hasAdminPermission("locks")?`<button data-live-lock-id="${esc(t.id)}" class="secondary" onclick="setLiveTestLock('${t.id}',${!t.locked},this)">${t.locked?"Unlock":"Lock"}</button>`:""}<button onclick="openLiveEdit('${t.id}')">✏️ Edit</button><button class="secondary" onclick="duplicateLiveTest('${t.id}')">📄 Duplicate</button>${hasAdminPermission("results")?`<button class="secondary" onclick="selectLiveResults('${t.id}')">View Results</button>`:""}<button class="danger" onclick="deleteLiveTest('${t.id}')">Delete</button></div></div>`;}).join(""):'<div class="adm-empty">📭<br>अभी कोई Live Test नहीं है।<br><small>नीचे "＋ नया Live Test बनाएँ" से बनाएँ।</small></div>';
+  box.innerHTML=ts.length?ts.map(t=>{const tgt=formatTestTargetLabel(t);return `<div class="admin-question-card adm-test"><div class="adm-test-head"><b>${esc(t.title)}</b>${admStateBadge(t)}</div><div class="adm-badges">${t.published?'<span class="adm-badge pub">Published</span>':'<span class="adm-badge unpub">Unpublished</span>'}${t.locked?'<span class="adm-badge lock">🔒 Locked</span>':''}${t.passcodeProtected?'<span class="adm-badge lock">🔑 Passcode</span>':''}${tgt?`<span class="adm-badge pub">🎯 ${esc(tgt)}</span>`:''}${t.proctorGuard!==false?'<span class="adm-badge live">🛡️ Anti-Cheat</span>':''}${liveOwnerChip(t)}</div><p class="muted small">${esc(t.trade||"")} · ${esc(subjectDisplayName(t.subject))} · ${esc(t.topic)} · ${t.questionCount} प्रश्न · ${Number(t.duration)||0} मिनट</p><p class="muted small">🕒 ${esc(localTimeValue(new Date(Number(t.startAt))))} → ${esc(localTimeValue(new Date(Number(t.endAt))))}</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="secondary" onclick="toggleLivePublish('${t.id}',${!t.published})">${t.published?"Unpublish":"Publish"}</button>${hasAdminPermission("locks")?`<button data-live-lock-id="${esc(t.id)}" class="secondary" onclick="setLiveTestLock('${t.id}',${!t.locked},this)">${t.locked?"Unlock":"Lock"}</button>`:""}<button onclick="openLiveEdit('${t.id}')">✏️ Edit</button><button class="secondary" onclick="duplicateLiveTest('${t.id}')">📄 Duplicate</button>${hasAdminPermission("results")?`<button class="secondary" onclick="selectLiveResults('${t.id}')">View Results</button>`:""}<button class="danger" onclick="deleteLiveTest('${t.id}')">Delete</button></div></div>`;}).join(""):'<div class="adm-empty">No Live Tests</div>';
   sel.innerHTML='<option value="">Select Live Test</option>'+ts.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join("");
  }catch(e){box.innerHTML="<p class='muted'>Load error: "+esc(e.message)+"</p>"}
 };
@@ -3740,20 +3721,22 @@ window.openLiveEdit=async id=>{
   m.innerHTML=`<div style="background:var(--card,#fff);color:var(--text,inherit);width:min(100%,600px);margin:auto;border-radius:16px;padding:18px;box-shadow:0 16px 50px #0004">
    <div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">✏️ Live Test Edit</h3><button class="secondary" style="flex:0 0 auto" onclick="closeLiveEdit()">✕</button></div>
    ${liveEdit.attempts?`<p class="small" style="background:#fff4e5;color:#8a5200;border:1px solid #ffd9a0;border-radius:10px;padding:10px">⚠️ ${liveEdit.attempts} विद्यार्थी यह टेस्ट दे चुके हैं। Time बदलने का असर सिर्फ़ नए विद्यार्थियों पर होगा। जो विद्यार्थी अभी टेस्ट दे रहे हैं, उन्हें पुराने प्रश्न ही दिखेंगे।</p>`:""}
-   <label>Test Title</label><input id="leTitle" value="${esc(t.title||"")}">
-   <label>Instructions</label><textarea id="leInstr" rows="3">${esc(t.instructions||"")}</textarea>
    <label>Duration (Minutes)</label><input id="leDur" type="number" min="1" max="240" value="${Number(t.duration)||30}">
-   <div class="row"><div><label>Start Date & Time</label><input id="leStart" type="datetime-local" value="${localDateTimeValue(n(t.startAt))}"></div><div><label>End Date & Time</label><input id="leEnd" type="datetime-local" value="${localDateTimeValue(n(t.endAt))}"></div></div>
+   <div class="row"><div><label>Start Time (Today)</label><input id="leStart" type="time" value="${localTimeValue(n(t.startAt))}"></div><div><label>End Time (Today)</label><input id="leEnd" type="time" value="${localTimeValue(n(t.endAt))}"></div></div>
    ${(()=>{const leg=classifyLegacyBatches(t.allowedBatches||"");const initTr=t.allowedTrade!==undefined?t.allowedTrade:leg.trades.join(", ");const rawBatch=t.allowedBatch!==undefined?t.allowedBatch:leg.batches.join(", ");const rawYear=t.allowedYear||"";const years=new Set(PROFILE_YEAR_OPTIONS.map(normBatchVal));const initBatch=[],initYear=splitChoiceTokens(rawYear);splitChoiceTokens(rawBatch).forEach(v=>{if(years.has(normBatchVal(v))||/\byear\b/i.test(v))initYear.push(v);else initBatch.push(v)});return `<details class="live-target-details"><summary><span>🎯 Allowed Trade / Batch / Year</span><i aria-hidden="true">⌄</i></summary><div class="live-target-pickers">${buildMultiChoicePicker("leAllowedTrade","Allowed Trade",availableLiveTargetTrades().map(x=>({value:x.name,label:x.name})),initTr,"All Trades")}${buildMultiChoicePicker("leAllowedBatch","Allowed Batch",PROFILE_BATCH_OPTIONS.map(x=>({value:x,label:x})),initBatch.join(", "),"All Batches")}${buildMultiChoicePicker("leAllowedYear","Allowed Year",PROFILE_YEAR_OPTIONS.map(x=>({value:x,label:x})),initYear.join(", "),"All Years")}</div></details>`;})()}
    <div style="margin:8px 0 12px;padding:12px;border:1px solid rgba(148,163,184,0.35);border-radius:12px;background:rgba(148,163,184,0.1)">
     <div id="lePassStatus" style="font-size:13px;font-weight:750;margin-bottom:6px">${t.passcodeProtected?"🔑 Password Status: Protected (Password सेट है)":"🔓 Password Status: Open (कोई Password नहीं)"}</div>
     <label for="lePasscode">${t.passcodeProtected?"नया Password लिखें (न बदलना हो तो खाली छोड़ें)":"Test Password सेट करें (Optional)"}</label>
     <div class="row" style="gap:8px;align-items:stretch"><input id="lePasscode" type="text" maxlength="32" autocomplete="off" placeholder="${t.passcodeProtected?"नया Password (Optional)":"जैसे 482910"}" style="margin:5px 0 6px"><button type="button" class="secondary" style="flex:0 0 auto;margin:5px 0 6px;padding:0 14px" onclick="generateLivePasscode('lePasscode')">🎲 Auto</button></div>
     ${t.passcodeProtected?`<label style="display:flex;gap:8px;align-items:center;font-weight:600;margin:4px 0 6px"><input type="checkbox" id="leRemovePass" style="width:auto;min-height:0;margin:0"> Password हटाएँ (सभी के लिए Open करें)</label>`:""}
-    <hr style="margin:10px 0">
-    <label class="adm-check-row"><input type="checkbox" id="leShuffle" ${t.shuffleOptions!==false?"checked":""}> 🔀 Questions और Options Shuffle करें</label>
-    <label class="adm-check-row"><input type="checkbox" id="leProctor" ${t.proctorGuard!==false?"checked":""}> 👁️ Anti-Cheat Tab Switch Guard</label>
-    <label class="adm-check-row"><input type="checkbox" id="leFullscreen" ${t.fullscreenMode?"checked":""}> 🖥️ Fullscreen Exam Mode</label>
+    <details class="live-target-details live-security-details">
+     <summary><span>🛡️ Exam Security &amp; Anti-Cheat</span><i aria-hidden="true">⌄</i></summary>
+     <div class="live-security-options">
+      <label class="adm-check-row"><input type="checkbox" id="leShuffle" ${t.shuffleOptions!==false?"checked":""}> 🔀 Shuffle Questions &amp; Options</label>
+      <label class="adm-check-row"><input type="checkbox" id="leProctor" ${t.proctorGuard!==false?"checked":""}> 👁️ Tab / App Switch Guard</label>
+      <label class="adm-check-row"><input type="checkbox" id="leFullscreen" ${t.fullscreenMode?"checked":""}> 🖥️ Fullscreen Exam Mode</label>
+     </div>
+    </details>
    </div>
    <button class="success" onclick="saveLiveEditDetails()">💾 Save Details</button>
    <p id="leMsg" class="muted small" role="status"></p><hr>
@@ -3772,11 +3755,10 @@ function renderLiveEditQs(){
 }
 window.saveLiveEditDetails=async()=>{
  if(!requireAdmin("live")||!liveEdit)return;const msg=$("leMsg");
- const title=$("leTitle").value.trim(),dur=Math.max(1,Math.min(240,Number($("leDur").value)||30)),st=new Date($("leStart").value),en=new Date($("leEnd").value);
- if(!title){msg.textContent="Title खाली नहीं हो सकता।";return}
- if(!Number.isFinite(st.getTime())||!Number.isFinite(en.getTime())||en<=st){msg.textContent="Start और End Date/Time सही भरें। End, Start के बाद होना चाहिए।";return}
+ const today=new Date(),title=String(liveEdit.t.topic||liveEdit.t.title||"Live Test").trim(),dur=Math.max(1,Math.min(240,Number($("leDur").value)||30)),st=dateForLocalTime($("leStart").value,today),en=dateForLocalTime($("leEnd").value,today);
+ if(!Number.isFinite(st.getTime())||!Number.isFinite(en.getTime())||en<=st){msg.textContent="Start और End Time सही रखें। End, Start के बाद होना चाहिए।";return}
  try{const allowedTrade=($("leAllowedTrade")?.value||"").trim(),allowedBatch=($("leAllowedBatch")?.value||"").trim(),allowedYear=($("leAllowedYear")?.value||"").trim(),allowedBatches=[allowedTrade,allowedBatch,allowedYear].filter(Boolean).join(", ");
-  const upd={title,instructions:$("leInstr").value.trim(),duration:dur,startAt:st.getTime(),endAt:en.getTime(),allowedTrade,allowedBatch,allowedYear,allowedBatches,...liveEligibilityFields(allowedTrade,allowedBatch,allowedYear),shuffleOptions:!!$("leShuffle")?.checked,proctorGuard:!!$("leProctor")?.checked,fullscreenMode:!!$("leFullscreen")?.checked,editedAt:Date.now(),editedBy:currentUser.uid};
+  const upd={title,duration:dur,startAt:st.getTime(),endAt:en.getTime(),allowedTrade,allowedBatch,allowedYear,allowedBatches,...liveEligibilityFields(allowedTrade,allowedBatch,allowedYear),shuffleOptions:!!$("leShuffle")?.checked,proctorGuard:!!$("leProctor")?.checked,fullscreenMode:!!$("leFullscreen")?.checked,editedAt:Date.now(),editedBy:currentUser.uid};
   const newPass=($("lePasscode")?.value||"").trim(),removePass=!!$("leRemovePass")?.checked;
   if(removePass){upd.passcodeProtected=false;upd.passcodeSalt="";upd.passcodeHash=""}
   else if(newPass){const s=makeLiveSalt();upd.passcodeProtected=true;upd.passcodeSalt=s;upd.passcodeHash=await hashLivePasscode(s,newPass)}
@@ -3842,12 +3824,12 @@ window.duplicateLiveTest=async id=>{
   const [sn,qs]=await Promise.all([cloudFns.getDoc(cloudFns.doc(db,"liveTests",id)),cloudFns.getDocs(cloudFns.collection(db,"liveTests",id,"questions"))]);
   if(!sn.exists()){alert("Test नहीं मिला।");return}
   const creatorName=String(currentAdminName||currentUser.displayName||getAccountProfile().name||"").trim();
-  const t=sn.data(),span=Math.max(3600000,(Number(t.endAt)-Number(t.startAt))||86400000),st=Date.now()+3600000;
+  const t=sn.data(),span=Math.max(60000,(Number(t.endAt)-Number(t.startAt))||3600000),now=new Date(),todayEnd=new Date(now);todayEnd.setHours(23,59,0,0);const st=new Date(now.getTime()+5*60000).getTime(),endAt=Math.min(st+span,todayEnd.getTime());if(endAt<=st){alert("आज के लिए End Time उपलब्ध नहीं है।");return}
   let allowedTrade=String(t.allowedTrade||"").trim(),allowedBatch=String(t.allowedBatch||"").trim(),allowedYear=String(t.allowedYear||"").trim();
   if(currentAdminRole==="sub_admin"&&!isMainAdmin()&&allowedTrade&&normBatchVal(allowedTrade)!==normBatchVal(currentAdminAssignedTrade))allowedTrade="";
   const eligibility=liveEligibilityFields(allowedTrade,allowedBatch,allowedYear);
-  const data={...t,title:(t.title||"Live Test")+" (Copy)",mode:"scheduled",published:false,locked:false,startAt:st,endAt:st+span,allowedTrade,allowedBatch,allowedYear,allowedBatches:[allowedTrade,allowedBatch,allowedYear].filter(Boolean).join(", "),...eligibility,createdBy:currentUser.uid,createdByEmail:currentUser.email||"",createdByName:creatorName,createdByRole:currentAdminRole,createdAt:Date.now()};
-  delete data.editedAt;delete data.editedBy;delete data.lockUpdatedAt;delete data.lockUpdatedBy;delete data.scopeId;delete data.groupKey;
+  const data={...t,title:String(t.topic||t.title||"Live Test"),mode:"scheduled",published:false,locked:false,startAt:st,endAt,duration:Math.max(1,Math.min(Number(t.duration)||30,Math.floor((endAt-st)/60000))),allowedTrade,allowedBatch,allowedYear,allowedBatches:[allowedTrade,allowedBatch,allowedYear].filter(Boolean).join(", "),...eligibility,createdBy:currentUser.uid,createdByEmail:currentUser.email||"",createdByName:creatorName,createdByRole:currentAdminRole,createdAt:Date.now()};
+  delete data.instructions;delete data.editedAt;delete data.editedBy;delete data.lockUpdatedAt;delete data.lockUpdatedBy;delete data.scopeId;delete data.groupKey;
   const ref=await cloudFns.addDoc(cloudFns.collection(db,"liveTests"),data);
   for(let i=0;i<qs.docs.length;i+=400){const b=cloudFns.writeBatch(db);qs.docs.slice(i,i+400).forEach(d=>{const r=cloudFns.doc(cloudFns.collection(db,"liveTests",ref.id,"questions"));b.set(r,{...d.data(),id:r.id})});await b.commit()}
   await loadAdminLiveTests();alert("Copy बन गई (Unpublished)। अब ✏️ Edit से Time/प्रश्न बदलकर Publish करें।");
@@ -5712,8 +5694,15 @@ body.dark-theme #admin .sa-accordion[open]>summary{background:linear-gradient(90
  #admin .sa-accordion .adm-acc-body{padding:8px}
 }
 
-/* Less instructional clutter; Admin labels and live status remain visible. */
+/* Compact screens and collapsible exam options. */
 #admin .admin-hint,#admin .adm-quick small,#admin .sa-hero p,#admin .sa-card-h p,#admin .adm-acc>summary small{display:none!important}
+#admin #adminHighSecurityWarning,#admin #adminBackupSafetyWarning{display:block!important;margin:0 0 12px;padding:10px 12px;border:1px solid #f3c873;border-radius:11px;background:#fff8e7;color:#744b0b;font-size:12px;line-height:1.45;font-weight:650}
+body.dark-theme #admin #adminHighSecurityWarning,body.dark-theme #admin #adminBackupSafetyWarning{background:#362912;color:#fde68a;border-color:#78571a}
+.live-security-details{margin:6px 0 12px!important}
+.live-security-options{padding:8px 12px 10px;background:var(--surface-2,#f7f9fd);border-radius:0 0 12px 12px}
+.live-security-options .adm-check-row{margin:5px 0;line-height:1.35}
+body.dark-theme .live-security-options{background:#162235}
+#historyAnalytics .res-card-head small{display:none!important}
 </style>
 
 </body>
