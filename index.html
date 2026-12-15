@@ -2961,8 +2961,8 @@ function topicLockAllowedForAdmin(sub,top){
 }
 function topicLockButton(sub,top){if(!hasAdminPermission("locks")||!topicLockAllowedForAdmin(sub,top))return "";const locked=topicLockCache.get(topicLockKey(sub,top))===true;return `<button class="${locked?'success':'secondary'}" data-lock-key="${esc(topicLockKey(sub,top))}" onclick="setTopicLock('${topicLockId(sub,top)}',${!locked},this)">${locked?'🔓 Unlock':'🔒 Lock'}</button>`;}
 async function getTopicLock(sub,top){if(!db||!cloudFns)return {locked:false,readError:true};if(Date.now()-lockMapAt<30000&&lockMapScope===currentTopicLockScope())return lockMap.get(topicLockId(sub,top))||{locked:false};try{const snap=await cloudFns.getDoc(cloudFns.doc(db,"topicLocks",topicLockId(sub,top)));const data=snap.exists()?snap.data():{locked:false};topicLockCache.set(topicLockKey(sub,top),!!data.locked);return data}catch(e){console.warn("Topic lock read failed",e);return {locked:false,readError:true}}}
-// ---- Admin Locks tab: Subject -> Chapter/Topic ----
-const lk={sec:null,filter:"all",term:"",locks:new Map(),live:[],view:[],loaded:false,busy:false};
+// ---- Admin Locks tab: All Trades -> Trade -> Subject -> Chapter/Topic ----
+const lk={sec:null,trade:"all",subjectValue:"",filter:"all",term:"",locks:new Map(),live:[],view:[],loaded:false,busy:false};
 const LK_SECS=[
  ...TRADE_CATALOG.map(t=>({id:t.id,title:t.name,icon:t.icon,tone:"#e8f1ff",unit:"chapters / topics"})),
  {id:"monthly",title:"Monthly Tests",icon:"📅",tone:"#fff3da",unit:"tests"},
@@ -2981,6 +2981,61 @@ function lockManagerQuestionAllowed(trade){
  const assigned=String(currentAdminAssignedTrade||"").trim();
  return !!assigned&&!!trade&&normBatchVal(trade)===normBatchVal(assigned);
 }
+function lockTradeOptions(){
+ const trades=visibleLockSections().filter(s=>tradeById(s.id)).map(s=>({id:s.id,name:s.title}));
+ if(!isTradeScopedLockAdmin())trades.unshift({id:"all",name:"All Trades"});
+ return trades;
+}
+function lockQuestionTopicNames(q){
+ return [...new Set([q?.topic||q?.chapter,q?.chapter||q?.topic].map(x=>String(x||"")).filter(x=>x.trim()&&!/^(Monthly Test|Previous Paper)\s*:/i.test(x.trim())))];
+}
+function lockSubjectOptionLabel(subject,trade,allTrades=lk.trade==="all"){
+ const def=subjectDefinition(subject),tradeId=tradeByName(trade)?.id;
+ const short=def&&def.tradeId===tradeId?def.label:subjectDisplayName(subject);
+ return allTrades?`${trade} · ${short}`:short;
+}
+function lockSubjectEntries(){
+ const trades=lockTradeOptions().filter(t=>t.id!=="all"),allowed=new Set(trades.map(t=>normBatchVal(t.name)));
+ const selectedTrade=lk.trade==="all"?"":String(tradeById(lk.trade)?.name||"").trim(),entries=new Map();
+ const tradeIsVisible=trade=>allowed.has(normBatchVal(trade))&&lockManagerQuestionAllowed(trade)&&(!selectedTrade||normBatchVal(trade)===normBatchVal(selectedTrade));
+ const add=(trade,subject)=>{
+  if(!tradeIsVisible(trade)||!String(subject||"").trim())return;
+  const value=encodeURIComponent(JSON.stringify({trade,subject}));
+  if(!entries.has(value))entries.set(value,{value,label:lockSubjectOptionLabel(subject,trade),trade,subject});
+ };
+ TRADE_SUBJECT_DEFS.forEach(def=>{
+  if(!tradeIsVisible(def.trade))return;
+  const matched=questions.filter(q=>normBatchVal(topicLockTradeForQuestion(q))===normBatchVal(def.trade)&&questionMatchesSubjectKey(q,def.key)&&lockQuestionTopicNames(q).length);
+  const actualSubjects=[...new Set(matched.map(q=>String(q?.subject||"")))];
+  (actualSubjects.length?actualSubjects:[def.key]).forEach(subject=>add(def.trade,subject));
+ });
+ questions.forEach(q=>{
+  const trade=topicLockTradeForQuestion(q),subject=String(q?.subject||"");
+  if(!trade||!subject.trim()||!lockQuestionTopicNames(q).length)return;
+  const def=subjectDefinition(subject);
+  if(def&&normBatchVal(def.trade)===normBatchVal(trade))return;
+  add(trade,subject);
+ });
+ return [...entries.values()].sort((a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true,sensitivity:"base"}));
+}
+function selectedLockSubject(){
+ try{const value=JSON.parse(decodeURIComponent(String(lk.subjectValue||"")));return value&&value.trade&&String(value.subject||"").trim()?value:null}catch(e){return null}
+}
+function lockTopicRowsForSelection(){
+ const selected=selectedLockSubject();if(!selected)return[];
+ const rows=new Map();
+ questions.forEach(q=>{
+  const trade=topicLockTradeForQuestion(q),sub=String(q?.subject||"");
+  if(normBatchVal(trade)!==normBatchVal(selected.trade)||sub!==selected.subject)return;
+  lockQuestionTopicNames(q).forEach(name=>{
+   const key=topicLockKey(sub,name);let item=rows.get(key);
+   if(!item){item={name,count:0,keys:[[sub,name,trade]],locked:lk.locks.get(key)===true};rows.set(key,item);}
+   item.count++;
+  });
+ });
+ return [...rows.values()].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));
+}
+function lkCurrentItems(){return lk.sec?(lkGroups()[lk.sec]||[]):lockTopicRowsForSelection()}
 function lkGroups(){
  const secs=Object.fromEntries(LK_SECS.filter(s=>s.id!=="live").map(s=>[s.id,new Map()])),grouped=new Map();
  questions.forEach(q=>{
@@ -3006,9 +3061,9 @@ function lkGroups(){
  out.live=lk.live;
  return out;
 }
-function lkShown(g){
+function lkShown(items=lkCurrentItems()){
  const term=lk.term.trim().toLowerCase();
- return (g[lk.sec]||[]).filter(x=>(lk.filter==="all"||(lk.filter==="locked"?x.locked:!x.locked))&&lkName(x.name).toLowerCase().includes(term));
+ return items.filter(x=>(lk.filter==="all"||(lk.filter==="locked"?x.locked:!x.locked))&&lkName(x.name).toLowerCase().includes(term));
 }
 function lkListHTML(shown){
  if(!shown.length)return '<div class="lk-empty">📭<br>कोई Chapter / Topic नहीं मिला।</div>';
@@ -3016,28 +3071,47 @@ function lkListHTML(shown){
 }
 window.renderLockManager=()=>{
  const root=$("lkRoot");if(!root)return;
- const g=lkGroups(),sections=visibleLockSections();
- if(!lk.sec){
-  root.innerHTML=`<h3 class="admin-section-title" style="margin-top:0">🔒 Test Lock / Unlock</h3><p class="admin-hint">पहले Subject चुनें, फिर उसके Chapter / Topic को Lock या Unlock करें।</p>`+sections.map(s=>{
-   const items=g[s.id]||[],n=items.length,l=items.filter(x=>x.locked).length,qn=items.reduce((a,x)=>a+(Number(x.count)||0),0);
-   return `<button type="button" class="lk-card" onclick="lkOpen('${s.id}')"><span class="lk-ic" style="background:${s.tone}">${s.icon}</span><span class="lk-txt"><b>${s.title}</b><small>${n} ${s.unit}${qn?" · "+qn+" प्रश्न":""}</small></span><span class="lk-badge ${!n?"none":l?"lock":"open"}">${n?(l?l+" locked":"All open"):"Empty"}</span><span class="lk-chev">›</span></button>`;
-  }).join("")+`<button type="button" class="secondary" style="width:100%;margin-top:6px" onclick="loadTestLockManager()">↻ Refresh Lock Status</button>`;
+ const sections=visibleLockSections(),groups=lkGroups();
+ if(lk.sec){
+  const s=sections.find(x=>x.id===lk.sec);if(!s){lk.sec=null;return renderLockManager()}
+  const all=groups[lk.sec]||[],nl=all.filter(x=>x.locked).length,shown=lkShown(all);lk.view=shown;
+  const chip=(f,label)=>`<button type="button" class="lk-chip ${lk.filter===f?"on":""}" onclick="lkFilter('${f}')">${label}</button>`;
+  root.innerHTML=`<div class="lk-top"><button type="button" class="secondary lk-back" onclick="lkBack()" aria-label="Back">←</button><div><div class="lk-title">${s.icon} ${s.title}</div><div class="lk-sub">${all.length} ${s.unit} · ${nl} locked</div></div></div>
+   <input id="lkSearch" type="search" class="admin-search" placeholder="Chapter / Topic खोजें..." value="${esc(lk.term)}" oninput="lkSearch(this.value)">
+   <div class="lk-chips">${chip("all","All "+all.length)}${chip("locked","Locked "+nl)}${chip("open","Unlocked "+(all.length-nl))}</div>
+   <div class="lk-bulk"><button type="button" class="secondary" onclick="lkBulk(true)">🔒 Lock all</button><button type="button" class="secondary" onclick="lkBulk(false)">🔓 Unlock all</button></div>
+   <p class="muted small" style="margin:0 0 8px">Lock all / Unlock all केवल नीचे दिखाई दे रही सूची पर लागू होगा।</p>
+   <div id="lkList">${lkListHTML(shown)}</div>`;
   return;
  }
- const s=sections.find(x=>x.id===lk.sec);if(!s){lk.sec=null;return renderLockManager()}const all=g[lk.sec]||[],nl=all.filter(x=>x.locked).length,shown=lkShown(g);
- lk.view=shown;
+ const trades=lockTradeOptions();
+ if(!trades.some(t=>t.id===lk.trade))lk.trade=trades[0]?.id||"all";
+ const entries=lockSubjectEntries();
+ if(!entries.some(x=>x.value===lk.subjectValue))lk.subjectValue="";
+ const selected=selectedLockSubject(),all=selected?lockTopicRowsForSelection():[],shown=selected?lkShown(all):[];lk.view=shown;
+ const tradeOptions=trades.map(t=>`<option value="${esc(t.id)}" ${lk.trade===t.id?"selected":""}>${esc(t.name)}</option>`).join("")||'<option value="">No Trade</option>';
+ const subjectOptions=entries.map(x=>`<option value="${esc(x.value)}" ${lk.subjectValue===x.value?"selected":""}>${esc(x.label)}</option>`).join("");
  const chip=(f,label)=>`<button type="button" class="lk-chip ${lk.filter===f?"on":""}" onclick="lkFilter('${f}')">${label}</button>`;
- root.innerHTML=`<div class="lk-top"><button type="button" class="secondary lk-back" onclick="lkBack()" aria-label="Back">←</button><div><div class="lk-title">${s.icon} ${s.title}</div><div class="lk-sub">${all.length} ${s.unit} · ${nl} locked</div></div></div>
- <input id="lkSearch" type="search" class="admin-search" placeholder="Chapter / Topic खोजें..." value="${esc(lk.term)}" oninput="lkSearch(this.value)">
- <div class="lk-chips">${chip("all","All "+all.length)}${chip("locked","Locked "+nl)}${chip("open","Unlocked "+(all.length-nl))}</div>
- <div class="lk-bulk"><button type="button" class="secondary" onclick="lkBulk(true)">🔒 Lock all</button><button type="button" class="secondary" onclick="lkBulk(false)">🔓 Unlock all</button></div>
- <p class="muted small" style="margin:0 0 8px">Lock all / Unlock all केवल नीचे दिखाई दे रही सूची पर लागू होगा।</p>
- <div id="lkList">${lkListHTML(shown)}</div>`;
+ const topics=selected?`<div class="lk-top" style="margin-top:8px"><div><div class="lk-title">${esc(lockSubjectOptionLabel(selected.subject,selected.trade))}</div><div class="lk-sub">${all.length} Topics / Chapters · ${all.filter(x=>x.locked).length} locked</div></div></div>
+  <input id="lkSearch" type="search" class="admin-search" placeholder="Topic / Chapter खोजें..." value="${esc(lk.term)}" oninput="lkSearch(this.value)">
+  <div class="lk-chips">${chip("all","All "+all.length)}${chip("locked","Locked "+all.filter(x=>x.locked).length)}${chip("open","Unlocked "+(all.length-all.filter(x=>x.locked).length))}</div>
+  <div class="lk-bulk"><button type="button" class="secondary" onclick="lkBulk(true)">🔒 Lock all</button><button type="button" class="secondary" onclick="lkBulk(false)">🔓 Unlock all</button></div>
+  <p class="muted small" style="margin:0 0 8px">Lock all / Unlock all केवल नीचे दिखाई दे रही सूची पर लागू होगा।</p>
+  <div id="lkList">${lkListHTML(shown)}</div>`:`<div class="lk-empty">${entries.length?"Subject चुनें":"इस Trade में कोई Subject / Topic नहीं है"}</div>`;
+ const special=sections.filter(s=>!tradeById(s.id)).map(s=>{const items=groups[s.id]||[],n=items.length,l=items.filter(x=>x.locked).length,qn=items.reduce((a,x)=>a+(Number(x.count)||0),0);return `<button type="button" class="lk-card" onclick="lkOpen('${s.id}')"><span class="lk-ic" style="background:${s.tone}">${s.icon}</span><span class="lk-txt"><b>${s.title}</b><small>${n} ${s.unit}${qn?" · "+qn+" प्रश्न":""}</small></span><span class="lk-badge ${!n?"none":l?"lock":"open"}">${n?(l?l+" locked":"All open"):"Empty"}</span><span class="lk-chev">›</span></button>`}).join("");
+ root.innerHTML=`<h3 class="admin-section-title" style="margin-top:0">🔒 Test Lock / Unlock</h3><p class="admin-hint">पहले Trade चुनें, फिर Subject; उसके बाद Chapter / Topic को Lock या Unlock करें।</p>
+  <label for="lkTradeSelect">Trade</label><select id="lkTradeSelect" onchange="lkSelectTrade(this.value)">${tradeOptions}</select>
+  <label for="lkSubjectSelect">Subject</label><select id="lkSubjectSelect" onchange="lkSelectSubject(this.value)" ${entries.length?"":"disabled"}><option value="">Subject चुनें…</option>${subjectOptions}</select>
+  ${topics}
+  ${special?`<h3 class="admin-section-title">Other Lock Categories</h3>${special}`:""}
+  <button type="button" class="secondary" style="width:100%;margin-top:6px" onclick="loadTestLockManager()">↻ Refresh Lock Status</button>`;
 };
-window.lkOpen=id=>{if(!visibleLockSections().some(s=>s.id===id))return;lk.sec=id;lk.filter="all";lk.term="";renderLockManager();window.scrollTo({top:0})};
+window.lkSelectTrade=value=>{lk.sec=null;lk.trade=value||"all";lk.subjectValue="";lk.filter="all";lk.term="";renderLockManager()};
+window.lkSelectSubject=value=>{lk.sec=null;lk.subjectValue=String(value||"");lk.filter="all";lk.term="";renderLockManager()};
+window.lkOpen=id=>{if(!visibleLockSections().some(s=>s.id===id)||tradeById(id))return;lk.sec=id;lk.filter="all";lk.term="";renderLockManager();window.scrollTo({top:0})};
 window.lkBack=()=>{lk.sec=null;lk.filter="all";lk.term="";renderLockManager()};
 window.lkFilter=f=>{lk.filter=f;renderLockManager()};
-window.lkSearch=v=>{lk.term=v;const shown=lkShown(lkGroups());lk.view=shown;const el=$("lkList");if(el)el.innerHTML=lkListHTML(shown)};
+window.lkSearch=v=>{lk.term=v;const shown=lkShown();lk.view=shown;const el=$("lkList");if(el)el.innerHTML=lkListHTML(shown)};
 window.lkToggle=async i=>{const x=lk.view[i];if(x)await lkApply([x],!x.locked)};
 window.lkBulk=async lock=>{
  const list=lk.view.filter(x=>x.locked!==lock),msg=$("testLockMsg");

@@ -14,6 +14,7 @@ ITI MASTER is an online/offline MCQ practice app for COPA, Stenographer (English
 ## This update
 - **Instructor & Groups has been removed** from the app, Sub Admin permission model, and Firestore Rules. No group records or other live Firebase data were deleted.
 - Main Admin can create a Live Test for any available Trade. A Sub Admin can create and manage Live Tests only for their assigned Trade; Firestore Rules enforce the owner, permission, and Trade boundaries as well as the UI. When Main Admin opens Sub Admin management, a legacy role with exactly one distinct Trade in `assignedScopes` is migrated to explicit `assignedTrade`; roles with multiple legacy Trades require Main Admin to review and choose one.
+- The Admin Lock view now follows **All Trades → Trade → Subject → Topics / Chapters**. Main Admin can browse all Trades; trade-scoped Sub Admins remain limited to their Assigned Trade. Existing Monthly Test, Previous Paper, Other / Legacy Subject, and Live Test lock categories remain available.
 - Active Sub Admin Topic Lock access is limited to the assigned Trade. Live Test lock updates are limited to the Sub Admin's own tests in that Trade.
 - Live Tests can target Allowed Trade, Batch, and Year. Student eligibility is based on the saved Student Profile fields Trade, Batch, and Year—not group membership or approval fields.
 - Students have separate Live Tests and Live Test History views. History includes published, ended tests matching their Trade / Batch / Year and shows the saved attempt result or **Not attempted**.
@@ -21,7 +22,7 @@ ITI MASTER is an online/offline MCQ practice app for COPA, Stenographer (English
 - Live Test titles now come from the selected Topic / Chapter. Creation and editing use time-only fields, use today's local date, and require End after Start on the same day. The free-text Instructions field is removed, and Exam Security options are collapsed by default.
 - Batch and Year audience selectors appear immediately after the question-bank Trade and use the same native dropdown styling. The optional Allowed Trade filter remains in its earlier collapsed section after Passcode.
 - Authenticated refreshes keep the loading screen up until the session is restored, then open Home without flashing the Login screen. Nonessential helper copy has been reduced.
-- The `sw.js` cache version is `v24` so installed copies fetch the updated app.
+- The `sw.js` cache version is `v25` so installed copies fetch the updated app.
 
 ## Firebase setup and deployment status
 1. Review the target Firebase project and back up any data you may want to keep.
@@ -29,7 +30,7 @@ ITI MASTER is an online/offline MCQ practice app for COPA, Stenographer (English
 3. Deploy `firestore.indexes.json` if needed (the file contains the Live Test indexes used by this version).
 4. After publishing, test sign-up/profile saves and Live Tests with Main Admin, assigned-Trade Sub Admin, and Student accounts in the target project.
 
-**Workspace validation:** Existing Firestore Rules checks used a simulated Emulator and are not a live-project test. Current Node syntax checks passed, and the JSDOM harness (with mocked Firebase) checked signed-in/signed-out startup, Live Test create/edit title and same-day time rules, Home entry/tabs, and visible safety warnings with no JavaScript errors. Mocked JSDOM does not verify real Firebase restoration on a device.
+**Workspace validation:** Existing Firestore Rules checks used a simulated Emulator and are not a live-project test. Current Node syntax checks passed. JSDOM harnesses with mocked Firebase checked signed-in/signed-out startup, Live Test create/edit title and same-day time rules, Home entry/tabs, visible safety warnings, and the All Trades → Trade → Subject → Topics Lock flow (including trade-scoped Sub Admin visibility and a topic lock write) with no JavaScript errors. Mocked JSDOM does not verify real Firebase restoration or Firestore behavior on a device.
 
 **The Rules and indexes in this package have not been deployed to your live Firebase project.** Until the Rules are published, the project’s current live Rules remain authoritative. No live Firestore records have been deleted or migrated from this workspace.
 
