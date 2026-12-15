@@ -1038,7 +1038,10 @@ body.dark-theme .res-dist-head{color:#edf2ff}
   <div class="adm-pane" id="admPane-live" role="tabpanel">
  <details class="adm-acc" id="admCreateAcc"><summary>＋ Create New Live Test</summary><div class="adm-acc-body"><div id="liveTestAdminPanel">
     <label for="liveAdminTrade">Trade</label><select id="liveAdminTrade"><option value="">Trade चुनें…</option></select>
-    <div id="liveBatchYearPickers" class="live-target-pickers live-batch-year-pickers"></div>
+    <div id="liveBatchYearPickers" class="live-batch-year-selects">
+     <label for="liveAdminAllowedBatch">Batch</label><select id="liveAdminAllowedBatch"><option value="">All Batches</option><option value="Batch 1">Batch 1</option><option value="Batch 2">Batch 2</option></select>
+     <label for="liveAdminAllowedYear">Year</label><select id="liveAdminAllowedYear"><option value="">All Years</option><option value="1st Year">1st Year</option><option value="2nd Year">2nd Year</option></select>
+    </div>
     <label for="liveAdminSubject">Subject</label><select id="liveAdminSubject"><option value="">Trade चुनें…</option></select>
     <label for="liveAdminTopic">Topic / Chapter</label><select id="liveAdminTopic"><option value="">Subject चुनें…</option></select>
     <label for="liveAdminMode">Test Mode</label><select id="liveAdminMode"><option value="scheduled">Scheduled</option><option value="instant">Instant</option></select>
@@ -1839,13 +1842,9 @@ function refreshLiveTradeOptions(){
  if(typeof window.refreshLiveSubjectOptions==="function")window.refreshLiveSubjectOptions();
 }
 function populateTargetPickers(){
- const tradeHost=$("liveTargetTradePicker"),batchYearHost=$("liveBatchYearPickers");
- const current=id=>$(id)?.value||"";
- if(tradeHost)tradeHost.innerHTML=buildMultiChoicePicker("liveAdminAllowedTrade","Allowed Trade",availableLiveTargetTrades().map(t=>({value:t.name,label:t.name})),current("liveAdminAllowedTrade"),"All Trades");
- if(batchYearHost)batchYearHost.innerHTML=[
-  buildMultiChoicePicker("liveAdminAllowedBatch","Batch",PROFILE_BATCH_OPTIONS.map(x=>({value:x,label:x})),current("liveAdminAllowedBatch"),"All Batches"),
-  buildMultiChoicePicker("liveAdminAllowedYear","Year",PROFILE_YEAR_OPTIONS.map(x=>({value:x,label:x})),current("liveAdminAllowedYear"),"All Years")
- ].join("");
+ const tradeHost=$("liveTargetTradePicker");if(!tradeHost)return;
+ const current=$("liveAdminAllowedTrade")?.value||"";
+ tradeHost.innerHTML=buildMultiChoicePicker("liveAdminAllowedTrade","Allowed Trade",availableLiveTargetTrades().map(t=>({value:t.name,label:t.name})),current,"All Trades");
 }
 
 let notesTradeFilter="all",notesSubjectFilter="all";
@@ -3675,7 +3674,7 @@ window.createLiveTest=async()=>{
  let createdRef=null;try{createdRef=await cloudFns.addDoc(cloudFns.collection(db,"liveTests"),data);
   for(let i=0;i<pool.length;i+=400){const batch=cloudFns.writeBatch(db);pool.slice(i,i+400).forEach(q=>{const qref=cloudFns.doc(cloudFns.collection(db,"liveTests",createdRef.id,"questions"));batch.set(qref,{id:qref.id,question:q.question,options:q.options,correct:Number(q.correct),explanation:q.explanation||"",imageUrl:q.imageUrl||"",topic:q.topic||q.chapter||top,subject:q.subject||sub,serverOnly:serverProtected})});await batch.commit()}
   msg.textContent=`Live Test सफलतापूर्वक Publish हुआ${rawPasscode?" (🔑 Passcode)":""}${allowedBatches?" ("+allowedBatches+")":""}। ${pool.length} प्रश्न सेव हुए। ID: ${createdRef.id}`;
-  if($("liveAdminPasscode"))$("liveAdminPasscode").value="";["liveAdminAllowedTrade","liveAdminAllowedBatch","liveAdminAllowedYear"].forEach(clearMultiChoicePicker);
+  if($("liveAdminPasscode"))$("liveAdminPasscode").value="";clearMultiChoicePicker("liveAdminAllowedTrade");if($("liveAdminAllowedBatch"))$("liveAdminAllowedBatch").value="";if($("liveAdminAllowedYear"))$("liveAdminAllowedYear").value="";
   await loadAdminLiveTests();if(hasAdminPermission("locks"))loadTestLockManager();
  }catch(e){console.error("Create Live Test failed",e);msg.textContent="Live Test सेव नहीं हुआ: "+(e.code?e.code+" — ":"")+e.message+(createdRef?" (Test ID: "+createdRef.id+"; Questions save अधूरा हो सकता है।)":"")}finally{if(btn){btn.disabled=false;btn.textContent="＋ Create & Publish Live Test"}}
 };
@@ -5633,7 +5632,6 @@ body.dark-theme .live-history-not-attempted{border-color:#344663;background:#1b2
 
 /* Batch and Year selectors follow the question-bank Trade selector. */
 .live-target-pickers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 12px}
-.live-target-pickers.live-batch-year-pickers{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 12px}
 .live-target-pickers.live-trade-picker{grid-template-columns:minmax(0,1fr);gap:0;max-width:320px;margin:6px 0 2px}
 .multi-choice-field{position:relative;min-width:0}
 .multi-choice-field>label{display:block;margin:4px 0 5px;font-size:11.5px;font-weight:800;color:#435273}
@@ -5656,7 +5654,7 @@ body.dark-theme .multi-choice-options{background:#162235;border-color:#344663}
 body.dark-theme .multi-choice-option{color:#edf2ff}
 body.dark-theme .multi-choice-option:hover{background:#20334f}
 body.dark-theme .multi-choice-clear{background:#223149!important;color:#dbe6ff!important}
-@media(max-width:540px){.live-target-pickers{grid-template-columns:1fr;gap:5px}.live-target-pickers.live-batch-year-pickers{grid-template-columns:1fr}.multi-choice-options{width:100%}}
+@media(max-width:540px){.live-target-pickers{grid-template-columns:1fr;gap:5px}.multi-choice-options{width:100%}}
 
 /* A clear, compact active-tab indicator and safe-area aware app navigation. */
 .bottom-nav{backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;border-top:1px solid #dbe3f1!important}
